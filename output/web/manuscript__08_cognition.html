@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>08_cognition.md.web</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.loader = Object.assign({}, window.MathJax.loader, {paths: {mathjax: "assets/mathjax-4.0.0/mathjax"}});
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: new URL("assets/mathjax-4.0.0/newcm/chtml/woff2", document.baseURI).href,
+  dynamicPrefix: new URL("assets/mathjax-4.0.0/newcm/chtml/dynamic", document.baseURI).href
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "linebreak",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: true,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
+    window.MathJax.startup.defaultReady();
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. The default RERENDER
+            // state retains old container metrics and cannot reflow on zoom.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
+  }
+});
+</script>
+<script defer=""
+  type="text/javascript" src="assets/mathjax-4.0.0/mathjax/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+mjx-container[display="true"] { max-width: 100%; overflow: visible; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  body {
+    overflow-x: visible;
+  }
+
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+<style id="chessference-link-colors">.figure-full-size-label {color: #b91c1c;}</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 data-number="8" id="sec:cognition"><span
+class="header-section-number">8</span> When deeper search and
+information-seeking moves help</h1>
+<p>Three families sit on top of the full-board model and reuse its
+planner and oracle.</p>
+<h2 data-number="8.1" id="selective-look-ahead-m7-e4"><span
+class="header-section-number">8.1</span> Selective look-ahead under
+evaluation uncertainty (M7, E4)</h2>
+<p>Choosing how much to compute is itself a decision <span
+class="citation" data-cites="russell1991right lieder2020resource">(<a href="index.html#ref-russell1991right" role="doc-biblioref">Russell and Wefald
+1991</a>; <a href="index.html#ref-lieder2020resource" role="doc-biblioref">Lieder
+and Griffiths 2020</a>)</span>. In M7, the hidden state is the
+shallow-search rank of the move a reference search would choose. A free
+readout (the gap between the two best shallow <span
+class="math inline">\(G\)</span> values) informs it, and a readout that
+must be bought (the deep search’s choice) informs it further. Let <span
+class="math inline">\(q\)</span> be the posterior over the reference
+move’s shallow rank after observing the gap. With no query, the model
+assigns correctness probability <span
+class="math inline">\(p_0=q(0)\)</span>. Its calibrated deep-search
+confusion matrix gives <span class="math inline">\(p_d=\sum_s q_s
+A_{\mathrm{deep}}(s,s)\)</span>, the predicted probability of choosing
+the reference. Let <span class="math inline">\(c_w,c_r\)</span> be the
+preference costs of a wrong and right choice, and <span
+class="math inline">\(c_d-c_0\)</span> the additional compute preference
+cost. The implemented query criterion is</p>
+<p><span id="eq:compute-query"><span class="math display">\[
+I_q(S;Y_{\mathrm{deep}})+(p_d-p_0)(c_w-c_r)&gt;c_d-c_0.
+\qquad{(9)}\]</span></span></p>
+<p>The left side combines information about the hidden rank and the
+predicted change in correctness cost. A tie leaves the shallow choice in
+place. The reference is the configured deeper search, which provides a
+repeatable comparison for the decision to spend compute. <span
+class="citation" data-cites="hay2012selecting">Hay et al. (<a href="index.html#ref-hay2012selecting" role="doc-biblioref">2012</a>)</span>
+formalize which simulations to run before acting. <span class="citation"
+data-cites="callaway2022rational">Callaway et al. (<a href="index.html#ref-callaway2022rational" role="doc-biblioref">2022</a>)</span>
+study how people adapt planning to resource constraints. This agent
+evaluates one possible deeper query at each move. Its likelihoods are
+Dirichlet-smoothed counts from a recorded calibration run, whose data
+file’s digest the document records, and the family check re-derives them
+bit for bit. In the metareasoning experiment, the agent queried the deep
+search on 30% of positions. Its choice agreed with the deep choice on
+73% of positions, against 60% for always-shallow, at 0.78 s per move
+against 1.98 s for always-deep (fig. <a
+href="#fig:metareasoning">12</a>). The rule is myopic: it weighs one
+deeper search, not a sequence of them, and the likelihoods that drive it
+come from one recorded calibration run. Policies that plan over several
+computations <span class="citation" data-cites="hay2012selecting">(<a href="index.html#ref-hay2012selecting" role="doc-biblioref">Hay et al.
+2012</a>)</span> were not tested.</p>
+<figure id="fig:metareasoning">
+<a class="figure-full-size-link" href="../figures/e04_metareasoning.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 12, Selective look-ahead (M7, E4)."><img src="../figures/e04_metareasoning.png"
+alt="Two bar charts comparing always-shallow, the EFE query policy (deep on 30% of positions) and always-deep. Agreement with the deep choice: 0.60, 0.73 and 1.00. Time per move: 0.27, 0.78 and 1.98 seconds." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 12: Selective look-ahead (M7, E4).
+Panel (a) gives the share of tested positions where each policy agrees
+with the configured reference search. Panel (b) gives mean wall time in
+seconds per move on the recorded machine. The query rule compares
+expected correctness cost and information against the additional
+computation cost. Agreement measures reproduction of this reference’s
+choice.</figcaption>
+</figure>
+<h2 data-number="8.2" id="regime-level-planning-m8-e7"><span
+class="header-section-number">8.2</span> Planning with persistent
+strategic regimes (M8, E7)</h2>
+<p>Following deep temporal models <span class="citation"
+data-cites="friston2017deep">(<a href="index.html#ref-friston2017deep" role="doc-biblioref">K. J. Friston et al. 2017</a>)</span>, a strategic
+level holds a hidden situation (initiative, balanced, winning, pressure)
+and a plan (attack, consolidate, convert, defend). Its observations are
+deterministic level-2 summaries of the board: phase, material balance
+and king danger. A plan persists with a declared commitment and changes
+the situation it acts on; the plan with minimum expected free energy
+matches the situation, which the tests check for all four situations.
+Top-down, the plan belief mixes per-plan evaluation weights for the
+unchanged full-board planner. These matrices are declared assumptions,
+not fitted values.</p>
+<p>In the hierarchy ablation (E7), flat and hierarchical agents at the
+same level-1 horizon each played 2 games against each baseline. Both won
+2 and 2 of them against the typed tactician and 2 and 2 against the
+greedy material player, at 0.208 and 0.209 s per move. Over 51 level-3
+updates the plan was attack in 49% and convert in 49%, with 7 switches.
+The trace of the first game shows the plan following the situation
+(fig. <a href="#fig:plan-trace">13</a>). The belief favours attack from
+the first update (0.78) and sharpens to 0.99 through the opening, even
+after the agent goes ahead in material. At ply 24, with the game in the
+middlegame and the agent still ahead, it moves to convert (0.70). The
+level-3 model therefore acts and costs almost nothing, but these
+opponents are too weak for it to change a result; the experiment is a
+working test of the hierarchy, not evidence that it helps.</p>
+<figure id="fig:plan-trace">
+<a class="figure-full-size-link" href="../figures/e07_plan_trace.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 13, The level-3 plan belief of the hierarchical agent"><img src="../figures/e07_plan_trace.png"
+alt="Stacked bars of the level-3 plan belief at plies 0, 4, 8, 16 and 24 of one game. The attack share (dark magenta) rises from about 0.78 to nearly 1 by ply 16, with small slices for consolidate, convert and defend; at ply 24 the bar is about 0.30 attack and 0.70 convert (olive)." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 13: The level-3 plan belief of the
+hierarchical agent (M8) at each plan update of its first game in E7,
+stacked over the four declared plans. Attack dominates through the
+opening; once the observed phase reaches the middlegame with the agent
+ahead in material, the belief moves to convert. One game, against a weak
+opponent: an illustration of the mechanism, not a measure of its
+value.</figcaption>
+</figure>
+<h2 data-number="8.3" id="mirror-opponent-inference-m11-e11"><span
+class="header-section-number">8.3</span> Mirror-Opponent Inference (M11,
+E11)</h2>
+<p>M11 adds a fifth opponent type, <em>mirror</em>: an active inference
+agent with this agent’s own evaluation and preferences, planning one ply
+from the mover’s side. The observing agent applies inverse planning to
+this model-based action likelihood <span class="citation"
+data-cites="baker2009inverse">(<a href="index.html#ref-baker2009inverse" role="doc-biblioref">Baker et al. 2009</a>)</span>. The mirror itself
+draws from a Boltzmann distribution over one-ply costs with the shared
+evaluation and preferences.</p>
+<p>Game search has a longer history of recursive opponent models, in
+which the model of the opponent can contain the opponent’s model of the
+searcher <span class="citation" data-cites="carmel1998pruning">(<a href="index.html#ref-carmel1998pruning" role="doc-biblioref">Carmel and Markovitch
+1998</a>)</span>. The agent-modelling literature treats such recursion
+and inference over a set of types as distinct families <span
+class="citation" data-cites="albrecht2018autonomous">(<a href="index.html#ref-albrecht2018autonomous" role="doc-biblioref">Albrecht and
+Stone 2018</a>)</span>. M11 joins them at the shallowest level. The
+mirror is one type among five. It scores its replies by one-ply expected
+cost under this agent’s evaluation and preferences, and it does not
+itself model its opponent.</p>
+<p>When the depth-one agent faced the depth-zero agent, its posterior
+put 0.56 on mirror and 0.44 on the tactician. Because the mirror scores
+replies with the same features as the tactician, the two types are hard
+to tell apart, and the experiment reports that ambiguity rather than
+hiding it.</p>
+<h2 data-number="8.4" id="epistemic-weight-ablation-e6"><span
+class="header-section-number">8.4</span> How the epistemic weight
+affects probing moves (E6)</h2>
+<p>Declaring <code>parameter_information_gain: excluded</code> removes
+the opponent-type information gain from <span
+class="math inline">\(G\)</span> while still reporting it. Across the
+probing experiment’s 163 decisions, the epistemic term changed the
+chosen move in 3.1% of them, at a mean pragmatic cost of 0.069 nats. The
+type-entropy drop per opponent move was 0.098 nats with the term and
+0.090 without it, and the median number of opponent moves needed to
+identify each type was the same in both conditions (fig. <a
+href="#fig:probing">14</a>). Within the preference scale of sec. <a href="index.html#sec:fullboard-objective">6.4</a>, probing is rare and cheap: the
+term acts as a tie-breaker among nearly equal moves. Against these
+synthetic opponents, whose moves are informative whatever the agent
+plays, it buys little extra identification speed. Whether probing pays
+off against opponents whose types are harder to distinguish is tested
+next (sec. <a href="#sec:probing-distinguishability">8.5</a>).</p>
+<figure id="fig:probing">
+<a class="figure-full-size-link" href="../figures/e06_probing.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 14, Probing (E6): the full-board agent with the opponent-type information gain in G"><img src="../figures/e06_probing.png"
+alt="Two grouped bar charts comparing the agent with the epistemic term (green) and without it (rose). Panel a: type-entropy drop per opponent move, 0.098 against 0.090 nats. Panel b: median opponent moves to identify the type, equal in both conditions: 5 against the materialist and 2 against the positional, tactician and uniform opponents." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 14: Probing (E6): the full-board
+agent with the opponent-type information gain in <span
+class="math inline">\(G\)</span> (green) and with it excluded (rose).
+(a) Mean drop in the entropy of the type posterior per opponent move, in
+nats; (b) the median number of opponent moves before the posterior’s
+mode is the true type, against each synthetic type. Synthetic opponents
+only; the effect of probing against harder-to-distinguish types is not
+measured.</figcaption>
+</figure>
+<p>Two features of the setting predict a small effect. The information
+gain is the mutual information between type and reply <span
+class="citation" data-cites="lindley1956measure">(<a href="index.html#ref-lindley1956measure" role="doc-biblioref">Lindley
+1956</a>)</span>, so it is bounded by the entropy of the type posterior,
+and that entropy falls within a few moves against these opponents
+(sec. <a href="index.html#sec:fullboard-results">6.5</a>). Information-based
+criteria also assume that the hypothesis space is correct <span
+class="citation" data-cites="mackay1992information">(<a href="index.html#ref-mackay1992information" role="doc-biblioref">MacKay
+1992</a>)</span>. Type-based methods are known to predict wrongly when
+the type space is wrong, and their beliefs cannot reveal that it is
+<span class="citation" data-cites="albrecht2018autonomous">(<a href="index.html#ref-albrecht2018autonomous" role="doc-biblioref">Albrecht and
+Stone 2018</a>)</span>.</p>
+<h2 data-number="8.5" id="sec:probing-distinguishability"><span
+class="header-section-number">8.5</span> Probing under Type Convergence
+(E17)</h2>
+<p>A common intuition holds that information-seeking matters most when
+the evidence is ambiguous. E17 tests how the benefit of the declared
+epistemic term changes as the simulated opponents become harder to tell
+apart. Each typed opponent’s feature weights are shrunk toward the mean
+of the three typed opponents by a factor <span
+class="math inline">\(s\)</span>, and the agent’s hypotheses are shrunk
+with them, keeping the agent’s likelihood matched to the sampler. The
+uniform type remains in the agent’s prior as a possible explanation. The
+true opponent is drawn from the three typed policies. On 64 fixed
+positions, the mean Jensen–Shannon divergence between the typed reply
+distributions falls from 0.1653 nats at the declared types to 0.0615,
+0.0141 and 0.0011 at <span class="math inline">\(s\)</span> = 0.5, 0.8
+and 0.95. This pairwise divergence summarizes how separated the
+likelihoods are. The agent’s information gain at a decision is instead
+the generalized Jensen–Shannon divergence of the likelihoods weighted by
+its current posterior (eq. <a href="index.html#eq:type-information">5</a>; <span
+class="citation" data-cites="lin1991divergence">(<a href="index.html#ref-lin1991divergence" role="doc-biblioref">Lin
+1991</a>)</span>). On the fixed positions, the information one reply
+carries under an equal prior over the three typed hypotheses falls from
+0.2272 to 0.0015 nats (fig. <a
+href="#fig:probing-distinguishability">15</a>). Identical
+type-conditioned reply distributions would give zero information about
+which of those types replied. The independent uniform hypothesis can
+remain distinguishable from that group. The declared horizon-two agent,
+with epistemic weight <span class="math inline">\(\omega\)</span> of 0,
+1, 4 or 16, played 1536 games against the three typed opponents, 96 for
+each combination of <span class="math inline">\(s\)</span> and <span
+class="math inline">\(\omega\)</span>. A matched unit holds shrinkage,
+true type, opening, colour, and seed fixed across weights, with <span
+class="math inline">\(\omega=0\)</span> as the reference. The historical
+bootstrap resamples complete units within each shrinkage and true-type
+stratum and applies the same draw to every weight. This keeps the common
+opening, side, and sampled opponent variation in the comparison.</p>
+<p>Against the declared types, probing helps. With <span
+class="math inline">\(\omega\)</span> = 16 the true type’s posterior
+after ten opponent moves is 0.98 against 0.91 without the term, a
+benefit of 0.065 [0.027, 0.106]. The move at which the type is stably
+identified comes 0.66 opponent moves sooner, an interval of [-0.17,
+1.49] that includes zero, consistent with the limited identification
+result in E6. The experiments use different identification summaries.
+E17’s stable identification is the first reply from which the modal type
+stays correct through the observation window. The measure carries the
+last belief after an early finish and records a value one beyond the
+window when the type is still unidentified. As the types converge, the
+posterior after ten moves without the term falls to 0.77, 0.55 and 0.33,
+the last barely above the third that is chance among the typed
+hypotheses. The slope of the <span class="math inline">\(\omega\)</span>
+= 16 posterior benefit against <span class="math inline">\(s\)</span> is
+-0.0672 [-0.1176, -0.0179] per unit of shrinkage. The fitted trend
+declines over the sampled grid, despite nonmonotone cell estimates. At
+<span class="math inline">\(s\)</span> = 0.95, the <span
+class="math inline">\(\omega\)</span> = 4 posterior benefit is 0.015
+[0.002, 0.029]. This small gain is exploratory because the intervals are
+unadjusted across weight-by-shrinkage contrasts.</p>
+<p>The agent does not stop probing; what it can buy shrinks (fig. <a
+href="#fig:probing-cost">16</a>). At <span
+class="math inline">\(\omega\)</span> = 16 it changes 17.2%, 19.1%,
+18.4% and 8.7% of its decisions across the four values of <span
+class="math inline">\(s\)</span>. The expected information bought per
+decision falls from 0.018 to 0.008 nats, while the expected cost paid
+falls only from 0.131 to 0.052 nats. When the likelihoods agree on a
+reply distribution, the posterior on those hypotheses stays proportional
+to its prior. Near agreement, the extent of separation depends on the
+reply likelihoods and the current type belief at that position. The best
+move’s advantage over the average grows from 1.5 to 4.6 times as the
+types converge, but the absolute information on offer falls on the
+reference positions. Lindley’s expected information quantifies the
+opportunity to learn <span class="citation"
+data-cites="lindley1956measure">(<a href="index.html#ref-lindley1956measure" role="doc-biblioref">Lindley 1956</a>)</span>. Its value for play also
+depends on whether using that information changes a consequential future
+choice.</p>
+<p>Every score contrast interval includes zero. The agent scored a win
+in 1533 of 1536 games. The material rule adjudicated 120 games at the
+move cap. Across 384 paired games <span
+class="math inline">\(\omega\)</span> = 16 changed the identification
+move in 55.2% of pairs but the score in only 0.5%. In at least one
+comparison the changed play took longer to finish: at the declared
+weight against the declared types, the plies saved are -3.7 [-6.3, -1],
+a delay rather than a saving. The declared weight also changes 10.8% of
+decisions here, against E6’s 3.1%. The timing of the changed choices is
+consistent with the different game lengths contributing. 90% of the
+changes fall beyond the 30 plies that E6’s games lasted, at a median ply
+of 54.5, where the term breaks near-ties in won endings. The opponents
+are synthetic and weak, the agent plans two plies, and the precision
+axis (types blurring into noise rather than into each other) was not
+run. A test where identification decides the result needs stronger
+opponents, or a game in which private information conceals the type for
+longer, such as poker <span class="citation"
+data-cites="southey2005bayes">(<a href="index.html#ref-southey2005bayes" role="doc-biblioref">Southey et al. 2005</a>)</span> or Kriegspiel
+(sec. <a href="index.html#sec:hidden">7</a>).</p>
+<figure id="fig:probing-distinguishability">
+<a class="figure-full-size-link" href="../figures/probing_distinguishability.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 15, Probing as synthetic opponent types converge (E17)."><img src="../figures/probing_distinguishability.png"
+alt="Four panels. Panel a shows divergence, information under a typed prior, and headroom falling on a log scale as shrinkage increases. The shrinkage ticks use a negative base-ten log transform of one minus shrinkage. Panel b shows posteriors of the true type over opponent replies for weight 16 in solid green and zero weight in dashed grey. Panel c shows paired posterior gains against zero weight at ten replies. Its largest gain is for weight 16 at the declared types. At the highest shrinkage, the interval for weight 4 also excludes zero. Panel d gives paired score changes, with every interval including zero." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 15: Probing as synthetic opponent
+types converge (E17). Panel (a) shows mean pairwise Jensen–Shannon
+divergence, information under an equal prior over typed opponents, and
+probing headroom on fixed reference positions, in nats per reply on a
+log scale. Shrinkage ticks in panels (a), (c), and (d) are spaced by
+<span class="math inline">\(-\log_{10}(1-s)\)</span>. Panel (b) shows
+the mean posterior of the true type by observed replies, with 95% bands
+for the reference and strongest weight. Panel (c) shows the change at
+ten replies relative to the reference. Panel (d) gives the change in
+game points. Each contrast uses matched opening, colour, true type, and
+seed within shrinkage. Intervals are unadjusted 95% bootstrap intervals.
+The highest-shrinkage posterior gain at the middle weight is
+exploratory, and all score intervals include zero.</figcaption>
+</figure>
+<figure id="fig:probing-cost">
+<a class="figure-full-size-link" href="../figures/probing_cost.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 16, What probing costs (E17), against the shrinkage s with ticks spaced by -\log_{10}(1-s) ."><img src="../figures/probing_cost.png"
+alt="Three panels against shrinkage s, with ticks spaced by the negative base-ten logarithm of one minus s. Panel a: the share of decisions changed by epistemic weight 16 stays between about 17 and 19 percent before falling to 9 percent at s = 0.95; weights 4 and 1 change fewer, falling from about 14 and 11 percent to about 4 and 3 percent. Panel b: the expected cost paid per decision at weight 16 is about 0.13 to 0.15 nats, falling to 0.05; weights 1 and 4 pay almost nothing. Panel c: the information bought per decision at weight 16 falls from about 0.018 to 0.008 nats; weights 4 and 1 buy less." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 16: What probing costs (E17),
+against the shrinkage <span class="math inline">\(s\)</span> with ticks
+spaced by <span class="math inline">\(-\log_{10}(1-s)\)</span>. Panel
+(a) shows the share of decisions on which each epistemic weight chose
+differently from <span class="math inline">\(\omega\)</span> = 0 on the
+same evaluations. Panels (b) and (c) show the expected cost paid (rose)
+and the expected information about the type bought (green), in nats per
+decision, with 95% bootstrap intervals. Synthetic opponents under a
+matched model.</figcaption>
+</figure>
+<h3 data-number="8.5.1" id="sec:probing-archived-scores"><span
+class="header-section-number">8.5.1</span> Paired forecast and game
+scores from archived games</h3>
+<p>The true-type posterior and stable identification capture different
+aspects of belief. The former measures one coordinate, and the latter
+uses the modal type over a time window. The archived posterior vectors
+also support a check of the entire forecast at ten opponent replies. We
+compute the multiclass Brier score as the sum of squared differences
+between the four reported type probabilities and the one-hot true type.
+Log loss is the negative log probability assigned to that type. Both are
+lower for better forecasts. The uniform type is included in the
+probability vector although the true types in these games come from the
+typed subset. The difference is the strongest-weight value minus the
+reference value for each matched pair, averaged at each shrinkage.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 3: Differences within 96 complete matched game pairs per shrinkage. An earlier finish carries forward its last…"><table id="tbl:probing-archived-scores" data-responsive-table="true">
+<caption>Table 3: Differences within 96 complete matched game pairs per
+shrinkage. An earlier finish carries forward its last forecast. The
+reach counts show how often that convention was needed in each
+condition.</caption>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">Shrinkage <span
+class="math inline">\(s\)</span></th>
+<th style="text-align: right;">Brier difference</th>
+<th style="text-align: right;">Log-loss difference</th>
+<th style="text-align: right;">Game-score difference</th>
+<th style="text-align: right;">Reaching reply ten, reference / strongest
+weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">-0.0822</td>
+<td style="text-align: right;">-0.1146</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">86 / 88</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">-0.0003</td>
+<td style="text-align: right;">-0.0180</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">93 / 90</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">0.0537</td>
+<td style="text-align: right;">0.0613</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">85 / 90</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">-0.0145</td>
+<td style="text-align: right;">-0.0186</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">89 / 93</td>
+</tr>
+</tbody>
+</table></div>
+<p>The forecast scores in tbl. <a
+href="#tbl:probing-archived-scores">3</a> improve most at the declared
+types, worsen at an intermediate shrinkage, and show small estimated
+gains at the highest shrinkage. These are exploratory point contrasts.
+Carrying forward a forecast at an early finish makes the estimand a
+comparison of the two policies’ ten-reply records with the specified
+boundary rule. It differs from conditioning on games that survive to ten
+replies, which would use different subsets for the two weights. Across
+the reported shrinkage levels, the mean game-score contrasts for the
+strongest weight are zero. At the declared types the pairs with a
+changed score offset each other. The companion comparison in fig. <a
+href="#fig:probing-archived-scores">17</a> shows support for each
+checkpoint alongside the contrasts. The posterior, forecast scores, and
+game outcomes provide separate evidence about the consequence of
+weighting information.</p>
+<figure id="fig:probing-archived-scores">
+<a class="figure-full-size-link" href="../figures/probing_archived_scores.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 17, Archived paired forecast and score differences (E17)."><img src="../figures/probing_archived_scores.png"
+alt="Four panels compare weight 16 with zero weight in 96 matched game pairs per shrinkage. Shrinkage ticks use a negative base-ten log transform of one minus shrinkage. Mean paired Brier and log loss differences favour weight 16 at the declared types and favour weight zero at shrinkage 0.8. Mean game-score differences sit at zero. Paired bars give the number of games reaching ten opponent replies for each weight; games finishing earlier keep their final forecast." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 17: Archived paired forecast and
+score differences (E17). The strongest weight is compared with the
+reference over 96 complete pairs per shrinkage. Shrinkage ticks are
+spaced by <span class="math inline">\(-\log_{10}(1-s)\)</span>. Panels
+(a) and (b) plot the mean multiclass Brier and log-loss differences at
+reply ten, with lower values favouring the strongest weight. Panel (c)
+shows the paired game-score contrast in points. Panel (d) counts games
+reaching the checkpoint in each condition. Earlier finishes retain their
+last forecast. All displayed score differences are exploratory point
+estimates.</figcaption>
+</figure>
+<hr />
+</main>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Active_Chessference</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <h1>Active_Chessference</h1>
+    <p class="tagline">Chess as GNN generative models · expected free energy, move by move</p>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button role="tab" id="tab-play" aria-controls="panel-play" aria-selected="true">Play</button>
+    <button role="tab" id="tab-analyze" aria-controls="panel-analyze" aria-selected="false" tabindex="-1">Analyze</button>
+    <button role="tab" id="tab-models" aria-controls="panel-models" aria-selected="false" tabindex="-1">Models</button>
+    <button role="tab" id="tab-hexapawn" aria-controls="panel-hexapawn" aria-selected="false" tabindex="-1">Hexapawn</button>
+  </nav>
+</header>
+
+<p id="toast" class="toast" role="status" aria-live="polite"></p>
+
+<main>
+  <section id="panel-play" role="tabpanel" aria-labelledby="tab-play" class="panel">
+    <div class="column board-column">
+      <div class="controls" aria-label="Game controls">
+        <label>You play
+          <select id="play-color"><option value="white">White</option><option value="black">Black</option></select>
+        </label>
+        <label>Horizon
+          <select id="play-horizon"><option value="1">1 ply</option><option value="2" selected>2 plies</option><option value="3">3 plies</option></select>
+        </label>
+        <button id="play-new" class="primary">New game</button>
+        <button id="play-undo">Undo</button>
+        <button id="play-suggest">Suggest</button>
+        <button id="play-pgn">Export PGN</button>
+      </div>
+      <div id="play-board" class="board" aria-label="Chess board"></div>
+      <p id="play-status" class="status"></p>
+      <div id="promotion" class="promotion" hidden>
+        <span>Promote to</span>
+        <button data-piece="q">Queen</button><button data-piece="r">Rook</button>
+        <button data-piece="b">Bishop</button><button data-piece="n">Knight</button>
+      </div>
+      <h2 class="small-heading">Moves</h2>
+      <ol id="play-moves" class="move-list"></ol>
+    </div>
+    <div class="column info-column">
+      <article class="card">
+        <h2>Agent's last decision</h2>
+        <p class="hint">G = expected cost − epistemic (information about the opponent's type) + future. The agent plays the minimum; the chart shows each candidate's difference from that choice.</p>
+        <div id="play-chart" class="chart" aria-hidden="true"></div>
+        <div id="play-table" class="table-wrap"></div>
+      </article>
+      <article class="card">
+        <h2>Opponent-type posterior</h2>
+        <p class="hint">The agent's belief about how you choose moves, updated by Bayes' rule after each of your moves.</p>
+        <div id="play-posterior" class="chart"></div>
+      </article>
+      <article class="card" id="suggest-card" hidden>
+        <h2>Model evaluation for the side to move</h2>
+        <div id="suggest-table" class="table-wrap"></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="panel-analyze" role="tabpanel" aria-labelledby="tab-analyze" class="panel" hidden>
+    <div class="column board-column">
+      <label class="block">Position (FEN)
+        <textarea id="analyze-fen" rows="2" spellcheck="false">r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 4 4</textarea>
+      </label>
+      <div class="controls">
+        <label>Horizon
+          <select id="analyze-horizon"><option value="1">1 ply</option><option value="2" selected>2 plies</option><option value="3">3 plies</option></select>
+        </label>
+        <button id="analyze-run" class="primary">Analyze</button>
+      </div>
+      <div id="analyze-board" class="board" aria-label="Analysis board"></div>
+    </div>
+    <div class="column info-column">
+      <article class="card">
+        <h2>Ranked moves</h2>
+        <div id="analyze-chart" class="chart" aria-hidden="true"></div>
+        <div id="analyze-table" class="table-wrap"></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="panel-models" role="tabpanel" aria-labelledby="tab-models" class="panel" hidden>
+    <div class="column list-column">
+      <h2 class="small-heading">Packaged GNN models</h2>
+      <ul id="model-list" class="model-list"></ul>
+    </div>
+    <div class="column info-column" id="model-detail">
+      <p class="hint">Select a model to inspect its sections, variables, tensors, bindings and conformance.</p>
+    </div>
+  </section>
+
+  <section id="panel-hexapawn" role="tabpanel" aria-labelledby="tab-hexapawn" class="panel" hidden>
+    <div class="column board-column">
+      <div class="controls">
+        <label>You play
+          <select id="hex-color"><option value="white">White</option><option value="black">Black</option></select>
+        </label>
+        <button id="hex-new" class="primary">New game</button>
+      </div>
+      <div id="hex-board" class="board hex" aria-label="Hexapawn board"></div>
+      <p id="hex-status" class="status"></p>
+    </div>
+    <div class="column info-column">
+      <article class="card">
+        <h2>Exact agent's G at its last decision</h2>
+        <p class="hint">The M0 model is solved exactly by backward induction over the declared horizon. Hexapawn is a win for Black with perfect play.</p>
+        <div id="hex-table" class="table-wrap"></div>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="footer">Loopback-only analysis tool. Not for use during rated play (see docs/fair-play.md).</footer>
+</body>
+</html>

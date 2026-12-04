@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+
+# Test, lint and type caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Local runs (play --out, scratch PGN). output/results.json is tracked evidence.
+runs/
+# Tournament smoke runs and interrupted-run checkpoints (E12); games.jsonl is tracked.
+output/tournament/*_quick.*
+output/tournament/*.partial.jsonl
+*.log
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Graph navigation state
+/graft/
+/.graft/
+
+# Renderer intermediates (published PDF, HTML and receipts stay tracked)
+output/**/*.aux
+output/**/*.bbl
+output/**/*.blg
+output/**/*.toc
+output/**/*.out
+output/**/*.fls
+output/**/*.fdb_latexmk
+output/**/*.synctex.gz
+output/manuscript/

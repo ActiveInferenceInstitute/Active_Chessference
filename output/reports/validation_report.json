@@ -1,0 +1,473 @@
+{
+  "checks": {
+    "Artifact manifest": true,
+    "Enabled render outputs": true,
+    "Evidence registry": true,
+    "Figure registry": true,
+    "Markdown validation": true,
+    "Output structure": true,
+    "PDF validation": true,
+    "Project design overlays": true,
+    "Transmission bookends": true
+  },
+  "figure_issues": [],
+  "output_statistics": {
+    "data": {
+      "files": 1,
+      "size_mb": 0.12765121459960938
+    },
+    "detailed_validation": {
+      "directories": {
+        "data": {
+          "exists": true,
+          "file_count": 1,
+          "largest_file": "manuscript_variables.json",
+          "largest_file_path": "data/manuscript_variables.json",
+          "size_mb": "0.13"
+        },
+        "docx": {
+          "exists": false,
+          "file_count": 0,
+          "size_mb": "0.00"
+        },
+        "epub": {
+          "exists": false,
+          "file_count": 0,
+          "size_mb": "0.00"
+        },
+        "figures": {
+          "exists": true,
+          "file_count": 66,
+          "largest_file": "matrices_hierarchical_m8.png",
+          "largest_file_path": "figures/matrices_hierarchical_m8.png",
+          "size_mb": "14.89"
+        },
+        "llm": {
+          "exists": false,
+          "file_count": 0,
+          "size_mb": "0.00"
+        },
+        "logs": {
+          "exists": false,
+          "file_count": 0,
+          "size_mb": "0.00"
+        },
+        "pdf": {
+          "exists": true,
+          "file_count": 1,
+          "largest_file": "active_chessference_combined.pdf",
+          "largest_file_path": "pdf/active_chessference_combined.pdf",
+          "size_mb": "12.89"
+        },
+        "reports": {
+          "exists": true,
+          "file_count": 3,
+          "largest_file": "hydration_receipt.json",
+          "largest_file_path": "reports/hydration_receipt.json",
+          "size_mb": "1.35"
+        },
+        "root": {
+          "exists": true,
+          "file_count": 2,
+          "largest_file": "results.json",
+          "largest_file_path": "results.json",
+          "size_mb": "0.42"
+        },
+        "simulations": {
+          "exists": false,
+          "file_count": 0,
+          "size_mb": "0.00"
+        },
+        "slides": {
+          "exists": false,
+          "file_count": 0,
+          "size_mb": "0.00"
+        },
+        "tournament": {
+          "exists": true,
+          "file_count": 9,
+          "largest_file": "probing_games.jsonl",
+          "largest_file_path": "tournament/probing_games.jsonl",
+          "size_mb": "4.84"
+        },
+        "web": {
+          "exists": true,
+          "file_count": 285,
+          "largest_file": "tournament_explorer.html",
+          "largest_file_path": "web/tournament_explorer.html",
+          "size_mb": "30.24"
+        }
+      },
+      "file_counts": {
+        "data": 1,
+        "figures": 66,
+        "pdf": 1,
+        "reports": 3,
+        "root": 2,
+        "tournament": 9,
+        "web": 285
+      },
+      "inventory_mode": "stable-local-output-v1",
+      "issues_by_severity": {
+        "critical": [],
+        "info": [],
+        "warning": []
+      },
+      "recommendations": [],
+      "structure": {
+        "directory_structure": {
+          "combined_pdf": {
+            "exists": true,
+            "readable": true,
+            "size_mb": 12.89
+          },
+          "data": {
+            "exists": true,
+            "files": 1,
+            "optional": false,
+            "readable": true,
+            "required": true,
+            "size_mb": 0.13
+          },
+          "docx": {
+            "exists": false,
+            "files": 0,
+            "optional": true,
+            "required": false,
+            "size_mb": 0.0
+          },
+          "epub": {
+            "exists": false,
+            "files": 0,
+            "optional": true,
+            "required": false,
+            "size_mb": 0.0
+          },
+          "figures": {
+            "exists": true,
+            "files": 66,
+            "optional": false,
+            "readable": true,
+            "required": true,
+            "size_mb": 14.89
+          },
+          "llm": {
+            "exists": false,
+            "files": 0,
+            "optional": true,
+            "required": false,
+            "size_mb": 0.0
+          },
+          "logs": {
+            "exists": false,
+            "files": 0,
+            "optional": true,
+            "required": false,
+            "size_mb": 0.0
+          },
+          "pdf": {
+            "exists": true,
+            "files": 1,
+            "optional": false,
+            "readable": true,
+            "required": true,
+            "size_mb": 12.89
+          },
+          "reports": {
+            "exists": true,
+            "files": 3,
+            "optional": false,
+            "readable": true,
+            "required": true,
+            "size_mb": 1.35
+          },
+          "root": {
+            "exists": true,
+            "files": 2,
+            "optional": false,
+            "readable": true,
+            "required": true,
+            "size_mb": 0.42
+          },
+          "simulations": {
+            "exists": false,
+            "files": 0,
+            "optional": true,
+            "required": false,
+            "size_mb": 0.0
+          },
+          "slides": {
+            "exists": false,
+            "files": 0,
+            "optional": false,
+            "required": false,
+            "size_mb": 0.0
+          },
+          "tournament": {
+            "exists": true,
+            "files": 9,
+            "optional": false,
+            "readable": true,
+            "required": true,
+            "size_mb": 4.84
+          },
+          "web": {
+            "exists": true,
+            "files": 285,
+            "optional": false,
+            "readable": true,
+            "required": true,
+            "size_mb": 30.24
+          }
+        },
+        "inventory_mode": "stable-local-output-v1",
+        "issues": [],
+        "missing_files": [],
+        "suspicious_sizes": [],
+        "valid": true,
+        "warnings": []
+      },
+      "total_size_mb": 64.75988388061523
+    },
+    "evidence_issues": [
+      "11_ratings.md:74: unsupported citation fig:score-matrix:",
+      "22_supplement_matrices.md:46: unsupported number 138"
+    ],
+    "figures": {
+      "files": 66,
+      "size_mb": 14.894206047058105
+    },
+    "inventory_mode": "stable-local-output-v1",
+    "pdf": {
+      "files": 1,
+      "size_mb": 12.894826889038086
+    },
+    "stable_inventory": {
+      "categories": {
+        "data": {
+          "files": 1,
+          "size_bytes": 133852
+        },
+        "figures": {
+          "files": 66,
+          "size_bytes": 15617707
+        },
+        "pdf": {
+          "files": 1,
+          "size_bytes": 13521206
+        },
+        "reports": {
+          "files": 3,
+          "size_bytes": 1411081
+        },
+        "root": {
+          "files": 2,
+          "size_bytes": 443834
+        },
+        "tournament": {
+          "files": 9,
+          "size_bytes": 5070913
+        },
+        "web": {
+          "files": 285,
+          "size_bytes": 31707067
+        }
+      },
+      "mode": "stable-local-output-v1",
+      "total_files": 367,
+      "total_size_bytes": 67905660
+    }
+  },
+  "recommendations": [],
+  "summary": {
+    "all_passed": true,
+    "failed": 0,
+    "figure_issues_count": 0,
+    "passed": 9,
+    "total_checks": 9
+  },
+  "timestamp": "2026-12-04T00:02:29Z",
+  "validated_inputs": {
+    "artifact_manifest": {
+      "path": "output/reports/artifact_manifest.json",
+      "sha256": "2208a97ee846ab2ecea420e48239a289de54cdee770750240b7f32560cf10bd6",
+      "size_bytes": 125947
+    },
+    "combined_manuscript": {
+      "path": "output/web/_combined_manuscript.md",
+      "sha256": "1cea18049f7fee782fa375f026c5313a0916c109c7c97a7d426e062b35ebd7a3",
+      "size_bytes": 159777
+    },
+    "composition_manifest": {
+      "path": "output/reports/manuscript_composition.json",
+      "sha256": "f614b66807b577210d726aeb4613cdde832a3c3a6c73124188b2b351013a9ee2",
+      "size_bytes": 5262
+    },
+    "consumed_manuscript": [
+      {
+        "rendered_path": "output/manuscript/00_ga1_models.md",
+        "rendered_sha256": "04fc34c2b2e0b0d3ac8f6b415a72f03542816286fecffa3edbd981ed73179807",
+        "source_path": "manuscript/00_ga1_models.md",
+        "source_sha256": "04fc34c2b2e0b0d3ac8f6b415a72f03542816286fecffa3edbd981ed73179807"
+      },
+      {
+        "rendered_path": "output/manuscript/00_ga2_agent.md",
+        "rendered_sha256": "099184374f49eda44e9f8cc0b673c87129c891560f76abba97ca3e26a3c93200",
+        "source_path": "manuscript/00_ga2_agent.md",
+        "source_sha256": "099184374f49eda44e9f8cc0b673c87129c891560f76abba97ca3e26a3c93200"
+      },
+      {
+        "rendered_path": "output/manuscript/00_abstract.md",
+        "rendered_sha256": "1c836cd6a3e45b979300b95a8099df4fcd6447671f4ff53437a8d8ff1f6afb30",
+        "source_path": "manuscript/00_abstract.md",
+        "source_sha256": "9aa7a8993cc13de93164799c00bb2ab6928e71d4d9452f3ee783d4b72071adb3"
+      },
+      {
+        "rendered_path": "output/manuscript/01_introduction.md",
+        "rendered_sha256": "7517e62a2c35a5afda48166b8b689a917cb2c214730689680d8dc81c51d70fb4",
+        "source_path": "manuscript/01_introduction.md",
+        "source_sha256": "7517e62a2c35a5afda48166b8b689a917cb2c214730689680d8dc81c51d70fb4"
+      },
+      {
+        "rendered_path": "output/manuscript/02_background.md",
+        "rendered_sha256": "74516051f80d23bb616edd2976c1eb781aa7c7b3fcc687703888bfd99760360f",
+        "source_path": "manuscript/02_background.md",
+        "source_sha256": "74516051f80d23bb616edd2976c1eb781aa7c7b3fcc687703888bfd99760360f"
+      },
+      {
+        "rendered_path": "output/manuscript/03_gnn.md",
+        "rendered_sha256": "edc1b9d2aff9963ce0c3a3ff602602a679299b13488703988298424cfded86db",
+        "source_path": "manuscript/03_gnn.md",
+        "source_sha256": "1f61b368fcb22c594882f4191dbb571678fb46bc0048203d9747b96ce2ea5ade"
+      },
+      {
+        "rendered_path": "output/manuscript/04_oracle.md",
+        "rendered_sha256": "5eddf2ed28320cd2a9f4089c5d1a646c5bca024c4f3d7edb780cee595de947a1",
+        "source_path": "manuscript/04_oracle.md",
+        "source_sha256": "f8d155a556b0d21d04e4b5135dda131ff421389c05f9bdda463fe519ba252f90"
+      },
+      {
+        "rendered_path": "output/manuscript/05_exact.md",
+        "rendered_sha256": "e9ea712e960889d7f89d8062cf90d359aa200ce255961ad2edfe2f1008847b3c",
+        "source_path": "manuscript/05_exact.md",
+        "source_sha256": "b7b26708a6aed8eeae7756d1961cd7ed2614d5a92fcc2dc2e344969d0f856ef5"
+      },
+      {
+        "rendered_path": "output/manuscript/06_full_board.md",
+        "rendered_sha256": "76ee4eb306d0eed4bd1e362611218668ab3c9976fc9ad8a92d963cc7009441d6",
+        "source_path": "manuscript/06_full_board.md",
+        "source_sha256": "5273b4b9674904e140b6343b2aaaf38edaef253a9a348681d425343788337d48"
+      },
+      {
+        "rendered_path": "output/manuscript/07_hidden.md",
+        "rendered_sha256": "0226c1b7e7aa138b19e389a00a5d12e53a4d8bb65b062b6cdb93af10b2437a47",
+        "source_path": "manuscript/07_hidden.md",
+        "source_sha256": "ec86736ef71342505c287b8953ae42f90d47af91ddb793589f5180150f610530"
+      },
+      {
+        "rendered_path": "output/manuscript/08_cognition.md",
+        "rendered_sha256": "3df52a951691006b20486091b3be0d99076ca8ee4b7dd9a3991488f389ea057f",
+        "source_path": "manuscript/08_cognition.md",
+        "source_sha256": "43f8d00146d838a47feb1ac69138e465c72341697ac25c7bc4b090ae41d9098b"
+      },
+      {
+        "rendered_path": "output/manuscript/09_learning.md",
+        "rendered_sha256": "b5d665998738d5278ac7fef5a2dbd712bb19f4d53db3a83f75b7c504bc66e724",
+        "source_path": "manuscript/09_learning.md",
+        "source_sha256": "a578cd55062fe1092c0e24fee298cdc0c048f00bc3574ec5feec6e7887903ea5"
+      },
+      {
+        "rendered_path": "output/manuscript/10_complexity.md",
+        "rendered_sha256": "697a0c2e7dd8c3dc8df0e0d8f8d97a20ee93d6a47c65ee75eb5abe612e01c9bc",
+        "source_path": "manuscript/10_complexity.md",
+        "source_sha256": "57188eb263097e6b1fc95b3c355362231d3d85ac0e530d3e4bf7a91c31a19d6c"
+      },
+      {
+        "rendered_path": "output/manuscript/11_ratings.md",
+        "rendered_sha256": "bd6de5f03eb5e13c79ec0de0fd0c7b7d843036bb7c954bf9fea403c7683194ad",
+        "source_path": "manuscript/11_ratings.md",
+        "source_sha256": "9a04a24b95443acee1161a50d548f97648b56c03d1a94b2305e8a24d0a697bfe"
+      },
+      {
+        "rendered_path": "output/manuscript/12_dimensions.md",
+        "rendered_sha256": "866613351054ed54fbdd757bb91fb8cc84ff7c1429019ce5ca1f7dacb9ec89a9",
+        "source_path": "manuscript/12_dimensions.md",
+        "source_sha256": "d7298430dc89f12fb6bd2659db13195fc53fac996dcd31193ff56f753f92b846"
+      },
+      {
+        "rendered_path": "output/manuscript/13_results.md",
+        "rendered_sha256": "12139669540c99e6e0b6fec83acf176e4d7cfcfa1fb17f62ec67eaa28966fca3",
+        "source_path": "manuscript/13_results.md",
+        "source_sha256": "0ae07230d7b74daa7dba3898ad6dca1722b3bb9db18e414bec2064ea72736890"
+      },
+      {
+        "rendered_path": "output/manuscript/14_discussion.md",
+        "rendered_sha256": "65299b1356db86df67ca0d66cfdab7ae554f4c23e20e0d60488e9dee32f33188",
+        "source_path": "manuscript/14_discussion.md",
+        "source_sha256": "65299b1356db86df67ca0d66cfdab7ae554f4c23e20e0d60488e9dee32f33188"
+      },
+      {
+        "rendered_path": "output/manuscript/15_reproducibility.md",
+        "rendered_sha256": "14c1ab2749eeb48e7a74f4a047570d77dbe8b0008f5a6cd005fda8c3df594ac8",
+        "source_path": "manuscript/15_reproducibility.md",
+        "source_sha256": "14c1ab2749eeb48e7a74f4a047570d77dbe8b0008f5a6cd005fda8c3df594ac8"
+      },
+      {
+        "rendered_path": "output/manuscript/16_conclusion.md",
+        "rendered_sha256": "6da43bebb3b9a4796e5e589ea840219af57dd6426e059f7d487a53f50034f7a0",
+        "source_path": "manuscript/16_conclusion.md",
+        "source_sha256": "6da43bebb3b9a4796e5e589ea840219af57dd6426e059f7d487a53f50034f7a0"
+      },
+      {
+        "rendered_path": "output/manuscript/20_supplement_models.md",
+        "rendered_sha256": "4d4e4fe9869b74944d55b46ad4401c3ac14c7647a8f9a0dac61c1be26226c092",
+        "source_path": "manuscript/20_supplement_models.md",
+        "source_sha256": "4d4e4fe9869b74944d55b46ad4401c3ac14c7647a8f9a0dac61c1be26226c092"
+      },
+      {
+        "rendered_path": "output/manuscript/21_supplement_provenance.md",
+        "rendered_sha256": "37c4f2a814b2f849aa33e37669bc4d75729810c2bdbd38c759e1c3eedccdd31e",
+        "source_path": "manuscript/21_supplement_provenance.md",
+        "source_sha256": "37c4f2a814b2f849aa33e37669bc4d75729810c2bdbd38c759e1c3eedccdd31e"
+      },
+      {
+        "rendered_path": "output/manuscript/22_supplement_matrices.md",
+        "rendered_sha256": "114c646a5415df8210c515bfb7c76d0e8d828dbcd037e71b82acece9be88b7b1",
+        "source_path": "manuscript/22_supplement_matrices.md",
+        "source_sha256": "114c646a5415df8210c515bfb7c76d0e8d828dbcd037e71b82acece9be88b7b1"
+      },
+      {
+        "rendered_path": "output/manuscript/23_supplement_formalism.md",
+        "rendered_sha256": "ed221d94e54d8dec45f21ca32f736e5d375d8d881810f71638801c869b9a591e",
+        "source_path": "manuscript/23_supplement_formalism.md",
+        "source_sha256": "ed221d94e54d8dec45f21ca32f736e5d375d8d881810f71638801c869b9a591e"
+      },
+      {
+        "rendered_path": "output/manuscript/99_references.md",
+        "rendered_sha256": "fec3c74377339ae7da444bce547dce6a7ba5a5c255e4bcecda165c034980c94d",
+        "source_path": "manuscript/99_references.md",
+        "source_sha256": "fec3c74377339ae7da444bce547dce6a7ba5a5c255e4bcecda165c034980c94d"
+      }
+    ],
+    "fingerprints": {
+      "config": {
+        "file_count": 13,
+        "sha256": "2a2e5c2ccf4c89983d418dec8f5486517a0b2976d0c79e5fe33533d24bf723e0"
+      },
+      "output": {
+        "file_count": 367,
+        "sha256": "9037582c85a18f7bf1d66c33a6d5e54fc895606c610e70c66fb1d0f8c5bc588c"
+      },
+      "source": {
+        "file_count": 229,
+        "sha256": "f3354ea6f845bd2bb8744da13acfecc27ae8f98266cf39838c4b11b1c9edb3f5"
+      },
+      "stage": {
+        "file_count": 1597,
+        "sha256": "91a0029f0ec0fb7c85164b9d67f09212608fc10fb09496ee1e65132638edd246"
+      }
+    },
+    "project": "working/active_chessference",
+    "schema_version": "template-validated-rendered-inputs-v1"
+  }
+}

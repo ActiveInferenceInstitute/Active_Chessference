@@ -1,0 +1,30 @@
+{
+  "schema": "gnn-chess-manuscript-modules/v2",
+  "note": "Every manuscript file is a module with a declared evidence footprint: the experiments its tokens read, the figures and tables it defines, and for family modules the model families it covers. scripts/manuscript/check_modules.py re-derives each footprint from the prose and fails on any difference, on an experiment or figure no module carries, on an unresolved cross-reference or citation, and on a family or analysis module without evidence or stated limits. Kinds: front (the abstract and the graphical-abstract pages that config.yaml places after the cover), core, family (the model families of one section), analysis (cross-family studies), synthesis (the evidence map), supplement (generated), back.",
+  "modules": [
+    {"file": "00_abstract.md", "kind": "front", "experiments": ["E13", "E14", "E16"]},
+    {"file": "00_ga1_models.md", "kind": "front", "figures": ["fig:ga-models"]},
+    {"file": "00_ga2_agent.md", "kind": "front", "figures": ["fig:ga-agent"]},
+    {"file": "01_introduction.md", "kind": "core"},
+    {"file": "02_background.md", "kind": "core", "tables": ["tbl:notation"]},
+    {"file": "03_gnn.md", "kind": "core", "experiments": ["M"], "figures": ["fig:factor-graph"], "tables": ["tbl:inventory"]},
+    {"file": "04_oracle.md", "kind": "core", "experiments": ["V"]},
+    {"file": "05_exact.md", "kind": "family", "families": ["M0", "M2", "M3", "M4"], "experiments": ["E1", "E2", "E3", "TB"], "figures": ["fig:endgame-dtm", "fig:endgame-failures", "fig:hexapawn", "fig:hexapawn-policy"]},
+    {"file": "06_full_board.md", "kind": "family", "families": ["M5+M6", "strategic_exemplar"], "experiments": ["A1", "B", "E5", "M"], "figures": ["fig:decomposition", "fig:posteriors"]},
+    {"file": "07_hidden.md", "kind": "family", "families": ["M9", "M10"], "experiments": ["E8", "E9"], "figures": ["fig:kriegspiel", "fig:perception"]},
+    {"file": "08_cognition.md", "kind": "family", "families": ["M7", "M8", "M11"], "experiments": ["E11", "E17", "E4", "E6", "E7"], "figures": ["fig:metareasoning", "fig:plan-trace", "fig:probing", "fig:probing-archived-scores", "fig:probing-cost", "fig:probing-distinguishability"], "tables": ["tbl:probing-archived-scores"]},
+    {"file": "09_learning.md", "kind": "family", "families": ["M1", "M12"], "experiments": ["E10", "E1m"], "figures": ["fig:beta-recovery", "fig:reliability"]},
+    {"file": "10_complexity.md", "kind": "analysis", "experiments": ["C1"], "figures": ["fig:complexity-branching", "fig:complexity-estimator", "fig:complexity-ladder", "fig:complexity-planner"], "tables": ["tbl:complexity", "tbl:planner-cost"]},
+    {"file": "11_ratings.md", "kind": "analysis", "experiments": ["E12", "E13"], "figures": ["fig:elo-adjudication-sensitivity", "fig:elo-ladder", "fig:elo-scaling", "fig:ga-strength", "fig:score-matrix"]},
+    {"file": "12_dimensions.md", "kind": "analysis", "experiments": ["E12", "E14", "E15", "E16"], "figures": ["fig:dimension-sensitivity", "fig:dimension-sweeps", "fig:efficiency-frontier", "fig:grid-contrasts", "fig:grid-cost-plane", "fig:interaction-contrasts", "fig:interaction-grid", "fig:interaction-lines", "fig:marginal-returns", "fig:scaling-forms", "fig:scaling-selection"], "tables": ["tbl:dimensions", "tbl:grid", "tbl:scaling-laws", "tbl:sweeps"]},
+    {"file": "13_results.md", "kind": "synthesis", "experiments": ["A1", "B", "C1", "E1", "E10", "E11", "E12", "E13", "E14", "E15", "E16", "E17", "E1m", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "E9", "M", "TB", "V"], "tables": ["tbl:evidence"]},
+    {"file": "14_discussion.md", "kind": "core"},
+    {"file": "15_reproducibility.md", "kind": "core"},
+    {"file": "16_conclusion.md", "kind": "core"},
+    {"file": "20_supplement_models.md", "kind": "supplement", "generated": true},
+    {"file": "21_supplement_provenance.md", "kind": "supplement", "generated": true},
+    {"file": "22_supplement_matrices.md", "kind": "supplement", "generated": true, "figures": ["fig:matrices-endgame-kpk-m2", "fig:matrices-endgame-kqk-m4", "fig:matrices-endgame-krk-m3", "fig:matrices-eval-uncertainty-m7", "fig:matrices-full-board-m5-part1", "fig:matrices-full-board-m5-part2", "fig:matrices-hexapawn-m0-black", "fig:matrices-hexapawn-m0-white", "fig:matrices-hierarchical-m8", "fig:matrices-kriegspiel-krk-m9-part1", "fig:matrices-kriegspiel-krk-m9-part2", "fig:matrices-kriegspiel-krk-m9-part3", "fig:matrices-learning-m12", "fig:matrices-minichess-gardner-m1", "fig:matrices-multiagent-m11-part1", "fig:matrices-multiagent-m11-part2", "fig:matrices-perception-m10-part1", "fig:matrices-perception-m10-part2", "fig:matrices-strategic-regime"], "tables": ["tbl:supp-matrices"]},
+    {"file": "23_supplement_formalism.md", "kind": "supplement"},
+    {"file": "99_references.md", "kind": "back"}
+  ]
+}

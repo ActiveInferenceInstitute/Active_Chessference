@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>05_exact.md.web</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.loader = Object.assign({}, window.MathJax.loader, {paths: {mathjax: "assets/mathjax-4.0.0/mathjax"}});
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: new URL("assets/mathjax-4.0.0/newcm/chtml/woff2", document.baseURI).href,
+  dynamicPrefix: new URL("assets/mathjax-4.0.0/newcm/chtml/dynamic", document.baseURI).href
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "linebreak",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: true,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
+    window.MathJax.startup.defaultReady();
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. The default RERENDER
+            // state retains old container metrics and cannot reflow on zoom.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
+  }
+});
+</script>
+<script defer=""
+  type="text/javascript" src="assets/mathjax-4.0.0/mathjax/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+mjx-container[display="true"] { max-width: 100%; overflow: visible; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  body {
+    overflow-x: visible;
+  }
+
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+<style id="chessference-link-colors">.figure-full-size-label {color: #b91c1c;}</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 data-number="5" id="sec:exact"><span
+class="header-section-number">5</span> Exact solutions for Hexapawn and
+chess endgames</h1>
+<h2 data-number="5.1" id="sec:hexapawn"><span
+class="header-section-number">5.1</span> Hexapawn and exact backward
+induction</h2>
+<p>Hexapawn has 135 reachable positions. The model for the agent playing
+a given colour has one hidden factor: the positions where that colour is
+to move, plus three absorbing outcomes (WIN, LOSS, FORFEIT). Controls
+are slots in the sorted legal-move list. The opponent belongs to the
+environment and moves uniformly at random, which is a theory of mind of
+depth zero. A slot beyond the legal list leads to FORFEIT, so every
+<code>B</code> slice is column-stochastic without mass repair, and the
+runtime legality mask never selects such a slot. Every tensor is derived
+from the Hexapawn rules and written inline; conformance re-derives them
+and requires bit-for-bit equality.</p>
+<p>The agent plans by exact backward induction of the sophisticated
+expected free energy:</p>
+<p><span id="eq:exact"><span class="math display">\[
+G_\tau(u \mid s) = \sum_m \Big[ D_{\mathrm{KL}}\big[Q(o_m \mid
+u)\,\Vert\,\sigma(\mathbf{C}_m)\big] + \mathbb{E}_{Q(s&#39; \mid u)}
+\mathrm{H}[\mathbf{A}_m] \Big]
++ \mathbb{E}_{s&#39; \sim \mathbf{B}(\cdot \mid s, u)} \sum_{u&#39;}
+Q_{\tau+1}(u&#39; \mid s&#39;)\, G_{\tau+1}(u&#39; \mid s&#39;)
+\qquad{(2)}\]</span></span></p>
+<p>Because an absorbing WIN accrues its preference at every remaining
+step, the agent prefers faster wins. In every state where its colour has
+a forced win, the minimum-<span class="math inline">\(G\)</span> move
+preserves the win under both the uniform- and perfect-opponent models
+checked here. This agreement with the solved value is a check on the
+declared recursion in this enumerated game. The black agent wins 500 of
+500 games against a perfect White and 500 of 500 against a uniform one.
+The white agent wins 0 of 500 against a perfect Black, which is the
+theoretical value because Hexapawn is a second-player win <span
+class="citation" data-cites="gardner1962hexapawn">(<a href="index.html#ref-gardner1962hexapawn" role="doc-biblioref">Gardner
+1962</a>)</span>; fig. <a href="#fig:hexapawn">5</a> shows all four
+match-ups.</p>
+<p>The policy behind those results is laid out in fig. <a
+href="#fig:hexapawn-policy">4</a>, which gives the expected free energy
+of every legal-move slot in every state where Black decides. Dark cells
+are moves that let the opponent force a loss. Where several slots share
+the lowest value they lead to equally fast outcomes under the model, and
+the agent takes the first.</p>
+<figure id="fig:hexapawn-policy">
+<a class="figure-full-size-link" href="../figures/hexapawn_policy.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 4, Exact Hexapawn policy for Black (M0): the expected free energy G"><img src="../figures/hexapawn_policy.png"
+alt="Two side-by-side heatmaps, one row per Hexapawn position with Black to move (written in compact board notation) and one column per legal-move slot from 0 to 3. Cells shade from pale lavender (low expected free energy, about 12 nats) to dark purple (high, about 23 nats); slots beyond the legal list are grey hatched. An orange dot marks the chosen slot in each row; it always sits on a pale cell, usually slot 0 or 1." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 4: Exact Hexapawn policy for Black
+(M0): the expected free energy <span class="math inline">\(G\)</span>
+(nats, shading) of each legal-move slot in each Black decision state at
+the first planning step, from exact backward induction; the chosen
+minimum-<span class="math inline">\(G\)</span> slot is marked in orange
+and slots beyond the legal list are hatched. Rows are positions in
+compact board notation, split over two columns. The values are those of
+the declared model, not estimates.</figcaption>
+</figure>
+<figure id="fig:hexapawn">
+<a class="figure-full-size-link" href="../figures/hexapawn_results.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 5, Exact Hexapawn agents (M0) against a uniform"><img src="../figures/hexapawn_results.png"
+alt="A grouped bar chart of win rates for the exact Hexapawn agents. For the black agent, grey (against a uniform opponent) and black (against a perfect opponent) bars both reach one. For the white agent, the grey bar is near 0.87 and the black bar is flat at zero." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 5: Exact Hexapawn agents (M0)
+against a uniform and a perfect opponent, 500 games per bar; grey bars
+are against the uniform opponent and black bars against the perfect one.
+Because Hexapawn is a second-player win, the black agent wins every game
+and the white agent’s empty bar against perfect play is the solved
+value, not a failure.</figcaption>
+</figure>
+<h2 data-number="5.2" id="sec:endgames"><span
+class="header-section-number">5.2</span> Endgames with tablebases
+(M2–M4)</h2>
+<p>Retrograde analysis <span class="citation"
+data-cites="thompson1986retrograde">(<a href="index.html#ref-thompson1986retrograde" role="doc-biblioref">Thompson
+1986</a>)</span> solves KQK, KRK and KPK exactly with a vectorised move
+generator. That generator agrees with the general rules oracle on
+sampled positions, successors, promotions and terminal verdicts.
+Symmetry reduces the tables to 46,137, 50,015 and 165,676 canonical
+positions. The longest White-to-move mates are 10 moves in KQK and 16 in
+KRK; both are the literature values and serve as golden checks. In KPK,
+62,480 of 81,664 White-to-move positions are wins. The distribution of
+mate lengths over the won positions shows how the three endings differ
+in difficulty (fig. <a href="#fig:endgame-dtm">6</a>). KQK mates are
+short and tightly bunched, KRK mates spread over a longer range, and KPK
+mates, which must promote the pawn first, have the longest tail.</p>
+<figure id="fig:endgame-dtm">
+<a class="figure-full-size-link" href="../figures/endgame_dtm_histograms.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 6, Distance to mate in the solved tablebases"><img src="../figures/endgame_dtm_histograms.png"
+alt="Three histograms of mate-in-n moves for won White-to-move positions. KQK (18,081 wins, no draws) peaks at six to seven moves and ends at ten. KRK (21,959 wins, no draws) is broader, peaking around nine to twelve moves and ending at sixteen. KPK (62,480 wins, 19,184 draws) peaks near eleven moves with a long right tail to about twenty-eight." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 6: Distance to mate in the solved
+tablebases (M2–M4): the number of canonical won White-to-move positions
+at each mate-in-<span class="math inline">\(n\)</span>, for KQK, KRK and
+KPK, with each panel’s title giving its counts of wins and, for KPK,
+draws. Exact counts from retrograde analysis.</figcaption>
+</figure>
+<p>The tables are tier-T-B sidecars: byte-deterministic files whose
+SHA-256 the GNN document records, which the manifest in turn pins. Each
+endgame model’s hidden factor is the canonical White-to-move position,
+plus absorbing WIN, DRAW and FORFEIT states; its controls are legal-move
+slots. The defender is modelled as tablebase-optimal: Black prefers a
+draw when one is available and otherwise maximises the distance to
+forced mate, while White minimises it. The agent plans by exact sparse
+backward induction of eq. <a href="#eq:exact">2</a> under the chosen
+defender policy and finite horizon. With its own model, the agent mated
+in 500 of 500 KRK and 500 of 500 KQK positions against the optimal
+defender, with mean regret 0.00 moves relative to the tablebase
+distance. On 2,000 KPK positions its result class (win, or not a win)
+agreed with the tablebase in 2,000, with mean regret 0.076 moves to a
+winning promotion. Model misspecification matters: an agent that assumes
+a uniformly random defender mated the optimal KRK defender in only 70 of
+500 positions. The failures are broken down by the assumed defender, the
+precision and the horizon in fig. <a
+href="#fig:endgame-failures">7</a>.</p>
+<figure id="fig:endgame-failures">
+<a class="figure-full-size-link" href="../figures/endgame_mate_failures.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 7, Share of sampled KQK and KRK starts without a mate against the tablebase-optimal defender"><img src="../figures/endgame_mate_failures.png"
+alt="Grouped bar charts for KQK and KRK of the share of start positions the agent fails to mate, by assumed defender model (indigo optimal, grey uniform), precision and horizon (hatched for half horizon). Indigo bars at the full horizon are zero and labelled 0; grey and hatched bars are higher, most visibly for KRK." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 7: Share of sampled KQK and KRK
+starts without a mate against the tablebase-optimal defender (E3). Each
+group compares the agent’s assumed defender, own-choice precision, and
+full or half planning horizon. With the correct defender model and full
+tested horizon, the observed failure share is zero. Some half-horizon
+configurations fail even with that defender model, particularly in KRK.
+The zero labels represent observed results.</figcaption>
+</figure>
+<hr />
+</main>
+</body>
+</html>

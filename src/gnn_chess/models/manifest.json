@@ -1,0 +1,103 @@
+{
+  "models": {
+    "endgame_kpk_m2": {
+      "family": "M2",
+      "file": "endgame_kpk_m2.gnn.md",
+      "origin": "generated",
+      "sha256": "fcafb75afb6c41ca0792494acbbcd84d78be34f39974b33dafd4137a0e43bd37",
+      "tier": "T-B+T-C"
+    },
+    "endgame_kqk_m4": {
+      "family": "M4",
+      "file": "endgame_kqk_m4.gnn.md",
+      "origin": "generated",
+      "sha256": "347ab5a6e01651fcafda40f032ecd033ad7b6d30249e3840391b36056b5fa5b2",
+      "tier": "T-B+T-C"
+    },
+    "endgame_krk_m3": {
+      "family": "M3",
+      "file": "endgame_krk_m3.gnn.md",
+      "origin": "generated",
+      "sha256": "9a4b3ee377e4254814d651ab0083b7771928d92ffec9ad049aeb048439fd6fcc",
+      "tier": "T-B+T-C"
+    },
+    "eval_uncertainty_m7": {
+      "family": "M7",
+      "file": "eval_uncertainty_m7.gnn.md",
+      "origin": "generated",
+      "sha256": "c5a80f8ad56440776e80713694fff7705298d043bf1bd8d88f0315e8e6148d92",
+      "tier": "T-A"
+    },
+    "full_board_m5": {
+      "family": "M5+M6",
+      "file": "full_board_m5.gnn.md",
+      "origin": "generated",
+      "sha256": "4ea1a935d0d8b7896b784fa5284c6dd7d45fb7bf927504fc0c7111da67bbd6d9",
+      "tier": "T-C"
+    },
+    "hexapawn_m0_black": {
+      "family": "M0",
+      "file": "hexapawn_m0_black.gnn.md",
+      "origin": "generated",
+      "sha256": "6565f5ca356d6de74af985e98fad6e40e8c15b155778bcd68723839651460654",
+      "tier": "T-A"
+    },
+    "hexapawn_m0_white": {
+      "family": "M0",
+      "file": "hexapawn_m0_white.gnn.md",
+      "origin": "generated",
+      "sha256": "44a5a7560ae644f656fe53794f03d34222cdd4c35b1b1547e17c4d02bdf3cdfc",
+      "tier": "T-A"
+    },
+    "hierarchical_m8": {
+      "family": "M8",
+      "file": "hierarchical_m8.gnn.md",
+      "origin": "generated",
+      "sha256": "048ba2984c65685b454a56992212302f46c4bb134abf38a04dd2777121309d16",
+      "tier": "T-A"
+    },
+    "kriegspiel_krk_m9": {
+      "family": "M9",
+      "file": "kriegspiel_krk_m9.gnn.md",
+      "origin": "generated",
+      "sha256": "7672581aedd320d90edcbf6e2fc1f91c3afa2c4b87dff916df3f847c33ad7880",
+      "tier": "T-C"
+    },
+    "learning_m12": {
+      "family": "M12",
+      "file": "learning_m12.gnn.md",
+      "origin": "generated",
+      "sha256": "cd133e7766da6ae59eb8ea9204bc1171780221a765ac204bacfaebbb06b3a6a5",
+      "tier": "T-A"
+    },
+    "minichess_gardner_m1": {
+      "family": "M1",
+      "file": "minichess_gardner_m1.gnn.md",
+      "origin": "generated",
+      "sha256": "b2a3a4c075fb2c7053628badb34738d59b642422d5fba789656e9c1fa536e7a1",
+      "tier": "T-C"
+    },
+    "multiagent_m11": {
+      "family": "M11",
+      "file": "multiagent_m11.gnn.md",
+      "origin": "generated",
+      "sha256": "90eb25cc96e9f306384f569ca43cacf5122796412db051e142c9cfbc5dd2b3f5",
+      "tier": "T-C"
+    },
+    "perception_m10": {
+      "family": "M10",
+      "file": "perception_m10.gnn.md",
+      "origin": "generated",
+      "sha256": "571320878ab77052b8bf202fe49f9ce98fd822ed6ece292eeb7699e3cde2cb9a",
+      "tier": "T-C"
+    },
+    "strategic_regime": {
+      "family": "strategic_exemplar",
+      "file": "strategic_regime.gnn.md",
+      "origin": "authored",
+      "sha256": "1876194e979ac90b98c669c4d51d474cad21a7c616bc913dc1afc0f4c0b2257e",
+      "tier": "T-A"
+    }
+  },
+  "schema": "gnn-chess-model-manifest/v1"
+}

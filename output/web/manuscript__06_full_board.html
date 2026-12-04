@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>06_full_board.md.web</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.loader = Object.assign({}, window.MathJax.loader, {paths: {mathjax: "assets/mathjax-4.0.0/mathjax"}});
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: new URL("assets/mathjax-4.0.0/newcm/chtml/woff2", document.baseURI).href,
+  dynamicPrefix: new URL("assets/mathjax-4.0.0/newcm/chtml/dynamic", document.baseURI).href
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "linebreak",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: true,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
+    window.MathJax.startup.defaultReady();
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. The default RERENDER
+            // state retains old container metrics and cannot reflow on zoom.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
+  }
+});
+</script>
+<script defer=""
+  type="text/javascript" src="assets/mathjax-4.0.0/mathjax/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+mjx-container[display="true"] { max-width: 100%; overflow: visible; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  body {
+    overflow-x: visible;
+  }
+
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+<style id="chessference-link-colors">.figure-full-size-label {color: #b91c1c;}</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 data-number="6" id="sec:fullboard"><span
+class="header-section-number">6</span> Opponent inference and selective
+search on the full board</h1>
+<h2 data-number="6.1" id="sec:fullboard-types"><span
+class="header-section-number">6.1</span> Opponent types and the reply
+likelihood</h2>
+<p>The full-board model (families M5 and M6) observes the board and
+makes uncertainty about its opponent explicit. Its eventual outcome
+forecast reflects the limits of search and evaluation. Hidden factor
+<code>s_f68</code> is the opponent’s type, one of 4 hypotheses: a
+uniform random mover, a materialist, a positional player and a
+tactician. A type is a precision <span
+class="math inline">\(\beta_k\)</span> (zero for the uniform type, 3.0
+for the others) and a weight vector <span
+class="math inline">\(W_k\)</span> over 7 deterministic,
+colour-antisymmetric features: material, piece-square placement,
+mobility, king safety, pawn structure, threats against pieces en prise,
+and an endgame term that drives the losing king to the edge. The reply
+likelihood is</p>
+<p><span id="eq:reply"><span class="math display">\[
+P(o_{68} = a \mid s, k) = \frac{\exp\big(\beta_k\, W_k \cdot f(s \cdot
+a)\big)}{\sum_{a&#39; \in \mathcal{A}_{\mathrm{legal}}(s)}
+\exp\big(\beta_k\, W_k \cdot f(s \cdot a&#39;)\big)},
+\qquad{(3)}\]</span></span></p>
+<p>computed only over oracle-legal replies, with <span
+class="math inline">\(f\)</span> taken from the mover’s side. To update
+a belief, let <span class="math inline">\(q_k\)</span> be the current
+mass on type <span class="math inline">\(k\)</span> and <span
+class="math inline">\(x&#39;\)</span> the position reached by the
+agent’s move. Write <span class="math inline">\(L_k(r\mid
+x&#39;)\)</span> for eq. <a href="#eq:reply">3</a> and <span
+class="math inline">\(m_q(r\mid x&#39;)\)</span> for its mixture. A
+reply that several types would make contributes little evidence for
+separating them. A reply much more likely under one type shifts the
+posterior toward that type:</p>
+<p><span id="eq:type-update"><span class="math display">\[
+m_q(r\mid x&#39;) = \sum_k q_k L_k(r\mid x&#39;),
+\qquad
+q&#39;_k = \frac{q_k L_k(r\mid x&#39;)}{m_q(r\mid x&#39;)}.
+\qquad{(4)}\]</span></span></p>
+<p>The belief is updated after observed replies. Inside search, the same
+rule computes the belief that would follow a hypothetical reply. Along
+with the rule state, the current belief is sufficient for prediction
+under the stationary-type, Markov reply model. The rule state and the
+policy-dependent transition kernel are defined in Supplement S4 (sec. <a href="index.html#sec:supp-formalism">20</a>).</p>
+<p>In game-search terms this is opponent-model search with uncertainty
+over the model. Replies are predicted from a model of the opponent’s
+evaluation rather than by minimax <span class="citation"
+data-cites="iida1993potential">(<a href="index.html#ref-iida1993potential" role="doc-biblioref">Iida et al. 1993</a>)</span>, and the uncertainty
+about which model is right is carried as a posterior and averaged over,
+as Bayesian opponent modelling does in poker <span class="citation"
+data-cites="southey2005bayes">(<a href="index.html#ref-southey2005bayes" role="doc-biblioref">Southey et al. 2005</a>)</span>. As its precision
+grows, a type approaches a one-ply maximiser of its weighted features;
+at zero precision it is the uniform type. The declared types lie between
+these limits.</p>
+<h2 data-number="6.2" id="sec:fullboard-preferences"><span
+class="header-section-number">6.2</span> Outcome and evaluation
+preferences</h2>
+<p>The outcome factor <code>s_f69</code> (loss, draw, win from the
+agent’s side) is observed at the end of the game. At the planning
+horizon its prior is logistic in the agent’s evaluation <span
+class="math inline">\(e = W_{\mathrm{eval}} \cdot f\)</span>, with slope
+0.6 per pawn and a draw band of 0.5 pawns. It is a heuristic forecast at
+a nonterminal leaf. Terminal checks use the rules and game history to
+assign a point-mass outcome. The cheaper check at reply leaves can miss
+stalemate, as discussed in sec. <a href="index.html#sec:disc-limitations">14.6</a>. A second preference modality,
+<code>o_m70</code>, is a readout of <span
+class="math inline">\(e\)</span> in 161 bins spanning $$40 pawns, with a
+linear log preference of slope 0.3 per pawn. This is the layered
+preference of the specification. The implementation clips <span
+class="math inline">\(e\)</span> to the declared range and interpolates
+the negative log preference between bin centres. This readout can
+separate moves whose predicted win probabilities are already
+similar.</p>
+<h2 data-number="6.3" id="sec:fullboard-planning"><span
+class="header-section-number">6.3</span> Planning over legal moves and
+predicted replies</h2>
+<p>For a root move <span class="math inline">\(u\)</span> followed by a
+reply, the planner uses the mixture in eq. <a
+href="#eq:type-update">4</a>. The information term can be written in two
+equivalent ways:</p>
+<p><span id="eq:type-information"><span class="math display">\[
+I_q(K;R\mid x,u)
+= \sum_k q_k D_{\mathrm{KL}}(L_k\Vert m_q)
+= H(m_q) - \sum_k q_k H(L_k).
+\qquad{(5)}\]</span></span></p>
+<p>All the terms of eq. <a href="#eq:type-information">5</a> condition
+on <span class="math inline">\(x&#39;=F(x,u)\)</span> and the current
+belief. The mutual information is exact over all legal replies for these
+declared distributions. A terminal or one-ply move receives only its
+leaf preference cost. At two plies, write <span
+class="math inline">\(L(z)\)</span> for the outcome and evaluation
+preference costs of the reply leaf <span
+class="math inline">\(z\)</span>. The declared score is</p>
+<p><span id="eq:fullboard"><span class="math display">\[
+G_2(x,u,q)=\sum_r m_q(r\mid x&#39;)L(F(x&#39;,r))
+             -\omega I_q(K;R\mid x,u).
+\qquad{(6)}\]</span></span></p>
+<p>The declared agent uses <span
+class="math inline">\(\omega=1\)</span>. For horizons beyond 2 plies,
+the expected continuation supplies the downstream costs. It averages
+recursively evaluated own moves under a softmax and carries the
+posterior from each retained reply into that branch. The finite
+recursion is given in eq. <a href="index.html#eq:beam-recursion">11</a>.</p>
+<p>The reply beam keeps the replies most probable under the
+type-posterior mixture and renormalizes their weights for the
+continuation. Information gain continues to use all legal replies. At a
+subsequent agent node the own-move beam keeps moves ranked highest by
+the static evaluation. Beams make the recursion a bounded approximation
+of sophisticated inference, in the family of tree-search formulations
+that avoid enumerating policies <span class="citation"
+data-cites="fountas2020deep champion2022branching">(<a href="index.html#ref-fountas2020deep" role="doc-biblioref">Fountas et al.
+2020</a>; <a href="index.html#ref-champion2022branching" role="doc-biblioref">Champion et al. 2022</a>)</span>. Unlike Monte
+Carlo tree search, they are chosen deterministically, so the plan and
+its cost can be reproduced move by move.</p>
+<p>At the root the planner reports <span
+class="math inline">\(Q(u)=\sigma(-\gamma G)\)</span> over its
+candidates, corresponding to a uniform habit. The declared precision is
+16. It selects the lowest-<span class="math inline">\(G\)</span> move,
+breaking ties in sorted UCI order. At positive precision this is also a
+maximum-posterior move. A played move can be audited from its preference
+cost, information term, and expected continuation, together with the
+diagnostic risk and ambiguity, outcome forecast, type posterior, and
+leading alternatives. These appear in PGN comments and UCI
+<code>info</code> lines.</p>
+<h2 data-number="6.4" id="sec:fullboard-objective"><span
+class="header-section-number">6.4</span> Why the objective separates
+costs and information gain</h2>
+<p>The objective of eq. <a href="#eq:fullboard">6</a> departs in two
+ways from the KL risk of eq. <a href="index.html#eq:efe">1</a> with the
+specification’s placeholder preferences. Each departure answers a
+failure we measured (ablation A1, tbl. <a href="index.html#tbl:evidence">10</a>).</p>
+<p><strong>Soft preferences reward outcome entropy.</strong> Against
+<span class="math inline">\(\sigma(-2, 0, 2)\)</span>, which places
+0.117 of its mass on a draw, a certain win has KL risk 0.143 nats and a
+97.55% win only 0.087 nats. An agent with these preferences declined a
+mate in one (it played Ra5 instead of Ra8#) and left a hanging queen
+(Qd3 instead of Bxg5), because the information gain about the opponent
+outweighed the queen. Sharper preferences, with log preferences of -8, 0
+and 8 nats for loss, draw and win, solve both positions.</p>
+<p><strong>KL risk saturates near certainty.</strong> Even with sharp
+preferences, once <span class="math inline">\(p(\text{win})\)</span>
+approaches one the KL risk of different moves differs only in the shape
+of vanishing loss and draw tails and is not monotone in <span
+class="math inline">\(p(\text{win})\)</span>. From K+Q+R against a lone
+king, with a random opponent, the KL-risk agent mated in 3 of 4 games
+and took 79.8 plies on average. Expected cost, which is linear in the
+outcome probabilities, mated in 4 of 4 (16.5 plies). The declared model,
+which adds the evaluation readout, mated in 4 of 4 (5.0 plies).</p>
+<p>There are two entropy quantities here. The outcome diagnostic uses
+the marginal entropy of the predicted win/draw/loss probabilities. The
+ambiguity diagnostic uses square-channel entropies at the leaf. A
+mutual-information identity requires a shared observation channel for
+both terms (sec. <a href="index.html#sec:bg-aif">2.1</a>). The declared objective
+uses expected preference cost and keeps the explicitly computed
+information about opponent type. The ablation compares these choices for
+this forecast and these positions.</p>
+<p>An analogous expected cost can enter control as inference through a
+negative log-likelihood of optimality <span class="citation"
+data-cites="levine2018reinforcement">(<a href="index.html#ref-levine2018reinforcement" role="doc-biblioref">Levine
+2018</a>)</span>. The common expected-cost component helps explain the
+relationship between these objectives <span class="citation"
+data-cites="millidge2020relationship">(<a href="index.html#ref-millidge2020relationship" role="doc-biblioref">Millidge et
+al. 2020</a>)</span>. The reply-information term and the outcome
+forecast are separate modelling choices. The observed mating differences
+motivate the chosen objective in this model family.</p>
+<p>The document declares the choice
+(<code>state_information_gain: excluded</code>), the agent still reports
+the excluded quantity for every move, and a document can switch it back
+on.</p>
+<p>Other objectives divide the outcome-entropy and epistemic terms
+differently. Examples are a generalised free energy in which preferences
+over outcomes belong to the generative model <span class="citation"
+data-cites="parr2019generalised">(<a href="index.html#ref-parr2019generalised" role="doc-biblioref">Parr and Friston 2019</a>)</span> and a constrained
+Bethe free energy whose epistemic drive comes from message passing <span
+class="citation" data-cites="vandelaar2022active">(<a href="index.html#ref-vandelaar2022active" role="doc-biblioref">Laar et al.
+2022</a>)</span>. They were not tested. The ablation shows only that, in
+a win/draw/loss outcome space, the choice of objective changes play.</p>
+<h2 data-number="6.5" id="sec:fullboard-results"><span
+class="header-section-number">6.5</span> Measured play and opponent-type
+identification</h2>
+<p>The decomposition behind the agent’s choice in three positions is
+shown in fig. <a href="#fig:decomposition">8</a>, and one seeded game
+against each synthetic opponent in fig. <a href="#fig:posteriors">9</a>.
+The uniform, positional and tactical types are identified within a few
+moves. The materialist game ends with the agent’s mate after eleven
+opponent moves, before the materialist and positional hypotheses
+separate: the two types differ only when material is at stake. Over 8
+games per type (E5), the posterior mode was correct for the uniform type
+in 8, the materialist in 7, the positional player in 8 and the tactician
+in 8. Against the baselines the agent won 10 of 10 games against a
+random mover and 10 of 10 against the greedy material player, with 0
+illegal moves in 652 re-checked plies. These opponents are synthetic and
+the counts are not ratings; ratings are in sec. <a href="index.html#sec:ratings">11</a>.</p>
+<figure id="fig:decomposition">
+<a class="figure-full-size-link" href="../figures/efe_decomposition.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 8, Why the agent chose its move, in three positions: the expected free energy of the eight…"><img src="../figures/efe_decomposition.png"
+alt="Three horizontal bar charts, one per position (start position, queen en prise, mate in one), each listing eight candidate moves with the chosen move at the top in orange. Rose bars show the difference in expected cost from the chosen move, green bars the negated difference in epistemic value, and a black tick the total difference in G. Differences grow down each list; the green bars are small, largest in the queen-en-prise position." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 8: Why the agent chose its move,
+in three positions: the expected free energy of the eight lowest-G
+candidates, as differences from the chosen move (orange label). Rose
+bars are differences in expected cost, green bars the negated difference
+in information gain about the opponent’s type, and the black tick the
+total difference in G. Pragmatic cost decides all three positions; the
+epistemic term is visible but small, and largest in the queen-en-prise
+position.</figcaption>
+</figure>
+<figure id="fig:posteriors">
+<a class="figure-full-size-link" href="../figures/opponent_posteriors.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 9, The opponent-type posterior after each observed opponent move, in one seeded game against…"><img src="../figures/opponent_posteriors.png"
+alt="Four small line charts of the posterior probability of each opponent type after each observed opponent move, one per true opponent type, sharing an x axis. Line patterns distinguish the four types. The true type&#x27;s line is thicker and a dotted line marks the uniform prior of one quarter. In three panels the true type&#x27;s line rises to near one within a few moves; in the materialist panel the materialist and positional lines remain close until the game ends." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 9: The opponent-type posterior
+after each observed opponent move, in one seeded game against each
+synthetic type (panel titles), updated by Bayes’ rule with the reply
+likelihood of eq. <a href="#eq:reply">3</a>. The true type’s line is
+drawn thicker and the dotted line marks the uniform prior. The uniform,
+positional and tactical types are identified within a few moves; the
+materialist game ends in mate before that type separates from the
+positional one, because the two differ only when material is at
+stake.</figcaption>
+</figure>
+<hr />
+</main>
+</body>
+</html>

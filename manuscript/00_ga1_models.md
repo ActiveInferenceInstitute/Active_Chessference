@@ -1,0 +1,3 @@
+# Graphical abstract I: from chess rules to executable generative models {.unnumbered .unlisted}
+
+![How chess rules become executable generative models. (a) Deterministic generation, pinned parsing, and family-specific conformance checks link each GNN document to its agent. (b) Model cards identify what each family hides and compare the sizes of their joint hidden-state spaces on a shared logarithmic scale. (c) Hexapawn stores its transitions inline, the digest-pinned KRK sidecar supplies moves-to-mate values, and a digest-pinned oracle computes full-board transitions on demand.](../output/figures/ga_models.png){#fig:ga-models}

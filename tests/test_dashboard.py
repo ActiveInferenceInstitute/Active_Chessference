@@ -1,0 +1,158 @@
+"""Dashboard: the JSON API over a live loopback server, and session logic (SPEC §20.4)."""
+
+from __future__ import annotations
+
+import json
+import urllib.error
+import urllib.request
+from collections.abc import Iterator
+from typing import Any
+
+import pytest
+
+from gnn_chess.dashboard import sessions
+from gnn_chess.dashboard.server import DashboardServer, is_loopback, serve_in_thread
+
+
+@pytest.fixture(scope="module")
+def server() -> Iterator[DashboardServer]:
+    srv, _ = serve_in_thread()
+    yield srv
+    srv.shutdown()
+    srv.server_close()
+
+
+def call(server: DashboardServer, method: str, path: str, body: Any = None) -> tuple[int, Any]:
+    data = json.dumps(body).encode() if body is not None else None
+    request = urllib.request.Request(
+        server.url.rstrip("/") + path,
+        data=data,
+        method=method,
+        headers={"Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            raw, kind, status = response.read(), response.headers["Content-Type"], response.status
+    except urllib.error.HTTPError as error:
+        raw, kind, status = error.read(), error.headers["Content-Type"], error.code
+    return status, json.loads(raw) if "json" in kind else raw.decode()
+
+
+def test_static_ui_is_served(server: DashboardServer) -> None:
+    status, page = call(server, "GET", "/")
+    assert status == 200 and "<title>Active_Chessference</title>" in page
+    for asset in ("app.js", "app.css", "favicon.svg"):
+        assert call(server, "GET", f"/static/{asset}")[0] == 200
+    assert call(server, "GET", "/static/../pyproject.toml")[0] == 404
+    status, health = call(server, "GET", "/api/health")
+    assert status == 200 and health["parser"]["version"] == "5.4.0"
+
+
+def test_play_a_game_through_the_api(server: DashboardServer) -> None:
+    status, state = call(server, "POST", "/api/session", {"color": "white", "horizon": 1})
+    assert status == 201
+    assert state["human_color"] == "white" and state["turn"] == "white"
+    assert len(state["legal"]) == 20 and state["last_decision"] is None
+    assert state["beliefs"] == [[0.25, 0.25, 0.25, 0.25]]
+    sid = state["id"]
+
+    status, state = call(server, "POST", f"/api/session/{sid}/move", {"uci": "e2e4"})
+    assert status == 200
+    assert [h["by"] for h in state["history"]] == ["human", "agent"]
+    decision = state["last_decision"]
+    assert decision["ranked"][0]["uci"] == decision["uci"]
+    row = decision["ranked"][0]
+    assert set(row) >= {"G", "expected_cost", "epistemic", "future", "risk", "outcome", "q", "san"}
+    assert row["G"] == pytest.approx(
+        row["expected_cost"] - row["epistemic"] + row["future"], abs=1e-5
+    )
+    assert len(state["beliefs"]) == 2 and abs(sum(state["beliefs"][1]) - 1) < 1e-5
+
+    status, error = call(server, "POST", f"/api/session/{sid}/move", {"uci": "e4e6"})
+    assert status == 400 and "illegal" in error["error"]
+    assert call(server, "POST", f"/api/session/{sid}/move", {"uci": 42})[0] == 400
+
+    status, suggestion = call(server, "POST", f"/api/session/{sid}/suggest", {})
+    assert status == 200 and suggestion["ranked"]
+
+    status, pgn = call(server, "GET", f"/api/session/{sid}/pgn")
+    assert status == 200 and pgn.startswith('[Event "Active_Chessference dashboard"]')
+    assert "G=" in pgn and "1. e4" in pgn
+
+    status, state = call(server, "POST", f"/api/session/{sid}/undo", {})
+    assert status == 200 and state["history"] == [] and len(state["beliefs"]) == 1
+    assert call(server, "POST", f"/api/session/{sid}/undo", {})[0] == 400
+    assert call(server, "GET", f"/api/session/{'0' * 32}")[0] == 404
+
+
+def test_agent_moves_first_when_human_plays_black(server: DashboardServer) -> None:
+    status, state = call(server, "POST", "/api/session", {"color": "black", "horizon": 1})
+    assert status == 201 and state["turn"] == "black"
+    assert [h["by"] for h in state["history"]] == ["agent"]
+    assert call(server, "POST", "/api/session", {"color": "green"})[0] == 400
+    assert call(server, "POST", "/api/session", {"horizon": 9})[0] == 400
+
+
+def test_analyze(server: DashboardServer) -> None:
+    status, result = call(
+        server,
+        "POST",
+        "/api/analyze",
+        {"fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1", "horizon": 2, "top": 3},
+    )
+    assert status == 200 and result["ranked"][0]["san"] == "Ra8#" and len(result["ranked"]) == 3
+    assert call(server, "POST", "/api/analyze", {"fen": "not a fen"})[0] == 400
+    assert call(server, "POST", "/api/analyze", {"fen": "8/8/8/8/8/8/8/8 w - - 0 1"})[0] == 400
+
+
+def test_model_inspector_is_generic(server: DashboardServer) -> None:
+    status, listing = call(server, "GET", "/api/models")
+    names = [m["name"] for m in listing["models"]]
+    assert status == 200 and {"full_board_m5", "hexapawn_m0_white", "strategic_regime"} <= set(
+        names
+    )
+    for name in names:
+        status, model = call(server, "GET", f"/api/models/{name}")
+        assert status == 200, name
+        assert model["conformance"] == {"ok": True, "problems": []}, name
+        assert model["variables"] and model["source"].startswith("# ")
+    _, hexa = call(server, "GET", "/api/models/hexapawn_m0_black")
+    b = next(t for t in hexa["tensors"] if t["name"] == "B_f0")
+    assert b["shape"] == [40, 40, 4] and "values" in b
+    assert call(server, "GET", "/api/models/nope")[0] == 404
+
+
+def test_hexapawn_session(server: DashboardServer) -> None:
+    status, game = call(server, "POST", "/api/hexapawn", {"color": "white"})
+    assert status == 201 and game["agent_color"] == "black" and game["g_table"] is None
+    sid = game["id"]
+    while game["winner"] is None:
+        status, game = call(server, "POST", f"/api/hexapawn/{sid}/move", {"uci": game["legal"][0]})
+        assert status == 200
+        assert game["g_table"]["slots"]
+    assert game["winner"] == "black"  # the exact agent wins as Black
+    assert call(server, "POST", f"/api/hexapawn/{sid}/move", {"uci": "a1a2"})[0] == 400
+
+
+def test_bad_requests(server: DashboardServer) -> None:
+    request = urllib.request.Request(server.url + "api/analyze", data=b"[1,2", method="POST")
+    with pytest.raises(urllib.error.HTTPError) as error:
+        urllib.request.urlopen(request, timeout=30)
+    assert error.value.code == 400
+    assert call(server, "GET", "/api/nothing")[0] == 404
+
+
+def test_loopback_only_by_default() -> None:
+    assert is_loopback("127.0.0.1") and is_loopback("::1") and is_loopback("localhost")
+    assert not is_loopback("0.0.0.0") and not is_loopback("192.168.1.2")
+    with pytest.raises(ValueError):
+        DashboardServer("0.0.0.0", 0)
+
+
+def test_session_store_is_bounded() -> None:
+    store = sessions.SessionStore(limit=2)
+    made = [sessions.new_hexapawn_session(store, "black") for _ in range(3)]
+    assert len(store) == 2
+    with pytest.raises(sessions.NotFound):
+        store.get(made[0].id)
+    assert store.get(made[2].id) is made[2]

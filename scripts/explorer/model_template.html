@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GNN Chess Model Explorer</title>
+<style>
+/* Every packaged GNN document: header, structure, and every declared tensor as a heatmap.
+   Self-contained: no fonts, scripts or data are fetched. Heatmap colours are matplotlib's,
+   sampled at build time from the house style (probabilities Blues 0-1, signed RdBu at 0). */
+:root{color-scheme:light dark;--bg:#f6f6f2;--panel:#ffffff;--ink:#222222;--mute:#5b5f66;--line:#d9d9d2;--soft:#eeeee8;--accent:#E69F00;--link:#7a4a00;--chip:#f1efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#131416;--panel:#1b1c1f;--ink:#e7e7e2;--mute:#a4a7ad;--line:#35373c;--soft:#24262a;--link:#f2b84f;--chip:#2a2b2f}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+code,.mono{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;font-size:.92em}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-40px;background:var(--panel);padding:6px 10px;border:1px solid var(--line);border-radius:6px;z-index:5}
+.skip:focus{top:8px}
+.app{display:grid;grid-template-columns:minmax(230px,272px) minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:20px 14px 16px}
+.side h1{font-size:19px;line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}
+.side .lede{color:var(--mute);font-size:13px;margin:0 0 14px}
+.models{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.fam{color:var(--mute);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin:12px 6px 2px}
+.models a{display:block;text-decoration:none;color:var(--ink);padding:7px 10px;border-radius:8px;border:1px solid transparent}
+.models a:hover{background:var(--soft)}
+.models a[aria-current=page]{background:var(--soft);border-color:var(--line);box-shadow:inset 3px 0 0 var(--accent)}
+.models .n{display:block;font-size:13.5px;font-weight:600;overflow-wrap:anywhere}
+.models .d{display:block;color:var(--mute);font-size:12px;line-height:1.35}
+.side .foot{color:var(--mute);font-size:12px;margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+main{padding:24px clamp(16px,3vw,40px) 48px;max-width:1180px;width:100%}
+main:focus{outline:none}
+.head h2{font-size:clamp(22px,2.4vw,30px);line-height:1.15;margin:0 0 4px;letter-spacing:-.015em}
+.head .sub{color:var(--mute);margin:0 0 12px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 12px;padding:0}
+.meta div{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px}
+.meta dt{display:inline;color:var(--mute);margin-right:4px}
+.meta dd{display:inline;margin:0}
+.annotation{max-width:88ch;margin:0 0 4px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+.annotation.open{display:block;-webkit-line-clamp:unset}
+.more{font:inherit;font-size:13.5px;background:none;border:0;padding:2px 0;color:var(--link);cursor:pointer;text-decoration:underline;margin:0 0 10px}
+.counts{color:var(--mute);margin:0 0 8px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.chips a{font:12.5px/1.2 ui-monospace,Menlo,Consolas,monospace;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:4px 7px}
+.chips a:hover{border-color:var(--ink)}
+.chips a .k{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:0}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0 6px;color:var(--mute);font-size:14px}
+.toolbar label{display:inline-flex;gap:6px;align-items:center;cursor:pointer;color:var(--ink)}
+.toolbar input{width:18px;height:18px;accent-color:var(--accent)}
+section{margin-top:26px}
+section>h3{font-size:18px;margin:0 0 8px;letter-spacing:-.005em}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600}
+.tablewrap{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;font-size:13.5px;width:100%}
+th,td{text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:12.5px}
+td.c{color:var(--mute)}
+.graph{overflow-x:auto}
+.graph svg{display:block;width:100%;min-width:640px;height:auto}
+.graph .node rect{stroke-width:1}
+.graph .node text{font:12px ui-monospace,Menlo,Consolas,monospace;fill:var(--ink)}
+.graph .node.tensor{cursor:pointer}
+.graph .edge{fill:none;stroke:var(--mute);stroke-opacity:.35;stroke-width:1.1}
+.graph.focus .edge{stroke-opacity:.08}
+.graph.focus .node{opacity:.35}
+.graph .edge.on{stroke:var(--accent);stroke-opacity:1;stroke-width:1.8}
+.graph .node.on{opacity:1}
+.graph .colhead{font:600 11px system-ui,sans-serif;fill:var(--mute);letter-spacing:.04em}
+.legendrow{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute);margin-top:6px}
+.legendrow b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px 12px;margin-top:14px;scroll-margin-top:12px}
+.card:target{box-shadow:0 0 0 2px var(--accent)}
+.card:focus{outline:none}
+.card h4{margin:0;font-size:16px}
+.card h4 .shape{color:var(--mute);font-weight:500;margin-left:6px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.badge{font-size:12px;border-radius:999px;padding:1px 9px;border:1px solid var(--line);background:var(--chip)}
+.badge.pos{border-color:var(--accent)}
+.comment{margin:2px 0;color:var(--ink)}
+.note{margin:2px 0;color:var(--mute);font-size:13.5px}
+.view{margin-top:12px}
+.view h5{font-size:13.5px;font-weight:600;margin:0 0 6px;white-space:pre-line}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px;font-size:13.5px}
+.ctl select,.ctl button{font:inherit;min-height:34px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 10px;cursor:pointer}
+.ctl button:hover,.ctl select:hover{border-color:var(--ink)}
+.canvaswrap{overflow-x:auto;max-width:100%;padding:3px}
+canvas{display:block}
+.axes{color:var(--mute);font-size:12.5px;margin:6px 0 0;display:grid;gap:1px}
+.axes b{color:var(--ink);font-weight:600}
+.scale{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--mute);flex-wrap:wrap}
+.scale .bar{width:180px;height:10px;border-radius:2px;border:1px solid var(--line)}
+.scale .ends{display:flex;justify-content:space-between;width:180px;font-variant-numeric:tabular-nums}
+.scalar{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:8px}
+.scalar .sw{width:22px;height:22px;border-radius:4px;border:1px solid var(--line)}
+.scalar .v{font:600 18px ui-monospace,Menlo,Consolas,monospace}
+.hint{color:var(--mute);font-size:12.5px;margin:4px 0 0}
+#tip{position:fixed;z-index:10;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12.5px;line-height:1.45;box-shadow:0 4px 16px rgba(0,0,0,.16);max-width:min(420px,92vw)}
+#tip .val{font:600 13px ui-monospace,Menlo,Consolas,monospace}
+#tip .k{color:var(--mute)}
+.foot{color:var(--mute);font-size:12.5px;margin-top:32px;border-top:1px solid var(--line);padding-top:12px;max-width:100ch}
+@media (max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 12px 10px}.side .lede,.side .foot,.fam,.models .d{display:none}.models{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.models a{white-space:nowrap;border-color:var(--line);padding:6px 10px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the selected model</a>
+<div class="app">
+  <aside class="side" aria-label="Packaged GNN models">
+    <h1>GNN Chess models</h1>
+    <p class="lede" id="lede"></p>
+    <nav aria-label="Models"><ul class="models" id="models"></ul></nav>
+    <p class="foot" id="sidefoot"></p>
+  </aside>
+  <main id="main" tabindex="-1">
+    <div class="head" id="head"></div>
+    <div class="toolbar">
+      <label><input type="checkbox" id="numbers" checked> Show values in cells of small tensors</label>
+      <span>Hover or focus a heatmap and use the arrow keys to read exact values.</span>
+    </div>
+    <section aria-labelledby="structhead">
+      <h3 id="structhead">Structure</h3>
+      <div class="panel">
+        <div class="graph" id="graph"></div>
+        <div class="legendrow" id="graphlegend"></div>
+        <details id="vardetails"><summary id="varsum">State-space variables</summary><div class="tablewrap" id="vars"></div></details>
+        <details id="condetails"><summary id="consum">Connections</summary><div class="tablewrap" id="cons"></div></details>
+      </div>
+    </section>
+    <section aria-labelledby="tenshead">
+      <h3 id="tenshead">Declared tensors</h3>
+      <div id="tensors"></div>
+    </section>
+    <section aria-labelledby="listhead" id="listed">
+      <h3 id="listhead">Declared without inline values</h3>
+      <p class="hint">Listed with the reason the matrix figures give (<code>fig_matrices.inventory()</code>).</p>
+      <div class="panel tablewrap" id="listtable"></div>
+    </section>
+    <p class="foot" id="foot"></p>
+  </main>
+</div>
+<div id="tip" role="tooltip" hidden></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<script>
+(() => {
+'use strict';
+const DATA = __DATA__;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KIND = {probability:'probability', preference:'preference', weight:'weight', other:'other'};
+const DRAWN = {'full':'drawn in full', 'slices':'drawn by slice', 'summary':'sidecar summary', 'at position':'at position', 'not drawn':'listed, no inline value'};
+const COLUMNS = [['parameters & priors','#DDCC77'],['likelihoods & transitions','#88CCEE'],['hidden factors','#44AA99'],['observations','#CC6677'],['policy','#AA4499']];
+const ROLE_COLUMN = {parameter:0, prior:0, preference:0, likelihood:1, transition:1, state:2, observation:3, action:4, efe:4, time:4, policy:4};
+const STOPS = DATA.colours.probability.length;
+const byName = Object.fromEntries(DATA.models.map(m => [m.name, m]));
+let model = null, numbers = true, heatmaps = [];
+
+function fmt(v){ // the figures' short form: integers, else 2 (|v| < 1) or 3 significant digits
+  if (v === null) return '';
+  if (Number.isInteger(v) && Math.abs(v) < 1e6) return String(v);
+  return String(Number(v.toPrecision(Math.abs(v) < 1 ? 2 : 3)));
+}
+function exact(v){ return v === null ? 'no value' : String(v); }
+function colour(view, v){
+  if (v === null) return DATA.missing;
+  const [lo, hi] = view.range, t = hi > lo ? (v - lo) / (hi - lo) : .5;
+  return DATA.colours[view.scale][Math.max(0, Math.min(STOPS - 1, Math.floor(t * STOPS)))];
+}
+function dark(hex){
+  const n = parseInt(hex.slice(1), 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  const lin = c => { c /= 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; };
+  return .2126 * lin(r) + .7152 * lin(g) + .0722 * lin(b) < .3;
+}
+const shortVar = title => (title || '').split(':')[0] || 'index';
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+// ------------------------------------------------------------------ model list
+function sideList(){
+  let html = '', fam = null;
+  for (const m of DATA.models){
+    const family = m.family.replace(/\+.*/, '');
+    if (family !== fam){ html += `<li class="fam" aria-hidden="true">${esc(family.startsWith('M') ? 'Family ' + family : family.replace(/_/g, ' '))}</li>`; fam = family; }
+    html += `<li><a href="#${esc(m.name)}" data-m="${esc(m.name)}"><span class="n">${esc(m.name)}</span><span class="d">${esc(m.family)} · ${esc(m.tier)} · ${m.tensors.length} tensors</span></a></li>`;
+  }
+  $('models').innerHTML = html;
+  $('models').addEventListener('keydown', e => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const links = [...$('models').querySelectorAll('a')], k = links.indexOf(document.activeElement);
+    if (k < 0) return;
+    e.preventDefault();
+    links[Math.max(0, Math.min(links.length - 1, k + (e.key === 'ArrowDown' ? 1 : -1)))].focus();
+  });
+}
+
+// ------------------------------------------------------------------ header
+function header(m){
+  const counts = {};
+  for (const t of m.tensors) counts[t.drawn] = (counts[t.drawn] || 0) + 1;
+  const parts = ['full','slices','at position','summary','not drawn'].filter(k => counts[k]).map(k => `${counts[k]} ${DRAWN[k]}`);
+  const p = DATA.parser;
+  const params = Object.entries(m.parameters);
+  $('head').innerHTML = `
+    <h2>${esc(m.title)}</h2>
+    <p class="sub"><code>${esc(m.name)}</code> · <code>${esc(m.file)}</code></p>
+    <dl class="meta">
+      <div><dt>Family</dt><dd>${esc(m.family)}</dd></div>
+      <div><dt>Tier</dt><dd>${esc(m.tier)}</dd></div>
+      <div><dt>Origin</dt><dd>${esc(m.origin)}</dd></div>
+      <div title="${esc(m.sha256)}"><dt>SHA-256</dt><dd><code>${esc(m.sha256.slice(0, 12))}</code></dd></div>
+      <div title="${p ? esc(p.commit) : ''}"><dt>Parser</dt><dd>${p ? `${esc(p.distribution)} ${esc(p.version)} @ <code>${esc(p.commit.slice(0, 12))}</code>` : 'unverified'}</dd></div>
+    </dl>
+    <p class="annotation" id="annot">${esc(m.annotation)}</p>
+    <button type="button" class="more" id="more" aria-expanded="false" aria-controls="annot">Show the full model annotation</button>
+    ${params.length ? `<details><summary>Model parameters (${params.length})</summary><div class="tablewrap"><table><tbody>${params.map(([k, v]) => `<tr><th scope="row"><code>${esc(k)}</code></th><td><code>${esc(v)}</code></td></tr>`).join('')}</tbody></table></div></details>` : ''}
+    <p class="counts">${m.tensors.length} declared tensors: ${parts.join(', ')}.</p>
+    <nav class="chips" aria-label="Tensors of ${esc(m.name)}">${m.tensors.map(t => `<a href="#${esc(m.name)}/${esc(t.name)}" title="${esc(t.kind)}, ${esc(DRAWN[t.drawn] || t.drawn)}"><span class="k" style="background:${t.drawn === 'not drawn' ? 'transparent;border:1px solid var(--mute)' : DATA.colours[t.views[0] ? t.views[0].scale : 'probability'][170]}"></span>${esc(t.name)}</a>`).join('')}</nav>`;
+  const annot = $('annot'), more = $('more');
+  more.hidden = annot.scrollHeight <= annot.clientHeight + 2;
+  more.addEventListener('click', () => {
+    const open = annot.classList.toggle('open');
+    more.setAttribute('aria-expanded', String(open));
+    more.textContent = open ? 'Show less' : 'Show the full model annotation';
+  });
+}
+
+// ------------------------------------------------------------------ structure
+function structure(m){
+  const tensors = new Set(m.tensors.map(t => t.name));
+  $('varsum').textContent = `State-space variables (${m.variables.length})`;
+  $('vars').innerHTML = `<table><thead><tr><th scope="col">Name</th><th scope="col">Shape</th><th scope="col">Type</th><th scope="col">Ontology</th><th scope="col">Comment</th></tr></thead><tbody>${m.variables.map(v =>
+    `<tr><td><code>${tensors.has(v.name) ? `<a href="#${esc(m.name)}/${esc(v.name)}">${esc(v.name)}</a>` : esc(v.name)}</code></td><td><code>${esc(v.shape)}</code></td><td>${esc(v.type)}</td><td class="c">${esc(v.ontology)}</td><td>${esc(v.comment)}</td></tr>`).join('')}</tbody></table>`;
+  $('consum').textContent = `Connections (${m.connections.length}; − undirected, → directed)`;
+  $('cons').innerHTML = `<table><thead><tr><th scope="col">From</th><th scope="col">Edge</th><th scope="col">To</th></tr></thead><tbody>${m.connections.map(([a, k, b]) =>
+    `<tr><td><code>${esc(a)}</code></td><td>${k === '>' ? '→' : '−'}</td><td><code>${esc(b)}</code></td></tr>`).join('')}</tbody></table>`;
+  $('vardetails').open = m.variables.length <= 30;
+  $('condetails').open = false;
+  graph(m);
+}
+
+function graph(m){
+  const g = m.graph, cols = COLUMNS.map(() => []);
+  for (const n of g.nodes) cols[ROLE_COLUMN[n.role] ?? 0].push(n);
+  const colW = 192, W = 5 * colW + 36, rowH = 30, top = 30, nodeW = colW - 34, nodeH = 22;
+  const H = top + Math.max(...cols.map(c => c.length)) * rowH + 8;
+  const pos = {};
+  cols.forEach((c, i) => c.forEach((n, k) => { pos[n.id] = {x: i * colW + 17, y: top + k * rowH, col: i}; }));
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Factor graph of ${esc(m.name)}: ${g.nodes.length} nodes in five columns, ${g.edges.length} edges. Tensor nodes open their heatmap."><defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--mute)"/></marker></defs>`;
+  COLUMNS.forEach(([title], i) => { s += `<text class="colhead" x="${i * colW + 17}" y="16">${esc(title.toUpperCase())}</text>`; });
+  g.edges.forEach(([a, b, directed], k) => {
+    const p = pos[a], q = pos[b];
+    let d;
+    if (p.col === q.col){
+      const x = p.x + nodeW, bend = 22 + Math.abs(q.y - p.y) * .12;
+      d = `M${x} ${p.y + nodeH / 2} C${x + bend} ${p.y + nodeH / 2} ${x + bend} ${q.y + nodeH / 2} ${x} ${q.y + nodeH / 2}`;
+    } else {
+      const [l, r] = p.col < q.col ? [p, q] : [q, p], x1 = l.x + nodeW, x2 = r.x, mid = (x1 + x2) / 2;
+      d = `M${x1} ${l.y + nodeH / 2} C${mid} ${l.y + nodeH / 2} ${mid} ${r.y + nodeH / 2} ${x2} ${r.y + nodeH / 2}`;
+      if (p.col > q.col && directed) d = `M${x2} ${r.y + nodeH / 2} C${mid} ${r.y + nodeH / 2} ${mid} ${l.y + nodeH / 2} ${x1} ${l.y + nodeH / 2}`;
+    }
+    s += `<path class="edge" data-a="${esc(a)}" data-b="${esc(b)}" d="${d}"${directed ? ' marker-end="url(#arr)"' : ''}/>`;
+  });
+  for (const n of g.nodes){
+    const p = pos[n.id], [, fill] = COLUMNS[p.col], label = n.count > 1 ? `${n.id} ×${n.count}` : n.id;
+    const tensor = n.tensor ? ` tensor" tabindex="0" role="link" aria-label="${esc(n.tensor)}: open its heatmap` : '" tabindex="0" role="img" aria-label="' + esc(label);
+    s += `<g class="node${tensor}" data-id="${esc(n.id)}"${n.tensor ? ` data-t="${esc(n.tensor)}"` : ''}><title>${esc(label)}</title><rect x="${p.x}" y="${p.y}" width="${nodeW}" height="${nodeH}" rx="6" fill="var(--panel)"/><rect x="${p.x}" y="${p.y}" width="${nodeW}" height="${nodeH}" rx="6" fill="${fill}" fill-opacity=".3" stroke="${fill}"/><text x="${p.x + 8}" y="${p.y + 15}">${esc(label.length > 24 ? label.slice(0, 23) + '…' : label)}</text></g>`;
+  }
+  $('graph').innerHTML = s + '</svg>';
+  $('graphlegend').innerHTML = COLUMNS.map(([t, c]) => `<span><b style="background:${c}"></b>${esc(t)}</span>`).join('') + '<span>hover or focus a node to trace its edges; select a tensor to open it</span>';
+  const host = $('graph'), svg = host.querySelector('svg');
+  const light = id => {
+    host.classList.toggle('focus', !!id);
+    svg.querySelectorAll('.on').forEach(e => e.classList.remove('on'));
+    if (!id) return;
+    svg.querySelector(`.node[data-id="${CSS.escape(id)}"]`).classList.add('on');
+    svg.querySelectorAll('.edge').forEach(e => {
+      if (e.dataset.a !== id && e.dataset.b !== id) return;
+      e.classList.add('on');
+      const other = e.dataset.a === id ? e.dataset.b : e.dataset.a;
+      svg.querySelector(`.node[data-id="${CSS.escape(other)}"]`).classList.add('on');
+    });
+  };
+  svg.querySelectorAll('.node').forEach(node => {
+    node.addEventListener('mouseenter', () => light(node.dataset.id));
+    node.addEventListener('mouseleave', () => light(null));
+    node.addEventListener('focus', () => light(node.dataset.id));
+    node.addEventListener('blur', () => light(null));
+    if (!node.dataset.t) return;
+    const open = () => { location.hash = `${m.name}/${node.dataset.t}`; };
+    node.addEventListener('click', open);
+    node.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); } });
+  });
+}
+
+// ------------------------------------------------------------------ heatmaps
+const tip = $('tip'), live = $('live');
+function showTip(html, x, y){
+  tip.innerHTML = html; tip.hidden = false;
+  const r = tip.getBoundingClientRect();
+  let left = x + 14, top = y + 14;
+  if (left + r.width > innerWidth - 8) left = Math.max(8, x - r.width - 14);
+  if (top + r.height > innerHeight - 8) top = Math.max(8, y - r.height - 14);
+  tip.style.left = left + 'px'; tip.style.top = top + 'px';
+}
+function hideTip(){ tip.hidden = true; }
+
+function strideFor(cell, need){
+  if (cell >= need) return 1;
+  for (const s of [2, 4, 5, 8, 10, 16, 20, 32, 40, 50, 64, 100]) if (s * cell >= need) return s;
+  return 128;
+}
+
+function scaleLegend(view){
+  const lut = DATA.colours[view.scale], stops = [];
+  for (let k = 0; k <= 16; k++){ const i = Math.min(STOPS - 1, Math.round(k * (STOPS - 1) / 16)); stops.push(`${lut[i]} ${(k / 16 * 100).toFixed(2)}%`); }
+  const [lo, hi] = view.range;
+  const name = {probability:'probability, fixed 0–1', diverging:'diverging, centred at 0', magnitude:'0 to the maximum'}[view.scale];
+  const ends = view.scale === 'diverging' ? [fmt(lo), '0', fmt(hi)] : view.scale === 'probability' ? ['0', '0.5', '1'] : [fmt(lo), '', fmt(hi)];
+  return `<div class="scale"><span><span class="bar" style="display:block;background:linear-gradient(to right, ${stops.join(', ')})" role="img" aria-label="Colour scale: ${name}, from ${ends[0]} to ${ends[2]}"></span><span class="ends"><span>${ends[0]}</span><span>${ends[1]}</span><span>${ends[2]}</span></span></span><span>${name}${DATA.missing ? `; <span style="display:inline-block;width:10px;height:10px;background:${DATA.missing};border:1px solid var(--line);vertical-align:-1px"></span> no value` : ''}</span></div>`;
+}
+
+function heatmap(host, view, label){
+  const dims = view.shape, three = dims.length === 3, one = dims.length === 1;
+  const R = one ? 1 : dims[0], C = one ? dims[0] : dims[1], S = three ? dims[2] : 1;
+  const rowAxis = one ? {title:'', labels:['']} : view.axes[0], colAxis = one ? view.axes[0] : view.axes[1], sliceAxis = three ? view.axes[2] : null;
+  const st = {slice:0, cur:null, geo:null};
+  const value = (i, j) => view.values[(i * C + j) * S + st.slice];
+  if (R * C === 1){
+    const v = view.values[0];
+    const swatch = view.scale === 'probability' ? `<span class="sw" style="background:${colour(view, v)}"></span>` : '';
+    host.innerHTML = `<div class="scalar">${swatch}<span><code>${esc(label)}</code> = <span class="v">${esc(exact(v))}</span></span></div>`;
+    return;
+  }
+  let ctl = '';
+  if (three){
+    const sv = shortVar(sliceAxis.title);
+    ctl = `<div class="ctl"><label for="${host.id}-s">Slice <code>${esc(sv)}</code></label><button type="button" data-d="-1" aria-label="Previous slice">◀</button><select id="${host.id}-s">${sliceAxis.labels.map((l, k) => `<option value="${k}">${k}: ${esc(l)}</option>`).join('')}</select><button type="button" data-d="1" aria-label="Next slice">▶</button><span class="hint">${S} slices of ${esc(sliceAxis.title)}</span></div>`;
+  }
+  const axesText = one ? `<div><b>columns</b> ${esc(colAxis.title || 'index')}</div>` : `<div><b>rows</b> ${esc(rowAxis.title || 'index')}</div><div><b>columns</b> ${esc(colAxis.title || 'index')}</div>`;
+  host.innerHTML = `${ctl}<div class="canvaswrap"><canvas tabindex="0" role="img"></canvas></div><div class="axes">${axesText}</div><p class="hint nums" hidden></p>${scaleLegend(view)}`;
+  const canvas = host.querySelector('canvas'), wrap = host.querySelector('.canvaswrap'), hint = host.querySelector('p.nums');
+  const describe = () => `${label}: heatmap of ${one ? C + ' values' : R + ' by ' + C}${three ? `, slice ${st.slice} of ${S} (${sliceAxis.labels[st.slice]})` : ''}; ${view.scale} colour scale. Arrow keys read cells${three ? ', Page Up and Page Down change the slice' : ''}.`;
+
+  function draw(){
+    const avail = Math.max(260, wrap.clientWidth || host.clientWidth || 600);
+    const ctx = canvas.getContext('2d'), font = '11px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+    ctx.font = font;
+    const rowW = one ? 0 : Math.max(...rowAxis.labels.map(l => ctx.measureText(l).width));
+    const colW = Math.max(...colAxis.labels.map(l => ctx.measureText(l).width));
+    const left = one ? 2 : Math.ceil(rowW) + 10;
+    let cw = Math.floor((avail - left - 6) / C);
+    cw = Math.max(3, Math.min(one ? 64 : 40, cw));
+    let ch = one ? 30 : cw;
+    if (!one && R <= 30) ch = Math.max(ch, 15);
+    if (!one && R * ch > 600) ch = Math.max(3, Math.floor(600 / R));
+    if (view.style === 'board') ch = cw = Math.min(cw, 40);
+    const rowStride = strideFor(ch, 13);
+    const flat = colW + 6 <= cw, colStride = flat ? 1 : strideFor(cw, 13);
+    const bottom = flat ? 18 : Math.ceil(Math.min(colW, 120)) + 10;
+    const top = 2, Wd = left + C * cw + 2, Hd = top + R * ch + bottom;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(Wd * dpr); canvas.height = Math.round(Hd * dpr);
+    canvas.style.width = Wd + 'px'; canvas.style.height = Hd + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.font = font;
+    const ink = css('--ink') || '#222', panel = css('--panel') || '#fff';
+    ctx.fillStyle = panel; ctx.fillRect(0, 0, Wd, Hd);
+    const gap = cw >= 9 && ch >= 9 ? 1 : 0;
+    for (let i = 0; i < R; i++) for (let j = 0; j < C; j++){
+      ctx.fillStyle = colour(view, value(i, j));
+      ctx.fillRect(left + j * cw, top + i * ch, cw - gap, ch - gap);
+    }
+    // values printed in cells when they fit
+    let printed = false;
+    if (numbers){
+      ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
+      let fits = ch >= 15;
+      for (let i = 0; fits && i < R; i++) for (let j = 0; fits && j < C; j++){ const v = value(i, j); if (v !== null && ctx.measureText(fmt(v)).width > cw - 4) fits = false; }
+      if (fits){
+        printed = true;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        for (let i = 0; i < R; i++) for (let j = 0; j < C; j++){
+          const v = value(i, j);
+          if (v === null || (view.scale === 'probability' && v === 0)) continue;
+          ctx.fillStyle = dark(colour(view, v)) ? '#ffffff' : '#222222';
+          ctx.fillText(fmt(v), left + j * cw + (cw - gap) / 2, top + i * ch + (ch - gap) / 2 + .5);
+        }
+      }
+      ctx.font = font;
+    }
+    hint.hidden = !numbers || printed;
+    hint.textContent = 'Cells are too small to print values here: hover or use the arrow keys.';
+    // tick labels
+    ctx.fillStyle = ink; ctx.textBaseline = 'middle'; ctx.textAlign = 'right';
+    if (!one) for (let i = 0; i < R; i += rowStride) ctx.fillText(rowAxis.labels[i], left - 5, top + i * ch + ch / 2);
+    for (let j = 0; j < C; j += colStride){
+      const x = left + j * cw + cw / 2, y = top + R * ch + 4;
+      if (flat){ ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(colAxis.labels[j], x, y); }
+      else { ctx.save(); ctx.translate(x, y); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(colAxis.labels[j], 0, 0); ctx.restore(); }
+    }
+    st.geo = {left, top, cw, ch};
+    st.base = st.base || document.createElement('canvas');  // the drawn map, under the cursor outline
+    st.base.width = canvas.width; st.base.height = canvas.height;
+    st.base.getContext('2d').drawImage(canvas, 0, 0);
+    outline();
+    canvas.setAttribute('aria-label', describe());
+  }
+  function outline(){
+    if (!st.geo) return;
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(st.base, 0, 0);
+    if (!st.cur) return;
+    const {left, top, cw, ch} = st.geo, [i, j] = st.cur;
+    ctx.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+    ctx.lineWidth = 2; ctx.strokeStyle = '#E69F00';
+    ctx.strokeRect(left + j * cw - 1, top + i * ch - 1, cw + 1, ch + 1);
+  }
+  function cellText(i, j){
+    const v = value(i, j);
+    const idx = one ? `[${j}]` : three ? `[${i}, ${j}, ${st.slice}]` : `[${i}, ${j}]`;
+    let s = `<div><b>${esc(label)}</b><span class="k">${idx}</span></div>`;
+    if (!one) s += `<div><span class="k">${esc(shortVar(rowAxis.title))} =</span> ${esc(rowAxis.labels[i])}</div>`;
+    s += `<div><span class="k">${esc(shortVar(colAxis.title))} =</span> ${esc(colAxis.labels[j])}</div>`;
+    if (three) s += `<div><span class="k">${esc(shortVar(sliceAxis.title))} =</span> ${esc(sliceAxis.labels[st.slice])}</div>`;
+    s += `<div><span class="k">value</span> <span class="val">${esc(exact(v))}</span></div>`;
+    return s;
+  }
+  function speak(i, j){
+    const parts = [];
+    if (!one) parts.push(`${shortVar(rowAxis.title)} ${rowAxis.labels[i]}`);
+    parts.push(`${shortVar(colAxis.title)} ${colAxis.labels[j]}`);
+    if (three) parts.push(`${shortVar(sliceAxis.title)} ${sliceAxis.labels[st.slice]}`);
+    live.textContent = `${parts.join(', ')}: ${exact(value(i, j))}`;
+  }
+  function tipAtCell(){
+    if (!st.cur) return;
+    const r = canvas.getBoundingClientRect(), {left, top, cw, ch} = st.geo, [i, j] = st.cur;
+    showTip(cellText(i, j), r.left + left + (j + 1) * cw, r.top + top + (i + 1) * ch);
+  }
+  canvas.addEventListener('mousemove', e => {
+    if (!st.geo) return;
+    const r = canvas.getBoundingClientRect(), {left, top, cw, ch} = st.geo;
+    const j = Math.floor((e.clientX - r.left - left) / cw), i = Math.floor((e.clientY - r.top - top) / ch);
+    if (i < 0 || j < 0 || i >= R || j >= C){ st.cur = null; outline(); hideTip(); return; }
+    if (!st.cur || st.cur[0] !== i || st.cur[1] !== j){ st.cur = [i, j]; outline(); }
+    showTip(cellText(i, j), e.clientX, e.clientY);
+  });
+  canvas.addEventListener('mouseleave', () => { if (document.activeElement !== canvas){ st.cur = null; outline(); } hideTip(); });
+  canvas.addEventListener('blur', () => { st.cur = null; outline(); hideTip(); });
+  canvas.addEventListener('focus', () => { if (!st.cur) st.cur = [0, 0]; outline(); tipAtCell(); speak(...st.cur); });
+  canvas.addEventListener('keydown', e => {
+    let [i, j] = st.cur || [0, 0];
+    const step = {ArrowUp:[-1, 0], ArrowDown:[1, 0], ArrowLeft:[0, -1], ArrowRight:[0, 1]}[e.key];
+    if (step){ i = Math.max(0, Math.min(R - 1, i + step[0])); j = Math.max(0, Math.min(C - 1, j + step[1])); }
+    else if (e.key === 'Home') j = 0;
+    else if (e.key === 'End') j = C - 1;
+    else if (three && (e.key === 'PageUp' || e.key === 'PageDown')){ setSlice(st.slice + (e.key === 'PageDown' ? 1 : -1)); e.preventDefault(); return; }
+    else if (e.key === 'Escape'){ hideTip(); return; }
+    else return;
+    e.preventDefault();
+    st.cur = [i, j]; outline(); tipAtCell(); speak(i, j);
+  });
+  function setSlice(k){
+    st.slice = (k + S) % S;
+    const sel = host.querySelector('select'); if (sel) sel.value = String(st.slice);
+    draw();
+    if (st.cur && document.activeElement === canvas){ tipAtCell(); speak(...st.cur); }
+  }
+  if (three){
+    host.querySelector('select').addEventListener('change', e => setSlice(+e.target.value));
+    host.querySelectorAll('.ctl button').forEach(b => b.addEventListener('click', () => setSlice(st.slice + +b.dataset.d)));
+  }
+  heatmaps.push(draw);
+  draw();
+}
+
+// ------------------------------------------------------------------ tensors
+function tensors(m){
+  heatmaps = [];
+  const host = $('tensors'), drawn = m.tensors.filter(t => t.drawn !== 'not drawn'), listed = m.tensors.filter(t => t.drawn === 'not drawn');
+  host.innerHTML = drawn.map((t, k) => {
+    const figure = t.file ? `<span class="badge" title="${esc(t.file)}">${t.panels ? `figure panels ${esc(t.panels)}` : 'printed in the figure'}</span>` : '';
+    return `<article class="card" id="${esc(m.name)}/${esc(t.name)}" tabindex="-1" aria-labelledby="h-${k}">
+      <h4 id="h-${k}"><code>${esc(t.name)}</code><span class="shape">[${esc(t.shape)}]</span></h4>
+      <div class="badges"><span class="badge">${esc(KIND[t.kind] || t.kind)}</span><span class="badge${t.drawn === 'at position' ? ' pos' : ''}">${esc(DRAWN[t.drawn] || t.drawn)}</span>${figure}</div>
+      ${t.comment ? `<p class="comment">${esc(t.comment)}</p>` : ''}
+      ${t.note && t.note !== 'scalar, value printed' ? `<p class="note">${esc(t.note)}</p>` : ''}
+      ${t.views.map((v, i) => `<div class="view">${v.heading || v.detail ? `<h5>${esc((v.heading || v.detail).replace(/\n/g, ' '))}</h5>` : ''}<div id="v-${k}-${i}"></div></div>`).join('')}
+    </article>`;
+  }).join('');
+  drawn.forEach((t, k) => t.views.forEach((v, i) => heatmap($(`v-${k}-${i}`), v, v.heading ? `${t.name} (sidecar summary)` : t.name)));
+  $('listed').hidden = !listed.length;
+  $('listtable').innerHTML = listed.length ? `<table><thead><tr><th scope="col">Tensor</th><th scope="col">Shape</th><th scope="col">Kind</th><th scope="col">Reason</th></tr></thead><tbody>${listed.map(t =>
+    `<tr id="${esc(m.name)}/${esc(t.name)}"><td><code>${esc(t.name)}</code></td><td><code>[${esc(t.shape)}]</code></td><td>${esc(t.kind)}</td><td>${esc(t.note)}</td></tr>`).join('')}</tbody></table>` : '';
+}
+
+// ------------------------------------------------------------------ routing
+function select(name, tensor){
+  const m = byName[name] || DATA.models[0];
+  if (model !== m){
+    model = m;
+    hideTip();
+    header(m); structure(m); tensors(m);
+    document.title = `${m.name} · GNN Chess Model Explorer`;
+    $('models').querySelectorAll('a').forEach(a => {
+      if (a.dataset.m !== m.name){ a.removeAttribute('aria-current'); return; }
+      a.setAttribute('aria-current', 'page');
+      a.scrollIntoView({block:'nearest', inline:'nearest'});
+    });
+    if (!tensor) window.scrollTo(0, 0);
+  }
+  if (tensor){
+    const el = document.getElementById(`${m.name}/${tensor}`);
+    if (el){ el.scrollIntoView({block:'start'}); if (el.tabIndex >= 0 || el.matches('article')) el.focus({preventScroll:true}); }
+  }
+}
+function route(){
+  const [name, tensor] = decodeURIComponent(location.hash.slice(1)).split('/');
+  select(name, tensor);
+}
+
+sideList();
+$('lede').textContent = `${DATA.models.length} packaged GNN documents, parsed with the pinned parser. Every declared tensor is a heatmap with axes named from the document.`;
+const p = DATA.parser, pos = DATA.position;
+$('sidefoot').textContent = p ? `Parser ${p.distribution} ${p.version} (${p.tag}, ${p.commit.slice(0, 12)}).` : '';
+$('foot').innerHTML = `Built by <code>scripts/explorer/build_models.py</code> from the packaged models and their SHA-256 manifest; arrays, axis names and colour scales are those of the matrix figures (<code>gnn_chess.viz.fig_matrices</code>), and the endgame panels summarise the digest-pinned tablebase sidecars. The Kriegspiel tensors that depend on the observed king and rook squares are evaluated at position ${esc(pos.label)} (FEN <code>${esc(pos.fen)}</code>, ${esc(pos.source)}). These are declared parameters, not fitted estimates.`;
+$('numbers').addEventListener('change', e => { numbers = e.target.checked; heatmaps.forEach(f => f()); });
+window.addEventListener('hashchange', route);
+let resizeTimer; window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => heatmaps.forEach(f => f()), 150); });
+if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => heatmaps.forEach(f => f()));
+route();
+})();
+</script>
+</body>
+</html>

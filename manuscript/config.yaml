@@ -1,0 +1,89 @@
+# Active_Chessference — manuscript and render configuration.
+#
+# Links manuscript prose to the publication pipeline. Numeric values in prose
+# are double-brace placeholders hydrated from executed experiment receipts
+# (see ../docs/manuscript.md).
+
+paper:
+  title: "Chess as Generative Models"
+  subtitle: "Active Inference Agents Specified in Generalized Notation Notation, from Hexapawn to Full Chess"
+  version: "0.2.0"
+  cover:
+    image: "figures/cover.png"
+    alt: "The observed position shows White to move and an orange arrow from h5 to e5. The rules oracle supplies 43 legal candidates. After g6, the probability assigned to the tactician rises from 0.127 to 0.578. The agent ranks moves by expected free energy with two-ply look-ahead and selects Qe5. The heuristic forecast under that belief gives White win, draw, and loss probabilities of 0.605, 0.098, and 0.297."
+  # Two orientation figures follow the cover, before the contents.
+  frontmatter:
+    - "00_ga1_models.md"
+    - "00_ga2_agent.md"
+
+authors:
+  - name: "Daniel Ari Friedman"
+    affiliation: "Active Inference Institute"
+    orcid: "0000-0001-6232-9096"
+
+publication:
+  repository_url: "https://github.com/ActiveInferenceInstitute/Active_Chessference"
+  github_repository: "https://github.com/ActiveInferenceInstitute/Active_Chessference"
+  year: "2026"
+  manuscript_date: "2026-12-03"
+  edition_label: "Preprint v1"
+  release_status: "unreleased"
+  doi: "10.5281/zenodo.24837996"
+  doi_status: "reserved"
+  zenodo_description: >-
+    Orthodox chess is a deterministic, perfect-information game. A fixed
+    Markov opponent policy yields a single-agent decision process. A hidden
+    opponent type, a noisy board reading, and an unseen piece in Kriegspiel
+    introduce distinct inference problems. This work specifies a family
+    of generative models in Generalized Notation Notation, from Hexapawn
+    and tablebase endgames to full-board search and noisy observations.
+    A pinned parser and family checks connect the declarations to
+    executable agents. The measurements compare move choice, computational
+    effort, posterior forecasts, and internal ratings within the recorded
+    synthetic opponents and schedules.
+
+    GitHub repository: https://github.com/ActiveInferenceInstitute/Active_Chessference
+
+keywords:
+  - "active inference"
+  - "chess"
+  - "generalized notation notation"
+  - "expected free energy"
+  - "opponent modeling"
+  - "Kriegspiel"
+
+render:
+  formats:
+    pdf: true
+    html: true
+    slides: false
+    docx: false
+    epub: false
+  html:
+    asset_mode: local
+
+rendering:
+  section_breaks: false
+  cover_height_fraction: 0.62
+  front_matter_figure_height_fraction: 0.75
+  # Fail-closed lock to the canonical producer (the same commit Active_Cardference
+  # renders with). The Template preflight and render receipts refuse any
+  # checkout that is not this repository at this exact commit with a clean
+  # worktree. Do not bump without a fresh source-current render.
+  template_renderer:
+    schema_version: "template-renderer-lock-v1"
+    repository: "docxology/template"
+    git_commit: "7558ee58c624f7554d45b85dce1c9cc42f754610"
+    git_tree_state: "clean"
+
+metadata:
+  license: "MIT"
+  language: "en"
+  # Compact layout: 9 pt body text (extsizes' extarticle) and narrow margins.
+  documentclass: "extarticle"
+  fontsize: "9pt"
+  geometry: "hmargin=0.35in,vmargin=0.45in,includefoot,footskip=0.18in"
+
+# Any failed test blocks manuscript rendering.
+testing:
+  max_test_failures: 0

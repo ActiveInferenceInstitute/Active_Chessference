@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>14_discussion.md.web</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+mjx-container[display="true"] { max-width: 100%; overflow: visible; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  body {
+    overflow-x: visible;
+  }
+
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+<style id="chessference-link-colors">.figure-full-size-label {color: #b91c1c;}</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 data-number="14" id="sec:discussion"><span
+class="header-section-number">14</span> What the recorded comparisons
+support and leave open</h1>
+<h2 data-number="14.1" id="sec:disc-conformance"><span
+class="header-section-number">14.1</span> What GNN conformance
+establishes</h2>
+<p>A passing check identifies a well-formed declaration under the pinned
+parser and tests specified correspondences with its implementation.
+Enumeration, differential validation, and model fit ask different
+questions. Hexapawn and the tablebases provide solved reference values.
+The full-board differential runs test rules and notation on sampled
+positions. Predictive fit depends on the likelihoods assigned to real
+observations. Here the full-board types, their precisions, and most
+preference scales are authored assumptions. The synthetic learning study
+and the calibrated M7 likelihood illustrate which parameters can be
+estimated and what separate evidence that requires.</p>
+<h2 data-number="14.2" id="sec:disc-uncertainty"><span
+class="header-section-number">14.2</span> Uncertainty in a fully
+observed game</h2>
+<p>The identity observation channel reveals the current board.
+Predictions about future boards still depend on which replies an
+opponent may choose. The agent uses the posterior over a stationary
+opponent type to represent one source of that uncertainty. Its heuristic
+outcome forecast and bounded search also have finite evaluative
+resolution. The noisy-reading and Kriegspiel models move uncertainty
+into the current board itself, by changing the observation likelihood or
+introducing an explicitly hidden piece. This makes it possible to study
+information about a current state and information about a policy within
+a shared modelling language.</p>
+<h2 data-number="14.3" id="sec:disc-objective"><span
+class="header-section-number">14.3</span> How the objective changes
+costs and information gain</h2>
+<p>The ablation in sec. <a href="index.html#sec:fullboard-objective">6.4</a>
+documents two behaviours of the chosen win/draw/loss forecast and
+preferences. Soft outcome preferences can make a higher-entropy forecast
+cheaper under KL, and sharp forecasts can make the objective insensitive
+to meaningful position differences. The executable agent instead uses
+expected outcome and evaluation preference costs with a separate term
+for information about the type. The choice is supported here by explicit
+ablations of those models.</p>
+<p>Common control-as-inference formulations use a trajectory or action
+entropy term <span class="citation"
+data-cites="levine2018reinforcement">(<a href="index.html#ref-levine2018reinforcement" role="doc-biblioref">Levine
+2018</a>)</span>. The entropy at issue in this ablation is over
+predicted outcomes. The expected, generalised, and constrained Bethe
+free energies also differ in where preferences and information terms are
+introduced <span class="citation"
+data-cites="parr2019generalised vandelaar2022active">(<a href="index.html#ref-parr2019generalised" role="doc-biblioref">Parr and Friston
+2019</a>; <a href="index.html#ref-vandelaar2022active" role="doc-biblioref">Laar
+et al. 2022</a>)</span>. The identity in eq. <a href="index.html#eq:modal-risk-identity">12</a> states the matched-channel
+identity behind one standard interpretation. The square channel and WDL
+forecast are separate diagnostics in this agent, which is why the paper
+treats their combination as a modelling choice.</p>
+<h2 data-number="14.4" id="sec:disc-related"><span
+class="header-section-number">14.4</span> Relation to planning as
+inference and opponent modelling</h2>
+<p>The full-board agent combines pieces that already exist separately:
+planning as inference <span class="citation"
+data-cites="botvinick2012planning kappen2012optimal">(<a href="index.html#ref-botvinick2012planning" role="doc-biblioref">Botvinick and
+Toussaint 2012</a>; <a href="index.html#ref-kappen2012optimal" role="doc-biblioref">Kappen et al. 2012</a>)</span>, tree-bounded
+sophisticated inference <span class="citation"
+data-cites="fountas2020deep champion2022branching">(<a href="index.html#ref-fountas2020deep" role="doc-biblioref">Fountas et al.
+2020</a>; <a href="index.html#ref-champion2022branching" role="doc-biblioref">Champion et al. 2022</a>)</span>, opponent-model
+search <span class="citation"
+data-cites="iida1993potential carmel1998pruning">(<a href="index.html#ref-iida1993potential" role="doc-biblioref">Iida et al. 1993</a>;
+<a href="index.html#ref-carmel1998pruning" role="doc-biblioref">Carmel and
+Markovitch 1998</a>)</span> and Bayesian inference over opponent types
+<span class="citation"
+data-cites="southey2005bayes albrecht2018autonomous">(<a href="index.html#ref-southey2005bayes" role="doc-biblioref">Southey et al.
+2005</a>; <a href="index.html#ref-albrecht2018autonomous" role="doc-biblioref">Albrecht and Stone 2018</a>)</span>. What is new is
+the specification and its testable link to implementations. The expected
+scores, type forecasts, and search traces then provide separate ways to
+check what a change to a declared component does.</p>
+<h2 data-number="14.5" id="sec:disc-strength"><span
+class="header-section-number">14.5</span> Planning and information in
+the recorded comparisons</h2>
+<p>The second ply produced the largest estimated gain along the tested
+depth sequence. Later comparisons also vary beam width, which matters
+because a configuration can search one more ply while narrowing the set
+of moves and replies that reach that ply. The equal-width grid helps
+separate those choices (sec. <a href="index.html#sec:ratings-width">12.1</a>).
+Selective look-ahead attained a high fitted rating for relatively few
+feature calls in the studied pool. The observed curve across tested
+configurations is consistent with diminishing returns over this cost
+range. It leaves the long-run shape open.</p>
+<p>The future-choice precision comparisons permit effects in either
+direction at the tested horizons. The crossed E16 design detects no
+interaction among the reported contrasts, and the intervals admit
+practically meaningful changes. The matched games in sec. <a href="index.html#sec:probing-distinguishability">8.5</a> answer a separate
+question. In matched E17 games the strongest weight improved the
+posterior at the declared types, and its fitted posterior gain declined
+with convergence. The archived Brier and log-loss contrasts provide a
+second description of forecast performance. Stable identification and
+game score remain distinct outcomes, and their contrasts are
+inconclusive. The study in sec. <a href="index.html#sec:hidden">7</a> reports a
+different case in which information about a hidden current state
+improves progress toward mate under a deterministic referee.</p>
+<p>Two literatures frame the result. In game search, more depth is not
+automatically better <span class="citation"
+data-cites="nau1982investigation">(<a href="index.html#ref-nau1982investigation" role="doc-biblioref">Nau 1982</a>)</span>, and the value of a ply
+depends on the evaluation it extends. Here that evaluation is a handful
+of declared features, so look-ahead is the agent’s only way to see
+consequences the features do not encode. In human chess, strength rests
+more on recognising patterns than on looking further ahead <span
+class="citation" data-cites="chase1973perception gobet1996roles">(<a href="index.html#ref-chase1973perception" role="doc-biblioref">Chase and Simon
+1973</a>; <a href="index.html#ref-gobet1996roles" role="doc-biblioref">Gobet and
+Simon 1996</a>)</span>, although estimated planning depth does grow with
+expertise in other board games <span class="citation"
+data-cites="vanopheusden2023expertise">(<a href="index.html#ref-vanopheusden2023expertise" role="doc-biblioref">Opheusden et
+al. 2023</a>)</span>. How the strength of an agent with a learned
+evaluation would depend on depth is a question this pool cannot answer.
+The epistemic result has a similar boundary. A posterior can concentrate
+within a misspecified family <span class="citation"
+data-cites="berk1966limiting">(<a href="index.html#ref-berk1966limiting" role="doc-biblioref">Berk 1966</a>)</span>. Adaptive play also governs
+which situations generate replies, so the learned type is conditional on
+the evidence the agent sees and on the likelihoods it can represent. The
+E17 comparison directly studies matched types. Transfer of calibrated
+beliefs to unmodelled opponents remains an empirical question.</p>
+<h2 data-number="14.6" id="sec:disc-limitations"><span
+class="header-section-number">14.6</span> Limits of each scientific
+claim</h2>
+<ul>
+<li><strong>Rules and portability.</strong> Differential play covers
+sampled orthodox positions. The cheaper reply-leaf mate test can miss
+stalemate. Gardner exercises reuse of the recursion under separately
+specified rules. Chess960 castling and several variants remain outside
+this implementation.</li>
+<li><strong>Forecasts and identification.</strong> E10 uses synthetic
+data and has observed undercoverage in precision recovery. E17 models
+the same likelihood family in its agent and sampler, limits the true
+types to the typed subset, and measures convergence along a single
+weight shrinkage axis. Camera errors in E9 follow a synthetic square
+channel.</li>
+<li><strong>Rating and compute.</strong> The pool uses simple baselines,
+fixed openings, selected anchors, and material adjudication. Its fitted
+order and intervals concern those conditions. Feature calls count one
+part of search effort. Measured time includes implementation and
+hardware effects, and the cost models describe the sampled regime.</li>
+<li><strong>Reproduction.</strong> Source gates and locked render
+receipts record the checks on the submitted configuration. Reusing the
+archived games preserves the observed outcomes and exposes the
+dependence of exploratory analyses on the retained sample.</li>
+</ul>
+<hr />
+</main>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<title>GNN Chess Game Explorer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an analysis board for a research audience
+   IDEA a tournament analysis board with its scoresheet and engine panel, where the "engine" shows expected free energy
+   PICTURE the board with candidate moves as arrows shaded by G, chosen move in orange
+   COLOUR tournament greens #769656/#eeeed2, ink, orange accent for the chosen move, teal for information gain
+   TYPE Libre Franklin 800 titles + Inter text
+   LAYOUT laptop: board left, decomposition panel right, belief chart and scoresheet below; phone: title, board, controls, panel */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf7,#12150f);--ink:light-dark(#1b1d18,#e9ecdf);--mute:light-dark(#5d6357,#a5ad97);--line:light-dark(#d9dccf,#33392c);--panel:light-dark(#ffffff,#1a1e16);--light:#eeeed2;--dark:#769656;--accent:#e8590c;--info:#0e8a7d;--cost:light-dark(#46503b,#b9c4a6);--fut:light-dark(#8a8f80,#6f7766);--t0:#9aa39a;--t1:#c98a1c;--t2:#3d7ab8;--t3:#b8325a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+h1{font:800 clamp(28px,3.4vw,44px)/1.05 "Libre Franklin",sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+h2{font:700 18px/1.2 "Libre Franklin",sans-serif;margin:0 0 10px}
+.lede{color:var(--mute);margin:0;max-width:72ch}
+.top{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.top{grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr)}}
+.boardwrap{position:relative;aspect-ratio:1;max-width:620px;width:100%}
+.boardwrap svg{position:absolute;inset:0;width:100%;height:100%}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+button,select{font:500 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=range]{flex:1 1 160px;accent-color:var(--accent);min-height:40px}
+.ply{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.move{font:800 26px/1.1 "Libre Franklin",sans-serif;letter-spacing:-.01em}
+.sub{color:var(--mute);font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--mute);font-size:13px}
+tr.chosen td{font-weight:600}tr.chosen td:first-child{color:var(--accent)}
+.num{font-variant-numeric:tabular-nums}
+.ob{display:flex;height:12px;width:110px;border-radius:3px;overflow:hidden;margin-left:auto}
+.ob i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.bars{display:grid;gap:6px;margin-top:6px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:13px}
+.bar .t{height:14px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
+.bar .t i{position:absolute;inset:0 auto 0 0;border-radius:3px}
+.fig{position:relative;height:220px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.sheet{display:grid;grid-template-columns:2.6em minmax(0,1fr) minmax(0,1fr);gap:2px 8px;font-size:14px;margin-top:8px;max-height:300px;overflow-y:auto;align-content:start}
+.sheet .n{color:var(--mute);font-variant-numeric:tabular-nums;padding:2px 0}
+.sheet a{color:var(--ink);text-decoration:none;padding:2px 4px;border-radius:4px;cursor:pointer;white-space:nowrap}
+.sheet a.on{background:var(--accent);color:#fff}
+.row2{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.row2{grid-template-columns:minmax(0,1.3fr) minmax(0,0.7fr)}}
+.foot{color:var(--mute);font-size:13px}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.ob{width:70px}}
+</style>
+
+<div class="band">
+  <h1>Expected free energy, move by move</h1>
+  <p class="lede">A GNN-specified active inference agent (White) plays seeded games against synthetic opponents of known type. At each agent move the board shows its leading candidates, with the chosen move in orange. The panel splits each candidate's expected free energy into expected cost, information gain about the opponent's type and continuation. Below, the opponent-type posterior evolves by Bayes' rule.</p>
+</div>
+
+<div class="band" style="padding-top:0">
+  <div class="top">
+    <div>
+      <div class="boardwrap" id="board" role="img" aria-label="Chess board"></div>
+      <div class="controls">
+        <select id="game" aria-label="Game"></select>
+        <button id="prev" aria-label="Previous ply">◀</button>
+        <input id="slider" type="range" min="0" value="0" aria-label="Ply">
+        <button id="next" aria-label="Next ply">▶</button>
+        <span class="ply num" id="plylabel"></span>
+      </div>
+    </div>
+    <div class="panel" id="panel" aria-live="polite"></div>
+  </div>
+</div>
+
+<div class="band" style="padding-top:0">
+  <div class="row2">
+    <div class="panel">
+      <h2 id="beliefhead">Opponent-type posterior</h2>
+      <div class="fig" id="belief"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="panel">
+      <h2>Scoresheet</h2>
+      <div class="sub" id="result"></div>
+      <div class="sheet" id="sheet"></div>
+    </div>
+  </div>
+  <p class="foot" id="prov"></p>
+</div>
+
+<script>
+{
+const DATA = __TRACE__;
+const TYPECOL = ['var(--t0)','var(--t1)','var(--t2)','var(--t3)'];
+const GLYPH = {k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let g = 0, i = 0;
+
+function parseFen(fen){
+  const rows = fen.split(' ')[0].split('/'); const sq = {};
+  rows.forEach((row, r) => { let f = 0; for (const ch of row){ if (/\d/.test(ch)) f += +ch; else { sq[(7-r)*8+f] = ch; f++; } } });
+  return sq;
+}
+const sqIdx = s => (s.charCodeAt(0)-97) + 8*(+s[1]-1);
+
+function drawBoard(){
+  const host = $('board'); const W = host.clientWidth; if (!W) return;
+  const c = W/8, game = DATA.games[g], ply = game.plies[i];
+  const pos = parseFen(ply ? ply.fen : game.final_fen);
+  let s = `<svg viewBox="0 0 ${W} ${W}"><defs><marker id="ah" markerWidth="4" markerHeight="4" refX="2.2" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4z" fill="context-stroke"/></marker></defs>`;
+  for (let q = 0; q < 64; q++){
+    const x = (q%8)*c, y = (7-Math.floor(q/8))*c, light = ((q%8)+Math.floor(q/8))%2;
+    s += `<rect x="${x}" y="${y}" width="${c}" height="${c}" fill="${light?'var(--light)':'var(--dark)'}"/>`;
+  }
+  if (ply){ for (const sq of [sqIdx(ply.uci.slice(0,2)), sqIdx(ply.uci.slice(2,4))]){
+    s += `<rect x="${(sq%8)*c}" y="${(7-Math.floor(sq/8))*c}" width="${c}" height="${c}" fill="var(--accent)" opacity=".28"/>`; } }
+  for (const [q, p] of Object.entries(pos)){
+    const x = (q%8+.5)*c, y = (7-Math.floor(q/8)+.5)*c, white = p === p.toUpperCase();
+    s += `<text x="${x}" y="${y+c*.31}" font-size="${c*.82}" text-anchor="middle" fill="${white?'#fff':'#111'}" style="stroke:${white?'#222':'#ddd'};stroke-width:${white?1.4:.6}px">${GLYPH[p.toLowerCase()]}</text>`;
+  }
+  const arrows = ply && ply.side === 'agent' ? ply.top.slice(0,5).map((m, k) => [m.uci, k]) : ply ? [[ply.uci, 0]] : [];
+  for (const [uci, k] of arrows.reverse()){
+    const a = sqIdx(uci.slice(0,2)), b = sqIdx(uci.slice(2,4));
+    const x1 = (a%8+.5)*c, y1 = (7-Math.floor(a/8)+.5)*c, x2 = (b%8+.5)*c, y2 = (7-Math.floor(b/8)+.5)*c;
+    const chosen = ply.side === 'agent' ? uci === ply.uci : true;
+    const col = chosen ? 'var(--accent)' : 'var(--t2)';
+    s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${chosen?c*.16:c*.1}" opacity="${chosen?.92:.55-k*.08}" stroke-linecap="round" marker-end="url(#ah)"/>`;
+  }
+  for (let f = 0; f < 8; f++) s += `<text x="${f*c+c-4}" y="${W-4}" font-size="${Math.max(10,c*.16)}" text-anchor="end" fill="${f%2?'var(--dark)':'var(--light)'}" style="stroke:none">${'abcdefgh'[f]}</text>`;
+  host.innerHTML = s + '</svg>';
+}
+
+function panel(){
+  const game = DATA.games[g], ply = game.plies[i], host = $('panel');
+  if (!ply){ host.innerHTML = `<div class="move">Final position</div><p class="sub">${esc(game.result)} · ${esc(game.termination)}</p>`; return; }
+  const num = Math.floor(i/2)+1, label = `${num}${ply.side==='agent'?'.':'…'} ${ply.san}`;
+  if (ply.side === 'agent'){
+    const best = ply.top[0];
+    const rows = ply.top.map(m => `<tr class="${m.uci===ply.uci?'chosen':''}"><td>${esc(m.san)}</td><td class="num">${m.G.toFixed(3)}</td><td class="num">${m.cost.toFixed(3)}</td><td class="num">${m.epistemic.toFixed(3)}</td><td class="num">${m.eval.toFixed(2)}</td><td><div class="ob" title="loss ${m.outcome[0]} · draw ${m.outcome[1]} · win ${m.outcome[2]}"><i style="width:${m.outcome[0]*100}%;background:var(--t3)"></i><i style="width:${m.outcome[1]*100}%;background:var(--t0)"></i><i style="width:${m.outcome[2]*100}%;background:var(--t2)"></i></div></td><td class="num">${m.q.toFixed(2)}</td></tr>`).join('');
+    const g0 = ply.top[0].G, c0 = ply.top[0].cost, e0 = ply.top[0].epistemic, f0 = ply.top[0].future;
+    const dmax = Math.max(...ply.top.map(m => m.G - g0), 1e-9);
+    const bars = ply.top.slice(1,6).map(m => { const dc = m.cost - c0, de = m.epistemic - e0, df = m.future - f0;
+      return `<div class="bar" title="Δcost ${dc.toFixed(3)} · Δinfo gain ${de.toFixed(3)} · Δcontinuation ${df.toFixed(3)}"><span>${esc(m.san)}</span><span class="t"><i style="width:${((m.G-g0)/dmax*100).toFixed(1)}%;background:var(--t2)"></i></span><span class="num">+${(m.G-g0).toFixed(3)}</span></div>`; }).join('');
+    host.innerHTML = `<div class="move">${esc(label)}</div>
+      <p class="sub">Chosen from ${ply.candidates} legal moves by minimum expected free energy G. Forecast for the chosen move: win ${(best.outcome[2]*100).toFixed(0)}%, draw ${(best.outcome[1]*100).toFixed(0)}%, loss ${(best.outcome[0]*100).toFixed(0)}%.</p>
+      <div class="scroll"><table><thead><tr><th>Move</th><th>G</th><th>Cost</th><th>Info gain</th><th>Eval</th><th>Loss · draw · win</th><th>Q</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <h2 style="margin-top:16px">How far behind ${esc(ply.top[0].san)} each alternative is</h2><div class="bars">${bars}</div>
+      <p class="sub" style="margin:8px 0 0">G = expected cost − information gain about the opponent's type + continuation. Bars show ΔG against the chosen move; hover a row for the split.</p>`;
+  } else {
+    const lik = ply.likelihood, prev = i > 0 ? game.plies[i-1].belief : lik.map(() => 1/lik.length), lmax = Math.max(...lik, 1e-12);
+    const bars = game.types.map((t, k) => `<div class="bar"><span>${esc(t)}</span><span class="t"><i style="width:${(lik[k]/lmax*100).toFixed(1)}%;background:${TYPECOL[k]}"></i></span><span class="num">${lik[k].toPrecision(2)}</span></div>`).join('');
+    const post = game.types.map((t, k) => `<div class="bar"><span>${esc(t)}</span><span class="t"><i style="width:${(ply.belief[k]*100).toFixed(1)}%;background:${TYPECOL[k]}"></i></span><span class="num">${(prev[k]*100).toFixed(0)}→${(ply.belief[k]*100).toFixed(0)}%</span></div>`).join('');
+    host.innerHTML = `<div class="move">${esc(label)}</div>
+      <p class="sub">Opponent reply (a ${esc(game.opponent)} by construction). The agent scores how likely each type was to choose this move among the legal replies, and updates its belief.</p>
+      <h2>Likelihood of this reply under each type</h2><div class="bars">${bars}</div>
+      <h2 style="margin-top:16px">Posterior over types</h2><div class="bars">${post}</div>`;
+  }
+}
+
+function belief(){
+  const host = $('belief'), W = host.clientWidth, H = host.clientHeight; if (!W) return;
+  const game = DATA.games[g], P = game.plies, n = P.length, m = {l:44, r:10, t:10, b:24};
+  const x = k => m.l + (W-m.l-m.r) * (n > 1 ? k/(n-1) : 0), y = v => m.t + (H-m.t-m.b) * (1-v);
+  let s = `<svg viewBox="0 0 ${W} ${H}">`;
+  const cum = P.map(p => { let a = 0; return p.belief.map(b => (a += b)); });
+  for (let k = game.types.length-1; k >= 0; k--){
+    const top = cum.map((c, j) => `${x(j).toFixed(1)},${y(c[k]).toFixed(1)}`).join(' ');
+    const base = cum.map((c, j) => `${x(j).toFixed(1)},${y(k ? c[k-1] : 0).toFixed(1)}`).reverse().join(' ');
+    s += `<polygon points="${top} ${base}" fill="${TYPECOL[k]}" opacity=".85"/>`;
+  }
+  for (const v of [0, .5, 1]) s += `<text x="${m.l-6}" y="${y(v)+4}" font-size="12" text-anchor="end" fill="var(--mute)">${v*100}%</text>`;
+  const step = W < 520 ? 20 : 10;
+  for (let k = 0; k < n; k += step) s += `<text x="${x(k)}" y="${H-6}" font-size="12" text-anchor="middle" fill="var(--mute)">${k}</text>`;
+  s += `<line x1="${x(i)}" x2="${x(i)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink)" stroke-width="2"/>`;
+  host.innerHTML = s + '</svg>';
+  host.onclick = e => { const r = host.getBoundingClientRect(); go(Math.round((e.clientX - r.left - m.l) / (W-m.l-m.r) * (n-1))); };
+  $('legend').innerHTML = game.types.map((t, k) => `<span><b style="background:${TYPECOL[k]}"></b>${esc(t)}</span>`).join('') + '<span>· horizontal axis: ply (click to jump)</span>';
+}
+
+function sheet(){
+  const game = DATA.games[g];
+  $('result').textContent = `${game.result} · ${game.termination} · opponent: ${game.opponent} (seed ${game.seed})`;
+  $('sheet').innerHTML = game.plies.map((p, k) => `${k%2===0?`<span class="n">${k/2+1}.</span>`:''}<a data-k="${k}" class="${k===i?'on':''}">${esc(p.san)}</a>`).join('');
+  const on = $('sheet').querySelector('a.on'); if (on) on.scrollIntoView({block:'nearest'});
+  $('sheet').querySelectorAll('a').forEach(a => a.onclick = () => go(+a.dataset.k));
+}
+
+function go(k){
+  const n = DATA.games[g].plies.length;
+  i = Math.max(0, Math.min(n, k));
+  $('slider').max = n; $('slider').value = i;
+  $('plylabel').textContent = `ply ${i} / ${n}`;
+  drawBoard(); panel(); belief(); sheet();
+}
+
+$('game').innerHTML = DATA.games.map((x, k) => `<option value="${k}">vs ${esc(x.opponent)} · ${esc(x.result)}</option>`).join('');
+$('game').onchange = e => { g = +e.target.value; go(0); };
+$('prev').onclick = () => go(i-1); $('next').onclick = () => go(i+1);
+$('slider').oninput = e => go(+e.target.value);
+document.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return; if (e.key === 'ArrowLeft') go(i-1); if (e.key === 'ArrowRight') go(i+1); });
+const ro = new ResizeObserver(() => { drawBoard(); belief(); }); ro.observe($('board')); ro.observe($('belief'));
+$('prov').textContent = `Data: scripts/export_game_trace.py · gnn-chess ${DATA.package} · full_board_m5.gnn.md sha256 ${DATA.model_sha256.slice(0,12)} · seeded synthetic opponents; not a strength claim.`;
+go(0);
+}
+</script>

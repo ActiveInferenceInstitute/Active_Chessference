@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>12_dimensions.md.web</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.loader = Object.assign({}, window.MathJax.loader, {paths: {mathjax: "assets/mathjax-4.0.0/mathjax"}});
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: new URL("assets/mathjax-4.0.0/newcm/chtml/woff2", document.baseURI).href,
+  dynamicPrefix: new URL("assets/mathjax-4.0.0/newcm/chtml/dynamic", document.baseURI).href
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "linebreak",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: true,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
+    window.MathJax.startup.defaultReady();
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. The default RERENDER
+            // state retains old container metrics and cannot reflow on zoom.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
+  }
+});
+</script>
+<script defer=""
+  type="text/javascript" src="assets/mathjax-4.0.0/mathjax/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+mjx-container[display="true"] { max-width: 100%; overflow: visible; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  body {
+    overflow-x: visible;
+  }
+
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+<style id="chessference-link-colors">.figure-full-size-label {color: #b91c1c;}</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 data-number="12" id="sec:dimensions"><span
+class="header-section-number">12</span> Sensitivity to search depth,
+beam width, and model assumptions</h1>
+<p>Which parts of the generative model and its planner does strength
+depend on? E14 varies one dimension at a time around the declared model
+and rates every variant on the scale of the pool: planning depth and
+beam width, the sophistication of the plan, the weight of epistemic
+value and the composition of pragmatic value.</p>
+<h2 data-number="12.1" id="sec:ratings-width"><span
+class="header-section-number">12.1</span> Planning-Depth and Beam-Width
+Grid (E14)</h2>
+<p>The depth family narrows its beams as it deepens, so its per-ply
+gains mix depth with width. E14 completes a horizon-by-beam grid and
+sweeps the other dimensions of the model one at a time around the
+declared values. Each new configuration played anchors from the pool
+under the same protocol, 736 new games over 46 pairings, and every
+rating was refitted on the 1552 games of E12 and E14 together, so all
+points share one scale. The joint fit moves E12’s ratings slightly:
+horizon two rates 927 here and 932 in E12 alone.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 6: Internal Elo of every horizon-and-beam cell (agent and reply beams equal), refitted jointly with E12, and th…"><table id="tbl:grid" data-responsive-table="true">
+<caption>Table 6: Internal Elo of every horizon-and-beam cell (agent and
+reply beams equal), refitted jointly with E12, and the positions each
+evaluates per move.</caption>
+<thead>
+<tr>
+<th style="text-align: right;">Horizon</th>
+<th style="text-align: right;">Beams</th>
+<th style="text-align: right;">Elo</th>
+<th style="text-align: right;">95% interval</th>
+<th style="text-align: right;">Positions per move</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">980</td>
+<td style="text-align: right;">866–1106</td>
+<td style="text-align: right;">2209</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1050</td>
+<td style="text-align: right;">941–1175</td>
+<td style="text-align: right;">3592</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1003</td>
+<td style="text-align: right;">936–1091</td>
+<td style="text-align: right;">5999</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">857</td>
+<td style="text-align: right;">730–991</td>
+<td style="text-align: right;">9996</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">973</td>
+<td style="text-align: right;">874–1096</td>
+<td style="text-align: right;">3014</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">968</td>
+<td style="text-align: right;">893–1068</td>
+<td style="text-align: right;">7157</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1006</td>
+<td style="text-align: right;">881–1158</td>
+<td style="text-align: right;">19334</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the joint fit the depth sweep confirms diminishing returns. The
+second ply gains 305 Elo [260, 360], 56 per doubling of positions
+evaluated, and the third 77 [29, 128], 32 per doubling. The fourth gains
+nothing measurable at any width (tbl. <a href="#tbl:grid">6</a>; fig. <a
+href="#fig:grid-contrasts">30</a>). At equal beams, one more ply changes
+the rating by -7 [-133, 119] with single beams, -82 [-173, 8] with beams
+of two, and 3 [-106, 115] with beams of four, at 3.2 times the cost.</p>
+<p>Width is not monotone. At horizon three, doubling single beams gains
+70 [-51, 202], doubling again changes the rating by -47 [-149, 49], and
+widening from four to eight changes it by -146 [-268, -46]; the widest
+beams rate above the narrower ones in a fraction 0.00 of replicates. At
+horizon four, beams of four gain 38 [-75, 154] over beams of two. One
+reading of the loss is that a wider beam lets the plan average weaker
+continuations into its value: the agent’s own future choices are
+softened by its precision over them, and wider reply beams spread
+probability over less likely replies. E14 does not test this, because it
+varies that precision only at beams of two. The flat fourth ply has a
+classical counterpart in search pathology. On some game trees, deeper
+minimax search with an imperfect evaluation makes decisions worse <span
+class="citation" data-cites="nau1982investigation">(<a href="index.html#ref-nau1982investigation" role="doc-biblioref">Nau
+1982</a>)</span>. E14 measures no loss from depth, only no gain, and it
+isolates no mechanism for either the flat fourth ply or the costly wide
+beam. Both readings remain hypotheses.</p>
+<p>Pooled over the 9 depth and width configurations, a line gains 145
+Elo per decade of positions evaluated [124, 171], or 44 per doubling,
+with a weighted error of 56 Elo. A quadratic in log cost fits the
+curvature: its coefficient is -64 [-97, -32] and negative in a fraction
+1.00 of replicates, so strength is concave in log compute over this
+range (fig. <a href="#fig:grid-cost-plane">29</a>). The highest rating
+in the grid belongs to horizon three with beams of two, at 1050 for 3592
+positions per move, against 1006 for 19334 at horizon four with beams of
+four. Across all 23 searching configurations of the full-board model,
+the Elo-cost frontier runs from the horizon-one agent through the
+metareasoning agent (1046 for 2612 positions per move) to the
+horizon-three configurations with beams of two (fig. <a
+href="#fig:efficiency-frontier">31</a>). Deciding when to search deeper
+buys nearly as much as searching deeper everywhere, at a fraction of the
+cost. For board-game agents, compute spent on training trades off
+against compute spent on search at play time <span class="citation"
+data-cites="jones2021scaling">(<a href="index.html#ref-jones2021scaling" role="doc-biblioref">Jones 2021</a>)</span>. The frontier here is the
+corresponding trade at play time alone, between depth, width and
+selective deepening. Over this range it favours a third ply with narrow
+beams, or a third ply bought only where it is expected to pay.</p>
+<figure id="fig:grid-cost-plane">
+<a class="figure-full-size-link" href="../figures/grid_cost_plane.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 29, The horizon-and-beam grid on the Elo-cost plane"><img src="../figures/grid_cost_plane.png"
+alt="A scatter plot of internal Elo against positions evaluated per move on a log axis. Horizon one sits near 620 and horizon two near 930 in light indigo. Horizon-three circles labelled one, two, four and eight sit near 980, 1050, 1000 and 860, joined by a line that rises then falls; darker horizon-four squares labelled one, two and four sit near 970, 970 and 1010. Dotted lines join equal beams; rings mark the frontier at horizons one and two and horizon three with beams of one and two; a dashed quadratic rises steeply and flattens." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 29: The horizon-and-beam grid on
+the Elo-cost plane (E14), with every rating refitted jointly with E12:
+internal Elo against positions evaluated per move (log scale). Horizons
+are a light-to-dark indigo ramp; horizon three (circles) and horizon
+four (squares) are each joined across widening beams, with beams
+labelled at each point; dotted lines join equal beams one ply apart;
+ringed points lie on the grid’s Elo-cost frontier; the dashed curve is
+the pooled quadratic in log cost. Strength rises steeply to the second
+ply and flattens after; at horizon three the widest beams rate
+lowest.</figcaption>
+</figure>
+<figure id="fig:grid-contrasts">
+<a class="figure-full-size-link" href="../figures/grid_contrasts.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 30, Elo gained by one more ply at equal beams"><img src="../figures/grid_contrasts.png"
+alt="A horizontal interval plot of eight contrasts with 95% bootstrap intervals, separated into two groups by a line. Three dark indigo rows (one more ply at equal beams) sit near zero or below. Five light blue rows (doubled beams) read about plus 70 and minus 47 at horizon three from beams one and two, minus 146 from four to eight beams with an interval entirely below zero, and about minus 5 and plus 38 at horizon four. Each row shows its cost ratio." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 30: Elo gained by one more ply at
+equal beams (dark indigo) and by doubled beams at equal horizon (light
+blue), with 95% bootstrap intervals and the ratio of positions evaluated
+(E14). No added fourth ply separates from zero; widening the beams at
+horizon three from four to eight is the one contrast whose interval lies
+wholly below zero.</figcaption>
+</figure>
+<figure id="fig:efficiency-frontier">
+<a class="figure-full-size-link" href="../figures/efficiency_frontier.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 31, Every searching configuration of the full-board model on the Elo-cost plane"><img src="../figures/efficiency_frontier.png"
+alt="A scatter plot of all searching configurations of the full-board model, internal Elo against positions evaluated per move on a log axis, coloured by group, with off-frontier points small and faded and a black step line for the frontier. The frontier rises from horizon one near 620 at about 27 positions through the hierarchy, KL-risk and steep-evaluation-preference agents near 830 to 990 at about a thousand positions, to the metareasoning agent near 1,050 at about 2,600 positions and horizon three with beams of two near 1,050 at about 3,600 positions." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 31: Every searching configuration
+of the full-board model on the Elo-cost plane (E14), coloured by group
+with 95% bootstrap intervals; configurations off the frontier are small
+and faded. The step line is the frontier of configurations that no other
+beats at equal or lower cost; the metareasoning agent and horizon three
+with narrow beams lie on it, while deeper or wider configurations to the
+right buy no more strength.</figcaption>
+</figure>
+<h2 data-number="12.2" id="sec:scaling-form"><span
+class="header-section-number">12.2</span> Candidate Compute–Rating
+Curves (E15)</h2>
+<p>The strength-against-compute fit of sec. <a href="index.html#sec:ratings-compute">11.4</a> assumes a straight line in the
+logarithm of compute. E15 asks which law the measured ratings actually
+support. It compares four candidates on the depth-and-width
+configurations (horizons one and two and the grid, 9 points) and on all
+23 searching configurations of the full-board model. The candidates are
+a line in <span class="math inline">\(x = \log_{10} N\)</span>, where
+<span class="math inline">\(N\)</span> is positions evaluated per move,
+a quadratic in <span class="math inline">\(x\)</span>, a saturating
+power law <span class="math inline">\(E_\infty - A N^{-\alpha}\)</span>,
+and a logistic in <span class="math inline">\(x\)</span>. Each is fitted
+by weighted least squares, with every rating treated as Gaussian with
+its bootstrap variance, and the laws are compared by small-sample Akaike
+information <span class="citation"
+data-cites="akaike1974new hurvich1989regression">(<a href="index.html#ref-akaike1974new" role="doc-biblioref">Akaike 1974</a>; <a href="index.html#ref-hurvich1989regression" role="doc-biblioref">Hurvich and Tsai
+1989</a>)</span> and by how often each is selected when every law is
+refitted on every bootstrap replicate (tbl. <a
+href="#tbl:scaling-laws">7</a>; fig. <a
+href="#fig:scaling-selection">34</a>). The primary fit uses inverse
+bootstrap variances. A sensitivity fit uses the estimated covariance of
+ratings from the shared pool. The weights compare the stipulated
+candidate curves and error models, and the bootstrap frequencies
+describe the stability of that comparison across the archived
+resamples.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 7: Four laws of internal Elo against search compute (E15): Akaike weights from small-sample Akaike information…"><table id="tbl:scaling-laws" data-responsive-table="true">
+<caption>Table 7: Four laws of internal Elo against search compute
+(E15): Akaike weights from small-sample Akaike information and the share
+of bootstrap replicates in which each law has the lowest value, on the
+depth-and-width configurations and on every searching
+configuration.</caption>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>Law</th>
+<th style="text-align: right;">Akaike weight, depth and width</th>
+<th style="text-align: right;">Selected, depth and width</th>
+<th style="text-align: right;">Akaike weight, all configurations</th>
+<th style="text-align: right;">Selected, all configurations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Line in <span class="math inline">\(\log N\)</span></td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">24%</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0%</td>
+</tr>
+<tr>
+<td>Quadratic in <span class="math inline">\(\log N\)</span></td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">67%</td>
+<td style="text-align: right;">0.43</td>
+<td style="text-align: right;">56%</td>
+</tr>
+<tr>
+<td>Saturating power law</td>
+<td style="text-align: right;">0.37</td>
+<td style="text-align: right;">8%</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">8%</td>
+</tr>
+<tr>
+<td>Logistic in <span class="math inline">\(\log N\)</span></td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">36%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The quadratic has the largest primary Akaike weight on both sets, and
+the straight line has the smallest weight once all configurations are
+included. The fitted quadratic curvature is -64 Elo per squared decade
+[-97, -32], negative in every replicate, and its peak falls at 6339
+positions per move [2356, 128200], inside the observed costs in 86% of
+replicates. Beyond the peak the quadratic predicts decline, which these
+points cannot distinguish from the plateau of the runner-up, the
+saturating power law. That law places the asymptote at 1001 [924, 1221]
+with exponent 0.52 [0.20, 2.06], and the costliest configuration already
+realises 97% of its fitted gain (fig. <a
+href="#fig:scaling-forms">32</a>).</p>
+<p>The quadratic and the power law agree on the marginal value of
+compute (fig. <a href="#fig:marginal-returns">33</a>). At the cost of
+the horizon-one agent a doubling of positions evaluated is worth 92 Elo
+[69, 115] under the quadratic; at horizon two 29 [18, 42]; and at
+horizon three 1 [-24, 26], indistinguishable from nothing. The power law
+gives 137, 20 and 8 at the same costs. The observed depth steps sit on
+these curves: from horizon one to two the measured gain is 56 Elo per
+doubling against 60 and 60 fitted, and from two to three 32 against 15
+and 13, a larger value than either law predicts but with an interval
+wide enough to include both. Under the power law, ninety per cent of the
+attainable gain is reached at 2259 positions per move [82, 3.0e+06]; the
+upper part of that interval lies beyond the costliest configuration in
+19% of replicates and is an extrapolation.</p>
+<p>These fits rest on few points whose ratings are correlated through
+the shared pool, and no configuration costs between the horizon-one and
+horizon-two agents, which is where the laws disagree most: the logistic
+places its whole rise in that gap. Configurations in that range, and
+cheaper ones with learned evaluations, would tell the laws apart.</p>
+<figure id="fig:scaling-forms">
+<a class="figure-full-size-link" href="../figures/scaling_forms.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 32, Four laws of internal Elo against positions evaluated per move"><img src="../figures/scaling_forms.png"
+alt="Eight panels in two rows (depth-and-width configurations; all searching configurations) and four columns (linear, quadratic, saturating power law and logistic in log compute). Each plots internal Elo against positions evaluated per move on a log axis with the depth family in indigo and other configurations as grey squares, the panel&#x27;s law with a shaded bootstrap band and the other laws faint. The line rises straight; the quadratic rises and bends over near ten thousand positions; the power law rises and flattens towards about a thousand Elo; the logistic jumps between the horizon-one and horizon-two costs and stays flat." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 32: Four laws of internal Elo
+against positions evaluated per move (log scale), fitted to the
+depth-and-width configurations (top row) and to every searching
+configuration (bottom row) (E15). Points are ratings with 95% intervals
+(indigo: the depth family; grey squares: other configurations); each
+panel’s law is drawn with its 95% bootstrap band and the other laws in
+light grey; dotted lines mark ninety per cent of a saturating law’s
+fitted gain, and shaded margins lie beyond the observed costs. Each
+panel reports the law’s Akaike weight and the share of replicates
+selecting it.</figcaption>
+</figure>
+<figure id="fig:marginal-returns">
+<a class="figure-full-size-link" href="../figures/marginal_returns.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 33, Marginal value of compute: Elo per doubling of positions evaluated against positions…"><img src="../figures/marginal_returns.png"
+alt="Two panels of Elo per doubling of positions evaluated against positions evaluated per move on a log axis. The quadratic (teal) and power-law (maroon, dashed) curves fall from about a hundred Elo per doubling at the horizon-one cost to near zero at the horizon-three cost; the linear law is a flat dotted line. Diamonds mark the measured depth steps from one to two plies near fifty-seven and from two to three plies near thirty-two, with intervals. In the second panel the logistic is a narrow spike between the horizon-one and horizon-two costs." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 33: Marginal value of compute: Elo
+per doubling of positions evaluated against positions evaluated per
+move, for each fitted law with its 95% bootstrap band, on the
+depth-and-width configurations (a) and every searching configuration (b)
+(E15). Diamonds are the measured depth steps from E14 with their
+intervals. The quadratic and power laws agree that a doubling is worth
+tens of Elo at the cost of one ply and close to nothing at the cost of
+three; the logistic concentrates all of its gain in the cost gap between
+one and two plies.</figcaption>
+</figure>
+<figure id="fig:scaling-selection">
+<a class="figure-full-size-link" href="../figures/scaling_selection.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 34, Model selection among the four laws on the depth-and-width configurations"><img src="../figures/scaling_selection.png"
+alt="Two horizontal bar charts, one per configuration set, with three bars per law: Akaike weight, Akaike weight under a full-covariance noise model, and the share of bootstrap replicates selecting the law (hatched). The quadratic leads on every measure in both sets; the saturating power law is second on the depth-and-width set; the logistic is competitive only on all configurations; the linear law falls to zero on all configurations." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 34: Model selection among the four
+laws on the depth-and-width configurations (a) and every searching
+configuration (b) (E15): Akaike weights with independent and
+full-covariance noise models, and the share of bootstrap replicates in
+which each law has the lowest small-sample Akaike information. The
+quadratic leads on every measure; the straight line loses all support
+once every configuration is included.</figcaption>
+</figure>
+<h2 data-number="12.3" id="sec:ratings-dimensions"><span
+class="header-section-number">12.3</span> Future-Choice Precision and
+Objective Weighting (E14)</h2>
+<p>The remaining dimensions concern how the plan is scored rather than
+how far it looks (tbl. <a href="#tbl:dimensions">8</a>; tbl. <a
+href="#tbl:sweeps">9</a>; fig. <a href="#fig:dimension-sweeps">35</a>).
+Sophisticated planning <span class="citation"
+data-cites="friston2021sophisticated">(<a href="index.html#ref-friston2021sophisticated" role="doc-biblioref">Friston et al.
+2021</a>)</span> evaluates the agent’s own future choices as choices: at
+each of them the plan expects the agent to pick moves in proportion to
+the softmax of their negative expected free energy, with a declared
+precision. Setting that precision to zero, so that the agent expects to
+choose uniformly among its candidate moves, changes the rating by -105
+Elo [-232, 21], and the non-sophisticated variant rates higher in a
+fraction 0.04 of replicates. Raising the precision above its declared
+value changes nothing measurable. Holding the opponent-type belief fixed
+inside the plan, rather than carrying the updates that hypothetical
+replies would cause, changes the rating by -23 [-116, 71], which this
+pool cannot distinguish from zero.</p>
+<p>The epistemic term has no reliable effect on strength at any weight.
+With the information gain about the opponent’s type weighted from zero
+to 64 times its declared value, the best weight (16) rates 59 [-27, 146]
+above the declared model, and the largest weight changes it by only -12
+[-103, 86]. This matches the probing experiment: the information gain is
+small next to the pragmatic differences between moves, so it mostly
+breaks near-ties, and against the GNN anchors that make up much of the
+pool, which behave like none of the declared types, information about
+type is likely worth little. This reading has a formal counterpart.
+Information-based objectives assume that the hypothesis space contains
+the truth <span class="citation" data-cites="mackay1992information">(<a href="index.html#ref-mackay1992information" role="doc-biblioref">MacKay
+1992</a>)</span>, and most anchors lie outside it. The pragmatic
+composition behaves similarly. The declared evaluation preference rates
+lowest of the four slopes, and a steeper slope rates 59 [-29, 154]
+higher, a difference the pool does not resolve. Some configurations rate
+identically because they scored the same totals against each anchor, not
+because they played the same games; with one game per opening and
+colour, a pairing’s score moves in steps of half a point out of
+sixteen.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 8: Sensitivity of internal Elo to each model dimension, moved one at a time around the declared model: the decl…"><table id="tbl:dimensions" data-responsive-table="true">
+<caption>Table 8: Sensitivity of internal Elo to each model dimension,
+moved one at a time around the declared model: the declared and best
+values, and the Elo difference between the best and worst swept values
+with its 95% bootstrap interval and the share of replicates in which it
+is positive.</caption>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>Dimension</th>
+<th style="text-align: right;">Declared</th>
+<th style="text-align: right;">Best</th>
+<th style="text-align: right;">Best minus worst</th>
+<th style="text-align: right;">P(&gt; 0)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planning depth (plies)</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">382 [331, 447]</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+<tr>
+<td>Epistemic weight</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">94 [-15, 212]</td>
+<td style="text-align: right;">0.95</td>
+</tr>
+<tr>
+<td>Evaluation preference (per pawn)</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">59 [-29, 154]</td>
+<td style="text-align: right;">0.90</td>
+</tr>
+<tr>
+<td>Future-choice precision</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">105 [-21, 232]</td>
+<td style="text-align: right;">0.95</td>
+</tr>
+<tr>
+<td>Anticipated belief updates</td>
+<td style="text-align: right;">updated</td>
+<td style="text-align: right;">updated</td>
+<td style="text-align: right;">23 [-71, 116]</td>
+<td style="text-align: right;">0.71</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 9: Every swept value against the declared model of its dimension: internal Elo, the difference from the declare…"><table id="tbl:sweeps" data-responsive-table="true">
+<caption>Table 9: Every swept value against the declared model of its
+dimension: internal Elo, the difference from the declared configuration
+with its 95% bootstrap interval, and the share of replicates in which it
+rates higher.</caption>
+<thead>
+<tr>
+<th>Dimension</th>
+<th style="text-align: right;">Value</th>
+<th style="text-align: right;">Elo</th>
+<th style="text-align: right;">Against declared</th>
+<th style="text-align: right;">P(better)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Epistemic weight</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">924</td>
+<td style="text-align: right;">-3 [-113, 107]</td>
+<td style="text-align: right;">0.46</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">892</td>
+<td style="text-align: right;">-35 [-118, 45]</td>
+<td style="text-align: right;">0.19</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">986</td>
+<td style="text-align: right;">59 [-27, 146]</td>
+<td style="text-align: right;">0.91</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">915</td>
+<td style="text-align: right;">-12 [-103, 86]</td>
+<td style="text-align: right;">0.42</td>
+</tr>
+<tr>
+<td>Evaluation preference</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">962</td>
+<td style="text-align: right;">35 [-55, 131]</td>
+<td style="text-align: right;">0.77</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">986</td>
+<td style="text-align: right;">59 [-29, 154]</td>
+<td style="text-align: right;">0.90</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">986</td>
+<td style="text-align: right;">59 [-28, 148]</td>
+<td style="text-align: right;">0.91</td>
+</tr>
+<tr>
+<td>Future-choice precision</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">945</td>
+<td style="text-align: right;">-105 [-232, 21]</td>
+<td style="text-align: right;">0.04</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">1050</td>
+<td style="text-align: right;">0 [-130, 130]</td>
+<td style="text-align: right;">0.49</td>
+</tr>
+<tr>
+<td>Beliefs held fixed</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">945</td>
+<td style="text-align: right;">-23 [-116, 71]</td>
+<td style="text-align: right;">0.29</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ranked by the gap between their best and worst values, the dimensions
+order as planning depth (382 Elo [331, 447]), sophistication (105),
+epistemic weight (94), pragmatic composition (59) and anticipated belief
+updates (23) (fig. <a href="#fig:dimension-sensitivity">36</a>). Only
+depth’s interval excludes zero. In this family, strength is bought by
+looking ahead and, less certainly, by planning one’s own future choices
+as choices; how much the plan values information about the opponent, or
+how its pragmatic value is composed, barely matters against this
+pool.</p>
+<figure id="fig:dimension-sweeps">
+<a class="figure-full-size-link" href="../figures/dimension_sweeps.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 35, Internal Elo along each swept dimension of the generative model"><img src="../figures/dimension_sweeps.png"
+alt="One row of five small panels sharing one internal Elo axis from about 550 to 1,200. Planning depth rises steeply from about 620 at one ply to about 930 at two and 1,000 at three, then dips slightly at four. Epistemic weight, evaluation preference, future-choice precision and anticipated belief updates stay between about 890 and 1,050 with overlapping intervals. Open markers show the declared values." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 35: Internal Elo along each swept
+dimension of the generative model (E14), on one shared Elo axis so that
+effect sizes compare directly: (a) planning depth, (b) the weight of the
+opponent-type information gain, (c) the slope of the evaluation
+preference, (d) the precision over the agent’s own future choices and
+(e) whether the plan anticipates its belief updates. Geometric sweeps
+use log-spaced axes with zero placed one step to the left; open markers
+are the declared values and lines 95% bootstrap intervals. Only depth
+moves strength by more than the intervals.</figcaption>
+</figure>
+<figure id="fig:dimension-sensitivity">
+<a class="figure-full-size-link" href="../figures/dimension_sensitivity.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 36, Sensitivity of internal Elo to each model dimension"><img src="../figures/dimension_sensitivity.png"
+alt="A horizontal chart of the Elo difference between the best and worst value of each model dimension, with a light bar, a dot and an interval line in the dimension&#x27;s colour. Planning depth is about 380 with an interval from about 330 to 450, well clear of zero; future-choice precision is about 105, epistemic weight about 94, evaluation preference about 59 and anticipated belief updates about 23, all with intervals crossing zero." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 36: Sensitivity of internal Elo to
+each model dimension (E14): the difference between the best and worst
+swept value (light bar and dot) with the 95% bootstrap interval of that
+one contrast (line), in each dimension’s colour. Only planning depth’s
+interval excludes zero; the others are consistent with no effect against
+this pool.</figcaption>
+</figure>
+<h2 data-number="12.4" id="sec:interactions"><span
+class="header-section-number">12.4</span> Planning-depth interactions
+with objective settings (E16)</h2>
+<p>E14 moved one dimension at a time around the declared horizon-two
+model, so it cannot say whether a setting that does nothing at two plies
+matters at three. E16 crosses planning horizons one to three with the
+epistemic weight <span class="math inline">\(\omega \in \{0, 1,
+16\}\)</span> and the evaluation-preference slope <span
+class="math inline">\(\lambda \in \{0, 0.3, 3\}\)</span> (beams of
+four), and horizons three and four with the precision over the agent’s
+own future choices <span class="math inline">\(\gamma \in \{0,
+16\}\)</span> (beams of two). The new cells played 432 games over 27
+pairings under E12’s protocol. The epistemic cells also met the
+materialist and positional typed opponents, against which information
+about type is worth most. All ratings were refitted jointly on E12, E14
+and E16 (1,984 games), so the declared players’ values differ slightly
+from those above.</p>
+<p>Before the new E16 games, a decision check asked whether each setting
+can change a choice at each depth, on 600 positions from E12’s games (60
+at the deeper horizons). The checks support three predictions about
+these planners.</p>
+<ul>
+<li>At horizon one the epistemic weight is inert. The opponent’s reply
+lies outside a one-ply plan, so there is no information gain to
+weight.</li>
+<li>The evaluation slope is order-preserving at horizon one on the
+checked positions under the stated numerical tie rule. One-ply <span
+class="math inline">\(G\)</span> falls monotonically with the leaf
+evaluation for any non-negative slope. The tested slope changed 0 of 600
+choices.</li>
+<li>The precision <span class="math inline">\(\gamma\)</span> is inert
+below horizon three, where the plan holds no future choice of the
+agent’s own.</li>
+</ul>
+<p>Within the crossed design, the inert and order-preserving cells
+inherit the declared player’s rating without playing games. The
+resulting horizon-one contrasts are zero under this design rule. The
+two-planner decision check tests selected positions under the recorded
+numerical tie tolerance. The checks of <span
+class="math inline">\(\gamma\)</span> below horizon three test a premise
+outside that design. At greater depths the settings can change
+decisions. Dropping the evaluation preference changes 14 of 60
+horizon-three choices, and <span class="math inline">\(\gamma =
+0\)</span> changes 17 at horizon three and 17 at horizon four.</p>
+<p>The contrasts for the played settings remain imprecise (fig. <a
+href="#fig:interaction-grid">37</a>). For a setting pair <span
+class="math inline">\((a,b)\)</span> at horizon <span
+class="math inline">\(h\)</span>, the simple effect is <span
+class="math inline">\(\Delta_h=R(h,a)-R(h,b)\)</span> in internal Elo.
+The effect of <span class="math inline">\(\omega = 16\)</span> over
+<span class="math inline">\(\omega = 0\)</span> is 53 [-68, 178] Elo at
+horizon two and -15 [-143, 117] at horizon three. The effect of <span
+class="math inline">\(\lambda = 3\)</span> over <span
+class="math inline">\(\lambda = 0\)</span> is 24 [-93, 141] and -8
+[-146, 124]. How these effects change between depths is the difference
+in differences <span
+class="math inline">\(\Delta_{h_2}-\Delta_{h_1}\)</span>. The archived
+pointwise interval includes zero for every case (fig. <a
+href="#fig:interaction-contrasts">39</a>). For <span
+class="math inline">\(\omega\)</span> from horizon two to three it is
+-68 [-246, 110], and for <span class="math inline">\(\lambda\)</span> it
+is -33 [-222, 143].</p>
+<p>An additive description fits the epistemic and evaluation-slope grids
+within the measured uncertainty. Depth carries 99% and 100% of the
+between-cell variance. The interaction carries 0.8% and 0.3%, less than
+the 1.5% that rating noise alone would produce, and Wald tests of
+additivity give <span class="math inline">\(p\)</span> = 0.71 and 0.80.
+The lines of fig. <a href="#fig:interaction-lines">38</a> are parallel
+within their intervals. The second ply is worth between 312 and 374 Elo
+at every setting, each interval excluding zero.</p>
+<p>Sophistication shows the same pattern with wider intervals. Expecting
+to choose one’s own future moves uniformly (<span
+class="math inline">\(\gamma = 0\)</span>) costs 104 [-14, 218] Elo at
+horizon three, where the declared precision rates higher in a fraction
+0.95 of replicates. It costs -3 [-122, 117] at horizon four. The
+difference between the two depths is -107 [-272, 59], consistent with no
+interaction (interval includes zero).</p>
+<p>The archived contrasts span several hundred Elo in many cases. A
+nonzero interaction of practical size remains compatible with the data,
+and an equivalence claim would require a justified margin and a design
+that could resolve it <span class="citation"
+data-cites="lakens2017equivalence">(<a href="index.html#ref-lakens2017equivalence" role="doc-biblioref">Lakens 2017</a>)</span>. Depth accounts for most
+between-cell variance over the tested settings and their inherited
+cells.</p>
+<p>As an exploratory family-wise check we recompute the contrasts with
+the archived joint rating draws kept aligned. Each draw supplies a
+maximum absolute standardized deviation across the displayed contrasts.
+Its quantile gives a common multiplier of 2.755 for the simultaneous
+intervals (sec. <a href="index.html#sec:supp-formalism-contrasts">20.4</a>). For
+the future-choice precision contrast between horizons three and four,
+the pointwise interval above becomes [-343.0, 128.4] internal Elo. The
+simultaneous intervals also all include zero. This comparison accounts
+for the recorded family of contrasts and retains the fixed opening
+schedule and rating fit of the original bootstrap.</p>
+<figure id="fig:interaction-grid">
+<a class="figure-full-size-link" href="../figures/interaction_grid.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 37, Internal Elo (random mover = 0) of every planning-horizon by setting cell"><img src="../figures/interaction_grid.png"
+alt="Three heatmaps of internal Elo with planning horizon as rows. Panel a, epistemic weight 0, 1 and 16 at horizons 1 to 3: every horizon-1 cell reads 597, with the non-declared ones hatched as degenerate; horizon 2 reads 909, 918 and 962; horizon 3 reads 962, 986 and 946, each with an interval about 200 Elo wide. Panel b, evaluation-preference slope 0, 0.3 and 3: horizon 1 is 597 throughout (two cells hatched), horizon 2 reads 946, 918 and 971, horizon 3 reads 996, 986 and 987. Panel c, future-choice precision 0 and 16 at horizons 3 and 4 with beams of two: 934 and 1038 at horizon 3, 962 and 960 at horizon 4. Declared settings are bold." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 37: Internal Elo (random mover =
+0) of every planning-horizon by setting cell (E16) for (a) the epistemic
+weight <span class="math inline">\(\omega\)</span> and (b) the
+evaluation-preference slope <span class="math inline">\(\lambda\)</span>
+at beams of four, and (c) the precision <span
+class="math inline">\(\gamma\)</span> over the agent’s own future
+choices at beams of two, with 95% bootstrap intervals on one colour
+scale. Declared settings are in bold. Hatched cells inherit the declared
+player’s rating under the sampled decision checks and numerical tie
+rule. Ratings come from a joint fit of E12, E14 and E16 and are internal
+to the pool.</figcaption>
+</figure>
+<figure id="fig:interaction-lines">
+<a class="figure-full-size-link" href="../figures/interaction_lines.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 38, Interaction plots (E16)."><img src="../figures/interaction_lines.png"
+alt="Three interaction plots of internal Elo against planning horizon with 95% intervals. In panels a (epistemic weight 0, 1, 16) and b (evaluation slope 0, 0.3, 3) all lines rise steeply from about 600 at horizon 1 to about 910-970 at horizon 2 and flatten near 950-1000 at horizon 3, overlapping throughout; horizon-1 markers for non-declared settings are hollow. Panel c shows future-choice precision 0 and 16 at horizons 3 and 4: the declared precision is higher at horizon 3 (about 1040 against 930) and the two meet near 960 at horizon 4, with wide overlapping intervals." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 38: Interaction plots (E16).
+Internal Elo against planning horizon, one line per setting of each
+dimension, with 95% bootstrap intervals. Hollow markers denote cells
+that inherit the declared player’s rating. Parallel lines represent
+additivity, and the contrasts in fig. <a
+href="#fig:interaction-contrasts">39</a> quantify the uncertainty about
+departures from this pattern. Depth explains 99% (<span
+class="math inline">\(\omega\)</span>) and 100% (<span
+class="math inline">\(\lambda\)</span>) of the between-cell
+variance.</figcaption>
+</figure>
+<figure id="fig:interaction-contrasts">
+<a class="figure-full-size-link" href="../figures/interaction_contrasts.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 39, Planning-depth interactions (E16)."><img src="../figures/interaction_contrasts.png"
+alt="Forest plot of ten differences in differences in internal Elo, grouped by epistemic weight, evaluation slope, and future-choice precision. Solid lines display pointwise intervals and longer dashed lines show simultaneous intervals. Filled markers compare adjacent horizons and hollow markers compare the extreme horizons. All pointwise and simultaneous intervals include zero." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 39: Planning-depth interactions
+(E16). Each point gives the change in the high-minus-low setting
+contrast between two horizons, in internal Elo. Shorter lines show the
+archived pointwise 95% bootstrap intervals. Wider lines show exploratory
+simultaneous 95% intervals across the displayed family from aligned
+rating draws. Filled markers compare adjacent horizons and hollow
+markers compare horizons one and three. Inherited cells enter the
+contrasts under the decision-check rule. Every interval includes
+zero.</figcaption>
+</figure>
+<h2 data-number="12.5" id="sec:dimensions-prior"><span
+class="header-section-number">12.5</span> Relation to prior work on
+depth and strength</h2>
+<p>Thompson’s self-play matches between versions of Belle one ply apart
+gained roughly two hundred and fifty rating points per ply at depths of
+three to eight plies, with no significant diminishing returns <span
+class="citation" data-cites="thompson1982strength">(<a href="index.html#ref-thompson1982strength" role="doc-biblioref">Thompson
+1982</a>)</span>. Best-move changes showed no conclusive decline up to
+fourteen plies <span class="citation"
+data-cites="heinz1998darkthought">(<a href="index.html#ref-heinz1998darkthought" role="doc-biblioref">Heinz 1998</a>)</span>. Diminishing returns
+appeared later, at the ninety-five per cent confidence level, in
+self-play at depths of five to twelve plies <span class="citation"
+data-cites="heinz2001selfplay">(<a href="index.html#ref-heinz2001selfplay" role="doc-biblioref">Heinz 2001</a>)</span>. Agents trained with search
+on board games gain Elo roughly linearly in the logarithm of compute
+until they saturate <span class="citation"
+data-cites="jones2021scaling">(<a href="index.html#ref-jones2021scaling" role="doc-biblioref">Jones 2021</a>)</span>, in the manner of compute
+scaling laws elsewhere <span class="citation"
+data-cites="kaplan2020scaling">(<a href="index.html#ref-kaplan2020scaling" role="doc-biblioref">Kaplan et al. 2020</a>)</span>. The concave law of
+E14 has the shape that diminishing returns predict, but only the form of
+these relations carries over.</p>
+<p>Human expertise offers a different comparison. A top grandmaster’s
+rated skill fell only slightly when simultaneous play left little time
+for look-ahead, which points to recognition of familiar patterns as the
+larger part of human skill <span class="citation"
+data-cites="gobet1996roles chase1973perception">(<a href="index.html#ref-gobet1996roles" role="doc-biblioref">Gobet and Simon
+1996</a>; <a href="index.html#ref-chase1973perception" role="doc-biblioref">Chase
+and Simon 1973</a>)</span>. Model-based estimates of planning depth in a
+board game nonetheless increase with expertise <span class="citation"
+data-cites="vanopheusden2023expertise">(<a href="index.html#ref-vanopheusden2023expertise" role="doc-biblioref">Opheusden et
+al. 2023</a>)</span>. These agents have no learned patterns beyond their
+declared features, so their strength would be expected to respond to
+depth more than to the other dimensions E14 varies, as it does.</p>
+<p>These agents plan one to four plies with beams, evaluate seven
+declared features, and are rated in a pool whose weakest members move at
+random, so the size of any gain here describes this model and pool, not
+chess programs in general.</p>
+<h2 data-number="12.6" id="sec:dimensions-limits"><span
+class="header-section-number">12.6</span> Limits of the internal rating
+sweep</h2>
+<p>The ratings are internal; the cognition, ablation and E14 players met
+only two to four anchors each; many games were decided by adjudication
+(260 in E12, 292 in E14 and 108 in E16); E14 moves one dimension at a
+time, and E16 crosses three dimensions with depth but cannot resolve
+interactions smaller than its wide intervals, nor interactions between
+two non-depth dimensions; and two deterministic agents play one game per
+opening and colour, so intervals describe variation over the opening
+suite rather than over repeated play.</p>
+<hr />
+</main>
+</body>
+</html>

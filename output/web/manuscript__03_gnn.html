@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>03_gnn.md.web</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+mjx-container[display="true"] { max-width: 100%; overflow: visible; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  body {
+    overflow-x: visible;
+  }
+
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+<style id="chessference-link-colors">.figure-full-size-label {color: #b91c1c;}</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 data-number="3" id="sec:gnn"><span
+class="header-section-number">3</span> From GNN declarations to
+executable chess models</h1>
+<h2 data-number="3.1" id="documents-pin-and-conformance"><span
+class="header-section-number">3.1</span> GNN documents, parser pin, and
+conformance checks</h2>
+<p>Every model is a GNN Markdown document with the standard sections
+(<code>StateSpaceBlock</code>, <code>Connections</code>,
+<code>InitialParameterization</code>, <code>Equations</code>,
+<code>Time</code>, <code>ActInfOntologyAnnotation</code>,
+<code>ModelParameters</code>) and one extension section,
+<code>ChessBinding</code>, made of <code>chess:key=value</code> lines.
+The pinned parser (GNN v5.4.0, commit <code>e2bba8ae</code>) passes the
+extension section through unchanged. The repository consumes GNN in the
+way the GNN downstream-adoption guide prescribes. A pin file names the
+release, the commit, the specification files and the SHA-256 of seven
+parser files. A pointer file names the pin, the revision and the
+conformance job. The upstream importer reader
+(<code>python -m gnn.importers check --require-pointer</code>) validates
+all three. At run time an agent refuses to load a model unless the
+installed parser’s version and file digests match the pin and the
+model’s bytes match the package manifest.</p>
+<p>Conformance connects syntax, provenance, and selected executable
+properties. The parser first produces the model representation used by
+the binder. Digests then identify the parser files, declaration,
+sidecars, and oracle implementation under review. Executable family
+checks test the stated properties of that bound artifact. Generated
+documents must be byte-identical to their generator’s current output.
+Each model family registers a check that binds the parsed document and
+compares it, field by field, with the implementation. Inline tensors are
+compared with tensors re-derived from the rules. Declared factor
+cardinalities are compared with the encoder, declared features with the
+feature functions, and the recorded oracle digest with the installed
+rules sources. The packaged inventory is 14 models, all of which conform
+(tbl. <a href="#tbl:inventory">2</a>).</p>
+<h2 data-number="3.2" id="representation-tiers"><span
+class="header-section-number">3.2</span> Representation tiers for
+tensors and transitions</h2>
+<p>The specification distinguishes four ways a tensor can exist:</p>
+<ul>
+<li><strong>T-A, inline.</strong> Every number is in the document
+(Hexapawn; the strategic exemplar).</li>
+<li><strong>T-B, sidecar.</strong> Arrays live in a hashed file beside
+the document, and the document records the file’s digest (the endgame
+tablebases).</li>
+<li><strong>T-C, oracle.</strong> A declared, digest-pinned function
+computes a transition or likelihood on demand (the full-board transition
+<code>B_board</code>, the opponent-reply likelihood over the legal
+list).</li>
+<li><strong>T-D, approximate belief.</strong> A belief is represented by
+factored marginals or particles. The Kriegspiel model needs none of
+this, because its hidden factor is small enough to keep an exact
+belief.</li>
+</ul>
+<p>A backend declares the representation tiers it can evaluate. An
+unsupported tier is an explicit conformance failure. A bounded planner
+may still restrict which legal moves it searches at runtime, according
+to its declared beam rule.</p>
+<p>The tiers separate the specification from any one inference engine,
+and engines need different things. A dense-tensor library such as pymdp
+<span class="citation" data-cites="heins2022pymdp">(<a href="index.html#ref-heins2022pymdp" role="doc-biblioref">Heins et al.
+2022</a>)</span> works from tensors held in memory, which only tier T-A
+supplies as written. A message-passing engine works from the model’s
+factorisation and local constraints <span class="citation"
+data-cites="bagaev2023reactive">(<a href="index.html#ref-bagaev2023reactive" role="doc-biblioref">Bagaev and Vries 2023</a>)</span>, which the
+<code>Connections</code> section declares. Every engine needs the oracle
+for tier T-C. Declaring the tier turns these requirements from
+conventions into something a backend can check.</p>
+<h2 data-number="3.3" id="the-full-board-declaration"><span
+class="header-section-number">3.3</span> The full-board declaration and
+its factors</h2>
+<p>The full-board document declares 70 hidden factors:</p>
+<ul>
+<li>64 squares with 13 values each (empty, then white and black pawn,
+knight, bishop, rook, queen, king);</li>
+<li>side to move, a 16-value castling-rights bitmask, a 9-value en
+passant file, and an 11-bin halfmove clock;</li>
+<li>the opponent’s type;</li>
+<li>the game’s eventual outcome from the agent’s side.</li>
+</ul>
+<p>All 64 squares are observed through one tied likelihood
+<code>A_sq</code>. Declared as the identity it makes the board fully
+observed; replaced by a confusion matrix it becomes the perceptual model
+(sec. <a href="index.html#sec:hidden">7</a>). Controls index the dynamic
+legal-move list in sorted-UCI order. The symbolic dimension
+<code>num_legal_moves</code> parses as a named reference, which is how
+the declaration expresses the specification’s open question about
+dynamic action sets. Tree-search formulations of active inference face
+the same question and answer it procedurally, by expanding only the
+actions that exist at each node <span class="citation"
+data-cites="champion2022branching">(<a href="index.html#ref-champion2022branching" role="doc-biblioref">Champion et al. 2022</a>)</span>. GNN has no
+declarative counterpart yet. The document has 500 connections, written
+out explicitly: tied observations, the oracle handle’s inputs and
+outputs, the opponent-reply likelihood’s dependence on the board and
+type, and the outcome’s dependence on the board.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 2: Selected packaged models. All 14 packaged models parse under the pinned GNN parser and pass their family con…"><table id="tbl:inventory" data-responsive-table="true">
+<caption>Table 2: Selected packaged models. All 14 packaged models parse
+under the pinned GNN parser and pass their family conformance checks;
+the full inventory is in Supplement S1 (sec. <a href="index.html#sec:supp-models">17</a>).</caption>
+<thead>
+<tr>
+<th>Model</th>
+<th>Family</th>
+<th>Tier</th>
+<th style="text-align: right;">Hidden factors</th>
+<th style="text-align: right;">Edges</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hexapawn (black)</td>
+<td>M0</td>
+<td>T-A</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>KPK endgame</td>
+<td>M2</td>
+<td>T-B + T-C</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Full board</td>
+<td>M5 + M6</td>
+<td>T-C</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">500</td>
+</tr>
+<tr>
+<td>Kriegspiel KR vs K</td>
+<td>M9</td>
+<td>T-C</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">38</td>
+</tr>
+<tr>
+<td>Perception</td>
+<td>M10</td>
+<td>T-C</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">500</td>
+</tr>
+</tbody>
+</table></div>
+<p>The full-board document, drawn from its parsed declarations, is in
+fig. <a href="#fig:factor-graph">3</a>. The graph shows which tensors
+exist; Supplement S3 (sec. <a href="index.html#sec:supp-matrices">19</a>)
+inventories their representations using drawn values, sidecar summaries,
+and listings for arrays whose values are supplied by an oracle or
+position-dependent rule. For the full board, the identity likelihoods
+(fig. <a href="index.html#fig:matrices-full-board-m5-part1">46</a>) are what make
+the board fully observed, and the opponent-type precisions, weights and
+outcome preferences follow in fig. <a href="index.html#fig:matrices-full-board-m5-part2">47</a>. The perceptual model
+differs only in its square likelihood, a confusion matrix whose
+off-diagonal mass is the noise (fig. <a href="index.html#fig:matrices-perception-m10-part1">53</a>).</p>
+<figure id="fig:factor-graph">
+<a class="figure-full-size-link" href="../figures/factor_graph.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 3, The full-board GNN document as a factor graph, drawn from the parsed declarations rather…"><img src="../figures/factor_graph.png"
+alt="A network diagram of the full-board GNN document. The 64 square factors form a grouped block linked to one shared square likelihood; side to move, castling, en passant and clock factors link to their own likelihoods; the rules-oracle handle connects every board factor to the move control; the opponent-type factor connects to the reply likelihood with its precisions and weights; the outcome factor connects to its preferences." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 3: The full-board GNN document as
+a factor graph, drawn from the parsed declarations rather than by hand.
+Columns run from parameters and priors through likelihoods and
+transitions to hidden factors, observations and the policy. The
+sixty-four tied square factors are grouped into one node; the
+rules-oracle handle stands in for a dense transition tensor; the
+opponent-type factor feeds the reply likelihood, and the outcome factor
+carries the preferences that score plans.</figcaption>
+</figure>
+<hr />
+</main>
+</body>
+</html>

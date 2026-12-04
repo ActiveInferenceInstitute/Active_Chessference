@@ -1,0 +1,368 @@
+{
+  "schema": "aii.chessference.archived-analysis.v1",
+  "command": "python scripts/archived_analysis.py",
+  "inputs": {
+    "output/results.json": "d997501dc1d03fdc2f5c9892b883f10833405c4a7894a67f98b0c60574abd1cd",
+    "output/tournament/interaction_bootstrap.json": "5e5976ceabe63e7fba1b0c75b886eda7ec80e043aca6bbc2604591ea8ddf37fc",
+    "output/tournament/probing_games.jsonl": "5875a3c0e84513a5b800725847a9b3c0811afe01bacce8b93944b1a3f02d484c"
+  },
+  "e16": {
+    "method": "maximum absolute standardized deviation from the published estimate",
+    "resampling": "aligned existing bootstrap replicates of the pooled internal Elo fit",
+    "scope": "exploratory simultaneous intervals over all ten published E16 interactions",
+    "confidence": 0.95,
+    "replicates": 1000,
+    "joint_games": 1984,
+    "critical_value": 2.7547846238560236,
+    "contrasts": [
+      {
+        "key": "16v0-h2vh1",
+        "axis": "weight of opponent-type information gain",
+        "symbol": "\u03c9",
+        "setting_low": 0.0,
+        "setting_high": 16.0,
+        "depth_from": 1,
+        "depth_to": 2,
+        "adjacent": true,
+        "rated_players": [
+          "gnn-h2-epi16",
+          "gnn-noepi",
+          "gnn-h1",
+          "gnn-h1"
+        ],
+        "estimate": 52.8,
+        "pointwise_interval": [
+          -68.3,
+          178.0
+        ],
+        "bootstrap_se": 61.5473842544829,
+        "simultaneous_interval": [
+          -116.7498,
+          222.3498
+        ]
+      },
+      {
+        "key": "16v0-h3vh2",
+        "axis": "weight of opponent-type information gain",
+        "symbol": "\u03c9",
+        "setting_low": 0.0,
+        "setting_high": 16.0,
+        "depth_from": 2,
+        "depth_to": 3,
+        "adjacent": true,
+        "rated_players": [
+          "gnn-h3-epi16",
+          "gnn-h3-epi0",
+          "gnn-h2-epi16",
+          "gnn-noepi"
+        ],
+        "estimate": -68.2,
+        "pointwise_interval": [
+          -246.1,
+          110.2
+        ],
+        "bootstrap_se": 89.5403269697931,
+        "simultaneous_interval": [
+          -314.8643,
+          178.4643
+        ]
+      },
+      {
+        "key": "16v0-h3vh1",
+        "axis": "weight of opponent-type information gain",
+        "symbol": "\u03c9",
+        "setting_low": 0.0,
+        "setting_high": 16.0,
+        "depth_from": 1,
+        "depth_to": 3,
+        "adjacent": false,
+        "rated_players": [
+          "gnn-h3-epi16",
+          "gnn-h3-epi0",
+          "gnn-h1",
+          "gnn-h1"
+        ],
+        "estimate": -15.4,
+        "pointwise_interval": [
+          -142.8,
+          117.2
+        ],
+        "bootstrap_se": 66.08015696429622,
+        "simultaneous_interval": [
+          -197.4366,
+          166.6366
+        ]
+      },
+      {
+        "key": "3v0-h2vh1",
+        "axis": "evaluation preference slope (per pawn)",
+        "symbol": "\u03bb",
+        "setting_low": 0.0,
+        "setting_high": 3.0,
+        "depth_from": 1,
+        "depth_to": 2,
+        "adjacent": true,
+        "rated_players": [
+          "gnn-h2-lam3",
+          "gnn-h2-lam0",
+          "gnn-h1",
+          "gnn-h1"
+        ],
+        "estimate": 24.3,
+        "pointwise_interval": [
+          -92.8,
+          140.8
+        ],
+        "bootstrap_se": 61.653272819386814,
+        "simultaneous_interval": [
+          -145.5415,
+          194.1415
+        ]
+      },
+      {
+        "key": "3v0-h3vh2",
+        "axis": "evaluation preference slope (per pawn)",
+        "symbol": "\u03bb",
+        "setting_low": 0.0,
+        "setting_high": 3.0,
+        "depth_from": 2,
+        "depth_to": 3,
+        "adjacent": true,
+        "rated_players": [
+          "gnn-h3-lam3",
+          "gnn-h3-lam0",
+          "gnn-h2-lam3",
+          "gnn-h2-lam0"
+        ],
+        "estimate": -32.8,
+        "pointwise_interval": [
+          -222.0,
+          142.8
+        ],
+        "bootstrap_se": 93.57499359004507,
+        "simultaneous_interval": [
+          -290.579,
+          224.979
+        ]
+      },
+      {
+        "key": "3v0-h3vh1",
+        "axis": "evaluation preference slope (per pawn)",
+        "symbol": "\u03bb",
+        "setting_low": 0.0,
+        "setting_high": 3.0,
+        "depth_from": 1,
+        "depth_to": 3,
+        "adjacent": false,
+        "rated_players": [
+          "gnn-h3-lam3",
+          "gnn-h3-lam0",
+          "gnn-h1",
+          "gnn-h1"
+        ],
+        "estimate": -8.5,
+        "pointwise_interval": [
+          -145.8,
+          123.5
+        ],
+        "bootstrap_se": 68.83913107831343,
+        "simultaneous_interval": [
+          -198.137,
+          181.137
+        ]
+      },
+      {
+        "key": "0.3v0-h2vh1",
+        "axis": "evaluation preference slope (per pawn)",
+        "symbol": "\u03bb",
+        "setting_low": 0.0,
+        "setting_high": 0.3,
+        "depth_from": 1,
+        "depth_to": 2,
+        "adjacent": true,
+        "rated_players": [
+          "gnn-h2",
+          "gnn-h2-lam0",
+          "gnn-h1",
+          "gnn-h1"
+        ],
+        "estimate": -28.7,
+        "pointwise_interval": [
+          -127.0,
+          60.7
+        ],
+        "bootstrap_se": 47.302034277188966,
+        "simultaneous_interval": [
+          -159.0069,
+          101.6069
+        ]
+      },
+      {
+        "key": "0.3v0-h3vh2",
+        "axis": "evaluation preference slope (per pawn)",
+        "symbol": "\u03bb",
+        "setting_low": 0.0,
+        "setting_high": 0.3,
+        "depth_from": 2,
+        "depth_to": 3,
+        "adjacent": true,
+        "rated_players": [
+          "gnn-h3",
+          "gnn-h3-lam0",
+          "gnn-h2",
+          "gnn-h2-lam0"
+        ],
+        "estimate": 18.8,
+        "pointwise_interval": [
+          -128.3,
+          148.5
+        ],
+        "bootstrap_se": 69.72302600273512,
+        "simultaneous_interval": [
+          -173.2719,
+          210.8719
+        ]
+      },
+      {
+        "key": "0.3v0-h3vh1",
+        "axis": "evaluation preference slope (per pawn)",
+        "symbol": "\u03bb",
+        "setting_low": 0.0,
+        "setting_high": 0.3,
+        "depth_from": 1,
+        "depth_to": 3,
+        "adjacent": false,
+        "rated_players": [
+          "gnn-h3",
+          "gnn-h3-lam0",
+          "gnn-h1",
+          "gnn-h1"
+        ],
+        "estimate": -9.9,
+        "pointwise_interval": [
+          -116.2,
+          86.4
+        ],
+        "bootstrap_se": 51.15595572151577,
+        "simultaneous_interval": [
+          -150.8236,
+          131.0236
+        ]
+      },
+      {
+        "key": "16v0-h4vh3",
+        "axis": "precision over own future choices",
+        "symbol": "\u03b3",
+        "setting_low": 0.0,
+        "setting_high": 16.0,
+        "depth_from": 3,
+        "depth_to": 4,
+        "adjacent": true,
+        "rated_players": [
+          "gnn-h4",
+          "gnn-h4-gam0",
+          "gnn-h3-b2",
+          "gnn-h3b2-gam0"
+        ],
+        "estimate": -107.3,
+        "pointwise_interval": [
+          -272.1,
+          58.6
+        ],
+        "bootstrap_se": 85.57639400669258,
+        "simultaneous_interval": [
+          -343.0445,
+          128.4445
+        ]
+      }
+    ]
+  },
+  "e17": {
+    "scope": "descriptive paired contrasts on the retained synthetic opponent mixture",
+    "checkpoint_opponent_replies": 10,
+    "early_finish": "last recorded posterior carried forward, or the prior if no reply",
+    "brier": "sum of squared errors over the four hypothetical classes, lower is better",
+    "log_loss": "negative retained log probability of the true type, in nats, lower is better",
+    "measure_precision": "uses the archived posterior probabilities and log probabilities",
+    "truth_classes": [
+      "materialist",
+      "positional",
+      "tactician"
+    ],
+    "posterior_classes": [
+      "uniform",
+      "materialist",
+      "positional",
+      "tactician"
+    ],
+    "pairing": [
+      "shrinkage",
+      "true type",
+      "opening",
+      "agent colour",
+      "seed"
+    ],
+    "weight": 16.0,
+    "reference_weight": 0.0,
+    "total_games": 1536,
+    "agent_wins": 1533,
+    "cells": [
+      {
+        "shrinkage": 0.0,
+        "pairs": 96,
+        "reached_ten_reference": 86,
+        "reached_ten_weight": 88,
+        "paired_brier_delta": -0.08219253630625,
+        "paired_log_loss_delta": -0.11463177083333333,
+        "paired_score_delta": 0.0,
+        "score_changes": {
+          "lower": 1,
+          "equal": 94,
+          "higher": 1
+        }
+      },
+      {
+        "shrinkage": 0.5,
+        "pairs": 96,
+        "reached_ten_reference": 93,
+        "reached_ten_weight": 90,
+        "paired_brier_delta": -0.0002852305479166618,
+        "paired_log_loss_delta": -0.018010416666666668,
+        "paired_score_delta": 0.0,
+        "score_changes": {
+          "lower": 0,
+          "equal": 96,
+          "higher": 0
+        }
+      },
+      {
+        "shrinkage": 0.8,
+        "pairs": 96,
+        "reached_ten_reference": 85,
+        "reached_ten_weight": 90,
+        "paired_brier_delta": 0.05373782407083333,
+        "paired_log_loss_delta": 0.0613453125,
+        "paired_score_delta": 0.0,
+        "score_changes": {
+          "lower": 0,
+          "equal": 96,
+          "higher": 0
+        }
+      },
+      {
+        "shrinkage": 0.95,
+        "pairs": 96,
+        "reached_ten_reference": 89,
+        "reached_ten_weight": 93,
+        "paired_brier_delta": -0.014537069354166664,
+        "paired_log_loss_delta": -0.018607395833333342,
+        "paired_score_delta": 0.0,
+        "score_changes": {
+          "lower": 0,
+          "equal": 96,
+          "higher": 0
+        }
+      }
+    ]
+  }
+}

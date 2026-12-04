@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>11_ratings.md.web</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.loader = Object.assign({}, window.MathJax.loader, {paths: {mathjax: "assets/mathjax-4.0.0/mathjax"}});
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: new URL("assets/mathjax-4.0.0/newcm/chtml/woff2", document.baseURI).href,
+  dynamicPrefix: new URL("assets/mathjax-4.0.0/newcm/chtml/dynamic", document.baseURI).href
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "linebreak",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: true,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
+    window.MathJax.startup.defaultReady();
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. The default RERENDER
+            // state retains old container metrics and cannot reflow on zoom.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
+  }
+});
+</script>
+<script defer=""
+  type="text/javascript" src="assets/mathjax-4.0.0/mathjax/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+mjx-container[display="true"] { max-width: 100%; overflow: visible; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  body {
+    overflow-x: visible;
+  }
+
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+<style id="chessference-link-colors">.figure-full-size-label {color: #b91c1c;}</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 data-number="11" id="sec:ratings"><span
+class="header-section-number">11</span> Internal strength ratings and
+search-cost tradeoffs</h1>
+<p>The previous section (sec. <a href="index.html#sec:complexity">10</a>) measured
+what planning costs; this one and the next measure what it buys. This
+section rates the agents against each other (E12) and fits strength
+against the compute a decision uses (E13). The next (sec. <a href="index.html#sec:dimensions">12</a>) moves one dimension of the generative
+model at a time to see how strength responds.</p>
+<h2 data-number="11.1" id="sec:ratings-pool"><span
+class="header-section-number">11.1</span> Cross-play protocol and
+internal rating model</h2>
+<p>The pool holds two baselines (a uniform random mover and a one-ply
+material maximiser), the three typed opponents of the full-board model
+sampled at their declared precision, the full-board agent at horizons
+one to four, the cognition agents of sec. <a href="index.html#sec:cognition">8</a>
+and two ablations. The random and greedy baselines are programmatic. The
+typed opponents sample declared reply likelihoods. The GNN agents bind
+their declared configurations from parsed, manifest-checked documents.
+The core players meet in a full round robin and the cognition and
+ablation players meet three anchors, 51 pairings in all. Each pairing
+plays 8 fixed openings once with each colour, so colour is balanced and
+two deterministic agents play one distinct game per opening and colour.
+A game still running 80 plies after its opening is adjudicated on
+material: a lead of at least 3 pawns wins and anything less draws. Of
+the 816 games, 512 ended in mate, 34 in stalemate, 10 by repetition and
+260 by adjudication.</p>
+<p>Ratings are Bradley–Terry strengths <span class="citation"
+data-cites="bradley1952rank">(<a href="index.html#ref-bradley1952rank" role="doc-biblioref">Bradley and Terry 1952</a>)</span> fitted by
+minorisation–maximisation <span class="citation"
+data-cites="hunter2004mm">(<a href="index.html#ref-hunter2004mm" role="doc-biblioref">Hunter 2004</a>)</span> and placed on the logistic
+Elo scale <span class="citation" data-cites="elo1978rating">(<a href="index.html#ref-elo1978rating" role="doc-biblioref">Elo 1978</a>)</span> with
+the random mover at zero. One virtual draw per pairing keeps perfect
+records finite. Intervals come from 1000 bootstrap replicates that
+resample games within each pairing <span class="citation"
+data-cites="efron1993bootstrap">(<a href="index.html#ref-efron1993bootstrap" role="doc-biblioref">Efron and Tibshirani 1993</a>)</span>. With
+internal ratings <span class="math inline">\(R_i\)</span> and <span
+class="math inline">\(R_j\)</span>, the fitted expected score of player
+<span class="math inline">\(i\)</span> is <span
+class="math inline">\((1+10^{(R_j-R_i)/400})^{-1}\)</span>. An observed
+win contributes one point and a draw contributes half a point. This
+formulation models mean score with a single strength parameter per
+player. A model of separate win, draw, and loss probabilities would
+require an explicit tie component, as in <span class="citation"
+data-cites="davidson1970ties">Davidson (<a href="index.html#ref-davidson1970ties" role="doc-biblioref">1970</a>)</span>.</p>
+<p>Rating systems built for large, changing populations carry each
+player’s uncertainty in the model itself, as a measure of each rating’s
+variability carried between updates <span class="citation"
+data-cites="glickman1999parameter">(<a href="index.html#ref-glickman1999parameter" role="doc-biblioref">Glickman 1999</a>)</span> or as a Gaussian belief
+over skill <span class="citation" data-cites="herbrich2007trueskill">(<a href="index.html#ref-herbrich2007trueskill" role="doc-biblioref">Herbrich et al.
+2007</a>)</span>. Whole-history rating fits a dynamic Bradley–Terry
+model jointly over time <span class="citation"
+data-cites="coulom2008whr">(<a href="index.html#ref-coulom2008whr" role="doc-biblioref">Coulom 2008</a>)</span>. The pool here is static
+and its schedule fixed, so we report one fit on the recorded games. The
+bootstrap describes sensitivity to game variation within the pairings.
+The reuse of fixed openings and swapped colours can induce dependence
+across games and across pairings. These intervals therefore have a
+schedule-specific interpretation. Comparisons of players without direct
+games use the model’s shared anchors.</p>
+<h2 data-number="11.2" id="sec:ratings-ladder"><span
+class="header-section-number">11.2</span> Internal rating ladder and
+bootstrap uncertainty</h2>
+<p>The ladder is in fig. <a href="#fig:elo-ladder">25</a>. Search depth
+separates the field first: the horizon-one agent rates 632 [568, 712]
+and the horizon-two agent 932 [864, 1027], above every baseline and
+typed opponent; the typed tactician, the strongest of those, rates 417.
+Horizons three and four rate 978 and 984. The metareasoning agent of
+sec. <a href="index.html#sec:cognition">8</a>, which compares information and
+expected correctness cost with the cost of another search query, has the
+highest point rating, at 1052 [931, 1211], while evaluating 2612
+positions per move against 6577 for horizon three. Removing the
+epistemic term changes nothing measurable at the declared weight (930
+against 932), as the probing experiment predicts. Neither does replacing
+the declared objective with KL risk (942), even though that objective
+failed to convert won endgames in sec. <a href="index.html#sec:fullboard-objective">6.4</a>, which these short games rarely
+reach. The plan hierarchy costs strength (840). The theory-of-mind agent
+rates 967. The cognition and ablation players met only three anchors, so
+their intervals are wide and their places relative to horizons three and
+four are inferred rather than played. The raw results behind the ladder
+are in fig. <a href="#fig:score-matrix">24</a>: every pairing’s mean
+score, and the schedule’s structure, a round robin among the core
+players and three anchors for the rest.</p>
+<figure id="fig:score-matrix">
+<a class="figure-full-size-link" href="../figures/score_matrix.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 24, Observed scores behind the ladder (E12)."><img src="../figures/score_matrix.png"
+alt="A heatmap of row-player mean scores against column players, ordered by recorded rating. Played cells print the empirical value, including 0.50 for even scores. Hatched cells with a dash mark pairings without games." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 24: Observed scores behind the
+ladder (E12). Each played cell gives the mean score of the row player
+against the column player over the fixed openings and both colours. A
+win is one point and a draw is half a point. The scale is centred at an
+even score of 0.50, which is printed as a value for played cells.
+Hatched cells show pairings without games. Players follow the recorded
+rating order.</figcaption>
+</figure>
+<figure id="fig:elo-ladder">
+<a class="figure-full-size-link" href="../figures/elo_ladder.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 25, Internal Elo ladder of the rated pool (E12)."><img src="../figures/elo_ladder.png"
+alt="A horizontal interval plot of fourteen players sorted by internal Elo, each with a dot at its rating and a bar for its 95% bootstrap interval. From the top: the metareasoning agent near 1050, horizons four and three near 980, the theory-of-mind agent, the KL-risk ablation, horizon two and the no-epistemic ablation between about 930 and 970, the hierarchy agent near 840, horizon one near 630, the typed tactician near 420, the greedy player near 300, the positional and materialist typed opponents near 230 and 190, and the random mover at zero. Colours mark baselines, typed opponents, the depth family, the cognition family and the ablations." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 25: Internal Elo ladder of the
+rated pool (E12). Dots show point ratings and lines show 95% bootstrap
+intervals from games resampled within pairings, with the random mover
+fixed at zero. Markers identify baselines, typed opponents, depth
+configurations, cognition configurations, and ablations. The
+metareasoning agent has the highest point estimate. The ordering is
+conditional on this opponent pool and opening schedule.</figcaption>
+</figure>
+<figure id="fig:ga-strength">
+<a class="figure-full-size-link" href="../figures/ga_strength.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 26, Rated play against search effort (E13 and E14)."><img src="../figures/ga_strength.png"
+alt="A square infographic. Four headline boxes read: +299 Elo from a second ply for 39 times the positions; +46 and +5.5 from a third and fourth ply; 382 Elo swing across planning depth while the other four dimensions&#x27; intervals include zero; 1,046 Elo for metareasoning, 4 below the best at 73% of its cost. Panel a plots internal Elo against positions evaluated per move on a log axis, rising steeply from h1 near 620 to h2 near 930 and flattening around 1000 for the horizon-3 and horizon-4 beam cells, with a dashed pooled quadratic, and beneath it a cost ladder of horizontal bands from 28 to 16,608 positions. Panel b is a bar chart of best-minus-worst Elo per dimension: planning depth 382, future-choice precision 105, epistemic weight 94, evaluation preference 59 and anticipated belief updates 23, with intervals. Panel c is a step-shaped Elo-cost frontier over 23 configurations from h1 to metareasoning and h3 with beams 2/2 and precision 64." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 26: Rated play against search
+effort (E13 and E14). Panel (a) gives internal Elo against feature
+evaluations per move for the depth family and the depth-by-width grid,
+alongside measured search effort. Panel (b) compares the
+best-minus-worst internal Elo over the values tested for each dimension,
+with bootstrap intervals. Panel (c) shows the frontier of rated
+configurations by point estimate and feature-call cost. The random mover
+is the rating anchor. The frontier describes the sampled configurations
+and their fixed opponents.</figcaption>
+</figure>
+<h2 data-number="11.3" id="sec:ratings-adjudication"><span
+class="header-section-number">11.3</span> How adjudicated games affect
+internal ratings</h2>
+<p>The material rule decides how unfinished games contribute to the
+ratings. The comparison in fig. <a
+href="#fig:elo-adjudication-sensitivity">27</a> refits the same pool
+under the recorded rule, with capped games scored as draws, and with
+those games omitted. Without the adjudicated games the horizon-two agent
+rates 768 and the metareasoning agent 890. Scoring them all as draws
+gives 519 and 592. Metareasoning has the highest point rating under all
+three treatments. Some nearby ranks change, including the ordering of
+the declared horizon-two and no-epistemic agents. Omitting capped games
+changes the set of games in the fit. The refits show how the treatment
+of unfinished games affects the recorded comparison.</p>
+<figure id="fig:elo-adjudication-sensitivity">
+<a class="figure-full-size-link" href="../figures/elo_adjudication_sensitivity.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 27, Rating sensitivity to material adjudication (E12)."><img src="../figures/elo_adjudication_sensitivity.png"
+alt="Fourteen player rows compare internal Elo with material adjudication, with capped games scored as draws, and with capped games omitted. Three markers show each set of point ratings on the same scale. Lines span the three values within a row. The random mover remains at zero. The metareasoning agent has the highest point value in all three fits, and some intermediate ranks change." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 27: Rating sensitivity to material
+adjudication (E12). Each row gives the internal Elo point rating for one
+player under the recorded material rule, with every capped game scored
+as a draw, and with capped games omitted. Rows follow the recorded
+rating order and every fit anchors the random mover at zero. Connecting
+lines span the three point estimates. The comparison shows sensitivity
+to the scoring rule for this schedule.</figcaption>
+</figure>
+<h2 data-number="11.4" id="sec:ratings-compute"><span
+class="header-section-number">11.4</span> Internal strength against
+search effort</h2>
+<p>Across the depth family, internal Elo grows with the logarithm of the
+positions evaluated per move (fig. <a href="#fig:elo-scaling">28</a>). A
+weighted line gains 151 Elo per decade [126, 182], or 46 per doubling
+[38, 55], and 122 per ply of horizon [98, 152]. Against wall time the
+slope is 159 Elo per decade. Over all 9 GNN configurations, the
+cognition and ablation agents included, the slope is 160 [139, 188] with
+a weighted error of 45 Elo.</p>
+<p>The line hides diminishing returns. The second ply gains 299 Elo
+[242, 368] for 39.1 times the positions, 57 Elo per doubling. The third
+gains 46 [-52, 150] for 6.0 times the positions, 18 per doubling,
+smaller than the second ply’s rate in a fraction 0.95 of bootstrap
+replicates. The fourth gains 6 [-105, 111] for only 1.1 times the
+positions, because the depth family narrows its beams as it deepens:
+horizon four keeps two candidate moves and two replies where horizon
+three keeps four of each. Head to head, horizon two scored 14.5 of 16
+against horizon one, horizon three 9.5 against horizon two, and horizon
+four 7.0 against horizon three. The beam recursion of sec. <a href="index.html#sec:complexity">10</a> predicts the measured cost of these
+players closely: for horizon three it gives 5929 positions per move
+against 6577 measured, and for horizon four 7673 against 7360.</p>
+<figure id="fig:elo-scaling">
+<a class="figure-full-size-link" href="../figures/elo_scaling.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 28, Internal Elo against positions evaluated per agent move"><img src="../figures/elo_scaling.png"
+alt="A scatter plot of internal Elo against positions evaluated per move on a log axis from about twenty to ten thousand. The indigo depth family runs from horizon one near 630 through horizon two near 930 to horizons three and four near 980, with a straight fit line and shaded band and a step line that flattens after horizon two. Cognition and ablation agents in other colours and markers cluster near a thousand positions; the metareasoning agent sits highest near 1,050 at about 2,600 positions." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 28: Internal Elo against positions
+evaluated per agent move (log scale) for every GNN player (E13). The
+depth family (indigo) carries a weighted linear fit with its 95%
+bootstrap band and a step line through its horizons; other players are
+drawn in their group colour and marker. The step line shows the
+concavity the linear fit averages over: the second ply buys most of the
+gain and later plies little.</figcaption>
+</figure>
+<hr />
+</main>
+</body>
+</html>

@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>02_background.md.web</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.loader = Object.assign({}, window.MathJax.loader, {paths: {mathjax: "assets/mathjax-4.0.0/mathjax"}});
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: new URL("assets/mathjax-4.0.0/newcm/chtml/woff2", document.baseURI).href,
+  dynamicPrefix: new URL("assets/mathjax-4.0.0/newcm/chtml/dynamic", document.baseURI).href
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "linebreak",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: true,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
+    window.MathJax.startup.defaultReady();
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. The default RERENDER
+            // state retains old container metrics and cannot reflow on zoom.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
+  }
+});
+</script>
+<script defer=""
+  type="text/javascript" src="assets/mathjax-4.0.0/mathjax/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+mjx-container[display="true"] { max-width: 100%; overflow: visible; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  body {
+    overflow-x: visible;
+  }
+
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+<style id="chessference-link-colors">.figure-full-size-label {color: #b91c1c;}</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 data-number="2" id="sec:background"><span
+class="header-section-number">2</span> Decision models for imperfect
+knowledge and selective search</h1>
+<h2 data-number="2.1" id="sec:bg-aif"><span
+class="header-section-number">2.1</span> Active inference on discrete
+state spaces</h2>
+<p>A discrete active inference agent <span class="citation"
+data-cites="friston2017process dacosta2020synthesis parr2022active">(<a href="index.html#ref-friston2017process" role="doc-biblioref">K. Friston et al.
+2017</a>; <a href="index.html#ref-dacosta2020synthesis" role="doc-biblioref">Da
+Costa et al. 2020</a>; <a href="index.html#ref-parr2022active" role="doc-biblioref">Parr et al. 2022</a>)</span> holds a generative
+model with likelihoods <span class="math inline">\(\mathbf{A}\)</span>
+(observations given hidden states), transitions <span
+class="math inline">\(\mathbf{B}\)</span> (next state given state and
+control), log preferences <span
+class="math inline">\(\mathbf{C}\)</span> over observations, an initial
+prior <span class="math inline">\(\mathbf{D}\)</span> and a habit <span
+class="math inline">\(\mathbf{E}\)</span> over controls. Policies are
+scored by the expected free energy</p>
+<p><span id="eq:efe"><span class="math display">\[
+G(\pi) = \sum_\tau \Big[ \underbrace{D_{\mathrm{KL}}\big[Q(o_\tau \mid
+\pi)\,\Vert\,\sigma(\mathbf{C})\big]}_{\text{risk}}
++ \underbrace{\mathbb{E}_{Q(s_\tau \mid \pi)} \mathrm{H}\big[P(o_\tau
+\mid s_\tau)\big]}_{\text{ambiguity}}
+- \underbrace{\mathbb{E}_{Q(o_\tau \mid \pi)}
+D_{\mathrm{KL}}\big[Q(\theta \mid o_\tau, \pi)\,\Vert\,Q(\theta \mid
+\pi)\big]}_{\text{parameter information gain}} \Big]
+\qquad{(1)}\]</span></span></p>
+<p>and policies are assigned probabilities <span
+class="math inline">\(Q(\pi) = \sigma(\ln \mathbf{E} - \gamma
+G)\)</span>. Here <span class="math inline">\(\sigma\)</span> is the
+softmax. Sophisticated inference <span class="citation"
+data-cites="friston2021sophisticated">(<a href="index.html#ref-friston2021sophisticated" role="doc-biblioref">Friston et al.
+2021</a>)</span> evaluates this recursively over future beliefs, so each
+future action is conditioned on the observations that precede it. The
+risk term equals the expected negative log preference minus the entropy
+of the predicted observations. With the same observation modality in
+both the risk and ambiguity terms, their sum is expected preference cost
+minus the mutual information between that observation and its hidden
+state. The parameter term instead measures how the observation informs
+an unknown model quantity <span class="citation"
+data-cites="schwartenbeck2019curiosity">(<a href="index.html#ref-schwartenbeck2019curiosity" role="doc-biblioref">Schwartenbeck et al. 2019</a>)</span>. A planner
+can therefore represent both what it may learn about the state and what
+it may learn about how that state generates data. The distinction
+depends on the joint distribution used for each calculation. In chess,
+the entropy of a leaf’s predicted game outcome and the entropy of a
+square-observation channel describe different quantities.</p>
+<p><span class="citation" data-cites="millidge2021whence">Millidge et
+al. (<a href="index.html#ref-millidge2021whence" role="doc-biblioref">2021</a>)</span> review derivations and
+interpretations of the expected free energy. The agents here implement
+their declared recursion in NumPy. This is one computational route
+alongside the discrete implementation in pymdp <span class="citation"
+data-cites="heins2022pymdp">(<a href="index.html#ref-heins2022pymdp" role="doc-biblioref">Heins et al. 2022</a>)</span> and factor-graph
+approaches such as reactive message passing for constrained Bethe free
+energy <span class="citation" data-cites="bagaev2023reactive">(<a href="index.html#ref-bagaev2023reactive" role="doc-biblioref">Bagaev and Vries
+2023</a>)</span>. The executable GNN declarations identify the model and
+its binding requirements.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 1: Notation for the decision model, search approximation, and ratings."><table id="tbl:notation" data-responsive-table="true">
+<caption>Table 1: Notation for the decision model, search approximation,
+and ratings.</caption>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning in the full-board model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(x,u,r\)</span></td>
+<td>Rule state, agent move, and opponent reply</td>
+</tr>
+<tr>
+<td><span class="math inline">\(K,k,q_k\)</span></td>
+<td>Opponent type, a possible type, and its posterior probability</td>
+</tr>
+<tr>
+<td><span class="math inline">\(L_k,m_q\)</span></td>
+<td>Type-conditioned reply likelihood and its posterior mixture</td>
+</tr>
+<tr>
+<td><span class="math inline">\(I_q(K;R\mid x,u)\)</span></td>
+<td>Expected information about the type in the reply to <span
+class="math inline">\(u\)</span>, in nats</td>
+</tr>
+<tr>
+<td><span class="math inline">\(h,B,R_b\)</span></td>
+<td>Remaining search plies, own-move beam width, and reply-beam
+width</td>
+</tr>
+<tr>
+<td><span
+class="math inline">\(\beta_k,\gamma,\omega,\lambda\)</span></td>
+<td>Type-specific precision, own-choice precision, weight on type
+information, and slope of the evaluation preference</td>
+</tr>
+<tr>
+<td><span class="math inline">\(R_i,N\)</span></td>
+<td>Internal rating of player <span class="math inline">\(i\)</span> and
+feature evaluations per move</td>
+</tr>
+</tbody>
+</table></div>
+<p>The symbols in tbl. <a href="#tbl:notation">1</a> keep the opponent’s
+reply model, the agent’s own search, and the rating model separate.</p>
+<h2 data-number="2.2" id="sec:bg-planning"><span
+class="header-section-number">2.2</span> Planning as inference over
+actions and observations</h2>
+<p>Treating action selection as inference predates active inference. In
+control as inference, an auxiliary likelihood of “optimality”, whose
+logarithm is the reward, turns planning into posterior inference over
+actions or trajectories <span class="citation"
+data-cites="botvinick2012planning levine2018reinforcement">(<a href="index.html#ref-botvinick2012planning" role="doc-biblioref">Botvinick and
+Toussaint 2012</a>; <a href="index.html#ref-levine2018reinforcement" role="doc-biblioref">Levine 2018</a>)</span>. For a class of stochastic
+control problems whose control cost is a Kullback–Leibler divergence,
+finding the optimal action becomes a linear problem <span
+class="citation" data-cites="todorov2009efficient">(<a href="index.html#ref-todorov2009efficient" role="doc-biblioref">Todorov
+2009</a>)</span>, and approximate inference on a graphical model can
+compute it <span class="citation" data-cites="kappen2012optimal">(<a href="index.html#ref-kappen2012optimal" role="doc-biblioref">Kappen et al.
+2012</a>)</span>. Active inference differs mainly in where value enters
+the generative model: as prior preferences over outcomes rather than as
+an optimality variable <span class="citation"
+data-cites="millidge2020relationship">(<a href="index.html#ref-millidge2020relationship" role="doc-biblioref">Millidge et
+al. 2020</a>)</span>. The objective the full-board model declares
+(sec. <a href="index.html#sec:fullboard-objective">6.4</a>) combines expected
+preference cost and information about the opponent. Information-directed
+exploration also appears in Bayesian decision methods. For example,
+<span class="citation" data-cites="russo2018information">Russo and Van
+Roy (<a href="index.html#ref-russo2018information" role="doc-biblioref">2018</a>)</span> select actions using a tradeoff
+between expected regret and information about an optimal action. Here
+information concerns a declared opponent type, and the code subtracts it
+from a preference cost with a declared weight. The learned quantity and
+the decision rule differ between the two formulations.</p>
+<p>Exact sophisticated inference recurses backwards over beliefs, and
+its cost grows exponentially with the horizon. When preferences encode
+reward, the standard active inference scheme on partially observed
+Markov decision processes can produce Bellman-optimal actions only one
+step ahead. Sophisticated inference can do so on any finite horizon
+<span class="citation" data-cites="dacosta2023reward">(<a href="index.html#ref-dacosta2023reward" role="doc-biblioref">Da Costa et al.
+2023</a>)</span>. The exact agents of sec. <a href="index.html#sec:exact">5</a>,
+which recurse over fully observed states, reach solved values in this
+way, and the endgame agents show how much that depends on a correct
+model of the defender (sec. <a href="index.html#sec:endgames">5.2</a>). Tractable
+variants bound the search instead. One samples policies by Monte Carlo
+tree search <span class="citation" data-cites="fountas2020deep">(<a href="index.html#ref-fountas2020deep" role="doc-biblioref">Fountas et al.
+2020</a>)</span>. Another grows a tree by expansion, and there forward
+and backward propagation of the expected free energy correspond to
+standard and sophisticated inference <span class="citation"
+data-cites="champion2022branching">(<a href="index.html#ref-champion2022branching" role="doc-biblioref">Champion et al. 2022</a>)</span>. The full-board
+planner is a third, deterministic bound: it expands the first two plies
+exhaustively and truncates later plies to beams (sec. <a href="index.html#sec:fullboard-planning">6.3</a>). Other planning objectives
+divide the epistemic and pragmatic terms differently, among them a
+generalised free energy in which preferences over outcomes are part of
+the generative model <span class="citation"
+data-cites="parr2019generalised">(<a href="index.html#ref-parr2019generalised" role="doc-biblioref">Parr and Friston 2019</a>)</span> and a constrained
+Bethe free energy optimised by message passing <span class="citation"
+data-cites="vandelaar2022active">(<a href="index.html#ref-vandelaar2022active" role="doc-biblioref">Laar et al. 2022</a>)</span>. Neither is tested
+here.</p>
+<h2 data-number="2.3" id="sec:bg-opponents"><span
+class="header-section-number">2.3</span> Opponent policies as hypotheses
+for inference</h2>
+<p>A Boltzmann-rational opponent of type <span
+class="math inline">\(k\)</span> chooses reply <span
+class="math inline">\(a\)</span> among the legal moves with probability
+<span class="math inline">\(\propto \exp(\beta_k v_k(a))\)</span>, which
+is Luce’s choice rule <span class="citation"
+data-cites="luce1959choice">(<a href="index.html#ref-luce1959choice" role="doc-biblioref">Luce 1959</a>)</span>. Inferring the type from
+observed moves is inverse planning <span class="citation"
+data-cites="baker2009inverse">(<a href="index.html#ref-baker2009inverse" role="doc-biblioref">Baker et al. 2009</a>)</span>.</p>
+<p>Game-tree search has its own tradition of explicit opponents.
+Opponent-model search replaces the minimax assumption with a model of
+the opponent’s evaluation, so that the opponent’s limitations can be
+exploited <span class="citation" data-cites="iida1993potential">(<a href="index.html#ref-iida1993potential" role="doc-biblioref">Iida et al.
+1993</a>)</span>. Recursive multi-model search lets that model contain a
+model of the searcher in turn <span class="citation"
+data-cites="carmel1998pruning albrecht2018autonomous">(<a href="index.html#ref-carmel1998pruning" role="doc-biblioref">Carmel and Markovitch
+1998</a>; <a href="index.html#ref-albrecht2018autonomous" role="doc-biblioref">Albrecht and Stone 2018</a>)</span>. The minimax
+comparison instead backs up a worst-case reply under a zero-sum
+objective. Its answer can differ from a backup that averages replies
+under a calibrated stochastic policy. A posterior over a declared set of
+opponent types is what the agent-modelling literature calls type-based
+reasoning <span class="citation" data-cites="albrecht2018autonomous">(<a href="index.html#ref-albrecht2018autonomous" role="doc-biblioref">Albrecht and
+Stone 2018</a>)</span>. The closest precedent in games is Bayesian
+opponent modelling in poker, which keeps a posterior over opponent
+strategies and plays a response to it <span class="citation"
+data-cites="southey2005bayes">(<a href="index.html#ref-southey2005bayes" role="doc-biblioref">Southey et al. 2005</a>)</span>. The full-board
+model adds one thing: the type is a factor of the generative model, so
+the information that replies carry about it enters the objective that
+ranks moves.</p>
+<p>Treating type as a stationary hidden factor lets the agent score
+moves by how informative a reply will be within its hypothesis set. It
+is the expected information of an experiment in Lindley’s sense <span
+class="citation"
+data-cites="lindley1956measure mackay1992information">(<a href="index.html#ref-lindley1956measure" role="doc-biblioref">Lindley 1956</a>; <a href="index.html#ref-mackay1992information" role="doc-biblioref">MacKay
+1992</a>)</span>. The sum over replies is exact for the declared
+likelihoods. Confidence about a declared type is meaningful only
+relative to that likelihood family, especially when the data come from
+opponents outside it (sec. <a href="index.html#sec:ratings-dimensions">12.3</a>).
+<span class="citation" data-cites="mcilroyyoung2020maia">McIlroy-Young
+et al. (<a href="index.html#ref-mcilroyyoung2020maia" role="doc-biblioref">2020</a>)</span> study human move prediction in
+chess and distinguish it from choosing strong moves. The synthetic
+opponent experiments here test identification under explicit generating
+assumptions.</p>
+<h2 data-number="2.4" id="sec:bg-search"><span
+class="header-section-number">2.4</span> Search depth, branching, and
+selectivity</h2>
+<p>Game-tree and state-space estimates <span class="citation"
+data-cites="shannon1950programming allis1994searching tromp2022positions">(<a href="index.html#ref-shannon1950programming" role="doc-biblioref">Shannon
+1950</a>; <a href="index.html#ref-allis1994searching" role="doc-biblioref">Allis
+1994</a>; <a href="index.html#ref-tromp2022positions" role="doc-biblioref">Tromp
+2022</a>)</span> fix what can be enumerated. Shannon also distinguished
+full-width search from selective search that follows only plausible
+lines <span class="citation" data-cites="shannon1950programming">(<a href="index.html#ref-shannon1950programming" role="doc-biblioref">Shannon
+1950</a>)</span>. The beams of the full-board planner are selective in
+this sense. Deeper search is not guaranteed to decide better: on
+idealised game trees with an imperfect evaluation, searching deeper can
+make minimax decisions worse <span class="citation"
+data-cites="nau1982investigation">(<a href="index.html#ref-nau1982investigation" role="doc-biblioref">Nau 1982</a>)</span>. The value of depth is
+therefore an empirical question for each evaluator, and sec. <a href="index.html#sec:ratings">11</a> measures it for this one.</p>
+<h2 data-number="2.5" id="sec:bg-solved"><span
+class="header-section-number">2.5</span> Solved endgames and small
+variants</h2>
+<p>Retrograde analysis <span class="citation"
+data-cites="thompson1986retrograde">(<a href="index.html#ref-thompson1986retrograde" role="doc-biblioref">Thompson
+1986</a>)</span> solves endgames exactly; we use it to verify agents on
+KQK, KRK and KPK. Hexapawn <span class="citation"
+data-cites="gardner1962hexapawn">(<a href="index.html#ref-gardner1962hexapawn" role="doc-biblioref">Gardner 1962</a>)</span> is a 3×3 pawn game that is
+a second-player win, and Gardner’s 5×5 minichess has been weakly solved
+as a draw <span class="citation" data-cites="mhalla2013gardner">(<a href="index.html#ref-mhalla2013gardner" role="doc-biblioref">Mhalla and Prost
+2013</a>)</span>.</p>
+<h2 data-number="2.6" id="sec:bg-hidden"><span
+class="header-section-number">2.6</span> Chess with hidden boards and
+restricted observations</h2>
+<p>Kriegspiel hides the opponent’s pieces behind a referee. Its KR vs K
+ending has been programmed <span class="citation"
+data-cites="bolognesi2003kriegspiel">(<a href="index.html#ref-bolognesi2003kriegspiel" role="doc-biblioref">Bolognesi and
+Ciancarini 2003</a>)</span>, and Monte Carlo tree search has been
+applied to the full game <span class="citation"
+data-cites="ciancarini2009kriegspiel">(<a href="index.html#ref-ciancarini2009kriegspiel" role="doc-biblioref">Ciancarini and
+Favini 2009</a>)</span>.</p>
+<h2 data-number="2.7" id="sec:bg-bounded"><span
+class="header-section-number">2.7</span> Bounded rationality and
+metareasoning</h2>
+<p>Choosing <em>how much</em> to compute is itself a decision <span
+class="citation" data-cites="russell1991right">(<a href="index.html#ref-russell1991right" role="doc-biblioref">Russell and Wefald
+1991</a>)</span>, analysed as resource-rational behaviour by <span
+class="citation" data-cites="lieder2020resource">Lieder and Griffiths
+(<a href="index.html#ref-lieder2020resource" role="doc-biblioref">2020</a>)</span>. The metareasoning model (sec. <a href="index.html#sec:cognition">8</a>) makes deeper search a control whose value
+is information gain about the best move. The choice of which computation
+to run has been formalised as a Bayesian selection problem. Its
+approximations outperform bandit-based heuristics for Monte Carlo tree
+search in Go <span class="citation" data-cites="hay2012selecting">(<a href="index.html#ref-hay2012selecting" role="doc-biblioref">Hay et al.
+2012</a>)</span>. Human planners adapt how much and how they plan in a
+way broadly consistent with optimal resource-constrained strategies
+<span class="citation" data-cites="callaway2022rational">(<a href="index.html#ref-callaway2022rational" role="doc-biblioref">Callaway et al.
+2022</a>)</span>. Hierarchical, temporally nested models <span
+class="citation" data-cites="friston2017deep">(<a href="index.html#ref-friston2017deep" role="doc-biblioref">K. J. Friston et al.
+2017</a>)</span> let slow strategic beliefs set preferences for fast
+tactical choices.</p>
+<hr />
+</main>
+</body>
+</html>

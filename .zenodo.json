@@ -1,0 +1,22 @@
+{
+  "creators": [
+    {
+      "affiliation": "Active Inference Institute",
+      "name": "Friedman, Daniel Ari",
+      "orcid": "0000-0001-6232-9096"
+    }
+  ],
+  "description": "Source code for Chess as Generative Models (2026).",
+  "keywords": [
+    "active inference",
+    "chess",
+    "generalized notation notation",
+    "expected free energy",
+    "opponent modeling",
+    "Kriegspiel"
+  ],
+  "license": "MIT",
+  "title": "Chess as Generative Models",
+  "upload_type": "software",
+  "version": "0.2.0"
+}

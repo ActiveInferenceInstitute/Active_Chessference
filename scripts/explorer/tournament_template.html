@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GNN Chess Tournament</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* A rated pool of GNN chess agents: ladder, strength against compute, score matrix, game replay.
+   Same visual system as game_explorer.html: tournament greens, ink, orange accent. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf7,#12150f);--ink:light-dark(#1b1d18,#e9ecdf);--mute:light-dark(#5d6357,#a5ad97);--line:light-dark(#d9dccf,#33392c);--panel:light-dark(#ffffff,#1a1e16);--light:#eeeed2;--dark:#769656;--accent:#e8590c;--win:#2f7d4f;--loss:#b8325a;--draw:light-dark(#c9ccbf,#4a5040);--g-baseline:#8a8f80;--g-typed:#c98a1c;--g-depth:#1f5fa8;--g-family:#0e8a7d;--g-ablation:#b8325a;--g-grid:#6a4bb3;--g-epistemic:#0f9d58;--g-pragmatic:#d1495b;--g-sophistication:#3d7ab8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(16px,2.6vw,32px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+h1{font:800 clamp(28px,3.4vw,44px)/1.05 "Libre Franklin",sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+h2{font:700 18px/1.2 "Libre Franklin",sans-serif;margin:0 0 4px}
+.lede{color:var(--mute);margin:0;max-width:76ch}
+.sub{color:var(--mute);font-size:13px;margin:0 0 10px}
+.grid2{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.fig svg{display:block;width:100%;height:auto}
+svg text{font-family:Inter,sans-serif}
+.scroll{overflow-x:auto}
+table.matrix{border-collapse:separate;border-spacing:2px;font-size:12px}
+table.matrix th{font-weight:600;color:var(--mute);white-space:nowrap;padding:2px 4px}
+table.matrix th.col{writing-mode:vertical-rl;transform:rotate(180deg);height:96px;text-align:left}
+table.matrix td{width:34px;height:28px;text-align:center;border-radius:4px;font-variant-numeric:tabular-nums;cursor:pointer;color:var(--ink)}
+table.matrix td.empty{background:transparent;cursor:default}
+table.matrix td.sel{outline:2px solid var(--accent);outline-offset:1px}
+table.matrix td:focus-visible{outline:2px solid var(--accent)}
+.list{max-height:340px;overflow-y:auto;display:grid;gap:4px;align-content:start}
+.list button{all:unset;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);cursor:pointer;font-size:13px}
+.list button:hover{border-color:var(--ink)}
+.list button.on{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.list button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.res{font-variant-numeric:tabular-nums;font-weight:600}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+button.btn,select{font:500 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.btn:hover{border-color:var(--ink)}
+button.btn:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=range]{flex:1 1 160px;accent-color:var(--accent);min-height:40px}
+.boardwrap{aspect-ratio:1;max-width:560px;width:100%}
+.boardwrap svg{width:100%;height:100%;display:block}
+.sheet{display:grid;grid-template-columns:2.6em minmax(0,1fr) minmax(0,1fr);gap:2px 8px;font-size:14px;max-height:360px;overflow-y:auto;align-content:start}
+.sheet .n{color:var(--mute);font-variant-numeric:tabular-nums;padding:2px 0}
+.sheet a{color:var(--ink);text-decoration:none;padding:2px 4px;border-radius:4px;cursor:pointer;white-space:nowrap}
+.sheet a.on{background:var(--accent);color:#fff}
+.sheet a.book{color:var(--mute)}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:14px;margin-bottom:10px}
+.meta dt{color:var(--mute)}.meta dd{margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute);margin-top:8px}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.foot{color:var(--mute);font-size:13px}
+.chip{font-size:12px;color:var(--mute)}
+@media(max-width:600px){button.btn{padding:0 10px}.controls{gap:6px}input[type=range]{flex-basis:100px}}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>A rated pool of GNN chess agents</h1>
+  <p class="lede" id="lede"></p>
+</div>
+
+<div class="band" style="padding-top:0">
+  <div class="grid2">
+    <div class="panel">
+      <h2>Ladder</h2>
+      <p class="sub">Internal Elo with 95% bootstrap intervals. Select a player to list its games.</p>
+      <div class="fig" id="ladder"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="panel">
+      <h2>Strength against search compute</h2>
+      <p class="sub">Positions evaluated per agent move (log scale). Players that evaluate no positions (random, greedy, typed samplers) are omitted.</p>
+      <div class="fig" id="scaling"></div>
+    </div>
+  </div>
+</div>
+
+<div class="band" style="padding-top:0">
+  <div class="grid2">
+    <div class="panel">
+      <h2>Score matrix</h2>
+      <p class="sub">Mean score of the row player against the column player. Select a cell to list that pairing's games.</p>
+      <div class="scroll" id="matrix"></div>
+    </div>
+    <div class="panel">
+      <h2 id="listhead">Games</h2>
+      <p class="sub" id="listsub"></p>
+      <div class="list" id="list" role="list"></div>
+    </div>
+  </div>
+</div>
+
+<div class="band" style="padding-top:0">
+  <div class="grid2">
+    <div>
+      <div class="boardwrap" id="board" role="img" aria-label="Chess board"></div>
+      <div class="controls">
+        <button class="btn" id="first" aria-label="Opening position">⏮</button>
+        <button class="btn" id="prev" aria-label="Previous ply">◀</button>
+        <input id="slider" type="range" min="0" value="0" aria-label="Ply">
+        <button class="btn" id="next" aria-label="Next ply">▶</button>
+        <button class="btn" id="last" aria-label="Final position">⏭</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2 id="gamehead">Game</h2>
+      <dl class="meta" id="meta"></dl>
+      <div class="sheet" id="sheet"></div>
+    </div>
+  </div>
+  <p class="foot" id="prov"></p>
+</div>
+
+<script>
+{
+const DATA = __DATA__;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GROUP = {'baseline':'--g-baseline','typed':'--g-typed','gnn-depth':'--g-depth','gnn-family':'--g-family','gnn-ablation':'--g-ablation','gnn-grid':'--g-grid','gnn-epistemic':'--g-epistemic','gnn-pragmatic':'--g-pragmatic','gnn-sophistication':'--g-sophistication'};
+const GROUP_LABEL = {'baseline':'baselines','typed':'typed opponents','gnn-depth':'depth family','gnn-family':'cognition family','gnn-ablation':'ablations','gnn-grid':'horizon × beam grid','gnn-epistemic':'epistemic weight','gnn-pragmatic':'evaluation preference','gnn-sophistication':'sophistication'};
+const colour = name => `var(${GROUP[DATA.players[name].group] || '--mute'})`;
+const GLYPH = {k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+const order = DATA.ratings.map(r => r.player);
+const rating = Object.fromEntries(DATA.ratings.map(r => [r.player, r]));
+let filter = {kind:'all'}, game = 0, ply = 0;
+
+$('lede').textContent = `${DATA.games.length} games between ${order.length} agents and baselines. Every pairing played ${DATA.openings.length} fixed openings with both colours; games still running ${DATA.protocol.ply_cap} plies after the opening were adjudicated on material. Ratings are Bradley–Terry strengths on the Elo scale, internal to this pool and anchored at the random mover (0); they are not FIDE or engine-list ratings.`;
+
+function ladder(){
+  const rows = DATA.ratings, W = Math.max(320, $('ladder').clientWidth || 560), rowH = 22, top = 8, left = 128, right = 46, H = top + rows.length*rowH + 46;
+  const lo = Math.min(...rows.map(r => r.low)), hi = Math.max(...rows.map(r => r.high));
+  const pad = (hi - lo) * .04 || 50, x0 = lo - pad, x1 = hi + pad;
+  const X = v => left + (v - x0) / (x1 - x0) * (W - left - right);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Elo ladder">`;
+  const step = (x1 - x0) > 1200 ? 400 : 200;
+  for (let t = Math.ceil(x0/step)*step; t <= x1; t += step){
+    s += `<line x1="${X(t)}" x2="${X(t)}" y1="${top}" y2="${H-40}" stroke="var(--line)"/><text x="${X(t)}" y="${H-24}" font-size="11" text-anchor="middle" fill="var(--mute)">${t}</text>`;
+  }
+  rows.forEach((r, k) => {
+    const y = top + k*rowH + rowH/2, c = colour(r.player), on = filter.kind === 'player' && filter.p === r.player;
+    s += `<g class="row" data-p="${esc(r.player)}" style="cursor:pointer" tabindex="0" role="button" aria-label="${esc(r.player)}: ${r.elo.toFixed(0)} Elo">`;
+    s += `<rect x="0" y="${y-rowH/2}" width="${W}" height="${rowH}" fill="${on?'var(--line)':'transparent'}" rx="4"/>`;
+    s += `<text x="${left-8}" y="${y+4}" font-size="12" text-anchor="end" fill="var(--ink)">${esc(r.player)}</text>`;
+    s += `<line x1="${X(r.low)}" x2="${X(r.high)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="4" stroke-linecap="butt"/>`;
+    s += `<circle cx="${X(r.elo)}" cy="${y}" r="5" fill="${c}" stroke="var(--panel)" stroke-width="1.5"/>`;
+    s += `<text x="${X(r.high)+6}" y="${y+4}" font-size="11" fill="var(--mute)">${r.elo.toFixed(0)}</text></g>`;
+  });
+  s += `<text x="${(left + W - right)/2}" y="${H-4}" font-size="11" text-anchor="middle" fill="var(--mute)">internal Elo (random = 0)</text></svg>`;
+  $('ladder').innerHTML = s;
+  $('ladder').querySelectorAll('.row').forEach(g => {
+    const pick = () => { filter = {kind:'player', p:g.dataset.p}; refresh(); };
+    g.addEventListener('click', pick);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pick(); } });
+  });
+  const groups = [...new Set(order.map(p => DATA.players[p].group))];
+  $('legend').innerHTML = groups.map(g => `<span><b style="background:var(${GROUP[g]})"></b>${GROUP_LABEL[g] || g}</span>`).join('');
+}
+
+function scaling(){
+  const pts = order.filter(p => DATA.players[p].evaluations_per_move > 0).map(p => ({p, x:Math.log10(DATA.players[p].evaluations_per_move), r:rating[p]}));
+  if (!pts.length){ $('scaling').textContent = 'No search compute recorded.'; return; }
+  const W = Math.max(320, $('scaling').clientWidth || 560), H = Math.round(Math.min(380, Math.max(260, W*.62))), m = {l:52, r:16, t:12, b:40};
+  const xs = pts.map(q => q.x), lo = Math.min(...pts.map(q => q.r.low)), hi = Math.max(...pts.map(q => q.r.high));
+  const xa = Math.floor(Math.min(...xs)*2)/2 - .1, xb = Math.ceil(Math.max(...xs)*2)/2 + .1, ya = lo - 40, yb = hi + 40;
+  const X = v => m.l + (v - xa)/(xb - xa)*(W - m.l - m.r), Y = v => H - m.b - (v - ya)/(yb - ya)*(H - m.t - m.b);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Elo against positions evaluated per move">`;
+  for (let d = Math.ceil(xa); d <= xb; d++){
+    s += `<line x1="${X(d)}" x2="${X(d)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--line)"/><text x="${X(d)}" y="${H-m.b+16}" font-size="11" text-anchor="middle" fill="var(--mute)">10${d === 1 ? '' : '^'+d}</text>`;
+  }
+  const ystep = (yb - ya) > 1200 ? 400 : 200;
+  for (let t = Math.ceil(ya/ystep)*ystep; t <= yb; t += ystep){
+    s += `<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(t)+4}" font-size="11" text-anchor="end" fill="var(--mute)">${t}</text>`;
+  }
+  const placed = [];
+  const overlaps = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  for (const q of [...pts].sort((a, b) => b.r.elo - a.r.elo)){
+    const c = colour(q.p);
+    s += `<line x1="${X(q.x)}" x2="${X(q.x)}" y1="${Y(q.r.low)}" y2="${Y(q.r.high)}" stroke="${c}" stroke-width="2"/>`;
+    s += `<circle cx="${X(q.x)}" cy="${Y(q.r.elo)}" r="5" fill="${c}" stroke="var(--panel)" stroke-width="1.5"><title>${esc(q.p)}: ${q.r.elo.toFixed(0)} Elo, ${DATA.players[q.p].evaluations_per_move.toFixed(0)} positions per move</title></circle>`;
+    const label = q.p.replace('gnn-', ''), w = label.length*6 + 4, h = 12;
+    let box = {x: X(q.x) + 8, y: Y(q.r.elo) - 14, w, h};
+    for (let k = 0; k < 24 && placed.some(b => overlaps(box, b)); k++) box = {...box, y: box.y + (k % 2 ? -1 : 1) * (k + 1) * 6.5};
+    if (box.x + w > W - m.r) box.x = X(q.x) - 8 - w;
+    placed.push(box);
+    const ty = box.y + 10, leader = Math.abs(ty - 4 - Y(q.r.elo)) > 14;
+    if (leader) s += `<line x1="${X(q.x)}" y1="${Y(q.r.elo)}" x2="${box.x < X(q.x) ? box.x + w : box.x}" y2="${ty - 4}" stroke="var(--mute)" stroke-width=".6"/>`;
+    s += `<text x="${box.x}" y="${ty}" font-size="10.5" fill="var(--ink)" style="paint-order:stroke;stroke:var(--panel);stroke-width:3px">${esc(label)}</text>`;
+  }
+  s += `<text x="${(m.l + W - m.r)/2}" y="${H-6}" font-size="11" text-anchor="middle" fill="var(--mute)">positions evaluated per agent move</text>`;
+  s += `<text transform="translate(12 ${(H - m.b + m.t)/2}) rotate(-90)" font-size="11" text-anchor="middle" fill="var(--mute)">internal Elo</text></svg>`;
+  $('scaling').innerHTML = s;
+}
+
+const pairKey = (a, b) => [a, b].sort().join('|');
+const scoreFor = (g, p) => g.w === p ? g.s : 1 - g.s;
+function matrix(){
+  const agg = {};
+  for (const g of DATA.games){ for (const [p, q] of [[g.w, g.b], [g.b, g.w]]){ const k = p + '|' + q; (agg[k] ||= [0, 0]); agg[k][0] += scoreFor(g, p); agg[k][1]++; } }
+  let s = '<table class="matrix"><thead><tr><th></th>' + order.map(p => `<th class="col" scope="col">${esc(p)}</th>`).join('') + '</tr></thead><tbody>';
+  for (const p of order){
+    s += `<tr><th scope="row" style="text-align:right">${esc(p)}</th>`;
+    for (const q of order){
+      const a = agg[p + '|' + q];
+      if (!a || p === q){ s += '<td class="empty"></td>'; continue; }
+      const v = a[0]/a[1], sel = filter.kind === 'pair' && filter.k === pairKey(p, q);
+      const bg = v >= .5 ? `color-mix(in srgb, var(--win) ${Math.round((v-.5)*190)}%, var(--panel))` : `color-mix(in srgb, var(--loss) ${Math.round((.5-v)*190)}%, var(--panel))`;
+      s += `<td tabindex="0" class="${sel?'sel':''}" data-p="${esc(p)}" data-q="${esc(q)}" style="background:${bg}" title="${esc(p)} scored ${a[0]} of ${a[1]} against ${esc(q)}">${v === 1 ? '1' : v === 0 ? '0' : v.toFixed(2).replace(/^0/,'')}</td>`;
+    }
+    s += '</tr>';
+  }
+  $('matrix').innerHTML = s + '</tbody></table>';
+  $('matrix').querySelectorAll('td[data-p]').forEach(td => {
+    const pick = () => { filter = {kind:'pair', k:pairKey(td.dataset.p, td.dataset.q), a:td.dataset.p, b:td.dataset.q}; refresh(); };
+    td.addEventListener('click', pick);
+    td.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pick(); } });
+  });
+}
+
+const resultText = g => g.s === 1 ? '1–0' : g.s === 0 ? '0–1' : '½–½';
+function games(){
+  return DATA.games.map((g, k) => [g, k]).filter(([g]) =>
+    filter.kind === 'all' || (filter.kind === 'player' && (g.w === filter.p || g.b === filter.p)) ||
+    (filter.kind === 'pair' && pairKey(g.w, g.b) === filter.k));
+}
+function list(){
+  const shown = games();
+  $('listhead').textContent = filter.kind === 'player' ? `Games of ${filter.p}` : filter.kind === 'pair' ? `${filter.a} against ${filter.b}` : 'Games';
+  const pts = filter.kind === 'player' ? shown.reduce((t, [g]) => t + scoreFor(g, filter.p), 0) : null;
+  $('listsub').textContent = `${shown.length} games` + (pts !== null ? `; ${filter.p} scored ${pts} points` : '') + (filter.kind === 'all' ? '; select a player or a cell to narrow the list' : '');
+  $('list').innerHTML = shown.slice(0, 400).map(([g, k]) =>
+    `<button role="listitem" data-k="${k}" class="${k === game ? 'on' : ''}"><span>${esc(g.w)} – ${esc(g.b)} <span class="chip">· ${esc(DATA.openings[g.o].name)} · ${esc(g.t)}${g.adj && g.t !== 'adjudicated' ? ' (adjudicated)' : ''}</span></span><span class="res">${resultText(g)}</span></button>`).join('');
+  $('list').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { game = +b.dataset.k; ply = DATA.games[game].san.length; refresh(); }));
+}
+
+const sqIdx = s => (s.charCodeAt(0) - 97) + 8*(+s[1] - 1);
+function board(){
+  const host = $('board'), W = 480, c = W/8, g = DATA.games[game], placement = g.boards[ply];
+  let s = `<svg viewBox="0 0 ${W} ${W}">`;
+  for (let q = 0; q < 64; q++){
+    const x = (q%8)*c, y = (7 - Math.floor(q/8))*c, light = ((q%8) + Math.floor(q/8)) % 2;
+    s += `<rect x="${x}" y="${y}" width="${c}" height="${c}" fill="${light ? 'var(--light)' : 'var(--dark)'}"/>`;
+  }
+  if (ply > 0){ const u = g.uci[ply-1]; for (const sq of [sqIdx(u.slice(0,2)), sqIdx(u.slice(2,4))]) s += `<rect x="${(sq%8)*c}" y="${(7-Math.floor(sq/8))*c}" width="${c}" height="${c}" fill="var(--accent)" opacity=".3"/>`; }
+  placement.split('/').forEach((row, r) => { let f = 0; for (const ch of row){ if (/\d/.test(ch)){ f += +ch; continue; }
+    const white = ch === ch.toUpperCase(), x = (f + .5)*c, y = (r + .5)*c;
+    s += `<text x="${x}" y="${y + c*.31}" font-size="${c*.82}" text-anchor="middle" fill="${white ? '#fff' : '#111'}" style="stroke:${white ? '#222' : '#ddd'};stroke-width:${white ? 1.4 : .6}px">${GLYPH[ch.toLowerCase()]}</text>`; f++; } });
+  for (let f = 0; f < 8; f++) s += `<text x="${f*c + c - 4}" y="${W - 4}" font-size="11" text-anchor="end" fill="${f%2 ? 'var(--dark)' : 'var(--light)'}">${'abcdefgh'[f]}</text>`;
+  host.innerHTML = s + '</svg>';
+  host.setAttribute('aria-label', `Board after ${ply ? g.san[ply-1] : 'the opening'}`);
+}
+function sheet(){
+  const g = DATA.games[game], op = DATA.openings[g.o], book = op.line.split(' ');
+  const ev = (p, side) => DATA.players[p].evaluations_per_move > 0 ? `, ${g.ev[side].toFixed(0)} positions per move` : '';
+  $('gamehead').textContent = `${g.w} – ${g.b}, ${resultText(g)}`;
+  $('meta').innerHTML = `<dt>Opening</dt><dd>${esc(op.name)} (${esc(op.line)})</dd><dt>Ending</dt><dd>${g.adj ? 'adjudicated on material' : esc(g.t)} after ${g.san.length} plies</dd><dt>White</dt><dd>${esc(g.w)} (${rating[g.w].elo.toFixed(0)}${ev(g.w, 0)})</dd><dt>Black</dt><dd>${esc(g.b)} (${rating[g.b].elo.toFixed(0)}${ev(g.b, 1)})</dd>`;
+  const moves = [...book.map(m => ({m, k:-1})), ...g.san.map((m, k) => ({m, k}))];
+  let s = '';
+  for (let i = 0; i < moves.length; i += 2){
+    s += `<span class="n">${i/2 + 1}.</span>`;
+    for (const mv of moves.slice(i, i + 2)) s += mv.k < 0 ? `<a class="book">${esc(mv.m)}</a>` : `<a data-k="${mv.k + 1}" class="${mv.k + 1 === ply ? 'on' : ''}">${esc(mv.m)}</a>`;
+    if (i + 1 >= moves.length) s += '<span></span>';
+  }
+  $('sheet').innerHTML = s;
+  $('sheet').querySelectorAll('a[data-k]').forEach(a => a.addEventListener('click', () => { ply = +a.dataset.k; draw(); }));
+  const on = $('sheet').querySelector('a.on'); if (on) on.scrollIntoView({block:'nearest'});
+}
+function draw(){
+  const n = DATA.games[game].san.length;
+  $('slider').max = n; $('slider').value = ply;
+  board(); sheet();
+}
+function refresh(){ ladder(); matrix(); list(); draw(); }
+$('slider').addEventListener('input', e => { ply = +e.target.value; draw(); });
+$('prev').addEventListener('click', () => { ply = Math.max(0, ply - 1); draw(); });
+$('next').addEventListener('click', () => { ply = Math.min(DATA.games[game].san.length, ply + 1); draw(); });
+$('first').addEventListener('click', () => { ply = 0; draw(); });
+$('last').addEventListener('click', () => { ply = DATA.games[game].san.length; draw(); });
+document.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  if (e.key === 'ArrowLeft'){ ply = Math.max(0, ply - 1); draw(); } else if (e.key === 'ArrowRight'){ ply = Math.min(DATA.games[game].san.length, ply + 1); draw(); } });
+const prov = DATA.provenance;
+$('prov').textContent = `Data: scripts/explorer/build_tournament.py from output/tournament/*.jsonl and output/results.json (E12 at ${prov.e12_commit.slice(0,10)}${prov.joint ? `, E14 at ${prov.e14_commit.slice(0,10)}, ratings fitted jointly` : ''}). Moves replayed through the rules oracle. Internal ratings of a closed pool; not a strength claim against humans or engines.`;
+ply = DATA.games[0].san.length;
+scaling(); refresh();
+let resizeTimer; window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { scaling(); ladder(); }, 120); });
+}
+</script>
+</body>
+</html>
