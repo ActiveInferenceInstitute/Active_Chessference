@@ -3,13 +3,13 @@
     "pdf": {
       "exists": true,
       "file_count": 1,
-      "size_mb": "12.89",
-      "total_size_bytes": 13521206,
+      "size_mb": "12.90",
+      "total_size_bytes": 13522684,
       "largest_files": [
         {
           "name": "active_chessference_combined.pdf",
-          "size_mb": "12.89",
-          "size_bytes": 13521206,
+          "size_mb": "12.90",
+          "size_bytes": 13522684,
           "path": "pdf/active_chessference_combined.pdf"
         }
       ],
@@ -21,7 +21,7 @@
       "exists": true,
       "file_count": 285,
       "size_mb": "30.24",
-      "total_size_bytes": 31707067,
+      "total_size_bytes": 31708550,
       "largest_files": [
         {
           "name": "tournament_explorer.html",
@@ -125,7 +125,7 @@
       "exists": true,
       "file_count": 3,
       "size_mb": "1.35",
-      "total_size_bytes": 1411081,
+      "total_size_bytes": 1410529,
       "largest_files": [
         {
           "name": "hydration_receipt.json",
@@ -142,7 +142,7 @@
         {
           "name": "render_binding.json",
           "size_mb": "0.00",
-          "size_bytes": 1889,
+          "size_bytes": 1337,
           "path": "reports/render_binding.json"
         }
       ],
@@ -172,12 +172,12 @@
       "exists": true,
       "file_count": 3,
       "size_mb": "13.32",
-      "total_size_bytes": 13965040,
+      "total_size_bytes": 13966518,
       "largest_files": [
         {
           "name": "active_chessference_combined.pdf",
-          "size_mb": "12.89",
-          "size_bytes": 13521206,
+          "size_mb": "12.90",
+          "size_bytes": 13522684,
           "path": "active_chessference_combined.pdf"
         },
         {
@@ -230,19 +230,19 @@
     }
   },
   "total_files": 368,
-  "total_size_mb": 77.65471076965332,
+  "total_size_mb": 77.65841770172119,
   "largest_files": [
     {
       "name": "active_chessference_combined.pdf",
-      "size_mb": "12.89",
-      "size_bytes": 13521206,
+      "size_mb": "12.90",
+      "size_bytes": 13522684,
       "category": "root",
       "path": "active_chessference_combined.pdf"
     },
     {
       "name": "active_chessference_combined.pdf",
-      "size_mb": "12.89",
-      "size_bytes": 13521206,
+      "size_mb": "12.90",
+      "size_bytes": 13522684,
       "category": "pdf",
       "path": "pdf/active_chessference_combined.pdf"
     },
@@ -305,12 +305,12 @@
   ],
   "missing_expected_files": [],
   "sizes_by_category": {
-    "pdf": 12.894826889038086,
-    "web": 30.238215446472168,
+    "pdf": 12.896236419677734,
+    "web": 30.2396297454834,
     "figures": 14.894206047058105,
     "data": 0.12765121459960938,
-    "reports": 1.3457117080688477,
-    "root": 13.318099975585938,
+    "reports": 1.3451852798461914,
+    "root": 13.319509506225586,
     "tournament": 4.835999488830566
   },
   "inventory_mode": "stable-local-output-v1",

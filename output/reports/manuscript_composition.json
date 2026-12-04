@@ -1,9 +1,9 @@
 {
   "algorithm": "web-renderer-paper-frontmatter-v1",
-  "binding_sha256": "8a03a1cf1e247d8a773b3c67aa536e356e858ec79ec9a3c52e8746c8dde84457",
+  "binding_sha256": "d8b2a5b1adbcd4b9d6256c36bc0909a648d4ab3e6d7da8c05e7ab620e5331e7e",
   "combined_path": "output/web/_combined_manuscript.md",
-  "combined_sha256": "1cea18049f7fee782fa375f026c5313a0916c109c7c97a7d426e062b35ebd7a3",
-  "combined_size_bytes": 159777,
+  "combined_sha256": "37c68f4229db0e8901ca065f8169d803d815aeb8fcdcd8281ffb51956c7a177c",
+  "combined_size_bytes": 160103,
   "input_root_kind": "hydrated",
   "ordered_inputs": [
     {
@@ -21,8 +21,8 @@
     {
       "ordinal": 3,
       "path": "output/manuscript/00_abstract.md",
-      "sha256": "1c836cd6a3e45b979300b95a8099df4fcd6447671f4ff53437a8d8ff1f6afb30",
-      "size_bytes": 1996
+      "sha256": "8ac307a2716e4bf5f855d68e2c3a212ea7959218cc2ccdccb4ce5a205f503d0f",
+      "size_bytes": 2322
     },
     {
       "ordinal": 4,
@@ -151,7 +151,7 @@
       "size_bytes": 30
     }
   ],
-  "ordered_inputs_sha256": "096c44c968025f44147037a152351cf29c46d3023426f7bf524d3311ae6083dd",
+  "ordered_inputs_sha256": "d628f60cc6a866da1cc44137e79bf429ffed87629b57ae4b150f9fcf7317686a",
   "project": "working/active_chessference",
   "schema_version": "template-manuscript-composition-v1"
 }

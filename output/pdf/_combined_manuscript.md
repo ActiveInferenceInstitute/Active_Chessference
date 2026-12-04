@@ -86,6 +86,13 @@ the types converged. Score contrasts remained inconclusive near the scoring
 ceiling. These results characterize the declared agents, their tested
 opponents, and the recorded opening schedule.
 
+**Suggested citation.** Friedman, D. A. (2026). *Chess as Generative Models:
+Active Inference Agents Specified in Generalized Notation Notation, from
+Hexapawn to Full Chess* (Preprint v1). Zenodo.
+<https://doi.org/10.5281/zenodo.24837996>
+
+GitHub repository: <https://github.com/ActiveInferenceInstitute/Active_Chessference>
+
 
 # What chess tests about active inference under uncertainty {#sec:introduction}
 
