@@ -96,7 +96,7 @@ within the registered agent pool under the stated experiment protocols.
 ## Install and run
 
 ```bash
-uv sync --locked                                   # Python 3.12–3.14, uv 0.13.7
+uv sync --locked                                   # Python 3.12–3.14, uv 0.13.x (CI: 0.13.7)
 uv run --locked --no-sync gnn-chess perft --depth 4          # 197281
 uv run --locked --no-sync gnn-chess hexapawn --games 200     # exact M0 agents
 uv run --locked --no-sync gnn-chess analyze --fen "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1"

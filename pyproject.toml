@@ -123,4 +123,4 @@ source = ["gnn_chess"]
 branch = true
 
 [tool.uv]
-required-version = "==0.13.7"
+required-version = ">=0.13.7,<0.14"
