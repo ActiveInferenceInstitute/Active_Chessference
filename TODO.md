@@ -1,20 +1,25 @@
 # Open backlog
 
-Ordered by the SPEC §26 roadmap. Status of each model family is in
-[`docs/roadmap.md`](docs/roadmap.md).
+Every model family of the SPEC §5 roadmap (M0–M12) is built; their status and
+evidence are in [`docs/roadmap.md`](docs/roadmap.md), which is the authority.
+This file lists only the work that is still open.
 
-- M2/M3/M4 endgame models (KPK, KRK, ...): retrograde solver, sidecar tensors
-  (tier T-B), tablebase-class agreement tests.
-- Evaluation-uncertainty model (M7) with an engine-query control (`u_query`).
-- Hierarchical strategic/tactical model (M8) and the flat-vs-hierarchical
-  ablation (E7).
-- Kriegspiel (M9) with a referee observation model and particle beliefs.
-- Perceptual model (M10): replace the identity `A_sq` with measured confusion
-  matrices; robustness curve (E9).
-- Learning from PGN corpora (M12): opponent temperatures, habit priors and
-  calibration reports; dataset adapters with per-dataset licence records.
-- Chess960 castling encoding (rook-file rights, X-FEN and Shredder FEN).
+- Joint changes across several non-depth model dimensions (E14 sweeps one
+  dimension at a time; E16 covers selected interactions with depth).
+- External anchoring of the internal Elo scale, for example against a UCI
+  engine at fixed strength levels run offline.
+- Deeper search with pruning or transposition caching, to extend the compute
+  axis of E13 and E14 beyond horizon 4.
+- Planner configurations between h1 and h2 in cost, to observe the shape of
+  the rise that E15's laws disagree about.
+- Full Kriegspiel beyond KR vs K: particle beliefs, tier T-D.
+- Perception (M10): replace the synthetic camera with measured confusion
+  matrices and a physical-board bridge.
+- Learning (M12) from real PGN corpora, with dataset adapters and per-dataset
+  licence records.
+- Chess960 castling encoding (rook-file rights, X-FEN and Shredder FEN),
+  further variants, deeper theory of mind.
 - Upstream proposals to GNN: TensorRef sidecars, a TransitionOracle section and
   dynamic-size modalities (`num_legal_moves`).
 - Register this repository in the GNN downstream registry (`importers.json`)
-  once the owner approves listing a private consumer.
+  once the owner approves the listing.
