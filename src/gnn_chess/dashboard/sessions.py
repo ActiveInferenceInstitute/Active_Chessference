@@ -11,6 +11,8 @@ Every public function returns plain JSON-compatible data.
 
 from __future__ import annotations
 
+import copy
+import functools
 import threading
 import time
 import uuid
@@ -459,12 +461,25 @@ def _tensor_json(spec: Any, name: str) -> dict[str, Any]:
 
 
 def model_json(name: object) -> dict[str, Any]:
+    from gnn_chess.models import manifest
+
+    if not isinstance(name, str) or name not in manifest()["models"]:
+        raise NotFound(f"unknown model {name!r}")
+    return copy.deepcopy(_model_json(name))
+
+
+@functools.cache
+def _model_json(name: str) -> dict[str, Any]:
+    """The inspector view of one packaged model.
+
+    Packaged bytes cannot change while the process runs, so the view (whose
+    conformance check re-derives the endgame tensors and takes seconds) is
+    computed once per model.
+    """
     from gnn_chess.gnn import families
     from gnn_chess.models import load, manifest, model_bytes
 
     entries = manifest()["models"]
-    if not isinstance(name, str) or name not in entries:
-        raise NotFound(f"unknown model {name!r}")
     spec = load(name)
     try:
         problems = families.check(spec)

@@ -23,7 +23,14 @@ def server() -> Iterator[DashboardServer]:
     srv.server_close()
 
 
-def call(server: DashboardServer, method: str, path: str, body: Any = None) -> tuple[int, Any]:
+# The model inspector re-derives each packaged model's tensors for its conformance
+# check (seconds per endgame model on an idle machine, minutes on a loaded one).
+INSPECTOR_TIMEOUT = 600
+
+
+def call(
+    server: DashboardServer, method: str, path: str, body: Any = None, *, timeout: float = 60
+) -> tuple[int, Any]:
     data = json.dumps(body).encode() if body is not None else None
     request = urllib.request.Request(
         server.url.rstrip("/") + path,
@@ -32,7 +39,7 @@ def call(server: DashboardServer, method: str, path: str, body: Any = None) -> t
         headers={"Content-Type": "application/json"},
     )
     try:
-        with urllib.request.urlopen(request, timeout=60) as response:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
             raw, kind, status = response.read(), response.headers["Content-Type"], response.status
     except urllib.error.HTTPError as error:
         raw, kind, status = error.read(), error.headers["Content-Type"], error.code
@@ -113,11 +120,11 @@ def test_model_inspector_is_generic(server: DashboardServer) -> None:
         names
     )
     for name in names:
-        status, model = call(server, "GET", f"/api/models/{name}")
+        status, model = call(server, "GET", f"/api/models/{name}", timeout=INSPECTOR_TIMEOUT)
         assert status == 200, name
         assert model["conformance"] == {"ok": True, "problems": []}, name
         assert model["variables"] and model["source"].startswith("# ")
-    _, hexa = call(server, "GET", "/api/models/hexapawn_m0_black")
+    _, hexa = call(server, "GET", "/api/models/hexapawn_m0_black", timeout=INSPECTOR_TIMEOUT)
     b = next(t for t in hexa["tensors"] if t["name"] == "B_f0")
     assert b["shape"] == [40, 40, 4] and "values" in b
     assert call(server, "GET", "/api/models/nope")[0] == 404
@@ -216,3 +223,13 @@ def test_allow_remote_accepts_any_host() -> None:
         assert not srv.accepts_host("dashboard.lan") and srv.accepts_host("[::1]")
     finally:
         srv.server_close()
+
+
+def test_model_view_is_computed_once_and_returned_as_a_copy() -> None:
+    sessions._model_json.cache_clear()
+    first = sessions.model_json("hexapawn_m0_white")
+    first["variables"].clear()
+    second = sessions.model_json("hexapawn_m0_white")
+    assert second["variables"] and sessions._model_json.cache_info().hits == 1
+    with pytest.raises(sessions.NotFound):
+        sessions.model_json("no_such_model")
