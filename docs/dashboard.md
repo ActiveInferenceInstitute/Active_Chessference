@@ -13,7 +13,11 @@ uv run --locked --no-sync python -m gnn_chess.dashboard  # same server, default 
 
 The server binds to the loopback interface. `gnn-chess dashboard` refuses any
 other host unless `--allow-remote` is given, because the dashboard has no
-authentication. It is an analysis tool and must not be used during rated play
+authentication. Binding alone does not stop a web page from reaching a
+loopback port (DNS rebinding, cross-site POSTs), so the server also answers
+403 to a `Host` that is not a loopback name or address and to a cross-origin
+`Origin`, and 415 to a POST body that is not `application/json`.
+`--allow-remote` turns the `Host` check off. It is an analysis tool and must not be used during rated play
 ([fair-play.md](fair-play.md)).
 
 ## Views
@@ -80,4 +84,5 @@ uv run --locked --no-sync python scripts/screenshot_dashboard.py --phone --dark
 exercises every route over HTTP: game flow, illegal-move and malformed-input
 rejection, undo, suggestion, PGN export, analysis, the model inspector on
 every packaged model, a full Hexapawn game against the exact agent (won by
-Black), loopback enforcement and the session cap.
+Black), loopback enforcement, `Host`/`Origin` and media-type checks, and the
+session cap.
