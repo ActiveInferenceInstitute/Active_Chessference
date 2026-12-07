@@ -10,7 +10,9 @@ inspect every packaged GNN model, play the exact Hexapawn agent.
   live in `web/` and ship in the wheel. Keep the CSP strict: no inline scripts
   or style attributes (set styles through the CSSOM).
 - Bind loopback by default; `DashboardServer` refuses other hosts unless
-  `allow_remote=True` (CLI `--allow-remote`).
+  `allow_remote=True` (CLI `--allow-remote`). Requests must name a loopback
+  `Host` (DNS-rebinding guard), carry no foreign `Origin`, and send POST
+  bodies as `application/json`; keep these checks when adding routes.
 - The oracle decides legality: the server rejects illegal moves with HTTP 400.
 - The model inspector must stay generic: it reads the manifest, the parsed
   document and `gnn_chess.gnn.families.check`, so new families appear without

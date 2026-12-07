@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import http.client
 import json
 import urllib.error
 import urllib.request
@@ -135,7 +136,12 @@ def test_hexapawn_session(server: DashboardServer) -> None:
 
 
 def test_bad_requests(server: DashboardServer) -> None:
-    request = urllib.request.Request(server.url + "api/analyze", data=b"[1,2", method="POST")
+    request = urllib.request.Request(
+        server.url + "api/analyze",
+        data=b"[1,2",
+        method="POST",
+        headers={"Content-Type": "application/json"},
+    )
     with pytest.raises(urllib.error.HTTPError) as error:
         urllib.request.urlopen(request, timeout=30)
     assert error.value.code == 400
@@ -156,3 +162,57 @@ def test_session_store_is_bounded() -> None:
     with pytest.raises(sessions.NotFound):
         store.get(made[0].id)
     assert store.get(made[2].id) is made[2]
+
+
+def raw(
+    server: DashboardServer, method: str, path: str, headers: dict[str, str], body: bytes = b""
+) -> int:
+    host, port = server.server_address[:2]
+    connection = http.client.HTTPConnection(str(host), int(port), timeout=30)
+    try:
+        connection.putrequest(method, path, skip_host=True, skip_accept_encoding=True)
+        for name, value in headers.items():
+            connection.putheader(name, value)
+        connection.endheaders(body or None)
+        response = connection.getresponse()
+        response.read()
+        return response.status
+    finally:
+        connection.close()
+
+
+def test_requests_must_address_the_loopback_server(server: DashboardServer) -> None:
+    port = server.server_address[1]
+    for good in (f"127.0.0.1:{port}", f"localhost:{port}", "localhost", f"[::1]:{port}"):
+        assert raw(server, "GET", "/api/models", {"Host": good}) == 200, good
+    # DNS rebinding: an attacker's name resolved to 127.0.0.1.
+    assert raw(server, "GET", "/api/models", {"Host": f"evil.example:{port}"}) == 403
+    assert raw(server, "GET", "/api/models", {}) == 403
+    own = f"127.0.0.1:{port}"
+    assert raw(server, "GET", "/api/models", {"Host": own, "Origin": f"http://{own}"}) == 200
+    assert raw(server, "GET", "/api/models", {"Host": own, "Origin": "https://evil.example"}) == 403
+
+
+def test_post_bodies_must_be_json_with_a_valid_length(server: DashboardServer) -> None:
+    own = {"Host": f"127.0.0.1:{server.server_address[1]}"}
+    body = b'{"color": "white"}'
+    plain = {**own, "Content-Type": "text/plain", "Content-Length": str(len(body))}
+    assert raw(server, "POST", "/api/hexapawn", plain, body) == 415
+    json_ok = {**own, "Content-Type": "application/json", "Content-Length": str(len(body))}
+    assert raw(server, "POST", "/api/hexapawn", json_ok, body) == 201
+    for length in ("abc", "-1"):
+        bad = {**own, "Content-Type": "application/json", "Content-Length": length}
+        assert raw(server, "POST", "/api/hexapawn", bad) == 400
+
+
+def test_allow_remote_accepts_any_host() -> None:
+    srv = DashboardServer("127.0.0.1", 0, allow_remote=True)
+    try:
+        assert srv.accepts_host("dashboard.lan") and srv.accepts_host("localhost")
+    finally:
+        srv.server_close()
+    srv = DashboardServer("127.0.0.1", 0)
+    try:
+        assert not srv.accepts_host("dashboard.lan") and srv.accepts_host("[::1]")
+    finally:
+        srv.server_close()
