@@ -22,8 +22,14 @@ GET       ``/api/hexapawn/<id>``                 Hexapawn state with the agent's
 POST      ``/api/hexapawn/<id>/move``            human Hexapawn move ``{uci}``
 ========  =====================================  ===========================================
 
-Errors are JSON ``{"error": message}`` with status 400 (bad input), 404
-(unknown session, model or route) or 500.
+Errors are JSON ``{"error": message}`` with status 400 (bad input), 403
+(foreign ``Host`` or ``Origin``), 404 (unknown session, model or route), 415
+(a POST body that is not ``application/json``) or 500.
+
+A loopback server is still reachable from web pages through DNS rebinding and
+cross-site requests, so every request must name the server in ``Host``, a
+cross-origin ``Origin`` is refused, and POST bodies must be declared JSON
+(which a cross-site page cannot send without a CORS preflight).
 """
 
 from __future__ import annotations
@@ -37,6 +43,7 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib import resources
 from typing import Any
+from urllib.parse import urlsplit
 
 from gnn_chess import __version__
 from gnn_chess.dashboard import sessions
@@ -62,6 +69,15 @@ def is_loopback(host: str) -> bool:
         return False
 
 
+def _split_host(value: str) -> str:
+    """The host name of a ``Host`` header value or an origin URL's netloc."""
+    try:
+        host = urlsplit(f"//{value}").hostname
+    except ValueError:
+        return ""
+    return host or ""
+
+
 def _asset(name: str) -> tuple[bytes, str]:
     web = resources.files("gnn_chess.dashboard").joinpath("web")
     path = web.joinpath(name)
@@ -71,6 +87,10 @@ def _asset(name: str) -> tuple[bytes, str]:
     if kind.startswith("text/") or kind in ("application/javascript", "image/svg+xml"):
         kind += "; charset=utf-8"
     return path.read_bytes(), kind
+
+
+class UnsupportedMedia(InputError):
+    """A POST body declared with a media type other than JSON."""
 
 
 class DashboardHandler(BaseHTTPRequestHandler):
@@ -104,7 +124,12 @@ class DashboardHandler(BaseHTTPRequestHandler):
         self._json({"error": message}, status)
 
     def _body(self) -> dict[str, Any]:
-        length = int(self.headers.get("Content-Length") or 0)
+        declared = (self.headers.get("Content-Length") or "0").strip()
+        if not declared.isdigit():
+            raise InputError("invalid Content-Length")
+        length = int(declared)
+        if length and self.headers.get_content_type() != "application/json":
+            raise UnsupportedMedia("request body must be application/json")
         if length > MAX_BODY:
             raise InputError("request body too large")
         raw = self.rfile.read(length) if length else b"{}"
@@ -127,10 +152,29 @@ class DashboardHandler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:
         self._dispatch("POST")
 
+    def _foreign(self) -> str | None:
+        """Why the request did not come from this server's own pages, or None."""
+        host = _split_host(self.headers.get("Host") or "")
+        if not self.server.accepts_host(host):
+            return "unrecognised Host header"
+        origin = self.headers.get("Origin")
+        if origin is not None and origin != "null":
+            parts = urlsplit(origin)
+            if not self.server.accepts_host(parts.hostname or "") or parts.netloc != (
+                self.headers.get("Host") or ""
+            ):
+                return "cross-origin request refused"
+        return None
+
     def _dispatch(self, method: str) -> None:
         path = self.path.split("?", 1)[0]
+        if (reason := self._foreign()) is not None:
+            self._error(HTTPStatus.FORBIDDEN, reason)
+            return
         try:
             self._route(method, path)
+        except UnsupportedMedia as exc:
+            self._error(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, str(exc))
         except InputError as exc:
             self._error(HTTPStatus.BAD_REQUEST, str(exc))
         except NotFound as exc:
@@ -237,7 +281,16 @@ class DashboardServer(ThreadingHTTPServer):
             raise ValueError(f"refusing to bind non-loopback host {host!r} without allow_remote")
         self.store = SessionStore()
         self.verbose = verbose
+        self.allow_remote = allow_remote
         super().__init__((host, port), DashboardHandler)
+
+    def accepts_host(self, host: str) -> bool:
+        """Whether a request naming ``host`` addresses this server (DNS-rebinding guard).
+
+        Loopback names always do. ``allow_remote`` is an explicit opt-out: the
+        server is then reachable under any name its network gives it.
+        """
+        return self.allow_remote or is_loopback(host.strip("[]").lower())
 
     @property
     def url(self) -> str:
