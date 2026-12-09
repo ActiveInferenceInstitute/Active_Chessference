@@ -1,6 +1,6 @@
 # Read the manuscript
 
-Start with the [combined PDF](../output/pdf/active_chessference_combined.pdf)
+Start with the [combined PDF](https://github.com/ActiveInferenceInstitute/Active_Chessference/releases/download/paper-v1/active_chessference_paper_v1.pdf)
 or the [HTML reader](../output/web/index.html). The cover follows one worked
 position. The two graphical abstracts introduce the GNN model family and the
 agent's move selection, search and opponent inference. Cite Preprint v1 by its
