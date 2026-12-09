@@ -20,6 +20,7 @@ from dataclasses import dataclass, field
 import numpy as np
 from numpy.typing import NDArray
 
+from gnn_chess.complexity.references import MAX_LEGAL_MOVES
 from gnn_chess.encode.features import FEATURE_NAMES
 from gnn_chess.encode.square_factor import (
     CASTLING_SIZE,
@@ -29,7 +30,13 @@ from gnn_chess.encode.square_factor import (
     SQUARE_VALUES,
     SQUARES,
 )
-from gnn_chess.gnn.emit import document, parameter
+from gnn_chess.gnn.emit import (
+    board_states_declaration,
+    document,
+    legal_moves_declaration,
+    parameter,
+    policy_declaration,
+)
 from gnn_chess.oracle.interface import oracle_hash
 from gnn_chess.oracle.perft import REFERENCE_PERFT
 
@@ -106,6 +113,9 @@ def emit_variant(v: FullBoardVariant) -> str:
     k = len(v.types)
     nf = len(FEATURE_NAMES)
     sv = len(SQUARE_VALUES)
+    board_states = (
+        sv ** len(SQUARES) * len(SIDE_VALUES) * CASTLING_SIZE * len(EP_VALUES) * CLOCK_BINS
+    )
     annotation = f"""\
 Full-board chess model (families M5 + M6, representation tier T-C). Hidden
 factors s_f0..s_f63 are the 64 squares (a1..h8), each with 13 values (empty,
@@ -134,7 +144,11 @@ information gain about the next board (the reply's entropy) is reported but
 excluded (ModelParameters state_information_gain), see docs/theory.md."""
     if v.annotation_extra:
         annotation += "\n" + v.annotation_extra
-    lines: list[str] = []
+    lines: list[str] = [
+        legal_moves_declaration(),
+        board_states_declaration(board_states),
+        policy_declaration(MAX_LEGAL_MOVES),
+    ]
     for i, name in enumerate(SQUARES):
         lines.append(f"s_f{i}[{sv},1,type=int]   # square {name}")
     lines += [
@@ -255,6 +269,7 @@ ModelTimeHorizon=2"""
         "E=Habit",
         "beta_opp=Precision",
         "gamma=Precision",
+        "pi=PolicyVector",
         "G=ExpectedFreeEnergy",
         "t=Time",
     ]

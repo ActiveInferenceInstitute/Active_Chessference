@@ -21,7 +21,7 @@ The graphical abstract, in three pages:
 
 - Repository: `Active_Chessference` · distribution `gnn-chess` · import `gnn_chess`
 - Specification: [`SPEC.md`](SPEC.md) (GNN_Chess v0.1.0-draft)
-- GNN: pinned consumer of `Generalized_Notation_Notation` v5.4.0 ([pin](.github/gnn-pin.json), [pointer](.github/GNN.md))
+- GNN: pinned consumer of `Generalized_Notation_Notation` v6.0.0 ([pin](.github/gnn-pin.json), [pointer](.github/GNN.md))
 
 ## What is here
 

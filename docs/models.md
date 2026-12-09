@@ -2,7 +2,7 @@
 
 All documents are packaged under `src/gnn_chess/models/`, listed in the
 pin's `spec_files`, digest-checked against `manifest.json`, and parsed by the
-pinned upstream parser (GNN v5.4.0). Each carries a `ChessBinding` section of
+pinned upstream parser (GNN v6.0.0). Each carries a `ChessBinding` section of
 `chess:key=value` lines. The upstream parser passes the section through
 unchanged; this was checked with the pinned parser, as SPEC §6.2 requires.
 

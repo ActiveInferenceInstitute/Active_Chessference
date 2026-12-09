@@ -91,7 +91,8 @@ def _role(spec: Any, name: str) -> str:
 def _graph(spec: Any, tensors: set[str]) -> dict[str, Any]:
     """Nodes and edges of the factor graph; runs of three or more indexed factors or
     modalities that differ only in their square (``s_f0`` … ``s_f63``) become one node."""
-    names = list(spec.variables)
+    dimensions = spec.dimension_names()
+    names = [name for name in spec.variables if name not in dimensions]
     group: dict[str, str] = {}
     nodes: list[dict[str, Any]] = []
     k = 0

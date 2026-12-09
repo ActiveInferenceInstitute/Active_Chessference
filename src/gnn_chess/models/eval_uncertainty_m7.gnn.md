@@ -24,6 +24,7 @@ readout's correctness model assumes the deep choice is the reference-best move
 exactly when its rank bin equals s (exact for ranks 1-3).
 
 ## StateSpaceBlock
+pi[2,type=float]   # policy vector: one entry per candidate action
 s_f0[4,1,type=int]     # shallow rank of the reference-best move {1,2,3,4+}
 o_m0[4,1,type=int]     # shallow G gap bin
 o_m1[4,1,type=int]     # shallow rank of the deep search's choice
@@ -108,6 +109,7 @@ B_f0=TransitionMatrix
 C_m2=LogPreferenceVector
 C_m3=LogPreferenceVector
 D_f0=Prior
+pi=PolicyVector
 G=ExpectedFreeEnergy
 t=Time
 

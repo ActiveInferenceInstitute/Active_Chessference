@@ -43,6 +43,9 @@ beta_opp[mirror] = 1 per nat; one pawn changes G1 by roughly 2.7 nats near
 equality, matching the precision of the other declared types (3 per pawn).
 
 ## StateSpaceBlock
+num_legal_moves[218,type=int]   # dynamic legal-move list: 218 is the largest known count
+num_board_states[621097413332651080311530121021857136864509591053038815083824173452244708448,type=int]   # joint size of the board factors
+pi[218,type=float]   # policy vector: one entry per candidate action
 s_f0[13,1,type=int]   # square a1
 s_f1[13,1,type=int]   # square b1
 s_f2[13,1,type=int]   # square c1
@@ -982,6 +985,7 @@ D_f68=Prior
 E=Habit
 beta_opp=Precision
 gamma=Precision
+pi=PolicyVector
 G=ExpectedFreeEnergy
 t=Time
 

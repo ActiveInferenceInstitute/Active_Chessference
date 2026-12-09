@@ -48,6 +48,7 @@ ARMS: dict[str, list[list[str]]] = {
             WORKFLOW,
             "--job",
             JOB,
+            "--typecheck",
         ],
         [PY, "-m", "gnn_chess.cli", "generate", "--check"],
         [PY, "scripts/validate_gnn_spec.py"],

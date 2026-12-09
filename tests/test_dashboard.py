@@ -53,7 +53,7 @@ def test_static_ui_is_served(server: DashboardServer) -> None:
         assert call(server, "GET", f"/static/{asset}")[0] == 200
     assert call(server, "GET", "/static/../pyproject.toml")[0] == 404
     status, health = call(server, "GET", "/api/health")
-    assert status == 200 and health["parser"]["version"] == "5.4.0"
+    assert status == 200 and health["parser"]["version"] == "6.0.0"
 
 
 def test_play_a_game_through_the_api(server: DashboardServer) -> None:
