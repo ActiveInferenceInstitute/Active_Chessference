@@ -6,7 +6,7 @@ opponent-modeling agent, a perft-validated rules oracle, and moves that come
 with their expected-free-energy (EFE) decomposition.
 [Browse the documentation](docs/README.md).
 
-**Preprint v1.** Read *Chess as Generative Models* as a [PDF](output/pdf/active_chessference_combined.pdf)
+**Preprint v1.** Read *Chess as Generative Models* as a [PDF](https://github.com/ActiveInferenceInstitute/Active_Chessference/releases/download/paper-v1/active_chessference_paper_v1.pdf)
 or with the [complete HTML reader](output/web/index.html). Cite the
 [version DOI](https://doi.org/10.5281/zenodo.24837996) and download the offline
 reader and checksums from the [paper-v1 release](https://github.com/ActiveInferenceInstitute/Active_Chessference/releases/tag/paper-v1).
@@ -76,7 +76,10 @@ model inspector, Hexapawn). `output/web/game_explorer.html` is a
 self-contained explorer of seeded games, rebuilt by `scripts/explorer/build.py`;
 `output/web/tournament_explorer.html` browses the rated games (ladder,
 strength against compute, score matrix, replay), rebuilt by
-`scripts/explorer/build_tournament.py`.
+`scripts/explorer/build_tournament.py`. It and the combined PDF
+(`output/pdf/active_chessference_combined.pdf`) are not tracked: run
+`scripts/fetch_release_assets.sh` to download them from the `large-outputs-v1` release
+(checked against `release-manifest.tsv`), or regenerate them.
 The [model explorer](output/web/model_explorer.html) shows every packaged GNN
 document and every tensor it declares as an interactive heatmap, offline;
 `scripts/explorer/build_models.py` rebuilds it and `./run.sh docs` checks it.
