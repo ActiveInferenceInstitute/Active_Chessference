@@ -62,10 +62,11 @@ orientation (`detected_order` equals the declared order, with no contradiction).
   `reply_beam: 4`, `candidate_limit: 0` (all legal moves),
   `state_information_gain: excluded`.
 
-Symbolic dimensions (`num_legal_moves`, `num_board_states`) are parsed by the
-upstream parser as named references. They are the SPEC's open question on
-dynamic action sets, expressed in today's syntax rather than as an extension
-section.
+Symbolic dimensions (`num_legal_moves`, `num_board_states`) are declared with
+their concrete type-checking bounds in `StateSpaceBlock` and parsed by the
+upstream parser as named references where tensors use them. They are the
+SPEC's open question on dynamic action sets, expressed in today's syntax
+rather than as an extension section.
 
 Conformance (`check_full_board`): the factor cardinalities equal the encoder,
 the square, value and en passant labels equal the encoder, the feature list

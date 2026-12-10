@@ -9,27 +9,27 @@ experiment when it was run alone).
 
 | Key | Experiment | Commit | Date | Seconds | Environment |
 |---|---|---|---|---:|---|
-| V | Rules-oracle validation | `af19ae86494f` | 2026-12-01 | 31.6 | Python 3.12.16, NumPy 2.5.5 |
-| M | GNN model inventory | `fc388ba9d527` | 2026-12-01 | 3.2 | Python 3.12.16, NumPy 2.5.5 |
-| C1 | Computational complexity (GNN estimator, exact sizes, chess) | `9f17b605f9f9` | 2026-12-01 | 170.5 | Python 3.12.16, NumPy 2.5.5 |
-| E1 | Hexapawn exact agents (M0) | `fc388ba9d527` | 2026-12-01 | 0.2 | Python 3.12.16, NumPy 2.5.5 |
-| E1m | Gardner minichess agent (M1) | `af19ae86494f` | 2026-12-01 | 4.0 | Python 3.12.16, NumPy 2.5.5 |
-| TB | Endgame tablebases (packaged sidecars) | `af19ae86494f` | 2026-12-01 | 0.2 | Python 3.12.16, NumPy 2.5.5 |
-| E2 | KPK result class against the tablebase (M2) | `af19ae86494f` | 2026-12-01 | 8.2 | Python 3.12.16, NumPy 2.5.5 |
-| E3 | KRK and KQK moves-to-mate regret (M3, M4) | `af19ae86494f` | 2026-12-01 | 15.1 | Python 3.12.16, NumPy 2.5.5 |
-| E4 | Metareasoning: when to search deeper (M7) | `af19ae86494f` | 2026-12-01 | 119.9 | Python 3.12.16, NumPy 2.5.5 |
-| E5 | Opponent-type identification (M6) | `af19ae86494f` | 2026-12-01 | 124.9 | Python 3.12.16, NumPy 2.5.5 |
-| A1 | Objective ablation: KL risk vs expected cost | `fc388ba9d527` | 2026-12-01 | 6.0 | Python 3.12.16, NumPy 2.5.5 |
-| E6 | Probing moves: the epistemic term (M6) | `af19ae86494f` | 2026-12-01 | 79.0 | Python 3.12.16, NumPy 2.5.5 |
-| E7 | Hierarchy ablation: flat vs M8 | `af19ae86494f` | 2026-12-01 | 56.5 | Python 3.12.16, NumPy 2.5.5 |
-| E8 | Blind KRK Kriegspiel (M9) | `af19ae86494f` | 2026-12-01 | 38.2 | Python 3.12.16, NumPy 2.5.5 |
-| E9 | Perception: noisy board readings (M10) | `af19ae86494f` | 2026-12-01 | 9.3 | Python 3.12.16, NumPy 2.5.5 |
-| E10 | Learning from games (M12) | `af19ae86494f` | 2026-12-01 | 81.0 | Python 3.12.16, NumPy 2.5.5 |
-| E11 | Theory of mind in self-play (M11) | `af19ae86494f` | 2026-12-01 | 77.1 | Python 3.12.16, NumPy 2.5.5 |
-| E12 | Rated tournament (internal Elo) | `4373701d3f8e` | 2026-12-01 | 3222.2 | Python 3.12.16, NumPy 2.5.5 |
-| E13 | Scaling of internal Elo with compute | `0925c3848661` | 2026-12-01 | 0.3 | Python 3.12.16, NumPy 2.5.5 |
-| E14 | Strength across generative-model dimensions | `54952a34cde3` | 2026-12-01 | 1319.6 | Python 3.12.16, NumPy 2.5.5 |
-| E15 | Functional form of strength scaling | `f76bb4603101` | 2026-12-01 | 7.3 | Python 3.14.10, NumPy 2.5.5 |
-| E16 | Interactions of model dimensions with planning depth | `4bee31fd392a` | 2026-12-02 | 43.7 | Python 3.14.10, NumPy 2.5.5 |
-| E17 | Probing against hard-to-distinguish opponent types | `7918149dc1cf` | 2026-12-02 | 16.8 | Python 3.14.10, NumPy 2.5.5 |
-| B | Baselines (model-only track) | `af19ae86494f` | 2026-12-01 | 61.8 | Python 3.12.16, NumPy 2.5.5 |
+| V | Rules-oracle validation | `9a5fb6e4a031` | 2026-12-09 | 17.5 | Python 3.14.10, NumPy 2.5.5 |
+| M | GNN model inventory | `9a5fb6e4a031` | 2026-12-09 | 4.8 | Python 3.14.10, NumPy 2.5.5 |
+| C1 | Computational complexity (GNN estimator, exact sizes, chess) | `9a5fb6e4a031` | 2026-12-09 | 89.0 | Python 3.14.10, NumPy 2.5.5 |
+| E1 | Hexapawn exact agents (M0) | `9a5fb6e4a031` | 2026-12-09 | 0.1 | Python 3.14.10, NumPy 2.5.5 |
+| E1m | Gardner minichess agent (M1) | `9a5fb6e4a031` | 2026-12-09 | 2.1 | Python 3.14.10, NumPy 2.5.5 |
+| TB | Endgame tablebases (packaged sidecars) | `9a5fb6e4a031` | 2026-12-09 | 0.0 | Python 3.14.10, NumPy 2.5.5 |
+| E2 | KPK result class against the tablebase (M2) | `9a5fb6e4a031` | 2026-12-09 | 5.6 | Python 3.14.10, NumPy 2.5.5 |
+| E3 | KRK and KQK moves-to-mate regret (M3, M4) | `9a5fb6e4a031` | 2026-12-09 | 9.4 | Python 3.14.10, NumPy 2.5.5 |
+| E4 | Metareasoning: when to search deeper (M7) | `9a5fb6e4a031` | 2026-12-09 | 88.0 | Python 3.14.10, NumPy 2.5.5 |
+| E5 | Opponent-type identification (M6) | `9a5fb6e4a031` | 2026-12-09 | 70.9 | Python 3.14.10, NumPy 2.5.5 |
+| A1 | Objective ablation: KL risk vs expected cost | `9a5fb6e4a031` | 2026-12-09 | 3.1 | Python 3.14.10, NumPy 2.5.5 |
+| E6 | Probing moves: the epistemic term (M6) | `9a5fb6e4a031` | 2026-12-09 | 41.1 | Python 3.14.10, NumPy 2.5.5 |
+| E7 | Hierarchy ablation: flat vs M8 | `9a5fb6e4a031` | 2026-12-09 | 28.6 | Python 3.14.10, NumPy 2.5.5 |
+| E8 | Blind KRK Kriegspiel (M9) | `9a5fb6e4a031` | 2026-12-09 | 17.7 | Python 3.14.10, NumPy 2.5.5 |
+| E9 | Perception: noisy board readings (M10) | `9a5fb6e4a031` | 2026-12-09 | 4.7 | Python 3.14.10, NumPy 2.5.5 |
+| E10 | Learning from games (M12) | `9a5fb6e4a031` | 2026-12-09 | 38.8 | Python 3.14.10, NumPy 2.5.5 |
+| E11 | Theory of mind in self-play (M11) | `9a5fb6e4a031` | 2026-12-09 | 36.2 | Python 3.14.10, NumPy 2.5.5 |
+| E12 | Rated tournament (internal Elo) | `9a5fb6e4a031` | 2026-12-09 | 2103.7 | Python 3.14.10, NumPy 2.5.5 |
+| E13 | Scaling of internal Elo with compute | `9a5fb6e4a031` | 2026-12-09 | 0.2 | Python 3.14.10, NumPy 2.5.5 |
+| E14 | Strength across generative-model dimensions | `9a5fb6e4a031` | 2026-12-09 | 4.1 | Python 3.14.10, NumPy 2.5.5 |
+| E15 | Functional form of strength scaling | `9a5fb6e4a031` | 2026-12-09 | 3.1 | Python 3.14.10, NumPy 2.5.5 |
+| E16 | Interactions of model dimensions with planning depth | `9a5fb6e4a031` | 2026-12-09 | 124.4 | Python 3.14.10, NumPy 2.5.5 |
+| E17 | Probing against hard-to-distinguish opponent types | `9a5fb6e4a031` | 2026-12-09 | 9.3 | Python 3.14.10, NumPy 2.5.5 |
+| B | Baselines (model-only track) | `9a5fb6e4a031` | 2026-12-09 | 27.7 | Python 3.14.10, NumPy 2.5.5 |
