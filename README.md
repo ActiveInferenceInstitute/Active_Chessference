@@ -78,7 +78,7 @@ self-contained explorer of seeded games, rebuilt by `scripts/explorer/build.py`;
 strength against compute, score matrix, replay), rebuilt by
 `scripts/explorer/build_tournament.py`. It and the combined PDF
 (`output/pdf/active_chessference_combined.pdf`) are not tracked: run
-`scripts/fetch_release_assets.sh` to download them from the `large-outputs-v1` release
+`scripts/fetch_release_assets.sh` to download them from the `large-outputs-v2` release
 (checked against `release-manifest.tsv`), or regenerate them.
 The [model explorer](output/web/model_explorer.html) shows every packaged GNN
 document and every tensor it declares as an interactive heatmap, offline;

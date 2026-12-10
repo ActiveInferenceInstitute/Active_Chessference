@@ -49,6 +49,6 @@ output/**/*.fdb_latexmk
 output/**/*.synctex.gz
 output/manuscript/
 
-# Large generated outputs: GitHub release large-outputs-v1 (scripts/fetch_release_assets.sh)
+# Large generated outputs: GitHub release large-outputs-v2 (scripts/fetch_release_assets.sh)
 /output/pdf/active_chessference_combined.pdf
 /output/web/tournament_explorer.html

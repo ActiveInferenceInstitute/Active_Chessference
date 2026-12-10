@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# fetch_release_assets.sh — download the large generated outputs (the combined preprint PDF,
-# byte-identical to the paper-v1 release PDF, and the tournament explorer; about 19 MB) from the
-# `large-outputs-v1` GitHub release to their output/ paths (gitignored on main), checking each SHA-256
-# in release-manifest.tsv. A local render or build_tournament.py run regenerates them instead.
+# fetch_release_assets.sh — download the large generated outputs (the combined preprint PDF and the
+# tournament explorer; about 19 MB) from the `large-outputs-v2` GitHub release to their output/ paths
+# (gitignored on main), checking each SHA-256 in release-manifest.tsv. A local render or
+# build_tournament.py run regenerates them instead.
 #   scripts/fetch_release_assets.sh            all files
 #   scripts/fetch_release_assets.sh <pattern>  only paths matching a grep -E pattern, e.g. pdf
 set -euo pipefail
 cd "$(dirname "$0")/.."
-base=https://github.com/ActiveInferenceInstitute/Active_Chessference/releases/download/large-outputs-v1
+base=https://github.com/ActiveInferenceInstitute/Active_Chessference/releases/download/large-outputs-v2
 tail -n +2 release-manifest.tsv | grep -E -- "${1:-.}" | while IFS=$'\t' read -r asset bytes sha path; do
   if [ -f "$path" ] && echo "$sha  $path" | sha256sum -c --status; then continue; fi
   mkdir -p "$(dirname "$path")"
