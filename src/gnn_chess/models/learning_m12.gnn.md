@@ -26,6 +26,8 @@ error, Brier score and log loss over 10 bins. No game database
 is shipped: corpora are user-supplied PGN.
 
 ## StateSpaceBlock
+num_legal_moves[218,type=int]   # dynamic legal-move list: 218 is the largest known count
+pi[218,type=float]   # policy vector: one entry per candidate action
 s_f0[4,1,type=int]   # opponent type
 o_m0[num_legal_moves,1,type=int]   # observed move (sorted-UCI legal list)
 u_c0[num_legal_moves,1,type=int]   # agent move in an opening position
@@ -83,6 +85,7 @@ D_f0=Prior
 E=Habit
 e_alpha=DirichletConcentration
 beta_prior=Precision
+pi=PolicyVector
 G=ExpectedFreeEnergy
 t=Time
 

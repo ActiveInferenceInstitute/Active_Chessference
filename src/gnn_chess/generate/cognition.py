@@ -32,7 +32,7 @@ from gnn_chess.generate.full_board import (
     FullBoardVariant,
     emit_variant,
 )
-from gnn_chess.gnn.emit import document, parameter
+from gnn_chess.gnn.emit import document, parameter, policy_declaration
 
 FloatArray = NDArray[np.float64]
 CALIBRATION_FILE = Path(__file__).resolve().parent / "data" / "m7_calibration.json"
@@ -119,6 +119,7 @@ run (chess:calibration_sha256; command in the calibration file). The deep
 readout's correctness model assumes the deep choice is the reference-best move
 exactly when its rank bin equals s (exact for ranks 1-3)."""
     state_space = f"""\
+{policy_declaration(len(QUERY_CONTROLS))}
 s_f0[{k},1,type=int]     # shallow rank of the reference-best move {{1,2,3,4+}}
 o_m0[{n_gap},1,type=int]     # shallow G gap bin
 o_m1[{k},1,type=int]     # shallow rank of the deep search's choice
@@ -217,6 +218,7 @@ u* = argmin_u G(u); deep runs the full-board planner at horizon_deep"""
                     "C_m2=LogPreferenceVector",
                     "C_m3=LogPreferenceVector",
                     "D_f0=Prior",
+                    "pi=PolicyVector",
                     "G=ExpectedFreeEnergy",
                     "t=Time",
                 ]
@@ -345,6 +347,7 @@ plan update every plan_update_plies agent moves, and immediately after a capture
 or a check. A, B, C, D and W_plan are declared modelling assumptions, not fitted
 values."""
     state_space = f"""\
+{policy_declaration(npl)}
 s_f0[{ns},1,type=int]     # strategic situation
 s_f1[{npl},1,type=int]     # plan in effect
 o_m0[{len(PHASE_VALUES)},1,type=int]     # phase bin
@@ -461,6 +464,7 @@ u* = argmax sigma(ln E - gamma_plan G(u));  level-1 W_eval = q(s_f1) . W_plan"""
         "D_f1=Prior",
         "E=Habit",
         "gamma_plan=Precision",
+        "pi=PolicyVector",
         "G=ExpectedFreeEnergy",
         "t=Time",
     ]

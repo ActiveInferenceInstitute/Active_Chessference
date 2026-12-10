@@ -5,7 +5,7 @@ This is not legal advice.
 | Component | Licence | How it is used |
 |---|---|---|
 | This repository (code, docs, GNN models it authors) | MIT ([LICENSE](../LICENSE)) | — |
-| GNN tooling (`generalized-notation-notation` 5.4.0) | Apache-2.0, per the pinned wheel metadata | Runtime dependency pinned by URL and SHA-256 in [`pyproject.toml`](../pyproject.toml) |
+| GNN tooling (`generalized-notation-notation` 6.0.0) | Apache-2.0, per the pinned wheel metadata | Runtime dependency pinned by URL and SHA-256 in [`pyproject.toml`](../pyproject.toml) |
 | Upstream GNN specification and prose documentation | CC-BY-4.0 by default, per the pinned [`REUSE.toml`][gnn-reuse] | GNN attribution appears in the [README](../README.md) and [parser pin](../.github/gnn-pin.json) |
 | python-chess (`chess` 1.11.2 in the lockfile) | GPL-3.0-or-later, per its [package metadata](https://pypi.org/project/chess/1.11.2/) | `dev` dependency for differential tests and optional research comparisons in `experiments/v_oracle.py` and `complexity/chess_stats.py` |
 | NumPy | BSD-3-Clause | runtime dependency |
@@ -18,8 +18,8 @@ exceptions, including Apache-2.0 for runnable code alongside the documentation.
 See the upstream [`NOTICE`][gnn-notice] for third-party attributions and
 [SPEC §24](../SPEC.md#24-licensing-and-legal) for the project policy.
 
-[gnn-reuse]: https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/e2bba8ae2bb5c656558a59cfa5927229f3f4e436/REUSE.toml
-[gnn-notice]: https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/e2bba8ae2bb5c656558a59cfa5927229f3f4e436/NOTICE
+[gnn-reuse]: https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/REUSE.toml
+[gnn-notice]: https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/NOTICE
 
 The NewCM files in `output/web/assets/mathjax-4.0.0/newcm/` come from
 [`@mathjax/mathjax-newcm-font` 4.0.0](https://registry.npmjs.org/@mathjax/mathjax-newcm-font/-/mathjax-newcm-font-4.0.0.tgz).

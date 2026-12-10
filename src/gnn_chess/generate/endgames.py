@@ -25,7 +25,7 @@ from gnn_chess.endgames.tablebase import (
     sidecar_name,
     statistics,
 )
-from gnn_chess.gnn.emit import document, parameter
+from gnn_chess.gnn.emit import document, parameter, policy_declaration
 from gnn_chess.oracle.interface import oracle_hash
 
 C_OUTCOME = np.array([0.0, 8.0, -8.0, -16.0])  # ongoing, win, draw, forfeit
@@ -68,6 +68,7 @@ model and high precision the policy is distance-to-mate optimal.{promotion}
 The sidecar holds the exact tablebase (WDL from White's side; DTM in plies,
 mate = 0, White-to-move win = 2n-1 for mate in n; fifty-move rule ignored)."""
     state_space = f"""\
+{policy_declaration(k)}
 s_f0[{n},1,type=int]   # canonical White-to-move position, or WIN/DRAW/FORFEIT
 o_m0[{n},1,type=int]   # observed position (exact)
 o_m1[4,1,type=int]   # outcome {{ongoing, win, draw, forfeit}}
@@ -123,6 +124,7 @@ C_m1=LogPreferenceVector
 D_f0=Prior
 E=Habit
 gamma=Precision
+pi=PolicyVector
 G=ExpectedFreeEnergy
 t=Time"""
     model_parameters = f"""\

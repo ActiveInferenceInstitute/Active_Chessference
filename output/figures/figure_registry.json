@@ -3,7 +3,7 @@
   {
    "label": "fig:ga-models",
    "filename": "ga_models.png",
-   "alt_text": "Three bands link rules, model families, and tensor representations. Panel a shows five connected stages: Generate, Declare, Pinned parse, Check, and Bind. The full-board example declares 8 sections including ChessBinding, 166 variables, and 500 edges. The pinned GNN v5.4.0 parser is commit e2bba8ae with 7 files hashed. All 14 models pass parsing and conformance. Panel b shows seven family cards with codes, tiers, thumbnails and hidden quantities. Their log bars range from 10 to the power 0.6 for evaluation uncertainty to 10 to the power 75.9 for the full-board and perception models. An eighth card lists the other packaged models. Panel c pairs each tier with its representation: Hexapawn's inline transition, the KRK sidecar's moves-to-mate heatmap, and the full-board rules oracle's connections."
+   "alt_text": "Three bands link rules, model families, and tensor representations. Panel a shows five connected stages: Generate, Declare, Pinned parse, Check, and Bind. The full-board example declares 8 sections including ChessBinding, 169 variables, and 500 edges. The pinned GNN v6.0.0 parser is commit 574a43ed with 7 files hashed. All 14 models pass parsing and conformance. Panel b shows seven family cards with codes, tiers, thumbnails and hidden quantities. Their log bars range from 10 to the power 0.6 for evaluation uncertainty to 10 to the power 75.9 for the full-board and perception models. An eighth card lists the other packaged models. Panel c pairs each tier with its representation: Hexapawn's inline transition, the KRK sidecar's moves-to-mate heatmap, and the full-board rules oracle's connections."
   },
   {
    "label": "fig:ga-agent",
@@ -58,7 +58,7 @@
   {
    "label": "fig:complexity-estimator",
    "filename": "complexity_estimator.png",
-   "alt_text": "A dot plot with one row per packaged GNN model on a log10 axis of bytes: indigo dots for the GNN estimator's memory figure, hollow squares for the exact dense size of the declared tensors, and black bars for the bytes stored. For small inline models all three coincide; for the endgame models the dot and square sit near ten to the eleventh bytes while the stored bytes are near a million; for the full-board, perception and multi-agent models the square sits near ten to the seventy-eighth while the dot and bar stay near ten kilobytes."
+   "alt_text": "A dot plot with one row per packaged GNN model on a log10 axis of bytes: indigo dots for the GNN estimator's memory figure, hollow squares for the exact dense size of the declared tensors, and black bars for the bytes stored. For small inline models all three coincide; for the endgame models the dot and square sit near ten to the eleventh bytes while the stored bytes are near a million; for the full-board, perception and multi-agent models the dot and square both sit near ten to the seventy-eighth bytes while the bar stays near ten kilobytes."
   },
   {
    "label": "fig:complexity-branching",

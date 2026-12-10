@@ -30,6 +30,8 @@ hand from a 3x3 grid on 20 pilot positions (seeds 1000-1019), disjoint from the
 experiment seeds. They are declared assumptions, not fitted values.
 
 ## StateSpaceBlock
+num_attempts[64,type=int]   # attempts per turn: declared maximum
+pi[64,type=float]   # policy vector: one entry per candidate action
 s_f0[64,1,type=int]   # Black king square (hidden)
 s_f1[64,1,type=int]   # White king square (observed)
 s_f2[65,1,type=int]   # rook square, 64 = captured (observed)
@@ -273,6 +275,7 @@ C_m1=LogPreferenceVector
 C_m4=LogPreferenceVector
 C_m5=LogPreferenceVector
 D_f0=Prior
+pi=PolicyVector
 G=ExpectedFreeEnergy
 t=Time
 

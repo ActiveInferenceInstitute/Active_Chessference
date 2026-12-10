@@ -47,38 +47,38 @@
     "h5h6",
     "h5h7"
   ],
-  "model_sha256": "4ea1a935d0d8b7896b784fa5284c6dd7d45fb7bf927504fc0c7111da67bbd6d9",
+  "model_sha256": "4360ec6cb25e90cde9c8473e40f98c2c7e9e777b1d643daf0777357e371a3336",
   "opponent_type": "tactician",
   "outcome_forecast": {
-    "draw": 0.09751210780127764,
-    "loss": 0.29709725940166265,
-    "win": 0.6053906327970597
+    "draw": 0.09751210780127768,
+    "loss": 0.2970972594016628,
+    "win": 0.6053906327970596
   },
   "outcome_scope": "Model heuristic from White's side under the updated opponent-type belief",
   "ply": 4,
   "runner_up": {
-    "G_nats": 19.486899761585732,
+    "G_nats": 19.486899761585736,
     "san": "Qf3",
     "uci": "h5f3"
   },
   "schema": "chessference-cover-worked-decision/v1",
   "seed": 100,
   "selected": {
-    "G_nats": 18.232319281421848,
+    "G_nats": 18.23231928142185,
     "san": "Qe5",
     "uci": "h5e5"
   },
   "source": "Deterministic replay of the E5 worked-example opening",
   "type_belief_after_reply": {
-    "materialist": 0.19694871303019096,
-    "positional": 0.02821375026495977,
-    "tactician": 0.5778888236746583,
-    "uniform": 0.19694871303019096
+    "materialist": 0.19694871303019085,
+    "positional": 0.028213750264959755,
+    "tactician": 0.5778888236746587,
+    "uniform": 0.19694871303019085
   },
   "type_belief_before_reply": {
     "materialist": 0.357791207479275,
-    "positional": 0.1578422794031781,
-    "tactician": 0.1265753056382719,
+    "positional": 0.15784227940317813,
+    "tactician": 0.12657530563827193,
     "uniform": 0.357791207479275
   }
 }

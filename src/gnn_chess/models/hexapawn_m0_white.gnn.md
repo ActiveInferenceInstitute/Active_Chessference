@@ -24,6 +24,7 @@ Hexapawn rules oracle by gnn_chess.generate.hexapawn.derive; the conformance
 gate re-derives them and compares the parsed document value by value.
 
 ## StateSpaceBlock
+pi[4,type=float]   # policy vector: one entry per candidate action
 s_f0[36,1,type=int]     # position with white to move, or WIN/LOSS/FORFEIT
 o_m0[36,1,type=int]     # observed position (fully observed)
 o_m1[4,1,type=int]      # outcome {ongoing, win, loss, forfeit}
@@ -163,6 +164,7 @@ C_m0=LogPreferenceVector
 C_m1=LogPreferenceVector
 D_f0=Prior
 E=Habit
+pi=PolicyVector
 G=ExpectedFreeEnergy
 t=Time
 

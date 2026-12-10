@@ -36,7 +36,7 @@ to each line of work.
   uses this for plan-level beliefs that modulate the tactical evaluation.
 - **Tooling.** pymdp (Heins et al., 2022) is the reference Python
   implementation of discrete active inference. GNN (Smékal and Friedman, 2023;
-  repository pinned at v5.4.0) is the specification language every model here
+  repository pinned at v6.0.0) is the specification language every model here
   is written in.
 
 ## Planning as inference and tree-bounded active inference

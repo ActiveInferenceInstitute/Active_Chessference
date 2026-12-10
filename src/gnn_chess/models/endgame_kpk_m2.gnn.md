@@ -27,6 +27,7 @@ The sidecar holds the exact tablebase (WDL from White's side; DTM in plies,
 mate = 0, White-to-move win = 2n-1 for mate in n; fifty-move rule ignored).
 
 ## StateSpaceBlock
+pi[12,type=float]   # policy vector: one entry per candidate action
 s_f0[81665,1,type=int]   # canonical White-to-move position, or WIN/DRAW/FORFEIT
 o_m0[81665,1,type=int]   # observed position (exact)
 o_m1[4,1,type=int]   # outcome {ongoing, win, draw, forfeit}
@@ -84,6 +85,7 @@ C_m1=LogPreferenceVector
 D_f0=Prior
 E=Habit
 gamma=Precision
+pi=PolicyVector
 G=ExpectedFreeEnergy
 t=Time
 

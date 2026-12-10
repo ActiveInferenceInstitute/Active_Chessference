@@ -24,6 +24,7 @@ or a check. A, B, C, D and W_plan are declared modelling assumptions, not fitted
 values.
 
 ## StateSpaceBlock
+pi[4,type=float]   # policy vector: one entry per candidate action
 s_f0[4,1,type=int]     # strategic situation
 s_f1[4,1,type=int]     # plan in effect
 o_m0[3,1,type=int]     # phase bin
@@ -146,6 +147,7 @@ D_f0=Prior
 D_f1=Prior
 E=Habit
 gamma_plan=Precision
+pi=PolicyVector
 G=ExpectedFreeEnergy
 t=Time
 

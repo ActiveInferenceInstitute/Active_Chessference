@@ -47,13 +47,15 @@ transition is sparse and the table stores only distances.
 The GNN package's estimator agrees with exact accounting where both describe
 the same tensors: for the endgame models its memory figure is the dense size
 of the declared tensors at four bytes per element. For oracle-tier models it
-resolves symbolic dimensions by small defaults, so it reports
-{{C1_FB_GNN_KB}} KB for the full board. That figure is the cost of the
-declaration, not of the game it describes. For all packaged models, @fig:complexity-estimator
-places the estimator, the exact dense size and the bytes actually stored side
-by side.
+reads the bounds the documents declare: `num_legal_moves` at 218 and
+`num_board_states` at the joint board size. It therefore reports
+{{C1_FB_GNN_KB}} KB for the full board, the dense size of the declared readout
+tensor at four bytes per element. That figure is the cost of the declaration,
+not of the game it describes; the oracle replaces the tensor the estimator
+measures. For all packaged models, @fig:complexity-estimator places the
+estimator, the exact dense size and the bytes actually stored side by side.
 
-![What each packaged model costs to hold, on a log scale of bytes: the pinned GNN resource estimator's memory figure (indigo dots), the exact dense size of every declared tensor (hollow squares) and the bytes the document and its sidecars actually store (black bars). Where the three agree the model is held densely; the gaps for the oracle-tier models come from symbolic dimensions, which the estimator resolves by small defaults, and the endgame sidecars store a solved table far smaller than the dense transition they replace.](../output/figures/complexity_estimator.png){#fig:complexity-estimator}
+![What each packaged model costs to hold, on a log scale of bytes: the pinned GNN resource estimator's memory figure (indigo dots), the exact dense size of every declared tensor (hollow squares) and the bytes the document and its sidecars actually store (black bars). Where the three agree the model is held densely; for oracle-tier models the estimator now reads the declared dimension bounds and lands on the dense size of the declaration, while the document stores only the oracle handle; the endgame sidecars store a solved table far smaller than the dense transition they replace.](../output/figures/complexity_estimator.png){#fig:complexity-estimator}
 
 ## Branching factors and game length in the recorded games {#branching-and-game-length}
 

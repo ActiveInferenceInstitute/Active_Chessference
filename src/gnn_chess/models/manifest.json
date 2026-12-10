@@ -4,91 +4,91 @@
       "family": "M2",
       "file": "endgame_kpk_m2.gnn.md",
       "origin": "generated",
-      "sha256": "fcafb75afb6c41ca0792494acbbcd84d78be34f39974b33dafd4137a0e43bd37",
+      "sha256": "74546ea2754f19ac9c7ae3708a9818fa0b282de68b2c9217115d48b7a27ee11f",
       "tier": "T-B+T-C"
     },
     "endgame_kqk_m4": {
       "family": "M4",
       "file": "endgame_kqk_m4.gnn.md",
       "origin": "generated",
-      "sha256": "347ab5a6e01651fcafda40f032ecd033ad7b6d30249e3840391b36056b5fa5b2",
+      "sha256": "9d1b66c514de98d3df69fefeb3fc88f89ec8a0630a01758809435af2a201ce8b",
       "tier": "T-B+T-C"
     },
     "endgame_krk_m3": {
       "family": "M3",
       "file": "endgame_krk_m3.gnn.md",
       "origin": "generated",
-      "sha256": "9a4b3ee377e4254814d651ab0083b7771928d92ffec9ad049aeb048439fd6fcc",
+      "sha256": "4ba51d9ed17f1ad573a9ebde5f2e1fed812694795707aa4593136feb7d90bd5c",
       "tier": "T-B+T-C"
     },
     "eval_uncertainty_m7": {
       "family": "M7",
       "file": "eval_uncertainty_m7.gnn.md",
       "origin": "generated",
-      "sha256": "c5a80f8ad56440776e80713694fff7705298d043bf1bd8d88f0315e8e6148d92",
+      "sha256": "a141c8445985f7f133ce6ffa3eac1e51b6b3b90745987b80303fc8ab99f48c6c",
       "tier": "T-A"
     },
     "full_board_m5": {
       "family": "M5+M6",
       "file": "full_board_m5.gnn.md",
       "origin": "generated",
-      "sha256": "4ea1a935d0d8b7896b784fa5284c6dd7d45fb7bf927504fc0c7111da67bbd6d9",
+      "sha256": "4360ec6cb25e90cde9c8473e40f98c2c7e9e777b1d643daf0777357e371a3336",
       "tier": "T-C"
     },
     "hexapawn_m0_black": {
       "family": "M0",
       "file": "hexapawn_m0_black.gnn.md",
       "origin": "generated",
-      "sha256": "6565f5ca356d6de74af985e98fad6e40e8c15b155778bcd68723839651460654",
+      "sha256": "c3f0511c1e6d4af94d51f01acf618a7e88a025737973fd35526e87ca4e13aed9",
       "tier": "T-A"
     },
     "hexapawn_m0_white": {
       "family": "M0",
       "file": "hexapawn_m0_white.gnn.md",
       "origin": "generated",
-      "sha256": "44a5a7560ae644f656fe53794f03d34222cdd4c35b1b1547e17c4d02bdf3cdfc",
+      "sha256": "bcf20785a31361d479d37d0db7e04a88b0114ca5c83599765f4154ede2cebcd9",
       "tier": "T-A"
     },
     "hierarchical_m8": {
       "family": "M8",
       "file": "hierarchical_m8.gnn.md",
       "origin": "generated",
-      "sha256": "048ba2984c65685b454a56992212302f46c4bb134abf38a04dd2777121309d16",
+      "sha256": "f6404bb01ac6224c7c0993a6575c2ff4ef2d857b7171cdcf39d46e7a20af2ed9",
       "tier": "T-A"
     },
     "kriegspiel_krk_m9": {
       "family": "M9",
       "file": "kriegspiel_krk_m9.gnn.md",
       "origin": "generated",
-      "sha256": "7672581aedd320d90edcbf6e2fc1f91c3afa2c4b87dff916df3f847c33ad7880",
+      "sha256": "dc4f720b1574ccfae9babfd2ca2df641e4dd9778fcf12957b7ccf246ba198e18",
       "tier": "T-C"
     },
     "learning_m12": {
       "family": "M12",
       "file": "learning_m12.gnn.md",
       "origin": "generated",
-      "sha256": "cd133e7766da6ae59eb8ea9204bc1171780221a765ac204bacfaebbb06b3a6a5",
+      "sha256": "b119248663337b4a540765c3b71b1db9a88dbf824c044cac126a43f8cb88d226",
       "tier": "T-A"
     },
     "minichess_gardner_m1": {
       "family": "M1",
       "file": "minichess_gardner_m1.gnn.md",
       "origin": "generated",
-      "sha256": "b2a3a4c075fb2c7053628badb34738d59b642422d5fba789656e9c1fa536e7a1",
+      "sha256": "902f61ab7e8fe0cfe76461681d5dd94801c81980dd795ab1b6a5fe8c2e86fd67",
       "tier": "T-C"
     },
     "multiagent_m11": {
       "family": "M11",
       "file": "multiagent_m11.gnn.md",
       "origin": "generated",
-      "sha256": "90eb25cc96e9f306384f569ca43cacf5122796412db051e142c9cfbc5dd2b3f5",
+      "sha256": "c47fb2e2bcb36dce726a4a83aee03056ca64a0ad7f78b9a6966b30548c6f195c",
       "tier": "T-C"
     },
     "perception_m10": {
       "family": "M10",
       "file": "perception_m10.gnn.md",
       "origin": "generated",
-      "sha256": "571320878ab77052b8bf202fe49f9ce98fd822ed6ece292eeb7699e3cde2cb9a",
+      "sha256": "fe8991f4352cf0b604d7dbe3725026ccf7dd973ea77c07e1a85ce8f9a41cf6e0",
       "tier": "T-C"
     },
     "strategic_regime": {

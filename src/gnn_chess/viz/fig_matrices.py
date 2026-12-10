@@ -126,10 +126,13 @@ _LETTERS = "abcdefghijklmnopqrstuvwxyz"
 
 def declared_tensors(spec: GNNSpec) -> tuple[str, ...]:
     """StateSpaceBlock variables that are model tensors, in declaration order."""
+    dimensions = spec.dimension_names()
     return tuple(
         name
         for name in spec.variables
-        if spec.ontology.get(name) not in RUNTIME_ONTOLOGY and not _RUNTIME_NAME.match(name)
+        if name not in dimensions
+        and spec.ontology.get(name) not in RUNTIME_ONTOLOGY
+        and not _RUNTIME_NAME.match(name)
     )
 
 

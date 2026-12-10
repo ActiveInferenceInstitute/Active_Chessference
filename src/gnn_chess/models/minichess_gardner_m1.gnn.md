@@ -26,6 +26,9 @@ in the full-board model. All constants are declared assumptions, not fitted
 values. Perft counts are self-computed (no published reference was found).
 
 ## StateSpaceBlock
+num_legal_moves[218,type=int]   # dynamic legal-move list: 218 is the largest known count
+num_board_states[155241020327069966652676273246,type=int]   # joint size of the board factors
+pi[218,type=float]   # policy vector: one entry per candidate action
 s_f0[13,1,type=int]   # square a1
 s_f1[13,1,type=int]   # square b1
 s_f2[13,1,type=int]   # square c1
@@ -477,6 +480,7 @@ D_f27=Prior
 E=Habit
 beta_opp=Precision
 gamma=Precision
+pi=PolicyVector
 G=ExpectedFreeEnergy
 t=Time
 

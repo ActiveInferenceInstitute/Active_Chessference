@@ -105,6 +105,11 @@ the project uses semantic versioning.
   colour-blind-safe palette with fixed semantic colours, shared type sizes
   and 300 dpi output; captions state what is plotted, units and limits.
 - Compact layout: 9 pt type, 0.55 in margins and red hyperlinks.
+- Results are regenerated with generalized-notation-notation 6.0.0 (`574a43ed`):
+  every packaged document declares its symbolic dimensions, the `gnn` arm
+  runs `--typecheck`, and the experiment receipts, figures and manuscript
+  tokens were rebuilt. The measured numbers differ from preprint v1; the
+  Zenodo version of record remains v1 (DOI 10.5281/zenodo.24837996).
 
 ## [0.2.0] - 2026-12-01
 

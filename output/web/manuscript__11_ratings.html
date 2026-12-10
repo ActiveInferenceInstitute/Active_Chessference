@@ -670,8 +670,8 @@ plays 8 fixed openings once with each colour, so colour is balanced and
 two deterministic agents play one distinct game per opening and colour.
 A game still running 80 plies after its opening is adjudicated on
 material: a lead of at least 3 pawns wins and anything less draws. Of
-the 816 games, 512 ended in mate, 34 in stalemate, 10 by repetition and
-260 by adjudication.</p>
+the 816 games, 510 ended in mate, 34 in stalemate, 10 by repetition and
+262 by adjudication.</p>
 <p>Ratings are Bradley–Terry strengths <span class="citation"
 data-cites="bradley1952rank">(<a href="index.html#ref-bradley1952rank" role="doc-biblioref">Bradley and Terry 1952</a>)</span> fitted by
 minorisation–maximisation <span class="citation"
@@ -708,20 +708,20 @@ games use the model’s shared anchors.</p>
 class="header-section-number">11.2</span> Internal rating ladder and
 bootstrap uncertainty</h2>
 <p>The ladder is in fig. <a href="#fig:elo-ladder">25</a>. Search depth
-separates the field first: the horizon-one agent rates 632 [568, 712]
-and the horizon-two agent 932 [864, 1027], above every baseline and
-typed opponent; the typed tactician, the strongest of those, rates 417.
-Horizons three and four rate 978 and 984. The metareasoning agent of
+separates the field first: the horizon-one agent rates 630 [568, 709]
+and the horizon-two agent 928 [858, 1021], above every baseline and
+typed opponent; the typed tactician, the strongest of those, rates 420.
+Horizons three and four rate 951 and 995. The metareasoning agent of
 sec. <a href="index.html#sec:cognition">8</a>, which compares information and
 expected correctness cost with the cost of another search query, has the
-highest point rating, at 1052 [931, 1211], while evaluating 2612
-positions per move against 6577 for horizon three. Removing the
-epistemic term changes nothing measurable at the declared weight (930
-against 932), as the probing experiment predicts. Neither does replacing
-the declared objective with KL risk (942), even though that objective
+highest point rating, at 1049 [931, 1207], while evaluating 2610
+positions per move against 6555 for horizon three. Removing the
+epistemic term changes nothing measurable at the declared weight (927
+against 928), as the probing experiment predicts. Neither does replacing
+the declared objective with KL risk (939), even though that objective
 failed to convert won endgames in sec. <a href="index.html#sec:fullboard-objective">6.4</a>, which these short games rarely
-reach. The plan hierarchy costs strength (840). The theory-of-mind agent
-rates 967. The cognition and ablation players met only three anchors, so
+reach. The plan hierarchy costs strength (838). The theory-of-mind agent
+rates 964. The cognition and ablation players met only three anchors, so
 their intervals are wide and their places relative to horizons three and
 four are inferred rather than played. The raw results behind the ladder
 are in fig. <a href="#fig:score-matrix">24</a>: every pairing’s mean
@@ -770,8 +770,8 @@ ratings. The comparison in fig. <a
 href="#fig:elo-adjudication-sensitivity">27</a> refits the same pool
 under the recorded rule, with capped games scored as draws, and with
 those games omitted. Without the adjudicated games the horizon-two agent
-rates 768 and the metareasoning agent 890. Scoring them all as draws
-gives 519 and 592. Metareasoning has the highest point rating under all
+rates 767 and the metareasoning agent 887. Scoring them all as draws
+gives 513 and 577. Metareasoning has the highest point rating under all
 three treatments. Some nearby ranks change, including the ordering of
 the declared horizon-two and no-epistemic agents. Omitting capped games
 changes the set of games in the fit. The refits show how the treatment
@@ -792,23 +792,24 @@ class="header-section-number">11.4</span> Internal strength against
 search effort</h2>
 <p>Across the depth family, internal Elo grows with the logarithm of the
 positions evaluated per move (fig. <a href="#fig:elo-scaling">28</a>). A
-weighted line gains 151 Elo per decade [126, 182], or 46 per doubling
-[38, 55], and 122 per ply of horizon [98, 152]. Against wall time the
-slope is 159 Elo per decade. Over all 9 GNN configurations, the
-cognition and ablation agents included, the slope is 160 [139, 188] with
-a weighted error of 45 Elo.</p>
-<p>The line hides diminishing returns. The second ply gains 299 Elo
-[242, 368] for 39.1 times the positions, 57 Elo per doubling. The third
-gains 46 [-52, 150] for 6.0 times the positions, 18 per doubling,
-smaller than the second ply’s rate in a fraction 0.95 of bootstrap
-replicates. The fourth gains 6 [-105, 111] for only 1.1 times the
-positions, because the depth family narrows its beams as it deepens:
-horizon four keeps two candidate moves and two replies where horizon
-three keeps four of each. Head to head, horizon two scored 14.5 of 16
-against horizon one, horizon three 9.5 against horizon two, and horizon
-four 7.0 against horizon three. The beam recursion of sec. <a href="index.html#sec:complexity">10</a> predicts the measured cost of these
-players closely: for horizon three it gives 5929 positions per move
-against 6577 measured, and for horizon four 7673 against 7360.</p>
+weighted line gains 150 Elo per decade [125, 181], or 45 per doubling
+[38, 54], and 124 per ply of horizon [100, 154]. Against wall time the
+slope is 147 Elo per decade. Over all 9 GNN configurations, the
+cognition and ablation agents included, the slope is 159 [138, 188] with
+a weighted error of 46 Elo.</p>
+<p>The line hides diminishing returns. The second ply gains 298 Elo
+[240, 366] for 39.1 times the positions, 56 Elo per doubling. The third
+gains 23 [-70, 125] for 6.0 times the positions, 9 per doubling, smaller
+than the second ply’s rate in a fraction 0.98 of bootstrap replicates.
+The fourth gains 44 [-62, 157] for only 1.1 times the positions, because
+the depth family narrows its beams as it deepens: horizon four keeps two
+candidate moves and two replies where horizon three keeps four of each.
+Head to head, horizon two scored 14.5 of 16 against horizon one, horizon
+three 9.5 against horizon two, and horizon four 8.5 against horizon
+three. The beam recursion of sec. <a href="index.html#sec:complexity">10</a>
+predicts the measured cost of these players closely: for horizon three
+it gives 5934 positions per move against 6555 measured, and for horizon
+four 7680 against 7334.</p>
 <figure id="fig:elo-scaling">
 <a class="figure-full-size-link" href="../figures/elo_scaling.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 28, Internal Elo against positions evaluated per agent move"><img src="../figures/elo_scaling.png"
 alt="A scatter plot of internal Elo against positions evaluated per move on a log axis from about twenty to ten thousand. The indigo depth family runs from horizon one near 630 through horizon two near 930 to horizons three and four near 980, with a straight fit line and shaded band and a step line that flattens after horizon two. Cognition and ablation agents in other colours and markers cluster near a thousand positions; the metareasoning agent sits highest near 1,050 at about 2,600 positions." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>

@@ -2,8 +2,8 @@
   "schema": "aii.chessference.archived-analysis.v1",
   "command": "python scripts/archived_analysis.py",
   "inputs": {
-    "output/results.json": "d997501dc1d03fdc2f5c9892b883f10833405c4a7894a67f98b0c60574abd1cd",
-    "output/tournament/interaction_bootstrap.json": "5e5976ceabe63e7fba1b0c75b886eda7ec80e043aca6bbc2604591ea8ddf37fc",
+    "output/results.json": "d47067d6c08b95d99451f05e4317f3e1c9d24c60863f932f42103b685ae550aa",
+    "output/tournament/interaction_bootstrap.json": "40d04f9409697891e3ad70dc1597aa28413d95ad589703396bb282111e330e4e",
     "output/tournament/probing_games.jsonl": "5875a3c0e84513a5b800725847a9b3c0811afe01bacce8b93944b1a3f02d484c"
   },
   "e16": {
@@ -13,7 +13,7 @@
     "confidence": 0.95,
     "replicates": 1000,
     "joint_games": 1984,
-    "critical_value": 2.7547846238560236,
+    "critical_value": 2.736032855420726,
     "contrasts": [
       {
         "key": "16v0-h2vh1",
@@ -30,15 +30,15 @@
           "gnn-h1",
           "gnn-h1"
         ],
-        "estimate": 52.8,
+        "estimate": 52.6,
         "pointwise_interval": [
-          -68.3,
-          178.0
+          -68.1,
+          177.1
         ],
-        "bootstrap_se": 61.5473842544829,
+        "bootstrap_se": 61.316761040225074,
         "simultaneous_interval": [
-          -116.7498,
-          222.3498
+          -115.1647,
+          220.3647
         ]
       },
       {
@@ -56,15 +56,15 @@
           "gnn-h2-epi16",
           "gnn-noepi"
         ],
-        "estimate": -68.2,
+        "estimate": -68.0,
         "pointwise_interval": [
-          -246.1,
-          110.2
+          -245.5,
+          109.0
         ],
-        "bootstrap_se": 89.5403269697931,
+        "bootstrap_se": 89.20333317050786,
         "simultaneous_interval": [
-          -314.8643,
-          178.4643
+          -312.0633,
+          176.0633
         ]
       },
       {
@@ -84,13 +84,13 @@
         ],
         "estimate": -15.4,
         "pointwise_interval": [
-          -142.8,
-          117.2
+          -142.0,
+          116.4
         ],
-        "bootstrap_se": 66.08015696429622,
+        "bootstrap_se": 65.82837609084595,
         "simultaneous_interval": [
-          -197.4366,
-          166.6366
+          -195.5086,
+          164.7086
         ]
       },
       {
@@ -108,15 +108,15 @@
           "gnn-h1",
           "gnn-h1"
         ],
-        "estimate": 24.3,
+        "estimate": 24.1,
         "pointwise_interval": [
-          -92.8,
-          140.8
+          -92.6,
+          140.5
         ],
-        "bootstrap_se": 61.653272819386814,
+        "bootstrap_se": 61.43827493202444,
         "simultaneous_interval": [
-          -145.5415,
-          194.1415
+          -143.9971,
+          192.1971
         ]
       },
       {
@@ -134,15 +134,15 @@
           "gnn-h2-lam3",
           "gnn-h2-lam0"
         ],
-        "estimate": -32.8,
+        "estimate": -32.5,
         "pointwise_interval": [
-          -222.0,
-          142.8
+          -221.4,
+          142.5
         ],
-        "bootstrap_se": 93.57499359004507,
+        "bootstrap_se": 93.25103542142075,
         "simultaneous_interval": [
-          -290.579,
-          224.979
+          -287.6379,
+          222.6379
         ]
       },
       {
@@ -160,15 +160,15 @@
           "gnn-h1",
           "gnn-h1"
         ],
-        "estimate": -8.5,
+        "estimate": -8.4,
         "pointwise_interval": [
-          -145.8,
-          123.5
+          -145.7,
+          123.1
         ],
-        "bootstrap_se": 68.83913107831343,
+        "bootstrap_se": 68.61947486060532,
         "simultaneous_interval": [
-          -198.137,
-          181.137
+          -196.1451,
+          179.3451
         ]
       },
       {
@@ -186,15 +186,15 @@
           "gnn-h1",
           "gnn-h1"
         ],
-        "estimate": -28.7,
+        "estimate": -27.8,
         "pointwise_interval": [
-          -127.0,
-          60.7
+          -126.6,
+          62.5
         ],
-        "bootstrap_se": 47.302034277188966,
+        "bootstrap_se": 47.14782906485864,
         "simultaneous_interval": [
-          -159.0069,
-          101.6069
+          -156.798,
+          101.198
         ]
       },
       {
@@ -212,15 +212,15 @@
           "gnn-h2",
           "gnn-h2-lam0"
         ],
-        "estimate": 18.8,
+        "estimate": 15.6,
         "pointwise_interval": [
-          -128.3,
-          148.5
+          -132.2,
+          145.6
         ],
-        "bootstrap_se": 69.72302600273512,
+        "bootstrap_se": 69.54563447854527,
         "simultaneous_interval": [
-          -173.2719,
-          210.8719
+          -174.6791,
+          205.8791
         ]
       },
       {
@@ -238,15 +238,15 @@
           "gnn-h1",
           "gnn-h1"
         ],
-        "estimate": -9.9,
+        "estimate": -12.2,
         "pointwise_interval": [
-          -116.2,
-          86.4
+          -119.8,
+          83.7
         ],
-        "bootstrap_se": 51.15595572151577,
+        "bootstrap_se": 51.058519222268586,
         "simultaneous_interval": [
-          -150.8236,
-          131.0236
+          -151.8978,
+          127.4978
         ]
       },
       {
@@ -264,15 +264,15 @@
           "gnn-h3-b2",
           "gnn-h3b2-gam0"
         ],
-        "estimate": -107.3,
+        "estimate": -102.6,
         "pointwise_interval": [
-          -272.1,
-          58.6
+          -267.2,
+          64.6
         ],
-        "bootstrap_se": 85.57639400669258,
+        "bootstrap_se": 85.3319904853842,
         "simultaneous_interval": [
-          -343.0445,
-          128.4445
+          -336.0711,
+          130.8711
         ]
       }
     ]

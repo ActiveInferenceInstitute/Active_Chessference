@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 import numpy as np
 from numpy.typing import NDArray
 
-from gnn_chess.gnn.emit import document, parameter
+from gnn_chess.gnn.emit import document, parameter, policy_declaration
 from gnn_chess.variants import hexapawn as hx
 
 OUTCOMES = ("ongoing", "win", "loss", "forfeit")
@@ -201,6 +201,7 @@ loss -2, forfeit -4 (placeholders, spec 9.2). Tensors are derived from the
 Hexapawn rules oracle by gnn_chess.generate.hexapawn.derive; the conformance
 gate re-derives them and compares the parsed document value by value."""
     state_space = f"""\
+{policy_declaration(k)}
 s_f0[{n},1,type=int]     # position with {color} to move, or WIN/LOSS/FORFEIT
 o_m0[{n},1,type=int]     # observed position (fully observed)
 o_m1[4,1,type=int]      # outcome {{ongoing, win, loss, forfeit}}
@@ -260,6 +261,7 @@ C_m0=LogPreferenceVector
 C_m1=LogPreferenceVector
 D_f0=Prior
 E=Habit
+pi=PolicyVector
 G=ExpectedFreeEnergy
 t=Time"""
     model_parameters = f"""\

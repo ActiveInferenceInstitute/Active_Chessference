@@ -14,32 +14,10 @@ from gnn_chess.models import load, manifest, model_names
 from gnn_chess.viz import fig_matrices
 from gnn_chess.viz.figures import discover, pyplot
 
-# Random and runtime variables are not model tensors: hidden states, observations,
-# actions, the policy, expected free energy and time (by ontology or by GNN name).
-RUNTIME_ONTOLOGY = {
-    "HiddenState",
-    "NextHiddenState",
-    "Observation",
-    "Action",
-    "PolicyVector",
-    "ExpectedFreeEnergy",
-    "Time",
-}
-RUNTIME_NAME = re.compile(r"^(?:[sou](?:_[a-z]+\d*|_prime)?|π|pi|G|t)$")
-
 
 @pytest.fixture(scope="module")
 def inventory() -> list[dict[str, str]]:
     return fig_matrices.inventory()
-
-
-def declared(model: str) -> set[str]:
-    spec = load(model)
-    return {
-        name
-        for name in spec.variables
-        if spec.ontology.get(name) not in RUNTIME_ONTOLOGY and not RUNTIME_NAME.match(name)
-    }
 
 
 def test_one_registered_figure_per_packaged_model() -> None:
@@ -56,7 +34,7 @@ def test_every_declared_tensor_is_in_the_inventory(inventory: list[dict[str, str
         rows = [row for row in inventory if row["model"] == model]
         names = [row["tensor"] for row in rows]
         assert len(names) == len(set(names))
-        assert set(names) == declared(model)
+        assert set(names) == set(fig_matrices.declared_tensors(spec))
         # every inline value of the document is a declared tensor that is drawn
         for name in spec.parameters:
             assert name in names

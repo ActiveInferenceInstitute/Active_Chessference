@@ -8,8 +8,8 @@ the same code.
 
 The arm reads [`gnn-pin.json`](gnn-pin.json) (`.github/gnn-pin.json`, schema
 `gnn-importer-pin/v1`), which pins
-`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.4.0`
-(`e2bba8ae2bb5c656558a59cfa5927229f3f4e436`), lists every committed
+`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v6.0.0`
+(`574a43ed25670d52e1e6c0a8418ab25cb2f47041`), lists every committed
 specification in `spec_files`, and records the SHA-256 of seven upstream
 parser files. The installed runtime is the upstream wheel pinned by URL and
 SHA-256 in [`../pyproject.toml`](../pyproject.toml); `gnn_chess.gnn.spec`
@@ -22,11 +22,15 @@ which ships in the pinned revision. The arm runs, in the locked environment:
 
 ```bash
 python -m gnn.importers check --repo . --require-pointer \
-    --workflow .github/workflows/ci.yml --job gnn-conformance
+    --workflow .github/workflows/ci.yml --job gnn-conformance --typecheck
 ```
 
 That call checks the pin's shape and revision, this pointer, and every
-specification in `spec_files` with the parser the pin names.
+specification in `spec_files` with the parser the pin names. `--typecheck`
+runs GNN's type checker on each document; the generated documents declare
+every dimension token they use (`num_legal_moves`, `num_board_states`,
+`num_attempts`, `pi`) with its type-checking bound, so v6.0.0 reports no
+findings.
 
 ## The drift guard and the validator
 

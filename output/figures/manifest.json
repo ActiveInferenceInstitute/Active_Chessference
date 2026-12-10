@@ -2,355 +2,355 @@
   "board_arrows": {
     "caption": "The five lowest-G moves drawn on the board, ranked by G, with the chosen move in orange.",
     "files": {
-      "output/figures/board_arrows.png": "8fac51c5c498233c1404b4176ca393cb4620ef5abd69a8130e7fb530e28d1343"
+      "output/figures/board_arrows.png": "aebf414682ea21daf2546304dbc7f92bf815bf60334ba478c3e9308121ff2fa2"
     }
   },
   "complexity_branching": {
     "caption": "Branching-factor and game-length distributions; the rules oracle and python-chess coincide (C1).",
     "files": {
-      "output/figures/complexity_branching.png": "607582cb136c87dc7581fd413ff8e8d8ecfcdb820e5bd6f6e9a576cf64af5feb"
+      "output/figures/complexity_branching.png": "78263ca49a7f8358e7231b9954b2b25c92ba1721118cb99ef8ed9691a5f82aec"
     }
   },
   "complexity_estimator": {
     "caption": "The pinned GNN resource estimator next to exact accounting per packaged model (C1).",
     "files": {
-      "output/figures/complexity_estimator.png": "811492ee2de12e1fd28781563b34b0469974652a357cd074e8cc35bf22dfc9e4"
+      "output/figures/complexity_estimator.png": "ebd076d184fdc2ecea4db3a1a8149c114ebda872e9c42b6cb6744f4102114b51"
     }
   },
   "complexity_ladder": {
     "caption": "Orders of magnitude of every state space, table, tensor and game tree, measured, computed or cited (C1).",
     "files": {
-      "output/figures/complexity_ladder.png": "1372d1d03b7316d829a7e56a40b09468c6d0215835e07dbbd9b9128dc8b169f9"
+      "output/figures/complexity_ladder.png": "a87b9a5be532a4fe8df7d49e8b8fc942775dc6064720a5d5bdf06b98b26a5d3a"
     }
   },
   "complexity_planner": {
     "caption": "Positions evaluated per decision against planning horizon, measured and modelled (C1).",
     "files": {
-      "output/figures/complexity_planner.png": "b94b865c1b7807ed8e48afab536a89e29d97801856bdf74e6625150bbd68426e"
+      "output/figures/complexity_planner.png": "31915df5af8dbc3b6fdf8b80d6693bc3c268ca73e95ebf6cfa023da1b0beb06c"
     }
   },
   "cost_growth": {
     "caption": "Positions evaluated per move against horizon: measured and the analytic beam model (E13).",
     "files": {
-      "output/figures/cost_growth.png": "b05a540fd6cf70c5b7bb203137861b2a8a57991392c4f3fb7746d766ffcd5d64"
+      "output/figures/cost_growth.png": "5a48055189eed85903981967700a925b284c5c4d52081d47aea4e1cd59e008c5"
     }
   },
   "cover": {
     "caption": "Cover and receipt for the observed rule state, search, and scoped outcome forecast.",
     "files": {
-      "output/figures/cover.png": "1e642f94f37036ab36f867b136bdd7c12088fac79d3268071f5501bb5f403ef3",
-      "output/figures/cover_receipt.json": "3167dd66201ba9214f9ad761addd8655bc23627b34c25e198b67454540fa6b9b"
+      "output/figures/cover.png": "ffc611551b8dba579490f78a081e62c4c7bcab105f04a9854397591ddcd4feaf",
+      "output/figures/cover_receipt.json": "5f10c6f2a886e84b847d123cec293833a0eda899d9f21958f3206fcec03b6fd6"
     }
   },
   "dimension_sensitivity": {
     "caption": "Elo difference between the best and worst swept value of each model dimension, with bootstrap intervals (E14).",
     "files": {
-      "output/figures/dimension_sensitivity.png": "bf20e75c53dcbaf30ec28722d10e8b0cf8a35e21baaa1f0be76de8f7b936ee69"
+      "output/figures/dimension_sensitivity.png": "3fe707ccb071ea6e3cd156a38d370e097663a9e0f3afec22965baeb6da4e104e"
     }
   },
   "dimension_sweeps": {
     "caption": "Internal Elo along each swept model dimension with the declared value marked (E14).",
     "files": {
-      "output/figures/dimension_sweeps.png": "16d43d2cfc2dbb6414f9ffa444ea7642b111a81b5b5a8b0b9a8b0820082e2a4c"
+      "output/figures/dimension_sweeps.png": "cb55cb399a09f5da89fb0b2f4961a67d2b502157d5995dfb50841901e89e5071"
     }
   },
   "e04_metareasoning": {
     "caption": "E4: agreement with the deep choice and time per move.",
     "files": {
-      "output/figures/e04_metareasoning.png": "b7b9b7897a7a41c1cefc77723b3167b6010279e2b1d171a90f451c3f0bb6e27f"
+      "output/figures/e04_metareasoning.png": "c97248ead1779d35f72b3d5d8e535691c673ce08c9f7457b5995dd203ff4df20"
     }
   },
   "e06_probing": {
     "caption": "E6: type-entropy drop and time to identify, with and without the epistemic term.",
     "files": {
-      "output/figures/e06_probing.png": "f94e22c7d52123c0a6ee48ad60ca196e6d7cfeaae84d7713979563ad80cc8ea0"
+      "output/figures/e06_probing.png": "d00837aa5ad5350941e4442004fafdabaedc67e5f1017fd5014b1112da719601"
     }
   },
   "e07_plan_trace": {
     "caption": "E7: level-3 plan belief over the first hierarchical game.",
     "files": {
-      "output/figures/e07_plan_trace.png": "f340ad9fd7726720ab8111aaff2764eb119ad0e443cf413c6c77bf576d4765a5"
+      "output/figures/e07_plan_trace.png": "e234bc10fdd4ef403a105c566515a9832ed816172974e74f03cbd32b08f35648"
     }
   },
   "e10_beta_recovery": {
     "caption": "Opponent precision recovered by maximum likelihood with game-level bootstrap intervals (E10).",
     "files": {
-      "output/figures/e10_beta_recovery.png": "de247f66fc67e9443d217889d54b6569bfa213a49c32ace2449f80cc16dd8b08"
+      "output/figures/e10_beta_recovery.png": "948cd1bde4a70131bb39fe16217d42a326390707f1c2b9d1e7de2b39280143ed"
     }
   },
   "e10_habit_recovery": {
     "caption": "Opening-habit recovery by the Dirichlet posterior (E10).",
     "files": {
-      "output/figures/e10_habit_recovery.png": "4a4983f65c94cf28e21fa86f031f50468579769dd43112fb5d7c7d341a285055"
+      "output/figures/e10_habit_recovery.png": "c5b594c2045faa8d2eaddbc3e7673fd508336ec3c0cb21394ca54c444530d4fe"
     }
   },
   "e10_reliability": {
     "caption": "Reliability of the opponent-type posterior by number of observed opponent moves (E10).",
     "files": {
-      "output/figures/e10_reliability.png": "316ee06379138dfe6505d4f0d9ab59388b4761b421d57747c802c6c13d6a98bd"
+      "output/figures/e10_reliability.png": "726524b00e7244ed5488e20aa60540ac5985f9af2ac2f747de68b1f0a6b1baa1"
     }
   },
   "efe_decomposition": {
     "caption": "EFE decomposition of the top eight moves in three showcase positions, as differences from the chosen move.",
     "files": {
-      "output/figures/efe_decomposition.png": "6b18db9da89e565ae4d7631817e46fc9be9cd9917f71e3087407df15c2e0462a"
+      "output/figures/efe_decomposition.png": "ba8b76cbfd51273cd315f5a4a250b04db3b123c3355e7dd2aff605d12e8bf9a6"
     }
   },
   "efficiency_frontier": {
     "caption": "Every searching GNN configuration on the Elo-cost plane, with the frontier of those no other beats at equal or lower cost (E14).",
     "files": {
-      "output/figures/efficiency_frontier.png": "e5ef1fc797d3ee658ce45daca00b3217a3031ddb71d6083a64c42bb901dae5ed"
+      "output/figures/efficiency_frontier.png": "d853a179f2edd745fd668349c3b29aa78ffe3dc72e275d9b3deb0b7665b9a1b0"
     }
   },
   "elo_adjudication_sensitivity": {
     "caption": "Internal ratings for the recorded material adjudication and the two archived sensitivity fits that score adjudicated games as draws or omit them (E12). The three markers are point estimates; the range line is not an interval estimate.",
     "files": {
-      "output/figures/elo_adjudication_sensitivity.png": "7b2a2bf90ba56dbb8bfeabe691fb11dc7b3c106268c1c94b1a4fcd9796c147d6"
+      "output/figures/elo_adjudication_sensitivity.png": "c2b841a0e600b4ff7a8327d73a1f0f599553a89dfd5dbf7a7d7359ccff32906a"
     }
   },
   "elo_ladder": {
     "caption": "Internal Elo ladder with 95% bootstrap intervals (E12).",
     "files": {
-      "output/figures/elo_ladder.png": "047ac6149d68d8979948cddd68f4ddc49d4cc1334d1672010c75f06a7fb1b7b3"
+      "output/figures/elo_ladder.png": "179449ed8b3d097db695448afa35af50cd6e025bd7ee9ce8915ddafb36935509"
     }
   },
   "elo_scaling": {
     "caption": "Internal Elo against positions evaluated per move, with the depth-family fit and its bootstrap band (E13).",
     "files": {
-      "output/figures/elo_scaling.png": "5c11dda082ee312c5511548bf8cfa36632becb6001769cefd9fb00b767a8f386"
+      "output/figures/elo_scaling.png": "e08b9c7ea398f84e53587be51d69f1e85a2bdeaba0bd42fb3cf1167d97f059d4"
     }
   },
   "endgame_dtm_histograms": {
     "caption": "Distance-to-mate distribution of won White-to-move positions (canonical) in the KQK, KRK and KPK tablebases.",
     "files": {
-      "output/figures/endgame_dtm_histograms.png": "c4fbaeddf02d8fb7c49dba4cf2806526330c5d701e4c81155520159804244124"
+      "output/figures/endgame_dtm_histograms.png": "5e7c833c44f351f1c74adc48e40b53d62f92e4a0201b5e945c195d809e43854c"
     }
   },
   "endgame_mate_failures": {
     "caption": "E3: share of KQK and KRK positions the agent fails to mate against the optimal defender, by assumed defender model, precision and planning horizon.",
     "files": {
-      "output/figures/endgame_mate_failures.png": "f6aa4f26444b9b219c8b14cd8b852ec7de42328ca341be79977a9feec5557164"
+      "output/figures/endgame_mate_failures.png": "49dd9e0dc2a96eba8074f9164f0c0cb7a40def397e5b6a5d5480f74159c55b60"
     }
   },
   "factor_graph": {
     "caption": "The full-board GNN document's variables and connections, with the 64 square factors grouped.",
     "files": {
-      "output/figures/factor_graph.png": "3500e261ed675a3953d75482a4987a7940954be610866cb6ac72c8bbf08bc23d"
+      "output/figures/factor_graph.png": "8241c16d9bdd98e8365c37d3a2df7c2b6adf6daade64cc26c68ddb94eaf2acac"
     }
   },
   "ga_agent": {
     "caption": "Graphical abstract II traces move ranking, planning, and opponent inference.",
     "files": {
-      "output/figures/ga_agent.png": "22bcf066ff9b154d2bba0b02d50d5ace6033ae8e9d54fc18fe1d8bd978fed466"
+      "output/figures/ga_agent.png": "e279a8667bdd927b92e452c19518609c9b8728de7988965e1f3a544f33cbaa23"
     }
   },
   "ga_models": {
     "caption": "Graphical abstract I traces chess rules to executable GNN models.",
     "files": {
-      "output/figures/ga_models.png": "132379b92376aead20c7d9273faa86cdc607c9782440f51ef9fcebf903c95b0b"
+      "output/figures/ga_models.png": "a2c47b6d2113ad9b7ee6bde6e28114e9182e4b49718bf3128f79328a609b6ff6"
     }
   },
   "ga_strength": {
     "caption": "Rating-study evidence plate: what planning costs and what it buys.",
     "files": {
-      "output/figures/ga_strength.png": "65eec067046280fad6ca30628e8c40c719edb10e2d0d1c387e94957f9499a12c"
+      "output/figures/ga_strength.png": "bb22714f3d853f0acef87d4f7403269be8e12976a43f306838658815831d0a32"
     }
   },
   "graphical_abstract": {
     "caption": "Graphical abstract: oracle-constrained candidates, EFE decomposition and Bayesian opponent inference.",
     "files": {
-      "output/figures/graphical_abstract.png": "94a31d38d96a07b72ff4599799864ad3b6b89081bc1f902305e41287ac823c0c"
+      "output/figures/graphical_abstract.png": "0d3bb868af64ffd19a8df840989080219e68f3b23eef413672bd2b2b2f8da1e3"
     }
   },
   "grid_contrasts": {
     "caption": "Elo gained by one more ply at equal beams and by doubled beams at equal horizon (E14).",
     "files": {
-      "output/figures/grid_contrasts.png": "074b6d699018848997e39611923e4dfb905e8e45785647d664d4f39f830403b2"
+      "output/figures/grid_contrasts.png": "938f406efd758ecf88f4d5b965b03b8088bb053b3a5ef9f2891874dc6266348f"
     }
   },
   "grid_cost_plane": {
     "caption": "Internal Elo against positions evaluated per move for the horizon x beam grid, with the frontier and the pooled fit (E14).",
     "files": {
-      "output/figures/grid_cost_plane.png": "87c2038c075113cbcb6b0626513809b065cb20c0cda67e43369338921337b9b6"
+      "output/figures/grid_cost_plane.png": "ed5d5808f93a3a0feed75b919801f8ecf3e1ceb504bc8e419e122b2c3714f31e"
     }
   },
   "hexapawn_policy": {
     "caption": "Exact Hexapawn policy: G for every Black decision state and legal-move slot at the first step.",
     "files": {
-      "output/figures/hexapawn_policy.png": "84f231628a943ce84fc5e452f2eaf4bfbd88feb6d7ba5331784f6d9eeaa92293"
+      "output/figures/hexapawn_policy.png": "000a3de8d80651e38ad82be757d67a61e42d7090d08bb00edbde6a49a5f27e9a"
     }
   },
   "hexapawn_results": {
     "caption": "Hexapawn exact agents (M0): win rates against uniform and perfect opponents (E1).",
     "files": {
-      "output/figures/hexapawn_results.png": "ebe08db2bff129d219dbe6dd1a84026bfb857c5a370e004461c75ea68ceea704"
+      "output/figures/hexapawn_results.png": "9021afd3b3bc0f5faa4e8cd9905d044f34ee042ba1280df00e08928ed3c434b1"
     }
   },
   "interaction_contrasts": {
     "caption": "Interaction contrasts: the change in each dimension's effect (Elo of the high minus the low setting) from a shallower to a deeper planning horizon, with 95% bootstrap intervals; filled for adjacent horizons, hollow for the extreme ones; zero means the effect does not depend on depth (E16).",
     "files": {
-      "output/figures/interaction_contrasts.png": "0f083e1df933d6a5eb72662a539ccf6af7ffe2e2cd64f47ecf349e2994d151bf"
+      "output/figures/interaction_contrasts.png": "933b81e20af94ba762fcf6d0648ffcde72b28605971447d2566b3a4136401486"
     }
   },
   "interaction_grid": {
     "caption": "Internal Elo (random mover = 0) of every planning-horizon \u00d7 setting cell for epistemic weight \u03c9 (beams 4/4), evaluation-preference slope \u03bb (beams 4/4) and future-choice precision \u03b3 (beams 2/2), with 95% bootstrap intervals on one colour scale; declared settings in bold. Hatched structural aliases inherit the declared player's rating because the setting changes no decision at that horizon (E16).",
     "files": {
-      "output/figures/interaction_grid.png": "5b7fe813258290d77e9cf36199c56debfc0e5acba9a86a53bd2a5a4172c3e1a3"
+      "output/figures/interaction_grid.png": "bd0774299c245652a4230b58a6612287927e18cbc671e245de7ac94c448bfdcf"
     }
   },
   "interaction_lines": {
     "caption": "Internal Elo (random mover = 0) against planning horizon, one line per setting of each dimension, with 95% bootstrap intervals and settings offset slightly for legibility; parallel lines mean the dimension's effect does not depend on depth (E16).",
     "files": {
-      "output/figures/interaction_lines.png": "02529550bfe49e961329317e634922603c2514dddea5e8bc5aa2706c434926a9"
+      "output/figures/interaction_lines.png": "7e45b96507cfbe4938c2ac5a278e2637774f7bc143e9f9ee242acb30ab30cf62"
     }
   },
   "kriegspiel_belief": {
     "caption": "Exact belief over the hidden Black king during a seeded blind KRK game (M9).",
     "files": {
-      "output/figures/kriegspiel_belief.png": "d0dcc83f1412891f654b44e7bea4e01e7bf4e6413e10e45dfe85478961595552"
+      "output/figures/kriegspiel_belief.png": "984a8e6ea7079a3286d91bacf410956a426dd656d705bb6d0e33919f3c4952db"
     }
   },
   "marginal_returns": {
     "caption": "Marginal Elo per doubling of positions evaluated implied by the laws with Akaike weight of at least 0.1, with 95% bootstrap bands, beside E14's observed depth steps (E15).",
     "files": {
-      "output/figures/marginal_returns.png": "df7cbf53424b60ced3c46f51b8db3ee21e1e96e9827b7f0ed389866f39171ea5"
+      "output/figures/marginal_returns.png": "413eb037b02ddf77d79194558dddfe62209521ae68e20b44c66aa7985f3c2e72"
     }
   },
   "matrices_endgame_kpk_m2": {
     "caption": "Every tensor declared by endgame_kpk_m2.gnn.md (family M2, tier T-B+T-C), one lettered heatmap panel per tensor or slice, titled with its GNN name and shape: probabilities on a fixed 0\u20131 scale, preferences and weights on a diverging scale centred at zero; tensors without inline values are listed. The tablebase sidecar behind the derived transitions is summarised (labelled).",
     "files": {
-      "output/figures/matrices_endgame_kpk_m2.png": "625e814e7ba96e6b3699decd99e9ad0b8bb19e6c3f62f1085363c4a1434b4856"
+      "output/figures/matrices_endgame_kpk_m2.png": "4b09b625190e689a93b1cee37092e2f4b77e9875dadbacc9d087dca77bba713d"
     }
   },
   "matrices_endgame_kqk_m4": {
     "caption": "Every tensor declared by endgame_kqk_m4.gnn.md (family M4, tier T-B+T-C), one lettered heatmap panel per tensor or slice, titled with its GNN name and shape: probabilities on a fixed 0\u20131 scale, preferences and weights on a diverging scale centred at zero; tensors without inline values are listed. The tablebase sidecar behind the derived transitions is summarised (labelled).",
     "files": {
-      "output/figures/matrices_endgame_kqk_m4.png": "7a35419e664bfd56596c0c85de9d4603404f74c433b2a36f11050ad35735a52a"
+      "output/figures/matrices_endgame_kqk_m4.png": "dabf26dc28b5f82102d66c3e8acf0629bd3eea20832865f92137366a03569d90"
     }
   },
   "matrices_endgame_krk_m3": {
     "caption": "Every tensor declared by endgame_krk_m3.gnn.md (family M3, tier T-B+T-C), one lettered heatmap panel per tensor or slice, titled with its GNN name and shape: probabilities on a fixed 0\u20131 scale, preferences and weights on a diverging scale centred at zero; tensors without inline values are listed. The tablebase sidecar behind the derived transitions is summarised (labelled).",
     "files": {
-      "output/figures/matrices_endgame_krk_m3.png": "50371ba7d5e551efedfea7aa2be906ac98daef4c653fe13e5f8f32cf9107819d"
+      "output/figures/matrices_endgame_krk_m3.png": "0fefcab5490d78518a5054c0eb1a23349bee573ae078118db649b68e1b5a4a22"
     }
   },
   "matrices_eval_uncertainty_m7": {
     "caption": "Every tensor declared by eval_uncertainty_m7.gnn.md (family M7, tier T-A), one lettered heatmap panel per tensor or slice, titled with its GNN name and shape: probabilities on a fixed 0\u20131 scale, preferences and weights on a diverging scale centred at zero; tensors without inline values are listed.",
     "files": {
-      "output/figures/matrices_eval_uncertainty_m7.png": "f2a1ad098dfec51771348d2ad542587867cf552c70f12720db468bf6bbc21976"
+      "output/figures/matrices_eval_uncertainty_m7.png": "9be2924361a4d698026d9192d6f2cf760fe05c8d39424b1eb88f7c82f130e3b1"
     }
   },
   "matrices_full_board_m5": {
     "caption": "Every tensor declared by full_board_m5.gnn.md (family M5+M6, tier T-C), one lettered heatmap panel per tensor or slice, titled with its GNN name and shape: probabilities on a fixed 0\u20131 scale, preferences and weights on a diverging scale centred at zero; tensors without inline values are listed.",
     "files": {
-      "output/figures/matrices_full_board_m5_part1.png": "67bfb16b14f5b029600c2c596d507e1e80db3ce297891c40922a17de9175c562",
-      "output/figures/matrices_full_board_m5_part2.png": "0a5d46dbdfb8e57023d028ff1b0b7dcd37b502737fe0d32bbbc7931f0f3a1215"
+      "output/figures/matrices_full_board_m5_part1.png": "552e6e0e57436c22cab9cc418f813aaa6648630736e3ffb5303a2f2bbb5d5a3d",
+      "output/figures/matrices_full_board_m5_part2.png": "35a7b1281bdf711071c42eec7c9270dce9f2996e42867dac56d4d6ce6549574e"
     }
   },
   "matrices_hexapawn_m0_black": {
     "caption": "Every tensor declared by hexapawn_m0_black.gnn.md (family M0, tier T-A), one lettered heatmap panel per tensor or slice, titled with its GNN name and shape: probabilities on a fixed 0\u20131 scale, preferences and weights on a diverging scale centred at zero; tensors without inline values are listed.",
     "files": {
-      "output/figures/matrices_hexapawn_m0_black.png": "f052f719ea3dd708496ffbcab57365905c90758994ed3d27ae60f98206239e44"
+      "output/figures/matrices_hexapawn_m0_black.png": "ea0e27e5dee5c0fb3b21258b12cfc827b406eab55eafba531a93783e69f3b54d"
     }
   },
   "matrices_hexapawn_m0_white": {
     "caption": "Every tensor declared by hexapawn_m0_white.gnn.md (family M0, tier T-A), one lettered heatmap panel per tensor or slice, titled with its GNN name and shape: probabilities on a fixed 0\u20131 scale, preferences and weights on a diverging scale centred at zero; tensors without inline values are listed.",
     "files": {
-      "output/figures/matrices_hexapawn_m0_white.png": "eb34c6d83a3d420cf214938b66ba1a597c80b14c7cf29d73206628aa051df662"
+      "output/figures/matrices_hexapawn_m0_white.png": "51c173dacae7fae8aef7e208a564f1dabf7382b39dda340f55a991379f63fe10"
     }
   },
   "matrices_hierarchical_m8": {
     "caption": "Every tensor declared by hierarchical_m8.gnn.md (family M8, tier T-A), one lettered heatmap panel per tensor or slice, titled with its GNN name and shape: probabilities on a fixed 0\u20131 scale, preferences and weights on a diverging scale centred at zero; tensors without inline values are listed.",
     "files": {
-      "output/figures/matrices_hierarchical_m8.png": "6a90bae81d31df0e70105d9f70fca09ab159eb0d46032efd93d4be8f847333a7"
+      "output/figures/matrices_hierarchical_m8.png": "a1a26578a314cbc64bd2bfd4184c4f39e8dec0051b98da06d3d3c2c9a15534a9"
     }
   },
   "matrices_kriegspiel_krk_m9": {
     "caption": "Every tensor declared by kriegspiel_krk_m9.gnn.md (family M9, tier T-C), one lettered heatmap panel per tensor or slice, titled with its GNN name and shape: probabilities on a fixed 0\u20131 scale, preferences and weights on a diverging scale centred at zero; the tensors recomputed from the observed king and rook squares are drawn at one stated position, the start of E8's first game, named in each panel title.",
     "files": {
-      "output/figures/matrices_kriegspiel_krk_m9_part1.png": "a9f1dc4412e0a2b529bb78e84d151bdc384714d309927af22cc9ff12cb3b3d25",
-      "output/figures/matrices_kriegspiel_krk_m9_part2.png": "6f9dd7bec760ea4ed62c2e980733aa453baa432a01ac6e42c3bfb2c1ea2c6b03",
-      "output/figures/matrices_kriegspiel_krk_m9_part3.png": "b73d7a77ab1aea1f49005e3ce41b219056bb54cc83fae0442491a2dfc89c9e3f"
+      "output/figures/matrices_kriegspiel_krk_m9_part1.png": "895b2f9ae7dee8fa1d2e107aafc8d1e86814f9bfcc4d875b1b7cd722fb919130",
+      "output/figures/matrices_kriegspiel_krk_m9_part2.png": "b2e6f78cb6f5156a6ac7e67af66925956ca2f6bff14deb925b3e83c593a30fde",
+      "output/figures/matrices_kriegspiel_krk_m9_part3.png": "d8c1e98fa9ecfe00650e9e031f1f67be7f8fba1edd0fe7cd61513f69a943dd37"
     }
   },
   "matrices_learning_m12": {
     "caption": "Every tensor declared by learning_m12.gnn.md (family M12, tier T-A), one lettered heatmap panel per tensor or slice, titled with its GNN name and shape: probabilities on a fixed 0\u20131 scale, preferences and weights on a diverging scale centred at zero; tensors without inline values are listed.",
     "files": {
-      "output/figures/matrices_learning_m12.png": "b21d52310ece69379a68e6c74fbaead5208af868f8a31e13d0015c5b26bf7b98"
+      "output/figures/matrices_learning_m12.png": "cbf7e564536459b4e827529c64607d8ec9a401305a83d579d8f4edf35de0eb4c"
     }
   },
   "matrices_minichess_gardner_m1": {
     "caption": "Every tensor declared by minichess_gardner_m1.gnn.md (family M1, tier T-C), one lettered heatmap panel per tensor or slice, titled with its GNN name and shape: probabilities on a fixed 0\u20131 scale, preferences and weights on a diverging scale centred at zero; tensors without inline values are listed.",
     "files": {
-      "output/figures/matrices_minichess_gardner_m1.png": "069224c22e5bb0ddf420fa0fd78211d325b880d7bf6a5b03c6275c9ffead1725"
+      "output/figures/matrices_minichess_gardner_m1.png": "99f947690b78b0f9fbadf90110f7ebe08724a937bacd0176fdb9c84165454809"
     }
   },
   "matrices_multiagent_m11": {
     "caption": "Every tensor declared by multiagent_m11.gnn.md (family M11, tier T-C), one lettered heatmap panel per tensor or slice, titled with its GNN name and shape: probabilities on a fixed 0\u20131 scale, preferences and weights on a diverging scale centred at zero; tensors without inline values are listed.",
     "files": {
-      "output/figures/matrices_multiagent_m11_part1.png": "a0ab938ad9319c9eee52f3d440205ea858a8cc8d2d59d7342b3b6a961f14b724",
-      "output/figures/matrices_multiagent_m11_part2.png": "f4f502db41dd028429d8de4eb5b79d8be9404181ea2452d53187549e13f3e7dc"
+      "output/figures/matrices_multiagent_m11_part1.png": "04d7684c3370550ce14c02e4508cc6f03e7cfae161134ab244e9db9b59342d35",
+      "output/figures/matrices_multiagent_m11_part2.png": "f92e5e73da87a67ad626a179b1e9bde53a88ea92913dd4f9b0b6ff9cc403d297"
     }
   },
   "matrices_perception_m10": {
     "caption": "Every tensor declared by perception_m10.gnn.md (family M10, tier T-C), one lettered heatmap panel per tensor or slice, titled with its GNN name and shape: probabilities on a fixed 0\u20131 scale, preferences and weights on a diverging scale centred at zero; tensors without inline values are listed.",
     "files": {
-      "output/figures/matrices_perception_m10_part1.png": "5defd43e3c256d144c361f89be61e18e085d4cf7ff09ccbdd50b55af6b144b7e",
-      "output/figures/matrices_perception_m10_part2.png": "2f6235d6efe577b9cec37493afcdf2e3f3268adae56be6dcf8baccaa8fef5192"
+      "output/figures/matrices_perception_m10_part1.png": "97fd748ff1e2196f50c46d900e9a594f83cb962e1c0a22f8147fc28c43b62718",
+      "output/figures/matrices_perception_m10_part2.png": "6ba039b1613441b40f0ec6ebe645859a0330b6e8d6bac969296c632a663bf078"
     }
   },
   "matrices_strategic_regime": {
     "caption": "Every tensor declared by strategic_regime.gnn.md (family strategic_exemplar, tier T-A), one lettered heatmap panel per tensor or slice, titled with its GNN name and shape: probabilities on a fixed 0\u20131 scale, preferences and weights on a diverging scale centred at zero; tensors without inline values are listed.",
     "files": {
-      "output/figures/matrices_strategic_regime.png": "c8ff41064ffe905aa0978a40634c0822a71b8d3cdaa967df9f313d2e673bf6c1"
+      "output/figures/matrices_strategic_regime.png": "03e3f4c39c11a4b2f3f6c71ec415329d3c784df5d8b2690855b46e1f36570b69"
     }
   },
   "opponent_posteriors": {
     "caption": "Opponent-type posterior after each observed move, one seeded 40-ply game against each synthetic type (M6).",
     "files": {
-      "output/figures/opponent_posteriors.png": "380d6290fd78d9fbbbb8d31d7cc4e8dffd86eac6b68696f949422fd887cfc711"
+      "output/figures/opponent_posteriors.png": "f28809914eba534178f9ec173afff5537e4d7fe7d7d80c5c8397ebd17f50ceb6"
     }
   },
   "perception_e9": {
     "caption": "Reply identification and opponent typing from noisy board readings (E9, M10).",
     "files": {
-      "output/figures/perception_e9.png": "b8bb2cf842d3943bd82a0a732b55521560c39f805227f0b18e7f5ceda7bd8c97"
+      "output/figures/perception_e9.png": "dc461f0e580b142964b6ae272292cf7ee95d2849733e235763c47bfbb4006ed6"
     }
   },
   "probing_archived_scores": {
     "caption": "E17: paired descriptive Brier, log-loss and game-score differences for \u03c9 = 16 minus \u03c9 = 0 across the archived 96 pairs per shrinkage. Forecast scoring uses the posterior at ten replies with carry-forward for earlier endings. The fourth panel shows how many games in each condition reached ten replies. No intervals are drawn.",
     "files": {
-      "output/figures/probing_archived_scores.png": "49117fd6caef81462341075e8e0fbd5ca29e2dd97b097d89bcda58a61324393a"
+      "output/figures/probing_archived_scores.png": "1aee33c20cea769e484113c2a4fcf75b2a2cd8075203eab5f359b9211cc04824"
     }
   },
   "probing_cost": {
     "caption": "E17: what weighting the information gain costs against the shrinkage s of the type weights (axis spaced by log(1 - s)): (a) the percentage of decisions where omega = 1, 4, 16 chose differently from omega = 0 on the same evaluations; (b) the expected cost paid (rose) and (c) the information about the type bought (green), in nats per decision; means over 96 games per (s, omega) with 95% bootstrap intervals.",
     "files": {
-      "output/figures/probing_cost.png": "dbea8c9f1436aecac3b8d230d784f1e35b842181661cb0e68aba57ea1fa134f2"
+      "output/figures/probing_cost.png": "c6776a180d8714e21e9f553e4897999ef47e9d9aca963e4aeb1215a3e3d4f15c"
     }
   },
   "probing_distinguishability": {
     "caption": "E17: (a) distinguishability of the opponent types against the shrinkage s of their weights toward the mean, in nats per opponent reply on a log scale: the mean Jensen-Shannon divergence between the three typed hypotheses (black), the information a reply carries about the type under a uniform prior on them (green) and the probing headroom, the most informative agent move's information minus the average move's (dotted), over 64 fixed positions; (b) the true type's mean posterior probability after each opponent move (0 to 20; the prior is 0.25) for omega = 0 (dashed grey) and omega = 16 (solid green) at each s, with 95% bootstrap bands; (c) and (d) the paired benefit of omega = 1, 4, 16 over omega = 0 in the truth's posterior after 10 opponent moves and in score (points per game), with 95% bootstrap intervals. The s axis is spaced by log(1 - s); 96 games per (s, omega).",
     "files": {
-      "output/figures/probing_distinguishability.png": "a76ab8e38e4b73189537cf13b44ab28daef860f5b49609218445f2e3e66156c7"
+      "output/figures/probing_distinguishability.png": "0b850a73e2727180d0ef38a89149c419e2761744e2d103f57db0e0257a8d30ed"
     }
   },
   "scaling_forms": {
     "caption": "Internal Elo against positions evaluated per move: each candidate law (columns) on each configuration set (rows) with its 95% bootstrap band, Akaike weight w and the share of bootstrap replicates in which it has the lowest AICc; the other laws in grey, the 90% point of each saturating law dotted, costs beyond the observed range shaded (E15).",
     "files": {
-      "output/figures/scaling_forms.png": "dff7584254ea5f23218fdb190633b0c88433862865f9dc1d2ea682cdb62331ea"
+      "output/figures/scaling_forms.png": "1d58e5218c9982ade07adce2583c6cc04bbf928038318472a9e9425643074510"
     }
   },
   "scaling_selection": {
     "caption": "Akaike weight, full-covariance Akaike weight and bootstrap selection frequency of each candidate law, on both configuration sets (E15).",
     "files": {
-      "output/figures/scaling_selection.png": "6880c2bc0840812ae5fb9c8291db9d161daaf556e09f83e292a5a10c1127508b"
+      "output/figures/scaling_selection.png": "b680110116f8f79c0daa149388c7dd6518a6d76e3b5a625008fa80efee9a162e"
     }
   },
   "score_matrix": {
     "caption": "Observed pairwise scores and game counts (E12).",
     "files": {
-      "output/figures/score_matrix.png": "6e09fb8fb48104a1f60e41cbb5c31372310563af97966663cd8eb3aad4d1be3a"
+      "output/figures/score_matrix.png": "fc87322375ce1f7c1c375f27019190b573822a607e5b1b3dfcd427e4ac1ea020"
     }
   }
 }

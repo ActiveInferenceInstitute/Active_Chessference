@@ -12,9 +12,10 @@ from __future__ import annotations
 
 import numpy as np
 
+from gnn_chess.complexity.references import MAX_LEGAL_MOVES
 from gnn_chess.encode.features import FEATURE_NAMES
 from gnn_chess.generate import full_board
-from gnn_chess.gnn.emit import document, parameter
+from gnn_chess.gnn.emit import document, legal_moves_declaration, parameter, policy_declaration
 
 E_ALPHA = 1.0
 BETA_BOUNDS = (0.0, 20.0)
@@ -42,6 +43,8 @@ Calibration of the type posterior is reported as top-label expected calibration
 error, Brier score and log loss over {CALIBRATION_BINS} bins. No game database
 is shipped: corpora are user-supplied PGN."""
     state_space = f"""\
+{legal_moves_declaration()}
+{policy_declaration(MAX_LEGAL_MOVES)}
 s_f0[{k},1,type=int]   # opponent type
 o_m0[num_legal_moves,1,type=int]   # observed move (sorted-UCI legal list)
 u_c0[num_legal_moves,1,type=int]   # agent move in an opening position
@@ -88,6 +91,7 @@ D_f0=Prior
 E=Habit
 e_alpha=DirichletConcentration
 beta_prior=Precision
+pi=PolicyVector
 G=ExpectedFreeEnergy
 t=Time"""
     model_parameters = f"""\

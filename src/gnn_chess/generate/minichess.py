@@ -16,8 +16,15 @@ from importlib import resources
 
 import numpy as np
 
+from gnn_chess.complexity.references import MAX_LEGAL_MOVES
 from gnn_chess.encode.square_factor import SQUARE_VALUES
-from gnn_chess.gnn.emit import document, parameter
+from gnn_chess.gnn.emit import (
+    board_states_declaration,
+    document,
+    legal_moves_declaration,
+    parameter,
+    policy_declaration,
+)
 from gnn_chess.variants import minichess as mc
 
 VARIANT = mc.GARDNER
@@ -81,7 +88,13 @@ opponent reply o_m{opp} has a Boltzmann likelihood per type over the legal
 replies; o_m{out} and the evaluation readout o_m{ev} carry the preferences, as
 in the full-board model. All constants are declared assumptions, not fitted
 values. Perft counts are self-computed (no published reference was found)."""
-    lines = [f"s_f{i}[{sv},1,type=int]   # square {name}" for i, name in enumerate(squares())]
+    board_states = sv**n * 2 * CLOCK_BINS
+    lines = [
+        legal_moves_declaration(),
+        board_states_declaration(board_states),
+        policy_declaration(MAX_LEGAL_MOVES),
+    ]
+    lines += [f"s_f{i}[{sv},1,type=int]   # square {name}" for i, name in enumerate(squares())]
     lines += [
         f"s_f{side}[2,1,type=int]   # side to move",
         f"s_f{clock}[{CLOCK_BINS},1,type=int]  # halfmove clock // 10",
@@ -180,6 +193,7 @@ Q(u) = sigma(ln E - gamma G(u)),  E uniform over oracle-legal moves"""
         "E=Habit",
         "beta_opp=Precision",
         "gamma=Precision",
+        "pi=PolicyVector",
         "G=ExpectedFreeEnergy",
         "t=Time",
     ]

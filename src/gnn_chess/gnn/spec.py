@@ -98,6 +98,28 @@ class GNNSpec:
     def binding_list(self, key: str) -> tuple[str, ...]:
         return tuple(item.strip() for item in self.binding(key).split(",") if item.strip())
 
+    def dimension_names(self) -> frozenset[str]:
+        """Declarations that only size other variables: no edges and no inline value.
+
+        A dimension token resolves through a StateSpaceBlock declaration, so a
+        generated document declares its dynamic dimensions. Such a declaration
+        is not a model tensor and not a factor-graph node; a variable that is
+        both referenced as a dimension and connected (the authored exemplar's
+        ``π``) stays a variable.
+        """
+        connected = {name for source, _, target in self.connections for name in (source, target)}
+        referenced = {
+            "π" if reference.strip().lower() == "pi" else reference.strip()
+            for variable in self.variables.values()
+            for reference in variable.references
+            if reference is not None
+        }
+        return frozenset(
+            name
+            for name in self.variables
+            if name in referenced and name not in connected and name not in self.parameters
+        )
+
 
 def repository_root() -> Path | None:
     root = Path(__file__).resolve().parents[3]

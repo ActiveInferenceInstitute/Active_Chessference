@@ -1,47 +1,50 @@
 {
   "artifacts": {
     "output/data/manuscript_variables.json": {
-      "bytes": 133852,
-      "sha256": "ffd2920d53863ae8b083bc8fd4bdd7e23b11031e6f68fb92d5bbb3b3668e755f"
+      "bytes": 133848,
+      "sha256": "778037f7604fc60a5c1ead4a6bd986f5c8bf04cc4c529bec5d45d9c7adc7019b"
     },
     "output/pdf/active_chessference_combined.pdf": {
-      "bytes": 13522684,
-      "sha256": "d2174cccac78b2080853ba9a13c9063505b206d4be99bb2e4003018b7216755e"
+      "bytes": 13502330,
+      "sha256": "7eef8ea9d7b3092a8176ecfcb569d4123872b92604e95169e2b6f5efd828644d"
     },
     "output/reports/hydration_receipt.json": {
-      "bytes": 1403930,
-      "sha256": "f9a4b2b173a85de31678504c7d2176b2abdeca537aff5f97bdbfb0259fce04f3"
+      "bytes": 1403980,
+      "sha256": "bba109920d1d747a2901675f4359c25be1ec058d15b253a6078b472eab6117bf"
     },
     "output/reports/rendered_provenance.json": {
       "bytes": 9013,
-      "sha256": "c3ac3288e615c69e8cd757e7c48c98dfe8fa3293ef7f109736370d9c3fa090b6"
+      "sha256": "c3b86bde6c7db3891390ef0a435727aaff54eb205df0bdcbe2dd331a0274e3c6"
     },
     "output/web/index.html": {
-      "bytes": 322800,
-      "sha256": "549e5be8c8d08c7c83995020fb45431219d2e4ce47f1c661062bf357526676bb"
+      "bytes": 323341,
+      "sha256": "e4eb82f076dc8ceb5bd100d2a801acff28e30df40818b426c005e18df1200f28"
     }
   },
   "manuscript_date": "2026-12-03",
   "movement_since_previous": {
-    "commits": [],
-    "commits_since": 0,
+    "commits": [
+      "39c6095 Record the bound combined PDF digest in the release manifest",
+      "d6b2ba5 Publish the GNN v6 PDF and tournament explorer as large-outputs-v2",
+      "40d5ad9 Bind the GNN v6 manuscript to a fresh Template render"
+    ],
+    "commits_since": 3,
     "commits_truncated": false,
     "previous_reachable": true,
-    "previous_receipt_sha256": "9eca22547cb122fa6057432f6172e9427427b72f43200e885bc8973ee9206707",
-    "previous_source_commit": "ae88ff0dc05bd015e9d554bc9be97e2a6521d1e0"
+    "previous_receipt_sha256": "d6281dd3fe80a4ddeaeef53fb9c040aeb71e03eb35a1c8d7208546f81e7a101a",
+    "previous_source_commit": "3615eaab3c5e486d1a68b914692839b64cf8847a"
   },
   "project": "working/active_chessference",
-  "receipt_sha256": "c3ac3288e615c69e8cd757e7c48c98dfe8fa3293ef7f109736370d9c3fa090b6",
+  "receipt_sha256": "c3b86bde6c7db3891390ef0a435727aaff54eb205df0bdcbe2dd331a0274e3c6",
   "schema_version": "manuscript-render-binding-v1",
-  "source_commit": "ae88ff0dc05bd015e9d554bc9be97e2a6521d1e0",
-  "source_commit_subject": "Prepare Chessference preprint v1 source",
-  "source_commit_time_utc": "2026-12-04T16:29:41Z",
-  "source_date_epoch": "1796401781",
-  "source_tree": "aec613be2df83b12fbba91f3f1764c6cc538efdb",
+  "source_commit": "39c609577b244ab180db52b1d0e0587a5bc1c6ff",
+  "source_commit_subject": "Record the bound combined PDF digest in the release manifest",
+  "source_commit_time_utc": "2026-12-10T00:15:15Z",
+  "source_date_epoch": "1796861715",
+  "source_tree": "f5d33f1d31745cbf7cee4cccb4351a623ff1a476",
   "stages": [
     "render",
-    "validate",
-    "copy"
+    "validate"
   ],
   "template_renderer": {
     "git_commit": "7558ee58c624f7554d45b85dce1c9cc42f754610",

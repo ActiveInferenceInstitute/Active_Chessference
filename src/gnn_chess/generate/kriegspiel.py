@@ -16,7 +16,7 @@ from importlib import resources
 
 import numpy as np
 
-from gnn_chess.gnn.emit import document, parameter
+from gnn_chess.gnn.emit import declaration, document, parameter, policy_declaration
 from gnn_chess.kriegspiel.rules import ANNOUNCEMENT_NAMES, RESPONSE_NAMES
 from gnn_chess.oracle.interface import oracle_hash
 
@@ -61,7 +61,9 @@ between the kings) are layered confinement readouts with linear log
 preferences. The constants lambda_area 0.08 and mu_distance 0.8 were chosen by
 hand from a 3x3 grid on 20 pilot positions (seeds 1000-1019), disjoint from the
 experiment seeds. They are declared assumptions, not fitted values."""
-    state_space = """\
+    state_space = f"""\
+{declaration("num_attempts", MAX_ATTEMPTS, "int", "attempts per turn: declared maximum")}
+{policy_declaration(MAX_ATTEMPTS)}
 s_f0[64,1,type=int]   # Black king square (hidden)
 s_f1[64,1,type=int]   # White king square (observed)
 s_f2[65,1,type=int]   # rook square, 64 = captured (observed)
@@ -172,6 +174,7 @@ C_m1=LogPreferenceVector
 C_m4=LogPreferenceVector
 C_m5=LogPreferenceVector
 D_f0=Prior
+pi=PolicyVector
 G=ExpectedFreeEnergy
 t=Time"""
     model_parameters = f"""\

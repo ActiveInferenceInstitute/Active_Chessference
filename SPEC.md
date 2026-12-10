@@ -784,7 +784,7 @@ Quality gates mirror GNN: lint/format, type check, tests under a coverage floor,
 Chessference-authored code, documentation, and GNN model declarations use
 the [MIT license](LICENSE).
 
-The pinned Generalized Notation Notation (GNN) v5.4.0 tooling is Apache-2.0.
+The pinned Generalized Notation Notation (GNN) v6.0.0 tooling is Apache-2.0.
 The upstream specification and prose documentation are generally CC-BY-4.0.
 The [licensing guide](docs/licensing.md) links to the upstream file-specific
 licensing rules and identifies the terms for each component.

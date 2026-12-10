@@ -26,7 +26,7 @@ resolved to 218, the largest legal-move count known for standard chess; both the
 rules oracle and python-chess return 218 on the record position, which C1
 checks. That bound is loose for the 5×5 minichess model. `num_board_states` is
 resolved to the joint size of the model's own board factors. The Kriegspiel
-model's `num_attempts` has no bound and counts as one.
+model declares `num_attempts` at its type-checking bound of 64.
 
 For the full-board model these give a factor state space of about 10^75.9,
 which is larger than the raw 13^64 encoding because of the auxiliary factors,
@@ -46,9 +46,12 @@ instead of raising them.
 Where both methods measure the same thing they agree up to element width. For
 the endgame models the estimator's memory equals the exact dense size of the
 declared tensors at 4 rather than 8 bytes. For oracle-tier models the estimator
-resolves symbolic dimensions by its own small defaults, so it reports kilobytes
-where the dense equivalent is astronomically large. The `complexity_estimator`
-figure puts the two side by side, with the bytes actually stored.
+now reads the bounds the documents declare: `num_legal_moves` 218 and
+`num_board_states` the joint board size. It therefore reports the dense size of
+the declared readout, about 3.93e+74 KB for the full board and 2.55e+28 KB for
+Gardner minichess, within a factor of two of exact accounting's declared dense
+size. The `complexity_estimator` figure puts the two side by side, with the
+bytes actually stored.
 
 ## 3. How branchy is chess, and how long are games?
 

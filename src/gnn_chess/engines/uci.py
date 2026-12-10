@@ -33,8 +33,16 @@ class EngineLimits:
 def _limit(limits: EngineLimits) -> None:  # pragma: no cover - runs in the child
     import resource
 
-    resource.setrlimit(resource.RLIMIT_CPU, (limits.cpu_seconds, limits.cpu_seconds))
-    resource.setrlimit(resource.RLIMIT_AS, (limits.memory_bytes, limits.memory_bytes))
+    # RLIMIT_AS is not settable on every POSIX platform (macOS rejects it with
+    # EINVAL); the engine still runs, just without the address-space cap.
+    for limit, value in (
+        (resource.RLIMIT_CPU, limits.cpu_seconds),
+        (resource.RLIMIT_AS, limits.memory_bytes),
+    ):
+        try:
+            resource.setrlimit(limit, (value, value))
+        except (OSError, ValueError):
+            continue
 
 
 @dataclass

@@ -3,3305 +3,3296 @@
     {
       "contract_match": true,
       "path": "output/archived_analysis.json",
-      "sha256": "d97ea5775d4a111175744e48f372d6ee725019ebc3697bd6ced1542cb23e9aa1",
-      "size_bytes": 9564,
-      "stage_name": "current-output-snapshot",
+      "sha256": "35d5485667398f5a8c61d6104babc6eaa0c8e81aac326e5cb0d8f45da4d5debf",
+      "size_bytes": 9567,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/data/manuscript_variables.json",
-      "sha256": "ffd2920d53863ae8b083bc8fd4bdd7e23b11031e6f68fb92d5bbb3b3668e755f",
-      "size_bytes": 133852,
-      "stage_name": "current-output-snapshot",
+      "sha256": "778037f7604fc60a5c1ead4a6bd986f5c8bf04cc4c529bec5d45d9c7adc7019b",
+      "size_bytes": 133848,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/board_arrows.png",
-      "sha256": "8fac51c5c498233c1404b4176ca393cb4620ef5abd69a8130e7fb530e28d1343",
-      "size_bytes": 218611,
-      "stage_name": "current-output-snapshot",
+      "sha256": "aebf414682ea21daf2546304dbc7f92bf815bf60334ba478c3e9308121ff2fa2",
+      "size_bytes": 195739,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/complexity_branching.png",
-      "sha256": "607582cb136c87dc7581fd413ff8e8d8ecfcdb820e5bd6f6e9a576cf64af5feb",
-      "size_bytes": 126173,
-      "stage_name": "current-output-snapshot",
+      "sha256": "78263ca49a7f8358e7231b9954b2b25c92ba1721118cb99ef8ed9691a5f82aec",
+      "size_bytes": 106898,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/complexity_estimator.png",
-      "sha256": "811492ee2de12e1fd28781563b34b0469974652a357cd074e8cc35bf22dfc9e4",
-      "size_bytes": 149664,
-      "stage_name": "current-output-snapshot",
+      "sha256": "ebd076d184fdc2ecea4db3a1a8149c114ebda872e9c42b6cb6744f4102114b51",
+      "size_bytes": 128492,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/complexity_ladder.png",
-      "sha256": "1372d1d03b7316d829a7e56a40b09468c6d0215835e07dbbd9b9128dc8b169f9",
-      "size_bytes": 274142,
-      "stage_name": "current-output-snapshot",
+      "sha256": "a87b9a5be532a4fe8df7d49e8b8fc942775dc6064720a5d5bdf06b98b26a5d3a",
+      "size_bytes": 221130,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/complexity_planner.png",
-      "sha256": "b94b865c1b7807ed8e48afab536a89e29d97801856bdf74e6625150bbd68426e",
-      "size_bytes": 82162,
-      "stage_name": "current-output-snapshot",
+      "sha256": "31915df5af8dbc3b6fdf8b80d6693bc3c268ca73e95ebf6cfa023da1b0beb06c",
+      "size_bytes": 71471,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/cost_growth.png",
-      "sha256": "b05a540fd6cf70c5b7bb203137861b2a8a57991392c4f3fb7746d766ffcd5d64",
-      "size_bytes": 76429,
-      "stage_name": "current-output-snapshot",
+      "sha256": "5a48055189eed85903981967700a925b284c5c4d52081d47aea4e1cd59e008c5",
+      "size_bytes": 68344,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/cover.png",
-      "sha256": "1e642f94f37036ab36f867b136bdd7c12088fac79d3268071f5501bb5f403ef3",
-      "size_bytes": 267604,
-      "stage_name": "current-output-snapshot",
+      "sha256": "ffc611551b8dba579490f78a081e62c4c7bcab105f04a9854397591ddcd4feaf",
+      "size_bytes": 247268,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/cover_receipt.json",
-      "sha256": "3167dd66201ba9214f9ad761addd8655bc23627b34c25e198b67454540fa6b9b",
-      "size_bytes": 1716,
-      "stage_name": "current-output-snapshot",
+      "sha256": "5f10c6f2a886e84b847d123cec293833a0eda899d9f21958f3206fcec03b6fd6",
+      "size_bytes": 1717,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/dimension_sensitivity.png",
-      "sha256": "bf20e75c53dcbaf30ec28722d10e8b0cf8a35e21baaa1f0be76de8f7b936ee69",
-      "size_bytes": 83253,
-      "stage_name": "current-output-snapshot",
+      "sha256": "3fe707ccb071ea6e3cd156a38d370e097663a9e0f3afec22965baeb6da4e104e",
+      "size_bytes": 70567,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/dimension_sweeps.png",
-      "sha256": "16d43d2cfc2dbb6414f9ffa444ea7642b111a81b5b5a8b0b9a8b0820082e2a4c",
-      "size_bytes": 179121,
-      "stage_name": "current-output-snapshot",
+      "sha256": "cb55cb399a09f5da89fb0b2f4961a67d2b502157d5995dfb50841901e89e5071",
+      "size_bytes": 148763,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/e04_metareasoning.png",
-      "sha256": "b7b9b7897a7a41c1cefc77723b3167b6010279e2b1d171a90f451c3f0bb6e27f",
-      "size_bytes": 105990,
-      "stage_name": "current-output-snapshot",
+      "sha256": "c97248ead1779d35f72b3d5d8e535691c673ce08c9f7457b5995dd203ff4df20",
+      "size_bytes": 88768,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/e06_probing.png",
-      "sha256": "f94e22c7d52123c0a6ee48ad60ca196e6d7cfeaae84d7713979563ad80cc8ea0",
-      "size_bytes": 127445,
-      "stage_name": "current-output-snapshot",
+      "sha256": "d00837aa5ad5350941e4442004fafdabaedc67e5f1017fd5014b1112da719601",
+      "size_bytes": 107409,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/e07_plan_trace.png",
-      "sha256": "f340ad9fd7726720ab8111aaff2764eb119ad0e443cf413c6c77bf576d4765a5",
-      "size_bytes": 47346,
-      "stage_name": "current-output-snapshot",
+      "sha256": "e234bc10fdd4ef403a105c566515a9832ed816172974e74f03cbd32b08f35648",
+      "size_bytes": 42712,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/e10_beta_recovery.png",
-      "sha256": "de247f66fc67e9443d217889d54b6569bfa213a49c32ace2449f80cc16dd8b08",
-      "size_bytes": 73498,
-      "stage_name": "current-output-snapshot",
+      "sha256": "948cd1bde4a70131bb39fe16217d42a326390707f1c2b9d1e7de2b39280143ed",
+      "size_bytes": 63782,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/e10_habit_recovery.png",
-      "sha256": "4a4983f65c94cf28e21fa86f031f50468579769dd43112fb5d7c7d341a285055",
-      "size_bytes": 88652,
-      "stage_name": "current-output-snapshot",
+      "sha256": "c5b594c2045faa8d2eaddbc3e7673fd508336ec3c0cb21394ca54c444530d4fe",
+      "size_bytes": 78208,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/e10_reliability.png",
-      "sha256": "316ee06379138dfe6505d4f0d9ab59388b4761b421d57747c802c6c13d6a98bd",
-      "size_bytes": 170379,
-      "stage_name": "current-output-snapshot",
+      "sha256": "726524b00e7244ed5488e20aa60540ac5985f9af2ac2f747de68b1f0a6b1baa1",
+      "size_bytes": 147435,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/efe_decomposition.png",
-      "sha256": "6b18db9da89e565ae4d7631817e46fc9be9cd9917f71e3087407df15c2e0462a",
-      "size_bytes": 123085,
-      "stage_name": "current-output-snapshot",
+      "sha256": "ba8b76cbfd51273cd315f5a4a250b04db3b123c3355e7dd2aff605d12e8bf9a6",
+      "size_bytes": 102976,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/efficiency_frontier.png",
-      "sha256": "e5ef1fc797d3ee658ce45daca00b3217a3031ddb71d6083a64c42bb901dae5ed",
-      "size_bytes": 142692,
-      "stage_name": "current-output-snapshot",
+      "sha256": "d853a179f2edd745fd668349c3b29aa78ffe3dc72e275d9b3deb0b7665b9a1b0",
+      "size_bytes": 124812,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/elo_adjudication_sensitivity.png",
-      "sha256": "7b2a2bf90ba56dbb8bfeabe691fb11dc7b3c106268c1c94b1a4fcd9796c147d6",
-      "size_bytes": 119375,
-      "stage_name": "current-output-snapshot",
+      "sha256": "c2b841a0e600b4ff7a8327d73a1f0f599553a89dfd5dbf7a7d7359ccff32906a",
+      "size_bytes": 106474,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/elo_ladder.png",
-      "sha256": "047ac6149d68d8979948cddd68f4ddc49d4cc1334d1672010c75f06a7fb1b7b3",
-      "size_bytes": 160639,
-      "stage_name": "current-output-snapshot",
+      "sha256": "179449ed8b3d097db695448afa35af50cd6e025bd7ee9ce8915ddafb36935509",
+      "size_bytes": 139888,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/elo_scaling.png",
-      "sha256": "5c11dda082ee312c5511548bf8cfa36632becb6001769cefd9fb00b767a8f386",
-      "size_bytes": 135341,
-      "stage_name": "current-output-snapshot",
+      "sha256": "e08b9c7ea398f84e53587be51d69f1e85a2bdeaba0bd42fb3cf1167d97f059d4",
+      "size_bytes": 124560,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/endgame_dtm_histograms.png",
-      "sha256": "c4fbaeddf02d8fb7c49dba4cf2806526330c5d701e4c81155520159804244124",
-      "size_bytes": 101408,
-      "stage_name": "current-output-snapshot",
+      "sha256": "5e7c833c44f351f1c74adc48e40b53d62f92e4a0201b5e945c195d809e43854c",
+      "size_bytes": 87581,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/endgame_mate_failures.png",
-      "sha256": "f6aa4f26444b9b219c8b14cd8b852ec7de42328ca341be79977a9feec5557164",
-      "size_bytes": 132920,
-      "stage_name": "current-output-snapshot",
+      "sha256": "49dd9e0dc2a96eba8074f9164f0c0cb7a40def397e5b6a5d5480f74159c55b60",
+      "size_bytes": 113185,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/factor_graph.png",
-      "sha256": "3500e261ed675a3953d75482a4987a7940954be610866cb6ac72c8bbf08bc23d",
-      "size_bytes": 345807,
-      "stage_name": "current-output-snapshot",
+      "sha256": "8241c16d9bdd98e8365c37d3a2df7c2b6adf6daade64cc26c68ddb94eaf2acac",
+      "size_bytes": 314176,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/figure_registry.json",
-      "sha256": "9130c2d78d9b9d9f8c3e62888b63fd3078bbb7032b239f663564fbbddbcd7dfd",
-      "size_bytes": 33914,
-      "stage_name": "current-output-snapshot",
+      "sha256": "f1069cc514744d4222909f64f6d2f65998c6b5fe4a88fe3c00133bae668a1cae",
+      "size_bytes": 33925,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/ga_agent.png",
-      "sha256": "22bcf066ff9b154d2bba0b02d50d5ace6033ae8e9d54fc18fe1d8bd978fed466",
-      "size_bytes": 510769,
-      "stage_name": "current-output-snapshot",
+      "sha256": "e279a8667bdd927b92e452c19518609c9b8728de7988965e1f3a544f33cbaa23",
+      "size_bytes": 440129,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/ga_models.png",
-      "sha256": "132379b92376aead20c7d9273faa86cdc607c9782440f51ef9fcebf903c95b0b",
-      "size_bytes": 541789,
-      "stage_name": "current-output-snapshot",
+      "sha256": "a2c47b6d2113ad9b7ee6bde6e28114e9182e4b49718bf3128f79328a609b6ff6",
+      "size_bytes": 446817,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/ga_strength.png",
-      "sha256": "65eec067046280fad6ca30628e8c40c719edb10e2d0d1c387e94957f9499a12c",
-      "size_bytes": 370948,
-      "stage_name": "current-output-snapshot",
+      "sha256": "bb22714f3d853f0acef87d4f7403269be8e12976a43f306838658815831d0a32",
+      "size_bytes": 317616,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/graphical_abstract.png",
-      "sha256": "94a31d38d96a07b72ff4599799864ad3b6b89081bc1f902305e41287ac823c0c",
-      "size_bytes": 226496,
-      "stage_name": "current-output-snapshot",
+      "sha256": "0d3bb868af64ffd19a8df840989080219e68f3b23eef413672bd2b2b2f8da1e3",
+      "size_bytes": 200472,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/grid_contrasts.png",
-      "sha256": "074b6d699018848997e39611923e4dfb905e8e45785647d664d4f39f830403b2",
-      "size_bytes": 120570,
-      "stage_name": "current-output-snapshot",
+      "sha256": "938f406efd758ecf88f4d5b965b03b8088bb053b3a5ef9f2891874dc6266348f",
+      "size_bytes": 102505,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/grid_cost_plane.png",
-      "sha256": "87c2038c075113cbcb6b0626513809b065cb20c0cda67e43369338921337b9b6",
-      "size_bytes": 146759,
-      "stage_name": "current-output-snapshot",
+      "sha256": "ed5d5808f93a3a0feed75b919801f8ecf3e1ceb504bc8e419e122b2c3714f31e",
+      "size_bytes": 128245,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/hexapawn_policy.png",
-      "sha256": "84f231628a943ce84fc5e452f2eaf4bfbd88feb6d7ba5331784f6d9eeaa92293",
-      "size_bytes": 191634,
-      "stage_name": "current-output-snapshot",
+      "sha256": "000a3de8d80651e38ad82be757d67a61e42d7090d08bb00edbde6a49a5f27e9a",
+      "size_bytes": 176833,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/hexapawn_results.png",
-      "sha256": "ebe08db2bff129d219dbe6dd1a84026bfb857c5a370e004461c75ea68ceea704",
-      "size_bytes": 57851,
-      "stage_name": "current-output-snapshot",
+      "sha256": "9021afd3b3bc0f5faa4e8cd9905d044f34ee042ba1280df00e08928ed3c434b1",
+      "size_bytes": 49846,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/interaction_contrasts.png",
-      "sha256": "0f083e1df933d6a5eb72662a539ccf6af7ffe2e2cd64f47ecf349e2994d151bf",
-      "size_bytes": 130995,
-      "stage_name": "current-output-snapshot",
+      "sha256": "933b81e20af94ba762fcf6d0648ffcde72b28605971447d2566b3a4136401486",
+      "size_bytes": 114561,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/interaction_grid.png",
-      "sha256": "5b7fe813258290d77e9cf36199c56debfc0e5acba9a86a53bd2a5a4172c3e1a3",
-      "size_bytes": 301061,
-      "stage_name": "current-output-snapshot",
+      "sha256": "bd0774299c245652a4230b58a6612287927e18cbc671e245de7ac94c448bfdcf",
+      "size_bytes": 261460,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/interaction_lines.png",
-      "sha256": "02529550bfe49e961329317e634922603c2514dddea5e8bc5aa2706c434926a9",
-      "size_bytes": 197408,
-      "stage_name": "current-output-snapshot",
+      "sha256": "7e45b96507cfbe4938c2ac5a278e2637774f7bc143e9f9ee242acb30ab30cf62",
+      "size_bytes": 173962,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/kriegspiel_belief.png",
-      "sha256": "d0dcc83f1412891f654b44e7bea4e01e7bf4e6413e10e45dfe85478961595552",
-      "size_bytes": 118949,
-      "stage_name": "current-output-snapshot",
+      "sha256": "984a8e6ea7079a3286d91bacf410956a426dd656d705bb6d0e33919f3c4952db",
+      "size_bytes": 98556,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/manifest.json",
-      "sha256": "7a6d0a55cf16edb9d8bf8c780bfeb1e35b02e2c48cac7f109f57014236da9670",
+      "sha256": "c25383f16698266091768a18dbc11fa347a780e314ff21d592b34728f649749e",
       "size_bytes": 22518,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/marginal_returns.png",
-      "sha256": "df7cbf53424b60ced3c46f51b8db3ee21e1e96e9827b7f0ed389866f39171ea5",
-      "size_bytes": 274304,
-      "stage_name": "current-output-snapshot",
+      "sha256": "413eb037b02ddf77d79194558dddfe62209521ae68e20b44c66aa7985f3c2e72",
+      "size_bytes": 235670,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/matrices_endgame_kpk_m2.png",
-      "sha256": "625e814e7ba96e6b3699decd99e9ad0b8bb19e6c3f62f1085363c4a1434b4856",
-      "size_bytes": 361620,
-      "stage_name": "current-output-snapshot",
+      "sha256": "4b09b625190e689a93b1cee37092e2f4b77e9875dadbacc9d087dca77bba713d",
+      "size_bytes": 306043,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/matrices_endgame_kqk_m4.png",
-      "sha256": "7a35419e664bfd56596c0c85de9d4603404f74c433b2a36f11050ad35735a52a",
-      "size_bytes": 293390,
-      "stage_name": "current-output-snapshot",
+      "sha256": "dabf26dc28b5f82102d66c3e8acf0629bd3eea20832865f92137366a03569d90",
+      "size_bytes": 250234,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/matrices_endgame_krk_m3.png",
-      "sha256": "50371ba7d5e551efedfea7aa2be906ac98daef4c653fe13e5f8f32cf9107819d",
-      "size_bytes": 308173,
-      "stage_name": "current-output-snapshot",
+      "sha256": "0fefcab5490d78518a5054c0eb1a23349bee573ae078118db649b68e1b5a4a22",
+      "size_bytes": 260465,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/matrices_eval_uncertainty_m7.png",
-      "sha256": "f2a1ad098dfec51771348d2ad542587867cf552c70f12720db468bf6bbc21976",
-      "size_bytes": 272866,
-      "stage_name": "current-output-snapshot",
+      "sha256": "9be2924361a4d698026d9192d6f2cf760fe05c8d39424b1eb88f7c82f130e3b1",
+      "size_bytes": 237163,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/matrices_full_board_m5_part1.png",
-      "sha256": "67bfb16b14f5b029600c2c596d507e1e80db3ce297891c40922a17de9175c562",
-      "size_bytes": 319094,
-      "stage_name": "current-output-snapshot",
+      "sha256": "552e6e0e57436c22cab9cc418f813aaa6648630736e3ffb5303a2f2bbb5d5a3d",
+      "size_bytes": 269067,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/matrices_full_board_m5_part2.png",
-      "sha256": "0a5d46dbdfb8e57023d028ff1b0b7dcd37b502737fe0d32bbbc7931f0f3a1215",
-      "size_bytes": 405612,
-      "stage_name": "current-output-snapshot",
+      "sha256": "35a7b1281bdf711071c42eec7c9270dce9f2996e42867dac56d4d6ce6549574e",
+      "size_bytes": 338676,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/matrices_hexapawn_m0_black.png",
-      "sha256": "f052f719ea3dd708496ffbcab57365905c90758994ed3d27ae60f98206239e44",
-      "size_bytes": 333383,
-      "stage_name": "current-output-snapshot",
+      "sha256": "ea0e27e5dee5c0fb3b21258b12cfc827b406eab55eafba531a93783e69f3b54d",
+      "size_bytes": 284407,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/matrices_hexapawn_m0_white.png",
-      "sha256": "eb34c6d83a3d420cf214938b66ba1a597c80b14c7cf29d73206628aa051df662",
-      "size_bytes": 329977,
-      "stage_name": "current-output-snapshot",
+      "sha256": "51c173dacae7fae8aef7e208a564f1dabf7382b39dda340f55a991379f63fe10",
+      "size_bytes": 282018,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/matrices_hierarchical_m8.png",
-      "sha256": "6a90bae81d31df0e70105d9f70fca09ab159eb0d46032efd93d4be8f847333a7",
-      "size_bytes": 748467,
-      "stage_name": "current-output-snapshot",
+      "sha256": "a1a26578a314cbc64bd2bfd4184c4f39e8dec0051b98da06d3d3c2c9a15534a9",
+      "size_bytes": 647444,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/matrices_kriegspiel_krk_m9_part1.png",
-      "sha256": "a9f1dc4412e0a2b529bb78e84d151bdc384714d309927af22cc9ff12cb3b3d25",
-      "size_bytes": 210315,
-      "stage_name": "current-output-snapshot",
+      "sha256": "895b2f9ae7dee8fa1d2e107aafc8d1e86814f9bfcc4d875b1b7cd722fb919130",
+      "size_bytes": 180404,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/matrices_kriegspiel_krk_m9_part2.png",
-      "sha256": "6f9dd7bec760ea4ed62c2e980733aa453baa432a01ac6e42c3bfb2c1ea2c6b03",
-      "size_bytes": 373128,
-      "stage_name": "current-output-snapshot",
+      "sha256": "b2e6f78cb6f5156a6ac7e67af66925956ca2f6bff14deb925b3e83c593a30fde",
+      "size_bytes": 304216,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/matrices_kriegspiel_krk_m9_part3.png",
-      "sha256": "b73d7a77ab1aea1f49005e3ce41b219056bb54cc83fae0442491a2dfc89c9e3f",
-      "size_bytes": 352351,
-      "stage_name": "current-output-snapshot",
+      "sha256": "d8c1e98fa9ecfe00650e9e031f1f67be7f8fba1edd0fe7cd61513f69a943dd37",
+      "size_bytes": 298287,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/matrices_learning_m12.png",
-      "sha256": "b21d52310ece69379a68e6c74fbaead5208af868f8a31e13d0015c5b26bf7b98",
-      "size_bytes": 246505,
-      "stage_name": "current-output-snapshot",
+      "sha256": "cbf7e564536459b4e827529c64607d8ec9a401305a83d579d8f4edf35de0eb4c",
+      "size_bytes": 206698,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/matrices_minichess_gardner_m1.png",
-      "sha256": "069224c22e5bb0ddf420fa0fd78211d325b880d7bf6a5b03c6275c9ffead1725",
-      "size_bytes": 545811,
-      "stage_name": "current-output-snapshot",
+      "sha256": "99f947690b78b0f9fbadf90110f7ebe08724a937bacd0176fdb9c84165454809",
+      "size_bytes": 460216,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/matrices_multiagent_m11_part1.png",
-      "sha256": "a0ab938ad9319c9eee52f3d440205ea858a8cc8d2d59d7342b3b6a961f14b724",
-      "size_bytes": 287832,
-      "stage_name": "current-output-snapshot",
+      "sha256": "04d7684c3370550ce14c02e4508cc6f03e7cfae161134ab244e9db9b59342d35",
+      "size_bytes": 240898,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/matrices_multiagent_m11_part2.png",
-      "sha256": "f4f502db41dd028429d8de4eb5b79d8be9404181ea2452d53187549e13f3e7dc",
-      "size_bytes": 432822,
-      "stage_name": "current-output-snapshot",
+      "sha256": "f92e5e73da87a67ad626a179b1e9bde53a88ea92913dd4f9b0b6ff9cc403d297",
+      "size_bytes": 362754,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/matrices_perception_m10_part1.png",
-      "sha256": "5defd43e3c256d144c361f89be61e18e085d4cf7ff09ccbdd50b55af6b144b7e",
-      "size_bytes": 322982,
-      "stage_name": "current-output-snapshot",
+      "sha256": "97fd748ff1e2196f50c46d900e9a594f83cb962e1c0a22f8147fc28c43b62718",
+      "size_bytes": 282898,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/matrices_perception_m10_part2.png",
-      "sha256": "2f6235d6efe577b9cec37493afcdf2e3f3268adae56be6dcf8baccaa8fef5192",
-      "size_bytes": 477880,
-      "stage_name": "current-output-snapshot",
+      "sha256": "6ba039b1613441b40f0ec6ebe645859a0330b6e8d6bac969296c632a663bf078",
+      "size_bytes": 402818,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/matrices_strategic_regime.png",
-      "sha256": "c8ff41064ffe905aa0978a40634c0822a71b8d3cdaa967df9f313d2e673bf6c1",
-      "size_bytes": 224813,
-      "stage_name": "current-output-snapshot",
+      "sha256": "03e3f4c39c11a4b2f3f6c71ec415329d3c784df5d8b2690855b46e1f36570b69",
+      "size_bytes": 196549,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/opponent_posteriors.png",
-      "sha256": "380d6290fd78d9fbbbb8d31d7cc4e8dffd86eac6b68696f949422fd887cfc711",
-      "size_bytes": 149561,
-      "stage_name": "current-output-snapshot",
+      "sha256": "f28809914eba534178f9ec173afff5537e4d7fe7d7d80c5c8397ebd17f50ceb6",
+      "size_bytes": 132336,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/perception_e9.png",
-      "sha256": "b8bb2cf842d3943bd82a0a732b55521560c39f805227f0b18e7f5ceda7bd8c97",
-      "size_bytes": 152008,
-      "stage_name": "current-output-snapshot",
+      "sha256": "dc461f0e580b142964b6ae272292cf7ee95d2849733e235763c47bfbb4006ed6",
+      "size_bytes": 126154,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/probing_archived_scores.png",
-      "sha256": "49117fd6caef81462341075e8e0fbd5ca29e2dd97b097d89bcda58a61324393a",
-      "size_bytes": 255164,
-      "stage_name": "current-output-snapshot",
+      "sha256": "1aee33c20cea769e484113c2a4fcf75b2a2cd8075203eab5f359b9211cc04824",
+      "size_bytes": 220394,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/probing_cost.png",
-      "sha256": "dbea8c9f1436aecac3b8d230d784f1e35b842181661cb0e68aba57ea1fa134f2",
-      "size_bytes": 214997,
-      "stage_name": "current-output-snapshot",
+      "sha256": "c6776a180d8714e21e9f553e4897999ef47e9d9aca963e4aeb1215a3e3d4f15c",
+      "size_bytes": 186999,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/probing_distinguishability.png",
-      "sha256": "a76ab8e38e4b73189537cf13b44ab28daef860f5b49609218445f2e3e66156c7",
-      "size_bytes": 389208,
-      "stage_name": "current-output-snapshot",
+      "sha256": "0b850a73e2727180d0ef38a89149c419e2761744e2d103f57db0e0257a8d30ed",
+      "size_bytes": 342855,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/scaling_forms.png",
-      "sha256": "dff7584254ea5f23218fdb190633b0c88433862865f9dc1d2ea682cdb62331ea",
-      "size_bytes": 414834,
-      "stage_name": "current-output-snapshot",
+      "sha256": "1d58e5218c9982ade07adce2583c6cc04bbf928038318472a9e9425643074510",
+      "size_bytes": 370578,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/scaling_selection.png",
-      "sha256": "6880c2bc0840812ae5fb9c8291db9d161daaf556e09f83e292a5a10c1127508b",
-      "size_bytes": 163829,
-      "stage_name": "current-output-snapshot",
+      "sha256": "b680110116f8f79c0daa149388c7dd6518a6d76e3b5a625008fa80efee9a162e",
+      "size_bytes": 135564,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/figures/score_matrix.png",
-      "sha256": "6e09fb8fb48104a1f60e41cbb5c31372310563af97966663cd8eb3aad4d1be3a",
-      "size_bytes": 451668,
-      "stage_name": "current-output-snapshot",
+      "sha256": "fc87322375ce1f7c1c375f27019190b573822a607e5b1b3dfcd427e4ac1ea020",
+      "size_bytes": 412767,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/pdf/active_chessference_combined.pdf",
-      "sha256": "d2174cccac78b2080853ba9a13c9063505b206d4be99bb2e4003018b7216755e",
-      "size_bytes": 13522684,
-      "stage_name": "current-output-snapshot",
+      "sha256": "7eef8ea9d7b3092a8176ecfcb569d4123872b92604e95169e2b6f5efd828644d",
+      "size_bytes": 13502330,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/reports/hydration_receipt.json",
-      "sha256": "f9a4b2b173a85de31678504c7d2176b2abdeca537aff5f97bdbfb0259fce04f3",
-      "size_bytes": 1403930,
-      "stage_name": "current-output-snapshot",
+      "sha256": "bba109920d1d747a2901675f4359c25be1ec058d15b253a6078b472eab6117bf",
+      "size_bytes": 1403980,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/reports/manuscript_composition.json",
-      "sha256": "c11f325d5f01ce52eb2c5d9af038e964a4393e0c96a967018b4355994842d517",
+      "sha256": "d0ae4a3155a16044b55051540d28b5c6e624719bc83b6b4f93eaa1ac24e5424e",
       "size_bytes": 5262,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/reports/render_binding.json",
-      "sha256": "90907cf6eb91eb6e1c0a2d190c6efa27ec51b81a46fccff2afdac68b5d3a2dba",
-      "size_bytes": 1856,
-      "stage_name": "current-output-snapshot",
+      "sha256": "afc69cf307e380764dd99405de5e0975ccaef5810bad4af42df0f4e861b83bb9",
+      "size_bytes": 2829,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/results.json",
-      "sha256": "d997501dc1d03fdc2f5c9892b883f10833405c4a7894a67f98b0c60574abd1cd",
-      "size_bytes": 434270,
-      "stage_name": "current-output-snapshot",
+      "sha256": "d47067d6c08b95d99451f05e4317f3e1c9d24c60863f932f42103b685ae550aa",
+      "size_bytes": 434594,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/tournament/bootstrap.json",
-      "sha256": "4049c8e3bc5170523251fd6eeae3b21f72796bb1768778be8f0bb2e29e5ddf5d",
-      "size_bytes": 110454,
-      "stage_name": "current-output-snapshot",
+      "sha256": "787ef53e614171b9e318dabe8b2e98997920048db7b7424ded4f2c6a17d6de27",
+      "size_bytes": 110230,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/tournament/dimension_bootstrap.json",
-      "sha256": "acfb2cc4ab2a8c05e62f3a5320bd299fb5cfafc630c1c64d39949a023b00720f",
-      "size_bytes": 226221,
-      "stage_name": "current-output-snapshot",
+      "sha256": "9237338cc00da3011338deb9112a69be98ae074108f5b5ff09690a4cc7fac98a",
+      "size_bytes": 225820,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/tournament/dimension_games.jsonl",
       "sha256": "ac656ec5b1deaedc6f3a3ba1b81c0e4bf6d63f4506af1ab9876f193c29538747",
       "size_bytes": 606743,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/tournament/games.jsonl",
-      "sha256": "bbac0d39ccc1ec42f3633ad1753ca6aa4c5beb555be5ec002ba9f06744ebc5d9",
-      "size_bytes": 613146,
-      "stage_name": "current-output-snapshot",
+      "sha256": "42b2d9aa230a2611265d60149c27318884cb1f9b735aa082ca1dbb6e7ccb35e4",
+      "size_bytes": 613518,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/tournament/interaction_bootstrap.json",
-      "sha256": "5e5976ceabe63e7fba1b0c75b886eda7ec80e043aca6bbc2604591ea8ddf37fc",
-      "size_bytes": 266060,
-      "stage_name": "current-output-snapshot",
+      "sha256": "40d04f9409697891e3ad70dc1597aa28413d95ad589703396bb282111e330e4e",
+      "size_bytes": 265750,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/tournament/interaction_checks.json",
-      "sha256": "3b5c66b1691d98451812e158c3c5f420988b941935d467498ab3b7291043e826",
-      "size_bytes": 5650,
-      "stage_name": "current-output-snapshot",
+      "sha256": "1ee875344ec6e964935ae5fe68bbb3f997c015fd13eb188f6e83993bb458148a",
+      "size_bytes": 7032,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/tournament/interaction_games.jsonl",
       "sha256": "8c03977f9b346384bbeac1974d7f56096d6c1a419199ab84f018577c05ae4459",
       "size_bytes": 318623,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/tournament/probing_games.jsonl",
       "sha256": "5875a3c0e84513a5b800725847a9b3c0811afe01bacce8b93944b1a3f02d484c",
       "size_bytes": 2923783,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/tournament/probing_games.runs.json",
       "sha256": "aa3c09f7ffb78ca690f2d09c178b305184743eaeb231ec31dc216e3804978881",
       "size_bytes": 233,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/_combined_manuscript.md",
-      "sha256": "37c68f4229db0e8901ca065f8169d803d815aeb8fcdcd8281ffb51956c7a177c",
-      "size_bytes": 160103,
-      "stage_name": "current-output-snapshot",
+      "sha256": "c51301b1716a460215321919c81d2069ecc1fcb3d83b481d7981c3b8f1b26ffa",
+      "size_bytes": 160611,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/asset-manifest.json",
       "sha256": "67312c90a49c9a2854f832389ddf544d7ff5f54bb565500417829f31d54b1417",
       "size_bytes": 52210,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/CONTRIBUTING.md",
       "sha256": "89e1f87f7daa9271da9e6c437fe7b05ccd7e29c1ee0e297e782d8a3d7def63ec",
       "size_bytes": 13948,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/LICENSE",
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "size_bytes": 11358,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/README.md",
       "sha256": "9519dee783f7de787b1020d8cc9d5a3bc0d75b7f12257b429d59c705ec102694",
       "size_bytes": 9885,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/a11y/assistive-mml.js",
       "sha256": "8dee0419cc058dfb9b1702dd433a10656eab9096cfd8e1226096abcdad8377c4",
       "size_bytes": 3454,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/a11y/complexity.js",
       "sha256": "47f16a2f055bb36b483731d757b740a04d8e93868e20a047f5fb13e49432c374",
       "size_bytes": 12504,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/a11y/explorer.js",
       "sha256": "5fd8001067e4a4f5edf7bee4107917bbb7bbc55021b7360890290453e75985af",
       "size_bytes": 47176,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/a11y/semantic-enrich.js",
       "sha256": "a938f9d5ea97175e021abb25c4908af8cd1e2e532d54bd6aa7ada2bde948285e",
       "size_bytes": 4566,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/a11y/speech.js",
       "sha256": "ae267236e791ddf77b745b4b3918895d318866c2ff95c3081d903c4d77d42ff8",
       "size_bytes": 20160,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/a11y/sre.js",
       "sha256": "2c298b532a5864c5ab7e086c3d590eebfeea49a687709fa731ac63061b133849",
       "size_bytes": 250727,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/adaptors/jsdom.js",
       "sha256": "817411eab7e785def9679914fa14f0b80b083fa95f133d6e7288f2155dce8730",
       "size_bytes": 3122,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/adaptors/linkedom.js",
       "sha256": "6b66203cfb6d3c94450c7f0d674aa9e16a38cdda7405f480a39cb10bfdfd6c2e",
       "size_bytes": 3575,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/adaptors/liteDOM.js",
       "sha256": "5a47ad9ccf5312ad77e10987f29b9869fce943a6821d1b7c4fc311993a0c6828",
       "size_bytes": 13586,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/core.js",
       "sha256": "42dd47fdeefac04eb174ae041e85ccba2cc74794ac1f8abe62f3aaf0292b59aa",
       "size_bytes": 124103,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/asciimath.js",
       "sha256": "149ba0c43be751d66d7bc3429070388f4344af52279ced7b06086761ed84062d",
       "size_bytes": 103858,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/mml/entities.js",
       "sha256": "b834cfcce2be1ebb9286c6214cb6ce776d5dee48f24f7d067b9a4dc1c6522e68",
       "size_bytes": 29055,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/mml/extensions/mml3.js",
       "sha256": "ee3d5ff00f530cc43908a11380c14814c9d2cb727bafb69e288fc14d9f87c26f",
       "size_bytes": 27625,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/mml/extensions/mml3.sef.json",
       "sha256": "0f0eef793f3b97df3b10c386e23528938eb82f7d180affe694397e7346f03a87",
       "size_bytes": 192556,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/mml.js",
       "sha256": "da9332cc7e138b69832435dd7eb5621de303904babd973b32d80778055161b4f",
       "size_bytes": 8505,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/action.js",
       "sha256": "12f3fd4881913b68e9fa2e0fec9ed9ab12766a63bf1a876054942933cf382dba",
       "size_bytes": 1673,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/ams.js",
       "sha256": "d7b94bc1ad3d77ed67041a1d0be68a21019bdf97b7fb62b66f44364c48b47800",
       "size_bytes": 20891,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/amscd.js",
       "sha256": "4802d71dc3551ad99ce30c9b27f134e68c7ddef737c5330dc848b52d247e9fc5",
       "size_bytes": 4085,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/autoload.js",
       "sha256": "c6bd640aa218e249e13c8332b3fd28970294a4d143600fbf9396b77513dde6a0",
       "size_bytes": 3161,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/bbm.js",
       "sha256": "296f8b327eb6e571d625fe9c36ea92a539f81bd57f81099dbe4b396ee00b2c46",
       "size_bytes": 2049,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/bboldx.js",
       "sha256": "6ca2519b4db59c5bce5e4d6c0d2cc7db412d39e62ee3076231fbe69510c85c07",
       "size_bytes": 7303,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/bbox.js",
       "sha256": "e64f41f888f5df6d749f55d9c3ab07aa2d7161f2e045c8502794f81eaba6a846",
       "size_bytes": 2102,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/begingroup.js",
       "sha256": "da80b4b4b0894aa65af1c67bbb1b0d51071fd59ab2343125d22790bbd61034f2",
       "size_bytes": 4098,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/boldsymbol.js",
       "sha256": "f7f3415069429d1d70a371961213bd20b78d928b097cdaa2df84848fa6467110",
       "size_bytes": 2290,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/braket.js",
       "sha256": "c36fede11fb3612b44831aa91291d8873bc3bc6dbe63d845e07e096d23cf9dc6",
       "size_bytes": 4574,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/bussproofs.js",
       "sha256": "d7e81a012646a1a57b680b78bfa2572812fd2093e1fcd10267e6ab82bcc988e6",
       "size_bytes": 12096,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/cancel.js",
       "sha256": "236a5a983bf07170e941073537ea5370f6862c613fd53d8a73294f449bdcfa93",
       "size_bytes": 2085,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/cases.js",
       "sha256": "b42f9dc4e27fe75c49fc0e633ee776c9d48762026eaef3c041afca7291097912",
       "size_bytes": 4107,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/centernot.js",
       "sha256": "c321e8a8c4b644dc7a5d8fe94d96ea5fad6c2da9def82dcc7797d1d86fad5ac9",
       "size_bytes": 1978,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/color.js",
       "sha256": "440ac2fc4f7a8b64e9eef2fea6f5681afb9036b57361f02d6a1cf03113c8bee8",
       "size_bytes": 6654,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/colortbl.js",
       "sha256": "efcb66256336adec642e975e39583efe15f312b45594d83c2dbca9d7e1ab8d89",
       "size_bytes": 3015,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/colorv2.js",
       "sha256": "c13c24f98298ffc333bd55814780eaaa8fb693d5aeb47e8d1db282da2de9afeb",
       "size_bytes": 1354,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/configmacros.js",
       "sha256": "c78fee196b983c76f904941337a2e50140ad3db533d22b433bdccfe4eb934529",
       "size_bytes": 2418,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/dsfont.js",
       "sha256": "08ca01b61527e4731a2cf1a1e3918ed76403d74e7be5edd563cca07ad18ad3f8",
       "size_bytes": 1804,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/empheq.js",
       "sha256": "5396ede7c71c610592a84abc4a6c923a1419254d1bdb1664a75bed1ff77b8b06",
       "size_bytes": 5776,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/enclose.js",
       "sha256": "025b3b22addfb255318c8025f815b0a866decd0ba5c9e703380e5938aad8d00c",
       "size_bytes": 1561,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/extpfeil.js",
       "sha256": "92a62ecc6ac1d35e6a0fbffe488df958892c612c6b565d9b5ea945e5a3c861f5",
       "size_bytes": 2275,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/gensymb.js",
       "sha256": "02e048fbfb9c57a4d73956da2fc753259285cfb34d9e8c67634fbe2f19b64eb3",
       "size_bytes": 1420,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/html.js",
       "sha256": "7b44445208c13e31b0bff2782ee2ab8d266e83f71a4510ec6c42051ee6265439",
       "size_bytes": 2643,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/mathtools.js",
       "sha256": "8404f205a638882972121282788aa2f12fd0073735fe6b7338b56592f75e1f82",
       "size_bytes": 22269,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/mhchem.js",
       "sha256": "0c7f381e9430c60d4777b27c5ead77504e3f9f94f905dd42451658199f979a39",
       "size_bytes": 38768,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/newcommand.js",
       "sha256": "8948df8ba8a6576fee8e2bd1b54ca17c994d0cd5e1614a27c742b306e797d4fc",
       "size_bytes": 8609,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/noerrors.js",
       "sha256": "6fc55b14b8a30ccf739b72c85ccf0795b169e13c70571cf582500a7ad0b9c477",
       "size_bytes": 1073,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/noundefined.js",
       "sha256": "ff6259ac0ed8299d843b6322c9e8f0510cd69d05009ae967ccd651137bad5155",
       "size_bytes": 1214,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/physics.js",
       "sha256": "8fe52feb18137b4fee13e46d3c0b2a4f8f3c013fd044afa7b476b9451ba11276",
       "size_bytes": 19378,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/require.js",
       "sha256": "6b183f49d8a6405e13fb144985d32b866c3b451fb065d1acff75fde9edce9ec5",
       "size_bytes": 3847,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/setoptions.js",
       "sha256": "b0bd6d65178e36046cac33e723f7a234d86753cfbfe9239438f61b454d8bb4c4",
       "size_bytes": 3559,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/tagformat.js",
       "sha256": "964f2c241383922a2720258da79eaf9e1f3f7cb3c37505aadd151d41289073e8",
       "size_bytes": 1803,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/texhtml.js",
       "sha256": "0b013ad027fa538fec76b6bfea334479b0aecaed21c76c8e70896d196fd86699",
       "size_bytes": 2334,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/textcomp.js",
       "sha256": "c4043889e9ff264cee5ccfe65c4359d62ccb79a5ff4f68da33e898286c36d69b",
       "size_bytes": 4965,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/textmacros.js",
       "sha256": "189b9e128e151b101c98d6de9b6a71373942b00cb5e3d81dcfed670a8f2b9dac",
       "size_bytes": 9994,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/unicode.js",
       "sha256": "6a2f8f999477acd11efd03e15307f6e8bd9d2015f39a9575e5ef52416555727f",
       "size_bytes": 3416,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/units.js",
       "sha256": "6df12c26d251dd6e58b52f88cf68302497f05b1cd30771728893efd1ace17620",
       "size_bytes": 1948,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/upgreek.js",
       "sha256": "9938c31a9ef3d7fa11f2c9b31caa7f167c3197ff1d5fe50415d954dfeec8be33",
       "size_bytes": 1989,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/verb.js",
       "sha256": "966760213aadc9be8382b58fceac9b0f98e9779265c2f3be976d14c2c73980da",
       "size_bytes": 1609,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex-base.js",
       "sha256": "0fc39ea0232472bcdad1201078f957e2943700a438b25c3082f46a5fefa3c5f5",
       "size_bytes": 107634,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex.js",
       "sha256": "334ed40b1786db7fd08a9ace97f2a0823ec8559288f852b9fd79209e615cd18e",
       "size_bytes": 148186,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/loader.js",
       "sha256": "8adf230777d0293c748159a2748b86436f2ead846c9120ecc44005cf0162e79e",
       "size_bytes": 10779,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/mml-chtml-nofont.js",
       "sha256": "8dbfa5262451891244bf419b262ced082fff8a022c058839def686f6a71ccf35",
       "size_bytes": 705724,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/mml-chtml.js",
       "sha256": "8d61acea5a1ef6f24b9c2317939ffbf86059a5a2d2727545576343b8db15dd0d",
       "size_bytes": 814290,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/mml-svg-nofont.js",
       "sha256": "cc350e467b1c7699e11b7801b84c6137d23c914cf476ab27951ab2bbc19a5718",
       "size_bytes": 692232,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/mml-svg.js",
       "sha256": "7fb2b0d6a9317bf223cda339d23c520f5c1d708c92fa015e55bb8f243976c274",
       "size_bytes": 1667422,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/node-main-setup.mjs",
       "sha256": "4b5d2ed891a8187d28c7af607055cec668db63a0efceea4e749816343a7141b7",
       "size_bytes": 238,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/node-main.cjs",
       "sha256": "758ab6895502e137456b02e49afa5775b121d22cc1f5402d7815ccee4cb5c220",
       "size_bytes": 134,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/node-main.js",
       "sha256": "1b28732fe32051ca27038e520ce017c04978cc6910ea9bd1fbb3afccbb3abf38",
       "size_bytes": 160038,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/node-main.mjs",
       "sha256": "c1d9b7b302911dcf497db800e6b6379ae76e06bc6d96a2045387ee9f72b0b04d",
       "size_bytes": 130,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/output/chtml.js",
       "sha256": "e2207b0d548f149599f8718bb5b5d777938a229eba3d45605cc635d4daa6083e",
       "size_bytes": 170430,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/output/svg.js",
       "sha256": "8c1bfccec44b59bf79077a1a8ea940eb00ca2242f73933a1affb8de151d44d41",
       "size_bytes": 156968,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/package.json",
       "sha256": "9e67d63dc89d3918940744d500fa647be69237557ee6820e7b0bbfd1245d92f9",
       "size_bytes": 2435,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/require.mjs",
       "sha256": "399cff836df7d7cfa42bc5459d69e334074b50a9473b42bd8beac21108ac0536",
       "size_bytes": 87,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/af.json",
       "sha256": "217f66e09ef8e529ae5a9766743be3cbd1b1a7c10cd585118951d0b2dab65799",
       "size_bytes": 265538,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/base.json",
       "sha256": "11957a3cb228674cbdb0b6faf95dc462525ab6e98836e94ef56ee6ed23a8632d",
       "size_bytes": 212257,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/ca.json",
       "sha256": "e4acd24e5451e739183201152d3b825a80643bbe24a558c8dd87fcf779f3189a",
       "size_bytes": 246552,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/da.json",
       "sha256": "5fdb2dd80e02204830d518f118d83631af1cff17e34cd401643a469b46c512be",
       "size_bytes": 246592,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/de.json",
       "sha256": "1f287fba2a92f40ce0da3a792c76219cd0670cfc85cea0afc95d906a62333361",
       "size_bytes": 282047,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/en.json",
       "sha256": "f8007b522fa58710ffd495402adeefeba40b5aa76d8fcbf88b1561ec7cf02176",
       "size_bytes": 361983,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/es.json",
       "sha256": "49ad325456cbbd4f0697c38c1f50b6a7442607f852861d9e841af64d00a31dc7",
       "size_bytes": 250126,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/euro.json",
       "sha256": "564c10b1ecae3d161a50fbf13965b9d326d24d8c5e172152a16253f6334375ac",
       "size_bytes": 12781,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/fr.json",
       "sha256": "cac5b2805cdc2203c13b549bab4b3257a5241483279b34f01a7bf79247a14034",
       "size_bytes": 274459,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/hi.json",
       "sha256": "e2c3c649ef4f20d2468db696433858c5d45494b235aab01ede8ee0c77388209a",
       "size_bytes": 392603,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/it.json",
       "sha256": "e7cac9b00cc799809174baa6b6a7b29c8b08eb708de2cd059de129bd013a122c",
       "size_bytes": 280062,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/ko.json",
       "sha256": "849a5f8eef8887589da4d3c1d503ef817dc2c9b352a4ea896150bf32152371db",
       "size_bytes": 391103,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/nb.json",
       "sha256": "a996b0be579879340cff2293b9f2c786d1436a523d3c25cfad8ca3d992122e26",
       "size_bytes": 258986,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/nemeth.json",
       "sha256": "16f30ad5bc7db02bbcce4623b108626f1a73d65660799891f23efd76dcaa333e",
       "size_bytes": 227472,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/nn.json",
       "sha256": "0399c3cf0f3ad8febf24eaaac2cd362b0cdbe87cb568c9be5f9466f8dbd398fc",
       "size_bytes": 260399,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/sv.json",
       "sha256": "f5d9abd834735e541479d8bf817f481eecaa05a794c624aad08d94f6106d91c2",
       "size_bytes": 270191,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/require.d.mts",
       "sha256": "946701066b1225bbb539cb3b7b9dfadfea309b7dfb728dc28e59599af97c102d",
       "size_bytes": 44,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/require.mjs",
       "sha256": "399cff836df7d7cfa42bc5459d69e334074b50a9473b42bd8beac21108ac0536",
       "size_bytes": 87,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/speech-worker.js",
       "sha256": "2c5b0691ac3f7cb7bae7ff22f8c0e86f4ea8e166f6fa98b89e4f1c271e4f61aa",
       "size_bytes": 413128,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/startup.js",
       "sha256": "cab06bae4a7feaaa35e46864114aff781916f67372d75e07886edd502a999654",
       "size_bytes": 16304,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/tex-chtml-nofont.js",
       "sha256": "e0024269e6d2664938408b4da2cc9df590f3522d3a6411df4f02676b2f51f48e",
       "size_bytes": 853004,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/tex-chtml.js",
       "sha256": "32ac4b624e6ef7a6315c5ece6152e4b510ab1b4c54b85af1271b0ce86f3b2aea",
       "size_bytes": 961589,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/tex-mml-chtml-nofont.js",
       "sha256": "bde73c8e18827fc02a4d17f3c1cd48a2dc1680913274ab431177cbec92ace1d2",
       "size_bytes": 853136,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/tex-mml-chtml.js",
       "sha256": "aa846556b4b93409d74924a231f157c0af02f686c6d752326dee21dbe6d0611e",
       "size_bytes": 961702,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/tex-mml-svg-nofont.js",
       "sha256": "74e6bc7f05f6e5edfbbd3cb70ff350bf63c9fbb0046012b9d66de07cc2e40f64",
       "size_bytes": 839644,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/tex-mml-svg.js",
       "sha256": "c954a0b8af4d6f3c2a7e12079df995e1d1e502a717a806f05af7def65b0051f9",
       "size_bytes": 1814834,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/tex-svg-nofont.js",
       "sha256": "e14574ce02d185601ae5be1ab6241fab173a58d3e67cc11b6d36564570d7760e",
       "size_bytes": 839512,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/tex-svg.js",
       "sha256": "8fcdaf8760790105412b6b5a087cf189f84abc8ed81731190363352dfcbbb44b",
       "size_bytes": 1814721,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/ui/lazy.js",
       "sha256": "436f35757f9422fb516f026d8126eb24ec5612d5533149defd919d94e702ebb2",
       "size_bytes": 6350,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/ui/menu.js",
       "sha256": "1b4eb85af603b8e57ea842c3f83182a447c45bb3e27100dcda5085a82f54e07e",
       "size_bytes": 73514,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/mathjax/ui/safe.js",
       "sha256": "bbbeac7ac57ffe3207545e70fdd16fe005d5b2cbd3cd92ffe8f5b2c53aa8baf1",
       "size_bytes": 6202,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/PUA.js",
       "sha256": "faeeb94bcfc5cf4c6a15568ef9bce2ba55fbd60b00ade76c100e439e2b39dfc6",
       "size_bytes": 21136,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/accents-b-i.js",
       "sha256": "81ae817fe6dc5da1dd4f4d2f3ba7669ac1d58c3e6f06374b84d3e238873287b2",
       "size_bytes": 13491,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/accents.js",
       "sha256": "74cec63adf385dd3c985047af47283a760b076cdaf163fa3f0c68291c3a7de06",
       "size_bytes": 7489,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/arabic.js",
       "sha256": "fc4cb124ef82594db782ca227d6b97ae7691514ac82efb1b8b67f950963f0285",
       "size_bytes": 4325,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/arrows.js",
       "sha256": "d9bfe607be458d1676f200ce0d56567468a2d24409de6ed1846e4e6284404f5b",
       "size_bytes": 13332,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/braille-d.js",
       "sha256": "ed2e1a3e81a51c4da908c04c0a4ac6cfd2597f3ea10c4bb128dad12f73ba783e",
       "size_bytes": 6081,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/braille.js",
       "sha256": "f871346efc413d43f14d7e129adcee9c51d9506a377ea6e140ba09e09dfc79b6",
       "size_bytes": 6084,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/calligraphic.js",
       "sha256": "e3fd30e7c0790a206c04034c311068ccc3676ef2827bf7a3558e1e3b9d5d1faf",
       "size_bytes": 1903,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/cherokee.js",
       "sha256": "74a92e133c362d42d2d9c2a9c4ff9d99b18bc63d4bcbe4b1adaad2d712eb4509",
       "size_bytes": 9878,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/cyrillic-ss.js",
       "sha256": "e265e264d9fab0b2bb19069378fef47b948319879b2e60f1f6907d0174be982e",
       "size_bytes": 25968,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/cyrillic.js",
       "sha256": "c92285cf373060e09ed4cd57a05cde6c38f51572359223a42bed387dac7fbb0b",
       "size_bytes": 26519,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/devanagari.js",
       "sha256": "de19b77c41530d8fadda465db91b979f24281c2fac2ded9a178c33e60c645b2c",
       "size_bytes": 3487,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/double-struck.js",
       "sha256": "967a71c5a28c5f54e03f6f62f28c598ab0981b2b70b42decd8d54429e762c7cf",
       "size_bytes": 2438,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/fraktur.js",
       "sha256": "a68b67725b09cdb805e215e53bab0175c90c130ecde97bb4e6368955e673e6a5",
       "size_bytes": 3925,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/greek-ss.js",
       "sha256": "48438e243787933d1c96fd394b2dbc67ac4181fd0b5c1e69601cd33390333839",
       "size_bytes": 31582,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/greek.js",
       "sha256": "e4de8cf88a4b6a46e4d2a23e3c02dd20bae754455edf9d1cbdcf8478dcba83e3",
       "size_bytes": 43018,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/hebrew.js",
       "sha256": "c78b5568be49f01daa506a8f6e18d56ffc72a46ae917518c73356501bc945196",
       "size_bytes": 15999,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/latin-b.js",
       "sha256": "677e2442e55f1809c86ed0d8dd2ef7a5dd21d98f9b69499c108f22ed737be5e3",
       "size_bytes": 13059,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/latin-bi.js",
       "sha256": "f1d81b45c1203bef4dc079642874ba007c2759ece16557b43b381c69283ed298",
       "size_bytes": 18357,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/latin-i.js",
       "sha256": "d69a0aa5cbc52884cd49acdba537fc19519c52ec1cd74440efedf5b26ceca7da",
       "size_bytes": 18390,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/latin.js",
       "sha256": "c6fb09a835ad4f75832ea5f71cd6f04bf297043ff84fcb8d754d4f39b541cf3a",
       "size_bytes": 13614,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/marrows.js",
       "sha256": "2b3debf0248576cf186cd6a661b86c382b417f27723a9796ba520e85747260b2",
       "size_bytes": 3803,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/math.js",
       "sha256": "b0ecd3f212b526d083e039732495388fe3338bfff5ef3c4bbeb936e0f8cd3202",
       "size_bytes": 9487,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/monospace-ex.js",
       "sha256": "c5e669284461292e33e57efb0c39c6c99ec3652751ee7332e3a83b6bbea7c391",
       "size_bytes": 26417,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/monospace-l.js",
       "sha256": "50f3e52dac3b9a3ff56d6e7580a7698d9bb147adbfce765bae2c49da0c52613b",
       "size_bytes": 13021,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/monospace.js",
       "sha256": "844b13fb200d74a05d6223476c10bcd8ab8b820a7b86cdd72d36ac5ce05b2100",
       "size_bytes": 5167,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/mshapes.js",
       "sha256": "7d967474501cde4fc3fb9d73b2382e4239e9b6f48d88713cd1e6a376c50b2856",
       "size_bytes": 2832,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/phonetics-ss.js",
       "sha256": "c97c4eb8581ed64b309fa75fad141243db10b13b1ae300b4c9ff0c103b2d8b4a",
       "size_bytes": 14216,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/phonetics.js",
       "sha256": "55369f1d856848bbeeb3cbe07613de271b0e74470a3bb6c6e048b57195117821",
       "size_bytes": 11523,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/sans-serif-b.js",
       "sha256": "0a82fbd7eacd30ebf9bfe1223a0ceac0fc6b5a2cce44de6293d2e4768b38fb6e",
       "size_bytes": 13508,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/sans-serif-bi.js",
       "sha256": "929604727ee58c7c235bb22d02360e032aa3d67130e2d8bbe34fe23017b5c48f",
       "size_bytes": 18577,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/sans-serif-ex.js",
       "sha256": "6c3a2a815e99ee61b08a7b663dfa964578a941fa3483c8fe6c90df857da23fc0",
       "size_bytes": 48231,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/sans-serif-i.js",
       "sha256": "ecb0793591a8152877ac5f17a2d2f7160818146b1a9822fe2fa8591e9848b30a",
       "size_bytes": 18010,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/sans-serif-r.js",
       "sha256": "ec5a44f5e83fcb7e74d814578102e01bc5c08c05b9b2f3769212e1e4176734f4",
       "size_bytes": 13288,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/sans-serif.js",
       "sha256": "06632edfc5bd2d36567cfc95a3f1b013c20aeb8bef55bce4a56358a163609573",
       "size_bytes": 24097,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/script.js",
       "sha256": "2156b2bc94ec9f36483a38745c6e69c8216c82ff38e099d01d6c8de06917698f",
       "size_bytes": 3863,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/shapes.js",
       "sha256": "206dc0a77318ba225cbf59c5bf7dc6bdc4b888e63010400a01a8a21207b6741b",
       "size_bytes": 9273,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/symbols-b-i.js",
       "sha256": "6c37eb4f5d383be98b6afd4b54e34baeab2cb03feaa2cd1b039cde05b23d2d7b",
       "size_bytes": 5815,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/symbols.js",
       "sha256": "df533fcba360f25c9e0a4aadd73df4c08234192cd68cd2a6cbaf8e46ad973c8b",
       "size_bytes": 8270,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/variants.js",
       "sha256": "7192f518e3aa41850d197224a2658a41cb2898157600dccee9adac35f0310c8b",
       "size_bytes": 1322,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ab.woff2",
       "sha256": "23503d988a71210f9f8f3712bebab9de3ea41529eded8c0e9d927bca241409e8",
       "size_bytes": 9776,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-abi.woff2",
       "sha256": "ab618ac77e5131a73089ec6bd8a457a257fcc3f16b6b490fba08fc0e45fbd7ef",
       "size_bytes": 10868,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ai.woff2",
       "sha256": "988e8138c4e208b00f3333bdcd45a5fb9149a670cbce3609c208c2874e99e725",
       "size_bytes": 11768,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ar.woff2",
       "sha256": "8674d6def58d6312525bc878f5483ec8862eb7a0b81425e74ed3a506e7dadd3e",
       "size_bytes": 25628,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-arl.woff2",
       "sha256": "4e7e4a07d10f0864e0fd78ec187b5833c2c4c7c1959d8c56ddd222a5c931a3bf",
       "size_bytes": 7120,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-b.woff2",
       "sha256": "13ef1ee194fb2481914baf0e3e6fccac4e5e40fcb6e024808d28e289833232ac",
       "size_bytes": 8768,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-be.woff2",
       "sha256": "0c755ea083e396f5d8980478d8827838af0deeb6913f2e758c0c7dd0d104011d",
       "size_bytes": 9676,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-bi.woff2",
       "sha256": "45ccafa759bc0f3b18b535bf255697ffd7feaa033411913c8cb17dc709dcd0ca",
       "size_bytes": 9536,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-br.woff2",
       "sha256": "b8a880952eeeef2a2652f50dc8630fc364c7381f4f85b6eb0d1aa11f9e4b1f2a",
       "size_bytes": 3512,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-brd.woff2",
       "sha256": "a6584ad9499e6e36d4ce2bf42ed8fabeb00f4d5144b23cef1d9237a1f429def2",
       "size_bytes": 3868,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-brk.woff2",
       "sha256": "fe3268dc6d731e2d25a4ecb09fa877e35e8624fe154bea14354a26b3866511e1",
       "size_bytes": 856,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-c.woff2",
       "sha256": "31cd619b06759ea878b498d0fa0e4340f64d2293d5e7f7dc6a8e37d1a0696449",
       "size_bytes": 5924,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-cb.woff2",
       "sha256": "871e82607c35d207b80445b1bd7d513e24b58c3dc232c28497ea7dc3ed6efad1",
       "size_bytes": 6168,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ch.woff2",
       "sha256": "dd5a1885ce9144515a3bc926db5572dafc38bdfad89054e9ab075b4a8cf4fa9b",
       "size_bytes": 10200,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-chb.woff2",
       "sha256": "6ce465433f451e5f4153863b13c98d2d25ee4828b4e9a58cded560de1fe737cf",
       "size_bytes": 10272,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-chbi.woff2",
       "sha256": "eec361d6a31a07abf301bf08f5e5b64aa41adc13875adc11e088b48ba78376ea",
       "size_bytes": 11588,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-chi.woff2",
       "sha256": "92b122e11e623ddc0d13374e86fa4ab5c86a6dc55a96682b8c047570255b572d",
       "size_bytes": 14212,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-cy.woff2",
       "sha256": "edf2f18ca72af1b3c0adb583a3051d0d69814bdda94cc73ac205bfd0c9e3cef3",
       "size_bytes": 21988,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-cyb.woff2",
       "sha256": "8729533e2f67c3eec1de6c621838f2ce6c328d15684605cb7615c2eb482a3027",
       "size_bytes": 21404,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-cybi.woff2",
       "sha256": "fa92c99e8f0c9c9e6a8c75e67a2a603bcf753c15077187b3ce5d7ac51ee2d758",
       "size_bytes": 29248,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-cyi.woff2",
       "sha256": "4018e0686de9f8244ca41c136af074a97bef056953c0be9b2eeae281ecd5f2d7",
       "size_bytes": 37772,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-cyss.woff2",
       "sha256": "88f5b0a10033f6d203bc02e9585c247c328e78afa5d51fc47c27e1b1dca78cc1",
       "size_bytes": 17156,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-cyssb.woff2",
       "sha256": "7b8e58f4298a59b6aed2a023268301c905454d3948c2d907d4e2f6e3f95a3a1e",
       "size_bytes": 15036,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-cyssbi.woff2",
       "sha256": "2e1facff7ad69f73c53931aaee1c4cecdd04c802611c4a0147c104c8102cf56b",
       "size_bytes": 15616,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-cyssi.woff2",
       "sha256": "a5175a179161b0d5113432212cf29f1c4d5ec98dc26644153adea8c7341c10f7",
       "size_bytes": 18108,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ds.woff2",
       "sha256": "33e45197443dd2f1634f0001b9c2b259ac9baab216c215d044761ca5f9d5300a",
       "size_bytes": 10056,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-dv.woff2",
       "sha256": "d683fe704d8ff39e3c31a1d26018b0131df0198f72b5ddec75b7c9ba76c30310",
       "size_bytes": 10420,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-em.woff2",
       "sha256": "40d86d176f0e5667b3129b2c6f6dd669b9f2e2f8ab0c464fdf9fa693aa5ae408",
       "size_bytes": 2208,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-f.woff2",
       "sha256": "351c04729fe810eb15cf94bcea74c223581d1d3a32543203e9a771a8ced1a474",
       "size_bytes": 10032,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-fb.woff2",
       "sha256": "37b1c72acfa556328c12a4e167bcd4cdc30b10724ab56deb14ef4d041cfbaf0c",
       "size_bytes": 10572,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-gk.woff2",
       "sha256": "acdddaf6f908ef48fb552094aaedf134c068df18ea464e8e7e63d7e587a55c41",
       "size_bytes": 25476,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-gkb.woff2",
       "sha256": "78fef6e66393c136dd79fd0de84efd856d202761784cfeb70b152b1e3d81737b",
       "size_bytes": 23444,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-gkbi.woff2",
       "sha256": "ee08ca223300f8bb34ec9848215b1a25815df3d501376c1110b801c0c953ac01",
       "size_bytes": 26208,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-gki.woff2",
       "sha256": "aafbd9fdfe43815c015bd4aa808799f3d1ffe7620cc742af83e18f9bec2fe452",
       "size_bytes": 36180,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-gkss.woff2",
       "sha256": "e16f520858391070829931a4601bbafc8914b9b48dfd126acfd7536bb4fadcf3",
       "size_bytes": 13828,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-gkssb.woff2",
       "sha256": "b3faf3c1185c187d5b4a8b00f68dadc5e7572b80da6c2cb3eae85291da584a73",
       "size_bytes": 10828,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-gkssbi.woff2",
       "sha256": "09405ef3055a0fadb8afea603ee8826b87ed8bd3139f16c7515f25d2d67edbdd",
       "size_bytes": 11492,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-gkssi.woff2",
       "sha256": "6596352c2f95af79325208b79d6d52328f567c9896f329bae1bec96b67c38eaa",
       "size_bytes": 14484,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-he.woff2",
       "sha256": "b20ed7d8e9a2adfa94898c786dec2ef308130313c2f1faa99c1d58c81b9d2ac5",
       "size_bytes": 6620,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-heb.woff2",
       "sha256": "7dafd7f2e680c4742cc284ba956b4a0bba643cdffbb9801da49ce473260fe97e",
       "size_bytes": 7792,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-hebi.woff2",
       "sha256": "d74e0d64aebf354fabff520653c53cc20c3499ea75eb2efb8196d53a5caa689a",
       "size_bytes": 8140,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-hei.woff2",
       "sha256": "4bd024fb59dbf93b84ca1a1ca1af01ad22448b33d58ed71e8d26a0d83517fd00",
       "size_bytes": 9068,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-i.woff2",
       "sha256": "4c91fab927c7e571500644d3df21b19dab34805b3f272c32b76cc7c8bef35db5",
       "size_bytes": 10156,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-lb.woff2",
       "sha256": "d7c7c5bff4c439db82bdab3c7d96c2bff31a67bddf79b3f97b2e47cfe86b3140",
       "size_bytes": 25696,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-li.woff2",
       "sha256": "ef4640f8cc8971ac3addc029c2c685db81f099f81d6ef4f2383f202a6085af29",
       "size_bytes": 37000,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-lib.woff2",
       "sha256": "5f3d813c824d4ced5d7006228289cf0cd5b8e007518f3a812b6982c9f626c8e1",
       "size_bytes": 34604,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-lo.woff2",
       "sha256": "06c120b75bd77b0fbd3ed526c04311a8886f14de7d076e1cfe8ef4d1fe494118",
       "size_bytes": 10136,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-lr.woff2",
       "sha256": "7d622dccbdab7cf35aacbdb471e13734739a1b85068102fa36f46b684fdca2e4",
       "size_bytes": 36324,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-lt.woff2",
       "sha256": "4e5d5cf526016a77fc739430db382a42faad12ed09232ddd69d104a46bf194f5",
       "size_bytes": 4236,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-m.woff2",
       "sha256": "4ed6a17c32199e314d0ac833ad01a7878855032eae8567e60cf739bafe9f3acc",
       "size_bytes": 18236,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-mar.woff2",
       "sha256": "08595a1a65dbedd91657c2188dcd64fc7b9e689973a41ddc6b7304b16562127b",
       "size_bytes": 8404,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-mi.woff2",
       "sha256": "3f358775a99f8f3be0a5c5fa3950c198d3fa43caa1fd8d432e7cd2853d1a36c2",
       "size_bytes": 7628,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ml.woff2",
       "sha256": "5b20280d35010ee7a733be0bfdbcb665f29b7d840a4313ad21cb577aafa1450a",
       "size_bytes": 36308,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-mm.woff2",
       "sha256": "5c157ed83d3cea1527ddaaf78ffa486b079cce588d942929a2cdd177dcac8587",
       "size_bytes": 27752,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-msh.woff2",
       "sha256": "ca02b23030e417d5c0cef03f73d5139ddaf67dd11a5593abbdf464941b268d20",
       "size_bytes": 9332,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-mx.woff2",
       "sha256": "d03e7a6b56802a3bf08e292d088e6105ef8f8893ca405e67e628fd3cdad55605",
       "size_bytes": 79188,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-n.woff2",
       "sha256": "d0024b2948cdfc34b1693283459791d50e0769ff81a47f082db5bc6737e267ad",
       "size_bytes": 97280,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ob.woff2",
       "sha256": "d09ec10526a2124f42c4ad5d199ee6ba65e9ba98c1a257072f8a93d806cbdc49",
       "size_bytes": 2112,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-os.woff2",
       "sha256": "3852a2f36709b4b166fd7017a10015db6a436832d88b8a86e2821b259e590536",
       "size_bytes": 2168,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ph.woff2",
       "sha256": "126b1b9c5bcada9a1c30e443e270cdede8cecf5792068ad226bec2b5bd1ee005",
       "size_bytes": 14780,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-phb.woff2",
       "sha256": "90cbd5ec0b87295c994ac229f7257b08b5f4a5dbdc09120b0cc269120bbad42c",
       "size_bytes": 14460,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-phbi.woff2",
       "sha256": "056b595598cd3741ed5c1f591d0e57eaeee4ba602e8c67bc275a3bf23b0ba831",
       "size_bytes": 11776,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-phi.woff2",
       "sha256": "0261ee0cabb3cd051ffbdbdc7bdac0282b594757098d534f02d04abaa0c078ba",
       "size_bytes": 14956,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-phss.woff2",
       "sha256": "78f30aba5e84924019d8e40b42ca2aab145070027ce44e452ed191c163af562a",
       "size_bytes": 12156,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-phssb.woff2",
       "sha256": "d809be6be9ccd908063a1269e22261baeb2272a8652c36b73569e7010bcfdc58",
       "size_bytes": 9864,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-phssbi.woff2",
       "sha256": "9a21e89154e4810716918e1375cfe7f8d0effaecf301ef5e45f57172f1e2453a",
       "size_bytes": 10508,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-phssi.woff2",
       "sha256": "5612565cc6eb9cac64a3625f35e721200f7fd18875866859ff5f31c0a9f09514",
       "size_bytes": 13468,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-pu.woff2",
       "sha256": "ed0b6bc4d3199150a2dc6a914fb4cf1420cae4e53e48c3b24d95c6aeb87dba18",
       "size_bytes": 27716,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-pub.woff2",
       "sha256": "7afd439afd4cf0993e243b80a76a35461911421d2e40282a2603d8ab3cfdc51c",
       "size_bytes": 17564,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-pubi.woff2",
       "sha256": "ee19ea697444f3289effaa24bfbb0b38aaa0d16f1aebdac4812fb320ab5d613a",
       "size_bytes": 15732,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-pui.woff2",
       "sha256": "43b7eb56814ca80e63e9bbef3046095e0e4648cfbe04e798db028b2dbfac8c65",
       "size_bytes": 18352,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-rb.woff2",
       "sha256": "5acc8b63131039db97d31ad211ddc23586f9596e37ddad44c2f2d354957221a0",
       "size_bytes": 4216,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-s.woff2",
       "sha256": "a6ce7b72e236f524497e35c8350fe5938baebb2a9879545bc3bfba82e4d841e3",
       "size_bytes": 10300,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-s3.woff2",
       "sha256": "c1b39eb7e9845caeebf13745f4f185a48d11110016bba4f4f8529dafa51d1b1e",
       "size_bytes": 4424,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-s4.woff2",
       "sha256": "cf8d6a85fbcc63649adc6ad9f1bb0dc2f44bcb95240f8ba5fa61ec5c0d8bad07",
       "size_bytes": 4628,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-s5.woff2",
       "sha256": "00a3fb74bec52ae36f6a3227b27955dd70dd5c21c16b9584374f40650839d657",
       "size_bytes": 4568,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-s6.woff2",
       "sha256": "7161a49bdc0f7a91bff174d8355912b3d93d368534988d41e5fdd30c31b4c4f5",
       "size_bytes": 4540,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-s7.woff2",
       "sha256": "be3e03d888a5a2966e584edf7ad3bfcf0ab4c3fe7e480bfcd6e89a3979b51900",
       "size_bytes": 4552,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-sb.woff2",
       "sha256": "0728c49d316e1cc347224633bb32afb38cc955d03f4e79bbd51d4e8cf02de254",
       "size_bytes": 8484,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-sh.woff2",
       "sha256": "6f245bd315e73d75b9ef0eb9bb1d941c813d5ebb7008060d0366c63306e3091e",
       "size_bytes": 16196,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-shb.woff2",
       "sha256": "aae09f810882520ed21a438569888ca475d753927670033f1b7be16075501598",
       "size_bytes": 2056,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-shbi.woff2",
       "sha256": "0e5c307d49549ccb59249eee23cc797e4baaf7e842dde34af230a3cfaea2e885",
       "size_bytes": 1836,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-shi.woff2",
       "sha256": "19f6840f6b4b730459adf083c10ce2705382d6a80a828eb9a4e109b57c9453ce",
       "size_bytes": 1912,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-so.woff2",
       "sha256": "025c356fb484f54a2cfa191d99999876fc6989911e953ba9c122470b9eea1c78",
       "size_bytes": 5328,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ss.woff2",
       "sha256": "6539658ab3f85c769ff024b20e0fff00ce6b835534c46d32703e9b8f267a2413",
       "size_bytes": 16212,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ssb.woff2",
       "sha256": "dc948e3bff87f944df158793c0f00c7d2882a61ec29ad57ffa5a84db69af45ef",
       "size_bytes": 14244,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ssbi.woff2",
       "sha256": "050acbb8cdcae95b8e6336c694254e2d706f7e60949fd050e18de881ee6b59e3",
       "size_bytes": 15392,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ssbix.woff2",
       "sha256": "eb05157614494ecb700dfe81c41e8b25e422121f027ca542af5f20924756be19",
       "size_bytes": 30204,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ssbx.woff2",
       "sha256": "95fff1d00ae0216bfd61737c4e96555840d886c6c3d7ca0d4bf7dc16ffef10e1",
       "size_bytes": 28528,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ssi.woff2",
       "sha256": "e98ccb3de0c399baf295325984ae2969521a2241bc27e0d7558815aa3d00d787",
       "size_bytes": 17368,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ssix.woff2",
       "sha256": "52c40b3fda6f34aad7e9a11b6a82948aacc8b60d80286f4e3b88e00cd0b829d4",
       "size_bytes": 30280,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-sslb.woff2",
       "sha256": "bdc5c8054e75000fd2835b5a5670be38d5267fa8028e83b6328e6d4478eaa21e",
       "size_bytes": 21412,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ssli.woff2",
       "sha256": "8892dbba63c5b049f84259aa999b09f79398a2e05a7217280d6e95bc80bc04c2",
       "size_bytes": 33700,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-sslib.woff2",
       "sha256": "bc0b35a10ac20969968a44bedd57e581ce35ee3376e9dc14869f6aa118dd688f",
       "size_bytes": 22092,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-sslr.woff2",
       "sha256": "5538a39f9d7723e351240f1177e1b86d16d0376ad1dd086936c46b2fa3e1a9e2",
       "size_bytes": 30164,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ssx.woff2",
       "sha256": "de3a2793d56c0840f934b2cd495152ebe4531e5959302ddf915a7902e80ab614",
       "size_bytes": 27492,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-sy.woff2",
       "sha256": "8550ed937c2b879ede089668fe3bea050c650aa7547d5b063810a5644c9c7ca0",
       "size_bytes": 34432,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-syb.woff2",
       "sha256": "d2696c81c288ec042f236ef472454fab960e574a2a66ec1adf5021be2df45765",
       "size_bytes": 7912,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-sybi.woff2",
       "sha256": "647c527e3b52c3b9f319cdfacaf4a998eba696f3cbf244e5f95589aba40561e3",
       "size_bytes": 11484,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-syi.woff2",
       "sha256": "a8df51bb9b8da039f03b9029e1a2cd34b4ed16372e2b65b04da56cf57a8ce87c",
       "size_bytes": 12100,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-u.woff2",
       "sha256": "cb8ab8d1a46092b8e818d09cfd612e8edb010aa16b4c52553d9099c92f1cf457",
       "size_bytes": 4148,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ue.woff2",
       "sha256": "1e4ba2e3f72b676e3f6ca4304d2434155070a4af62aea2ef5a5fc708a1ac0847",
       "size_bytes": 4524,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-v.woff2",
       "sha256": "bda6cc6b5a6f517974f4172951259dfc6f893f20889e80e97956fc3879f549f0",
       "size_bytes": 4488,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-vx.woff2",
       "sha256": "1e274b11e400b8f16c010e5fec9bce4b6e53cbfc9f5ec6325148c848c4b5ece4",
       "size_bytes": 3776,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-zero.woff2",
       "sha256": "bffb401878772d813b9da4cdfdead61436d87175a32baada00bfa7455d1b9961",
       "size_bytes": 872,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/chtml.js",
       "sha256": "8868803b51423c56fe86ae0101031c18cc80cb512a5ce81251130a84b79a8076",
       "size_bytes": 109707,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/mathjax-4.0.0/newcm/package.json",
       "sha256": "d8d8556115d9a9f09cd0cd5cce8e00300a54ae45bb7c6d5e6e631ec842f8344a",
       "size_bytes": 5000,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/paper-cover.png",
-      "sha256": "1e642f94f37036ab36f867b136bdd7c12088fac79d3268071f5501bb5f403ef3",
-      "size_bytes": 267604,
-      "stage_name": "current-output-snapshot",
+      "sha256": "ffc611551b8dba579490f78a081e62c4c7bcab105f04a9854397591ddcd4feaf",
+      "size_bytes": 247268,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/assets/source-web-fonts.js",
       "sha256": "4744b7529bd9a8b4742abea22b4c1b01fb66cd5f3ec30aa482625236854eae45",
       "size_bytes": 1975092,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/favicon.ico",
       "sha256": "6ca6e9ffbb22550f6d94bf216e743cc7469a7fc50d8dcf0737b11bf800de7dad",
       "size_bytes": 121,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/game_explorer.html",
       "sha256": "d1364c37eaf731b0ec96c30ca73ee27f2134bcf7f82ebbd70ed679877c54cf6e",
       "size_bytes": 77834,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/game_trace.json",
       "sha256": "1544276e888a3191c3d38bf941533a6219f768252e7338f86fd7cda8a1c5f53f",
       "size_bytes": 62021,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/index.html",
-      "sha256": "549e5be8c8d08c7c83995020fb45431219d2e4ce47f1c661062bf357526676bb",
-      "size_bytes": 322800,
-      "stage_name": "current-output-snapshot",
+      "sha256": "e4eb82f076dc8ceb5bd100d2a801acff28e30df40818b426c005e18df1200f28",
+      "size_bytes": 323341,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/manuscript__00_abstract.html",
-      "sha256": "18bec506add0f7b8e1c15d876bf6aa0f2b4d3b4419f35e9a029ff947e963d8fb",
+      "sha256": "9af8192ff97c92b86452d45d9d6e8e192a7bf310b9dae342ce471391226e2f74",
       "size_bytes": 14192,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/manuscript__00_ga1_models.html",
-      "sha256": "30e16bff44db71b06aefb1a9e81f75e149b45aed0b5f73ee670e1a420bab3277",
+      "sha256": "28aa5bbe810e505e7c2ac55115d306b15a72f434cc1a27cf4a8b84b06d0777ba",
       "size_bytes": 13517,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/manuscript__00_ga2_agent.html",
       "sha256": "4e17464bcd83c768d63b46d3d5137c72aa3ec7133a91eb85356902cbeffee4ff",
       "size_bytes": 13818,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/manuscript__01_introduction.html",
       "sha256": "7c7015161cc0268efc2330f06e182b24ec30770fb4e668fd14976148670a85da",
       "size_bytes": 23029,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/manuscript__02_background.html",
       "sha256": "c2b1c468b7b7b0826e4011162b9c792a92c60ca4bd2346acccf93eca572f392c",
       "size_bytes": 32625,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/manuscript__03_gnn.html",
-      "sha256": "cb1ddb19630f2bae3c52520c7a67fd8a27467417569bda3313bf44f84ba6c007",
-      "size_bytes": 21044,
-      "stage_name": "current-output-snapshot",
+      "sha256": "f12f51534ed117d4040bc0179146ce4f1d136aeba56d6e69cec7d5b26261bd18",
+      "size_bytes": 21288,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/manuscript__04_oracle.html",
       "sha256": "130261c5242a90ebeb72fa1ba1f312df1ac4398f71416e50411bcc74a9e5e9f1",
       "size_bytes": 13771,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/manuscript__05_exact.html",
       "sha256": "3098f15db55b54e80feb17a3cf94a34ab4518bf25f8c58e3511e703383ba63c2",
       "size_bytes": 24202,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/manuscript__06_full_board.html",
-      "sha256": "9ccd8d5ed1bca29ff31b617e17bc32742e6fd2d8c536834ba8f4753d08af78e4",
+      "sha256": "8beb80c4de963ec085e24ec11cf23759a6abe7f6bfd48641b4c9b606c580e323",
       "size_bytes": 30046,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/manuscript__07_hidden.html",
       "sha256": "925eeebe420f6252db7cd148635d755f27486ae85edabe32680fd56c852e60fd",
       "size_bytes": 22758,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/manuscript__08_cognition.html",
-      "sha256": "067bf306eaf17185f99f4dc20a68f6ccb394c8e6c88a4a62bd525bcf5e5f77db",
+      "sha256": "d2d9e82e7c9e6a33f93a3935596fbc56609850858cbaa80c76fd679dd74fec0f",
       "size_bytes": 42346,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/manuscript__09_learning.html",
       "sha256": "97c8833ca528f7f7781913dcd32752e8c538521692fe54ea3af5d45f6131cf6b",
       "size_bytes": 21622,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/manuscript__10_complexity.html",
-      "sha256": "30230b4830168a907551d98b4fb03776dadfd764a7b201feadb33d843c42ae13",
-      "size_bytes": 33107,
-      "stage_name": "current-output-snapshot",
+      "sha256": "ae07ca4c68154e93a1616ee93fb3060019bd0fa098bf0f8f51fa3c692a99a905",
+      "size_bytes": 33413,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/manuscript__11_ratings.html",
-      "sha256": "80e76f658d2a117572ce2313eba96cd379882609b70f569668ba0367da0eb90d",
+      "sha256": "517ce52062ae94faa6461736150f1cc47b45b21dd93aa9fb14096db8dfed7dc5",
       "size_bytes": 29994,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/manuscript__12_dimensions.html",
-      "sha256": "5580f3a38747c38bb47e3bf0cb49f9daea3585eef8e9613fb127d428125418ba",
-      "size_bytes": 59926,
-      "stage_name": "current-output-snapshot",
+      "sha256": "16faa735f8c1bce24378dd07f5b6bab39d170a5454fa67456ebc2f61cf0a28f5",
+      "size_bytes": 59924,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/manuscript__13_results.html",
-      "sha256": "f242840dca558b6201265eb54b4a697443d91eb32eb0c71cb8947590b03d1b3e",
+      "sha256": "d0987496507a5b40c866f5bea5f6f8193d5d8152063e4a18741d6f9f40ddd7ba",
       "size_bytes": 21518,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/manuscript__14_discussion.html",
       "sha256": "308fb90a41db38b2ffab34970ac9029bbca1188bdc0239572a6b3d461176191c",
       "size_bytes": 21509,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/manuscript__15_reproducibility.html",
       "sha256": "6f5d09e4ff29887f85d3719af78134a1f9ea299c4f199ee8d2ac9659f81e6bdc",
       "size_bytes": 15548,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/manuscript__16_conclusion.html",
       "sha256": "bc99ea335a39b3e100ebf5e52e244f28f62814d9e53dbd5c47654bae1934d691",
       "size_bytes": 13488,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/manuscript__20_supplement_models.html",
-      "sha256": "ba1df7ac42aa19a89d536ea82f04462a45df6a47a19d9b3ed432343100324a20",
+      "sha256": "851bee0af828586a998459ca8c199b8f257738e1aa2572a3f57e7291683d25ac",
       "size_bytes": 16125,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/manuscript__21_supplement_provenance.html",
-      "sha256": "4db9fda846236198406c658bb9049b6c9e7550f0ee2fdb1ff8bb7b29448d14af",
-      "size_bytes": 17544,
-      "stage_name": "current-output-snapshot",
+      "sha256": "3a61fa8723ef30f358d9ec2428e8bde76ff867288c01d01fad53fd2947be1390",
+      "size_bytes": 17537,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/manuscript__22_supplement_matrices.html",
       "sha256": "f23de1f5403787b066594adddc7bd1f5e33b7bcdb2b2ec4637c16158621449f7",
       "size_bytes": 50563,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/manuscript__23_supplement_formalism.html",
       "sha256": "0e11010adcb96be87c8ffa55c8e1d5678856dff8b72f4bf6d5ebfe6bda4a5585",
       "size_bytes": 22427,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/manuscript__99_references.html",
-      "sha256": "54edc5d4d01981c9093d294a6838f9dab4ab6e581cfec2a62bbeca70d19c5b79",
+      "sha256": "c74559fcfa069be4ff5aa0cc2e32d6433225dc02eb6af556c5582063d353f805",
       "size_bytes": 36874,
-      "stage_name": "current-output-snapshot",
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     },
     {
       "contract_match": true,
       "path": "output/web/model_explorer.html",
-      "sha256": "da1aa056065b5f03bdd12bca108035fad4628850ac68903c6fbfe355183e173a",
-      "size_bytes": 629547,
-      "stage_name": "current-output-snapshot",
+      "sha256": "8cc7e1f3c60b3ce281c2faa2c9cd7e421a8648e452f3dfa94c00b9e055e056ab",
+      "size_bytes": 633040,
+      "stage_name": "standalone-output-scan",
       "stage_num": 0,
-      "timestamp": ""
-    },
-    {
-      "contract_match": true,
-      "path": "output/web/tournament_explorer.html",
-      "sha256": "bd0fba96381f021ba86cbaa014f7897d039189466b048d794d77308c342251b7",
-      "size_bytes": 5807852,
-      "stage_name": "current-output-snapshot",
-      "stage_num": 0,
-      "timestamp": ""
+      "timestamp": "2026-12-10T00:15:15+00:00"
     }
   ],
   "inventory_mode": "stable-local-output-v1",

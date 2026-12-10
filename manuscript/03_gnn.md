@@ -6,9 +6,11 @@ Every model is a GNN Markdown document with the standard sections
 (`StateSpaceBlock`, `Connections`, `InitialParameterization`, `Equations`,
 `Time`, `ActInfOntologyAnnotation`, `ModelParameters`) and one extension
 section, `ChessBinding`, made of `chess:key=value` lines. The pinned parser
-(GNN v5.4.0, commit `e2bba8ae`) passes the extension section through
-unchanged. The repository consumes GNN in the way the GNN downstream-adoption
-guide prescribes. A pin file names the release, the commit, the specification
+(GNN v6.0.0, commit `574a43ed`) passes the extension section through
+unchanged. Every symbolic dimension is declared with its concrete
+type-checking bound, so the pinned type checker reports no findings. The
+repository consumes GNN in the way the GNN downstream-adoption guide
+prescribes. A pin file names the release, the commit, the specification
 files and the SHA-256 of seven parser files. A pointer file names the pin, the
 revision and the conformance job. The upstream importer reader
 (`python -m gnn.importers check --require-pointer`) validates all three. At run
@@ -73,8 +75,10 @@ All 64 squares are observed through one tied likelihood `A_sq`. Declared as
 the identity it makes the board fully observed; replaced by a confusion matrix
 it becomes the perceptual model (@sec:hidden). Controls index the dynamic
 legal-move list in sorted-UCI order. The symbolic dimension `num_legal_moves`
-parses as a named reference, which is how the declaration expresses the
-specification's open question about dynamic action sets. Tree-search formulations of active inference face the same question and answer it procedurally, by expanding only the actions that exist at each node [@champion2022branching]. GNN has no declarative counterpart yet. The document has
+is declared at its type-checking bound of 218, the largest legal-move count
+known for standard chess, and the controls parse it as a named reference.
+That is how the declaration expresses the specification's open question about
+dynamic action sets. Tree-search formulations of active inference face the same question and answer it procedurally, by expanding only the actions that exist at each node [@champion2022branching]. GNN has no declarative counterpart yet. The document has
 {{FULL_BOARD_EDGES}} connections, written out explicitly: tied observations,
 the oracle handle's inputs and outputs, the opponent-reply likelihood's
 dependence on the board and type, and the outcome's dependence on the board.
