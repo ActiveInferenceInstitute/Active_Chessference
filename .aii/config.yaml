@@ -1,0 +1,101 @@
+# AII sidecar — InstituteOS metadata. Schema: aii_platform.aii_sidecar
+meta:
+  sidecar_version: 1.2.1
+  updated: '2026-12-09'
+repo:
+  name: Active_Chessference
+  slug: active-chessference
+  full_name: ActiveInferenceInstitute/Active_Chessference
+  description: Chess as Generalized Notation Notation (GNN) generative models for
+    active inference agents, with exact micro-models, a full-board opponent-modeling
+    agent, a perft-validated rules oracle and expected-free-energy move decompositions.
+  default_branch: main
+institute:
+  affiliation: institute
+  category: research-software
+  maturity: released
+  steward: Active Inference Institute
+ecosystem:
+  relations:
+  - repo: ActiveInferenceInstitute/InstituteOS
+    relation: referenced-by
+    note: Federated via the InstituteOS .aii manifest.
+  - repo: ActiveInferenceInstitute/Generalized_Notation_Notation
+    relation: depends-on
+    note: Pinned GNN v6.0.0 consumer; see .github/gnn-pin.json and .github/GNN.md.
+  links:
+    github: https://github.com/ActiveInferenceInstitute/Active_Chessference
+    preprint: https://doi.org/10.5281/zenodo.24837996
+    release: https://github.com/ActiveInferenceInstitute/Active_Chessference/releases/tag/paper-v1
+artifacts:
+- path: README.md
+  kind: doc
+  description: Repository overview.
+- path: SPEC.md
+  kind: doc
+  description: GNN_Chess specification.
+- path: LICENSE
+  kind: doc
+  description: License.
+- path: AGENTS.md
+  kind: doc
+  description: Agent guidance.
+- path: CITATION.cff
+  kind: citation
+  description: Citation metadata.
+- path: pyproject.toml
+  kind: code
+  description: Python package configuration (distribution gnn-chess).
+- path: src/gnn_chess
+  kind: code
+  description: Core package (GNN chess models, rules oracle, agents, engines).
+- path: tests
+  kind: test
+  description: Test suite.
+- path: docs
+  kind: doc
+  description: Documentation tree.
+- path: manuscript
+  kind: publication
+  description: Manuscript sources for Chess as Generative Models.
+- path: release-manifest.tsv
+  kind: publication
+  description: Release manifest for the combined manuscript PDF and tournament explorer
+    (large-outputs-v2); scripts/fetch_release_assets.sh restores them.
+provenance:
+  license: MIT
+  citation:
+    doi: 10.5281/zenodo.24837996
+    text: Friedman, D. A. Chess as Generative Models (Active_Chessference, preprint v1).
+  current_release: paper-v1
+  releases_manifest: release-manifest.tsv
+instituteos:
+  tags:
+  - chess
+  - gnn
+  - active-inference
+  - expected-free-energy
+  - opponent-modeling
+  - python
+capabilities:
+- tested
+- documentation
+- python-package
+- publication
+tasks:
+  test:
+    cmd: ./run.sh test
+    description: Run the fast test suite.
+  docs:
+    cmd: ./run.sh docs
+    description: Check documentation links, index and model explorer drift.
+  gnn:
+    cmd: ./run.sh gnn
+    description: Check the GNN importer pin, model drift and conformance.
+docs:
+- README.md
+- AGENTS.md
+- docs/README.md
+- docs/AGENTS.md
+- docs/INTEGRATION.md
+schema: aii-sidecar/v1
