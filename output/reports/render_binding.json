@@ -6,15 +6,15 @@
     },
     "output/pdf/active_chessference_combined.pdf": {
       "bytes": 13502330,
-      "sha256": "3dcf05d2fcf4cfc326345f11cfaab8d65c683f3a39829a671eab314fca626e69"
+      "sha256": "7eef8ea9d7b3092a8176ecfcb569d4123872b92604e95169e2b6f5efd828644d"
     },
     "output/reports/hydration_receipt.json": {
       "bytes": 1403980,
-      "sha256": "62ddfe2d8259fcdc56e0f17911efdd818c2b3d132c77c8f32b49a48b1cad63f8"
+      "sha256": "bba109920d1d747a2901675f4359c25be1ec058d15b253a6078b472eab6117bf"
     },
     "output/reports/rendered_provenance.json": {
       "bytes": 9013,
-      "sha256": "d6281dd3fe80a4ddeaeef53fb9c040aeb71e03eb35a1c8d7208546f81e7a101a"
+      "sha256": "c3b86bde6c7db3891390ef0a435727aaff54eb205df0bdcbe2dd331a0274e3c6"
     },
     "output/web/index.html": {
       "bytes": 323341,
@@ -24,33 +24,24 @@
   "manuscript_date": "2026-12-03",
   "movement_since_previous": {
     "commits": [
-      "3615eaa Refresh archived-analysis bounds after the GNN v6 regeneration",
-      "7e912c0 Regenerate results, figures and manuscript tokens with GNN v6.0.0",
-      "9a5fb6e Pin GNN v6.0.0 and declare the model dimensions it type-checks",
-      "f565593 Move the combined PDF and tournament explorer to a GitHub release (#7)",
-      "df083c5 Compute each model inspector view once; give inspector tests a named timeout (#6)",
-      "ce69765 Say hosted CI is unavailable and name the local gate (#5)",
-      "32cdc5e Accept any uv 0.13 release from 0.13.7 (#4)",
-      "c7a0fba Align TODO.md with the roadmap's open work (#3)",
-      "30bff5c Refuse foreign Host/Origin and non-JSON bodies in the dashboard (#2)",
-      "9cf8d11 Merge pull request #1 from ActiveInferenceInstitute/dependabot/github_actions/astral-sh/setup-uv-10.4.0",
-      "685c500 Bump astral-sh/setup-uv from 10.3.3 to 10.4.0",
-      "942aa1c Bind rendered Chessference preprint v1"
+      "39c6095 Record the bound combined PDF digest in the release manifest",
+      "d6b2ba5 Publish the GNN v6 PDF and tournament explorer as large-outputs-v2",
+      "40d5ad9 Bind the GNN v6 manuscript to a fresh Template render"
     ],
-    "commits_since": 12,
+    "commits_since": 3,
     "commits_truncated": false,
     "previous_reachable": true,
-    "previous_receipt_sha256": "c3ac3288e615c69e8cd757e7c48c98dfe8fa3293ef7f109736370d9c3fa090b6",
-    "previous_source_commit": "ae88ff0dc05bd015e9d554bc9be97e2a6521d1e0"
+    "previous_receipt_sha256": "d6281dd3fe80a4ddeaeef53fb9c040aeb71e03eb35a1c8d7208546f81e7a101a",
+    "previous_source_commit": "3615eaab3c5e486d1a68b914692839b64cf8847a"
   },
   "project": "working/active_chessference",
-  "receipt_sha256": "d6281dd3fe80a4ddeaeef53fb9c040aeb71e03eb35a1c8d7208546f81e7a101a",
+  "receipt_sha256": "c3b86bde6c7db3891390ef0a435727aaff54eb205df0bdcbe2dd331a0274e3c6",
   "schema_version": "manuscript-render-binding-v1",
-  "source_commit": "3615eaab3c5e486d1a68b914692839b64cf8847a",
-  "source_commit_subject": "Refresh archived-analysis bounds after the GNN v6 regeneration",
-  "source_commit_time_utc": "2026-12-10T00:06:56Z",
-  "source_date_epoch": "1796861216",
-  "source_tree": "905b823f6ae2f49fed4c99705eb02ec5c096018a",
+  "source_commit": "39c609577b244ab180db52b1d0e0587a5bc1c6ff",
+  "source_commit_subject": "Record the bound combined PDF digest in the release manifest",
+  "source_commit_time_utc": "2026-12-10T00:15:15Z",
+  "source_date_epoch": "1796861715",
+  "source_tree": "f5d33f1d31745cbf7cee4cccb4351a623ff1a476",
   "stages": [
     "render",
     "validate"
