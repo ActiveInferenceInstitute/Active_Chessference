@@ -72,11 +72,11 @@ under the studied endgame conditions. In the restricted Kriegspiel rook
 endgame, including information gain increases the number of mates against
 the seeded uniform defender.
 
-In the closed rating pool, the second ply gained 299
+In the closed rating pool, the second ply gained 298
 internal Elo along the tested depth sequence. Later depth steps yielded smaller
 estimated gains, and a policy that selectively buys deeper search achieved a
 high fitted rating with fewer feature evaluations than always searching to
-three plies. The depth sweep spanned 382 internal Elo.
+three plies. The depth sweep spanned 376 internal Elo.
 In the crossed design, planning depth explained
 99% of the between-cell variance for epistemic
 weight, and the interaction contrasts were inconclusive. In matched
@@ -381,9 +381,11 @@ Every model is a GNN Markdown document with the standard sections
 (`StateSpaceBlock`, `Connections`, `InitialParameterization`, `Equations`,
 `Time`, `ActInfOntologyAnnotation`, `ModelParameters`) and one extension
 section, `ChessBinding`, made of `chess:key=value` lines. The pinned parser
-(GNN v5.4.0, commit `e2bba8ae`) passes the extension section through
-unchanged. The repository consumes GNN in the way the GNN downstream-adoption
-guide prescribes. A pin file names the release, the commit, the specification
+(GNN v6.0.0, commit `574a43ed`) passes the extension section through
+unchanged. Every symbolic dimension is declared with its concrete
+type-checking bound, so the pinned type checker reports no findings. The
+repository consumes GNN in the way the GNN downstream-adoption guide
+prescribes. A pin file names the release, the commit, the specification
 files and the SHA-256 of seven parser files. A pointer file names the pin, the
 revision and the conformance job. The upstream importer reader
 (`python -m gnn.importers check --require-pointer`) validates all three. At run
@@ -448,8 +450,10 @@ All 64 squares are observed through one tied likelihood `A_sq`. Declared as
 the identity it makes the board fully observed; replaced by a confusion matrix
 it becomes the perceptual model (@sec:hidden). Controls index the dynamic
 legal-move list in sorted-UCI order. The symbolic dimension `num_legal_moves`
-parses as a named reference, which is how the declaration expresses the
-specification's open question about dynamic action sets. Tree-search formulations of active inference face the same question and answer it procedurally, by expanding only the actions that exist at each node [@champion2022branching]. GNN has no declarative counterpart yet. The document has
+is declared at its type-checking bound of 218, the largest legal-move count
+known for standard chess, and the controls parse it as a named reference.
+That is how the declaration expresses the specification's open question about
+dynamic action sets. Tree-search formulations of active inference face the same question and answer it procedurally, by expanding only the actions that exist at each node [@champion2022branching]. GNN has no declarative counterpart yet. The document has
 500 connections, written out explicitly: tied observations,
 the oracle handle's inputs and outputs, the opponent-reply likelihood's
 dependence on the board and type, and the outcome's dependence on the board.
@@ -744,7 +748,7 @@ $p(\text{win})$ approaches one the KL risk of different moves differs only in
 the shape of vanishing loss and draw tails and is not monotone in
 $p(\text{win})$. From K+Q+R against a lone king, with a random opponent, the
 KL-risk agent mated in 3 of 4 games and took
-79.8 plies on average. Expected cost, which is linear in the
+81.8 plies on average. Expected cost, which is linear in the
 outcome probabilities, mated in 4 of 4
 (16.5 plies). The declared model, which adds the evaluation
 readout, mated in 4 of 4
@@ -941,7 +945,7 @@ records, and the family check re-derives them bit for bit. In the metareasoning
 experiment, the agent queried the deep search on 30% of
 positions. Its choice agreed with the deep choice on 73% of
 positions, against 60% for always-shallow, at
-0.78 s per move against 1.98 s for always-deep
+0.59 s per move against 1.50 s for always-deep
 (@fig:metareasoning). The rule is myopic: it weighs one deeper search, not a
 sequence of them, and the likelihoods that drive it come from one recorded
 calibration run. Policies that plan over several computations
@@ -965,7 +969,7 @@ In the hierarchy ablation (E7), flat and hierarchical agents at the same
 level-1 horizon each played 2 games against each baseline. Both won
 2 and 2 of them against the typed
 tactician and 2 and 2 against the
-greedy material player, at 0.208 and 0.209 s per
+greedy material player, at 0.113 and 0.098 s per
 move. Over 51 level-3 updates the plan was attack in
 49% and convert in 49%, with 7
 switches. The trace of the first game shows the plan following the situation
@@ -1276,9 +1280,9 @@ check.
 | KQK | T-B + T-C | 4.3 | 10.1 | 40 | 369,664 | 4.60e+07 |
 | KRK | T-B + T-C | 4.3 | 10.0 | 27 | 400,689 | 4.33e+07 |
 | KPK | T-B + T-C | 4.9 | 10.9 | 17 | 1,325,986 | 3.39e+08 |
-| Kriegspiel KR vs K | T-C | 5.4 | 4.2 | 8,403 | 0 | 70.9 |
-| Gardner minichess | T-C | 30.3 | 30.8 | 449 | 0 | 4.8 |
-| Full board | T-C | 75.9 | 77.0 | 1,036 | 0 | 12.2 |
+| Kriegspiel KR vs K | T-C | 5.4 | 4.2 | 8,403 | 0 | 166.7 |
+| Gardner minichess | T-C | 30.3 | 30.8 | 449 | 0 | 2.547e+28 |
+| Full board | T-C | 75.9 | 77.0 | 1,036 | 0 | 3.930e+74 |
 
 : Exact accounting of selected packaged models from their parsed declarations:
 the joint hidden-state size, the dense size of every declared tensor, the
@@ -1307,13 +1311,15 @@ transition is sparse and the table stores only distances.
 The GNN package's estimator agrees with exact accounting where both describe
 the same tensors: for the endgame models its memory figure is the dense size
 of the declared tensors at four bytes per element. For oracle-tier models it
-resolves symbolic dimensions by small defaults, so it reports
-12.2 KB for the full board. That figure is the cost of the
-declaration, not of the game it describes. For all packaged models, @fig:complexity-estimator
-places the estimator, the exact dense size and the bytes actually stored side
-by side.
+reads the bounds the documents declare: `num_legal_moves` at 218 and
+`num_board_states` at the joint board size. It therefore reports
+3.930e+74 KB for the full board, the dense size of the declared readout
+tensor at four bytes per element. That figure is the cost of the declaration,
+not of the game it describes; the oracle replaces the tensor the estimator
+measures. For all packaged models, @fig:complexity-estimator places the
+estimator, the exact dense size and the bytes actually stored side by side.
 
-![What each packaged model costs to hold, on a log scale of bytes: the pinned GNN resource estimator's memory figure (indigo dots), the exact dense size of every declared tensor (hollow squares) and the bytes the document and its sidecars actually store (black bars). Where the three agree the model is held densely; the gaps for the oracle-tier models come from symbolic dimensions, which the estimator resolves by small defaults, and the endgame sidecars store a solved table far smaller than the dense transition they replace.](../figures/complexity_estimator.png){#fig:complexity-estimator}
+![What each packaged model costs to hold, on a log scale of bytes: the pinned GNN resource estimator's memory figure (indigo dots), the exact dense size of every declared tensor (hollow squares) and the bytes the document and its sidecars actually store (black bars). Where the three agree the model is held densely; for oracle-tier models the estimator now reads the declared dimension bounds and lands on the dense size of the declaration, while the document stores only the oracle handle; the endgame sidecars store a solved table far smaller than the dense transition they replace.](../figures/complexity_estimator.png){#fig:complexity-estimator}
 
 ## Branching factors and game length in the recorded games {#branching-and-game-length}
 
@@ -1361,8 +1367,8 @@ $b\,(b + R(b + B))$ at three and $b\,(b + R(b + Bb))$ at four.
 | 2 | 4 / 4 | 810 | 400–1134 | 791 |
 | 3 | 2 / 2 | 2282 | 1370–4318 | 2486 |
 | 3 | 4 / 4 | 4253 | 2502–8430 | 4405 |
-| 4 | 2 / 2 | 5472 | 3625–8277 | 5537 |
-| 4 | 4 / 4 | 16608 | 11023–24937 | 16611 |
+| 4 | 2 / 2 | 5472 | 3625–8276 | 5537 |
+| 4 | 4 / 4 | 16611 | 11043–24937 | 16611 |
 
 : Positions evaluated per decision by the full-board planner, by horizon and
 beam width, against the analytic model evaluated at the mean root branching.
@@ -1425,8 +1431,8 @@ each colour, so colour is balanced and two deterministic agents play one
 distinct game per opening and colour. A game still running 80
 plies after its opening is adjudicated on material: a lead of at least
 3 pawns wins and anything less draws. Of the 816 games,
-512 ended in mate, 34 in stalemate,
-10 by repetition and 260 by adjudication.
+510 ended in mate, 34 in stalemate,
+10 by repetition and 262 by adjudication.
 
 Ratings are Bradley–Terry strengths [@bradley1952rank] fitted by
 minorisation–maximisation [@hunter2004mm] and placed on the logistic Elo scale
@@ -1455,23 +1461,23 @@ games use the model's shared anchors.
 ## Internal rating ladder and bootstrap uncertainty {#sec:ratings-ladder}
 
 The ladder is in @fig:elo-ladder. Search depth separates the field first: the
-horizon-one agent rates 632 [568,
-712] and the horizon-two agent 932
-[864, 1027], above every baseline and typed
+horizon-one agent rates 630 [568,
+709] and the horizon-two agent 928
+[858, 1021], above every baseline and typed
 opponent; the typed tactician, the strongest of those, rates
-417. Horizons three and four rate
-978 and 984. The metareasoning agent of
+420. Horizons three and four rate
+951 and 995. The metareasoning agent of
 @sec:cognition, which compares information and expected correctness cost with
 the cost of another search query, has the highest point rating, at
-1052 [931, 1211], while
-evaluating 2612 positions per move against
-6577 for horizon three. Removing the epistemic term
-changes nothing measurable at the declared weight (930 against
-932), as the probing experiment predicts. Neither does replacing
-the declared objective with KL risk (942), even though that
+1049 [931, 1207], while
+evaluating 2610 positions per move against
+6555 for horizon three. Removing the epistemic term
+changes nothing measurable at the declared weight (927 against
+928), as the probing experiment predicts. Neither does replacing
+the declared objective with KL risk (939), even though that
 objective failed to convert won endgames in @sec:fullboard-objective, which
 these short games rarely reach. The plan hierarchy costs strength
-(840). The theory-of-mind agent rates 967.
+(838). The theory-of-mind agent rates 964.
 The cognition and ablation players met only three anchors, so their intervals
 are wide and their places relative to horizons three and four are inferred
 rather than played. The raw results behind the ladder are in
@@ -1490,9 +1496,9 @@ The material rule decides how unfinished games contribute to the ratings.
 The comparison in @fig:elo-adjudication-sensitivity refits the same pool
 under the recorded rule, with capped games scored as draws, and with those
 games omitted. Without the
-adjudicated games the horizon-two agent rates 768 and
-the metareasoning agent 890. Scoring them all as draws
-gives 519 and 592.
+adjudicated games the horizon-two agent rates 767 and
+the metareasoning agent 887. Scoring them all as draws
+gives 513 and 577.
 Metareasoning has the highest point rating under all three treatments.
 Some nearby ranks change, including the ordering of the declared horizon-two
 and no-epistemic agents. Omitting capped games changes the set of games in
@@ -1505,34 +1511,34 @@ recorded comparison.
 
 Across the depth family, internal Elo grows with the logarithm of the positions
 evaluated per move (@fig:elo-scaling). A weighted line gains
-151 Elo per decade [126,
-182], or 46 per doubling
-[38, 55], and
-122 per ply of horizon [98, 152].
-Against wall time the slope is 159 Elo per decade. Over all
+150 Elo per decade [125,
+181], or 45 per doubling
+[38, 54], and
+124 per ply of horizon [100, 154].
+Against wall time the slope is 147 Elo per decade. Over all
 9 GNN configurations, the cognition and ablation agents
-included, the slope is 160 [139,
-188] with a weighted error of 45 Elo.
+included, the slope is 159 [138,
+188] with a weighted error of 46 Elo.
 
-The line hides diminishing returns. The second ply gains 299
-Elo [242, 368] for 39.1
-times the positions, 57 Elo per doubling. The
-third gains 46 [-52,
-150] for 6.0 times the positions,
-18 per doubling, smaller than the second ply's
-rate in a fraction 0.95 of bootstrap replicates. The
-fourth gains 6 [-105,
-111] for only 1.1 times the
+The line hides diminishing returns. The second ply gains 298
+Elo [240, 366] for 39.1
+times the positions, 56 Elo per doubling. The
+third gains 23 [-70,
+125] for 6.0 times the positions,
+9 per doubling, smaller than the second ply's
+rate in a fraction 0.98 of bootstrap replicates. The
+fourth gains 44 [-62,
+157] for only 1.1 times the
 positions, because the depth family narrows its beams as it deepens: horizon
 four keeps two candidate moves and two replies where horizon three keeps four
 of each. Head to head, horizon two scored 14.5 of
 16 against horizon one, horizon three
 9.5 against horizon two, and horizon four
-7.0 against horizon three. The beam recursion of
+8.5 against horizon three. The beam recursion of
 @sec:complexity predicts the measured cost of these players closely: for
-horizon three it gives 5929 positions per move against
-6577 measured, and for horizon four
-7673 against 7360.
+horizon three it gives 5934 positions per move against
+6555 measured, and for horizon four
+7680 against 7334.
 
 ![Internal Elo against positions evaluated per agent move (log scale) for every GNN player (E13). The depth family (indigo) carries a weighted linear fit with its 95% bootstrap band and a step line through its horizons; other players are drawn in their group colour and marker. The step line shows the concavity the linear fit averages over: the second ply buys most of the gain and later plies little.](../figures/elo_scaling.png){#fig:elo-scaling}
 
@@ -1559,46 +1565,46 @@ configuration played anchors from the pool under the same protocol,
 736 new games over 46 pairings, and every rating
 was refitted on the 1552 games of E12 and E14 together, so all
 points share one scale. The joint fit moves E12's ratings slightly: horizon two
-rates 927 here and 932 in E12 alone.
+rates 924 here and 928 in E12 alone.
 
 | Horizon | Beams | Elo | 95% interval | Positions per move |
 |--------:|------:|----:|-------------:|-------------------:|
-| 3 | 1 | 980 | 866–1106 | 2209 |
-| 3 | 2 | 1050 | 941–1175 | 3592 |
-| 3 | 4 | 1003 | 936–1091 | 5999 |
-| 3 | 8 | 857 | 730–991 | 9996 |
-| 4 | 1 | 973 | 874–1096 | 3014 |
-| 4 | 2 | 968 | 893–1068 | 7157 |
-| 4 | 4 | 1006 | 881–1158 | 19334 |
+| 3 | 1 | 977 | 865–1102 | 2209 |
+| 3 | 2 | 1047 | 936–1171 | 3592 |
+| 3 | 4 | 995 | 927–1084 | 5994 |
+| 3 | 8 | 854 | 728–990 | 9996 |
+| 4 | 1 | 970 | 867–1092 | 3014 |
+| 4 | 2 | 970 | 894–1072 | 7148 |
+| 4 | 4 | 1003 | 881–1154 | 19334 |
 
 : Internal Elo of every horizon-and-beam cell (agent and reply beams equal),
 refitted jointly with E12, and the positions each evaluates per move. {#tbl:grid}
 
 In the joint fit the depth sweep confirms diminishing returns. The second ply
-gains 305 Elo [260,
+gains 305 Elo [259,
 360], 56 per
-doubling of positions evaluated, and the third 77
-[29, 128],
-32 per doubling. The fourth gains nothing measurable at any width (@tbl:grid;
+doubling of positions evaluated, and the third 72
+[25, 125],
+30 per doubling. The fourth gains nothing measurable at any width (@tbl:grid;
 @fig:grid-contrasts). At equal beams, one more ply
 changes the rating by -7
 [-133, 119] with single
-beams, -82 [-173,
-8] with beams of two, and
-3 [-106,
-115] with beams of four, at
+beams, -76 [-165,
+14] with beams of two, and
+8 [-99,
+119] with beams of four, at
 3.2 times the cost.
 
 Width is not monotone. At horizon three, doubling single beams gains
 70 [-51,
 202], doubling again changes the rating by
--47 [-149,
-49], and widening from four to eight changes it by
--146 [-268,
--46]; the widest beams rate above the narrower ones in
+-52 [-152,
+43], and widening from four to eight changes it by
+-141 [-266,
+-42]; the widest beams rate above the narrower ones in
 a fraction 0.00 of replicates. At horizon four, beams of
-four gain 38 [-75,
-154] over beams of two. One reading of the loss is
+four gain 33 [-80,
+148] over beams of two. One reading of the loss is
 that a wider beam lets the plan average weaker continuations into its value:
 the agent's own future choices are softened by its precision over them, and
 wider reply beams spread probability over less likely replies. E14 does not
@@ -1609,16 +1615,16 @@ gains 145 Elo per decade of positions evaluated
 [124, 171], or
 44 per doubling, with a weighted error of
 56 Elo. A quadratic in log cost fits the curvature: its
-coefficient is -64 [-97, -32]
+coefficient is -64 [-96, -31]
 and negative in a fraction 1.00 of replicates, so strength is
 concave in log compute over this range (@fig:grid-cost-plane). The highest
 rating in the grid belongs to horizon three with beams of two, at
-1050 for 3592 positions per
-move, against 1006 for 19334
+1047 for 3592 positions per
+move, against 1003 for 19334
 at horizon four with beams of four. Across all 23 searching
 configurations of the full-board model, the Elo-cost frontier runs from the
 horizon-one agent through the metareasoning agent
-(1046 for 2612
+(1043 for 2610
 positions per move) to the horizon-three configurations with beams of two
 (@fig:efficiency-frontier). Deciding when to search deeper buys nearly as much
 as searching deeper everywhere, at a fraction of the cost. For board-game agents, compute spent on training trades off against compute spent on search at play time [@jones2021scaling]. The frontier here is the corresponding trade at play time alone, between depth, width and selective deepening. Over this range it favours a third ply with narrow beams, or a third ply bought only where it is expected to pay.
@@ -1651,10 +1657,10 @@ the stability of that comparison across the archived resamples.
 
 | Law | Akaike weight, depth and width | Selected, depth and width | Akaike weight, all configurations | Selected, all configurations |
 |---|---:|---:|---:|---:|
-| Line in $\log N$ | 0.16 | 24% | 0.00 | 0% |
-| Quadratic in $\log N$ | 0.45 | 67% | 0.43 | 56% |
-| Saturating power law | 0.37 | 8% | 0.28 | 8% |
-| Logistic in $\log N$ | 0.02 | 0% | 0.29 | 36% |
+| Line in $\log N$ | 0.16 | 25% | 0.00 | 0% |
+| Quadratic in $\log N$ | 0.45 | 66% | 0.43 | 55% |
+| Saturating power law | 0.37 | 9% | 0.28 | 8% |
+| Logistic in $\log N$ | 0.02 | 0% | 0.29 | 37% |
 
 : Four laws of internal Elo against search compute (E15): Akaike weights from
 small-sample Akaike information and the share of bootstrap replicates in
@@ -1664,14 +1670,14 @@ and on every searching configuration. {#tbl:scaling-laws}
 The quadratic has the largest primary Akaike weight on both sets, and the
 straight line has the smallest weight once all configurations are included.
 The fitted quadratic curvature is
--64 Elo per squared decade [-97, -32],
-negative in every replicate, and its peak falls at 6339 positions
-per move [2356, 128200], inside the observed costs
-in 86% of replicates. Beyond the peak the quadratic
+-64 Elo per squared decade [-96, -31],
+negative in every replicate, and its peak falls at 6349 positions
+per move [2388, 135600], inside the observed costs
+in 85% of replicates. Beyond the peak the quadratic
 predicts decline, which these points cannot distinguish from the plateau of
 the runner-up, the saturating power law. That law places the asymptote at
-1001 [924, 1221] with exponent
-0.52 [0.20, 2.06], and the
+1001 [922, 1227] with exponent
+0.52 [0.19, 2.06], and the
 costliest configuration already realises 97% of its fitted
 gain (@fig:scaling-forms).
 
@@ -1679,8 +1685,8 @@ The quadratic and the power law agree on the marginal value of compute
 (@fig:marginal-returns). At the cost of the horizon-one agent a doubling of
 positions evaluated is worth 92 Elo [69,
 115] under the quadratic; at horizon two
-29 [18, 42]; and at
-horizon three 1 [-24, 26],
+29 [18, 41]; and at
+horizon three 1 [-23, 27],
 indistinguishable from nothing. The power law gives 137,
 20 and 8 at the same costs. The observed depth
 steps sit on these curves: from horizon one to two the measured gain is
@@ -1689,7 +1695,7 @@ steps sit on these curves: from horizon one to two the measured gain is
 against 15 and 13, a larger value than
 either law predicts but with an interval wide enough to include both. Under
 the power law, ninety per cent of the attainable gain is reached at
-2259 positions per move [82, 3.0e+06];
+2273 positions per move [82, 4.3e+06];
 the upper part of that interval lies beyond the costliest configuration in
 19% of replicates and is an extrapolation.
 
@@ -1718,7 +1724,7 @@ choices: at each of them the plan expects the agent to pick moves in
 proportion to the softmax of their negative expected free energy, with a
 declared precision. Setting that precision to zero, so that the agent expects
 to choose uniformly among its candidate moves, changes the rating by
--105 Elo
+-104 Elo
 [-232,
 21], and the non-sophisticated
 variant rates higher in a fraction
@@ -1726,29 +1732,29 @@ variant rates higher in a fraction
 precision above its declared value changes nothing measurable. Holding the
 opponent-type belief fixed inside the plan, rather than carrying the updates
 that hypothetical replies would cause, changes the rating by
--23
-[-116,
-71], which this pool
+-28
+[-120,
+66], which this pool
 cannot distinguish from zero.
 
 The epistemic term has no reliable effect on strength at any weight. With the
 information gain about the opponent's type weighted from zero to
 64 times its declared value, the best
 weight (16) rates
-59
+57
 [-27,
-146] above the declared model, and
-the largest weight changes it by only -12
-[-103,
-86]. This matches the probing
+145] above the declared model, and
+the largest weight changes it by only -13
+[-104,
+84]. This matches the probing
 experiment: the information gain is small next to the pragmatic differences
 between moves, so it mostly breaks near-ties, and against the GNN anchors that
 make up much of the pool, which behave like none of the declared types,
 information about type is likely worth little. This reading has a formal counterpart. Information-based objectives assume that the hypothesis space contains the truth [@mackay1992information], and most anchors lie outside it. The pragmatic
 composition behaves similarly. The declared evaluation preference rates lowest
 of the four slopes, and a steeper slope rates
-59 [-29,
-154] higher, a difference the
+57 [-30,
+153] higher, a difference the
 pool does not resolve. Some configurations rate identically because they
 scored the same totals against each anchor, not because they played the same
 games; with one game per opening and colour, a pairing's score moves in steps
@@ -1756,11 +1762,11 @@ of half a point out of sixteen.
 
 | Dimension | Declared | Best | Best minus worst | P(> 0) |
 |---|---:|---:|---:|---:|
-| Planning depth (plies) | 2 | 3 | 382 [331, 447] | 1.00 |
-| Epistemic weight | 1 | 16 | 94 [-15, 212] | 0.95 |
-| Evaluation preference (per pawn) | 0.3 | 1 | 59 [-29, 154] | 0.90 |
-| Future-choice precision | 16 | 16 | 105 [-21, 232] | 0.95 |
-| Anticipated belief updates | updated | updated | 23 [-71, 116] | 0.71 |
+| Planning depth (plies) | 2 | 3 | 376 [327, 440] | 1.00 |
+| Epistemic weight | 1 | 16 | 93 [-15, 211] | 0.95 |
+| Evaluation preference (per pawn) | 0.3 | 1 | 57 [-30, 153] | 0.90 |
+| Future-choice precision | 16 | 16 | 104 [-21, 232] | 0.95 |
+| Anticipated belief updates | updated | updated | 28 [-66, 120] | 0.74 |
 
 : Sensitivity of internal Elo to each model dimension, moved one at a time
 around the declared model: the declared and best values, and the Elo
@@ -1769,28 +1775,28 @@ interval and the share of replicates in which it is positive. {#tbl:dimensions}
 
 | Dimension | Value | Elo | Against declared | P(better) |
 |---|---:|---:|---:|---:|
-| Epistemic weight | 0 | 924 | -3 [-113, 107] | 0.46 |
-| | 4 | 892 | -35 [-118, 45] | 0.19 |
-| | 16 | 986 | 59 [-27, 146] | 0.91 |
-| | 64 | 915 | -12 [-103, 86] | 0.42 |
-| Evaluation preference | 0 | 962 | 35 [-55, 131] | 0.77 |
-| | 1 | 986 | 59 [-29, 154] | 0.90 |
-| | 3 | 986 | 59 [-28, 148] | 0.91 |
-| Future-choice precision | 0 | 945 | -105 [-232, 21] | 0.04 |
-| | 64 | 1050 | 0 [-130, 130] | 0.49 |
-| Beliefs held fixed | — | 945 | -23 [-116, 71] | 0.29 |
+| Epistemic weight | 0 | 921 | -2 [-111, 108] | 0.47 |
+| | 4 | 888 | -36 [-118, 43] | 0.19 |
+| | 16 | 981 | 57 [-27, 145] | 0.91 |
+| | 64 | 910 | -13 [-104, 84] | 0.40 |
+| Evaluation preference | 0 | 957 | 33 [-57, 130] | 0.76 |
+| | 1 | 981 | 57 [-30, 153] | 0.90 |
+| | 3 | 981 | 57 [-29, 146] | 0.91 |
+| Future-choice precision | 0 | 942 | -104 [-232, 21] | 0.04 |
+| | 64 | 1047 | 0 [-130, 130] | 0.49 |
+| Beliefs held fixed | — | 942 | -28 [-120, 66] | 0.26 |
 
 : Every swept value against the declared model of its dimension: internal Elo,
 the difference from the declared configuration with its 95% bootstrap
 interval, and the share of replicates in which it rates higher. {#tbl:sweeps}
 
 Ranked by the gap between their best and worst values, the dimensions order as
-planning depth (382 Elo [331,
-447]), sophistication
-(105), epistemic weight
-(94), pragmatic composition
-(59) and anticipated belief updates
-(23) (@fig:dimension-sensitivity). Only
+planning depth (376 Elo [327,
+440]), sophistication
+(104), epistemic weight
+(93), pragmatic composition
+(57) and anticipated belief updates
+(28) (@fig:dimension-sensitivity). Only
 depth's interval excludes zero. In this family, strength is bought by looking
 ahead and, less certainly, by planning one's own future choices as choices; how much
 the plan values information about the opponent, or how its pragmatic value is
@@ -1826,7 +1832,7 @@ The checks support three predictions about these planners.
 - The evaluation slope is order-preserving at horizon one
   on the checked positions under the stated numerical tie rule. One-ply
   $G$ falls monotonically with the leaf evaluation for any non-negative
-  slope. The tested slope changed 0 of
+  slope. The tested slope changed 1 of
   600 choices.
 - The precision $\gamma$ is inert below
   horizon three, where the plan holds no future choice of the agent's own.
@@ -1837,9 +1843,9 @@ contrasts are zero under this design rule. The two-planner decision check
 tests selected positions under the recorded numerical tie tolerance. The checks of $\gamma$ below
 horizon three test a premise outside that design. At greater depths the
 settings can change decisions. Dropping the evaluation preference changes
-14 of 60
+11 of 60
 horizon-three choices, and $\gamma = 0$ changes
-17 at horizon three and
+21 at horizon three and
 17 at horizon four.
 
 The contrasts for the played settings remain imprecise
@@ -1847,20 +1853,20 @@ The contrasts for the played settings remain imprecise
 simple effect is $\Delta_h=R(h,a)-R(h,b)$ in internal Elo. The
 effect of $\omega = 16$ over $\omega = 0$ is
 53 [-68,
-178] Elo at horizon two and
--15 [-143,
-117] at horizon three. The effect of
+177] Elo at horizon two and
+-15 [-142,
+116] at horizon three. The effect of
 $\lambda = 3$ over $\lambda = 0$ is 24
-[-93, 141]
+[-93, 140]
 and -8 [-146,
-124]. How these effects change between
+123]. How these effects change between
 depths is the difference in differences $\Delta_{h_2}-\Delta_{h_1}$.
 The archived pointwise interval includes zero for every case
 (@fig:interaction-contrasts). For $\omega$ from horizon two to three it is
 -68 [-246,
-110], and for $\lambda$ it is
--33 [-222,
-143].
+109], and for $\lambda$ it is
+-32 [-221,
+142].
 
 An additive description fits the epistemic and evaluation-slope grids within
 the measured uncertainty. Depth carries
@@ -1868,20 +1874,20 @@ the measured uncertainty. Depth carries
 the between-cell variance. The interaction carries
 0.8% and 0.3%, less
 than the 1.5% that rating noise alone would
-produce, and Wald tests of additivity give $p$ = 0.71 and
-0.80. The lines of @fig:interaction-lines are parallel
+produce, and Wald tests of additivity give $p$ = 0.74 and
+0.81. The lines of @fig:interaction-lines are parallel
 within their intervals. The second ply is worth between
-312 and 374
+311 and 372
 Elo at every setting, each interval excluding zero.
 
 Sophistication shows the same pattern with wider intervals. Expecting to
 choose one's own future moves uniformly ($\gamma = 0$) costs
 104 [-14, 218] Elo at
 horizon three, where the declared precision rates higher in a fraction
-0.95 of replicates. It costs -3
-[-122, 117] at horizon four. The
-difference between the two depths is -107
-[-272, 59],
+0.95 of replicates. It costs 2
+[-117, 124] at horizon four. The
+difference between the two depths is -103
+[-267, 65],
 consistent with no interaction (interval includes zero).
 
 The archived contrasts span several hundred Elo in many cases. A
@@ -1893,11 +1899,11 @@ variance over the tested settings and their inherited cells.
 As an exploratory family-wise check we recompute the contrasts with the
 archived joint rating draws kept aligned. Each draw supplies a maximum
 absolute standardized deviation across the displayed contrasts. Its
-quantile gives a common multiplier of 2.755 for the
+quantile gives a common multiplier of 2.736 for the
 simultaneous intervals (@sec:supp-formalism-contrasts). For the
 future-choice precision contrast between horizons three and four, the
 pointwise interval above becomes
-[-343.0, 128.4] internal Elo.
+[-336.1, 130.9] internal Elo.
 The simultaneous intervals also all include zero. This comparison
 accounts for the recorded family of contrasts and retains the
 fixed opening schedule and rating fit of the original bootstrap.
@@ -1941,7 +1947,7 @@ any gain here describes this model and pool, not chess programs in general.
 
 The ratings are internal; the cognition, ablation and E14 players met only
 two to four anchors each; many games were decided by adjudication
-(260 in E12, 292 in E14 and
+(262 in E12, 292 in E14 and
 108 in E16); E14 moves one dimension at a time, and E16 crosses
 three dimensions with depth but cannot resolve interactions smaller than its
 wide intervals, nor interactions between two non-depth dimensions; and two deterministic
@@ -1987,12 +1993,12 @@ commit, interpreter, NumPy version, platform, date and wall time;
 | E8 | Can belief-driven attempts find a blind king? | M9 | @sec:hidden | 19 vs 2 mates of 30 without information gain |
 | E9 | Do the rules decode noisy perception? | M10 | @sec:hidden | 91.4% vs 62.1% at noise 0.4 |
 | E10 | Can precision be recovered for labelled synthetic types? | M12 | @sec:learning | ECE 0.018 after fifteen replies under the generating model |
-| C1 | What do the models and the planner cost? | all | @sec:complexity | full board 10^75.9^ states; 16608 evaluations per move at horizon 4 |
-| E12 | How strong is each agent within the pool? | M5–M12 | @sec:ratings-pool | horizon two 932, metareasoning 1052 internal Elo |
-| E13 | How does strength scale with compute? | M5+M6 | @sec:ratings-compute | 46 Elo per doubling; the third ply gains 46 |
-| E14 | Which model dimensions move strength? | M5+M6 | @sec:ratings-dimensions | depth 382 Elo; concave in log cost (-64); epistemic weight 94 [-15, 212] |
+| C1 | What do the models and the planner cost? | all | @sec:complexity | full board 10^75.9^ states; 16611 evaluations per move at horizon 4 |
+| E12 | How strong is each agent within the pool? | M5–M12 | @sec:ratings-pool | horizon two 928, metareasoning 1049 internal Elo |
+| E13 | How does strength scale with compute? | M5+M6 | @sec:ratings-compute | 45 Elo per doubling; the third ply gains 23 |
+| E14 | Which model dimensions move strength? | M5+M6 | @sec:ratings-dimensions | depth 376 Elo; concave in log cost (-64); epistemic weight 93 [-15, 211] |
 | E15 | Which tested curve best describes internal ratings over observed costs? | M5+M6 | @sec:scaling-form | quadratic in log cost preferred (Akaike weight 0.45); its fitted change per doubling near three plies is 1 Elo |
-| E16 | Do the dimensions interact with depth? | M5+M6 | @sec:interactions | no interaction detected: depth carries 99% of the variance; additivity $p$ = 0.71 ($\omega$), 0.80 ($\lambda$) |
+| E16 | Do the dimensions interact with depth? | M5+M6 | @sec:interactions | no interaction detected: depth carries 99% of the variance; additivity $p$ = 0.74 ($\omega$), 0.81 ($\lambda$) |
 
 : Experiments, the question each answers, and where it is reported.
 {#tbl:evidence}
@@ -2226,7 +2232,7 @@ and a measure of search effort matched to the comparison being made.
 
 # Supplement S1: Catalogue of packaged chess models {#sec:supp-models}
 
-Every packaged GNN document, parsed by generalized-notation-notation 5.4.0 @ `e2bba8ae2bb5`. Hidden factors are
+Every packaged GNN document, parsed by generalized-notation-notation 6.0.0 @ `574a43ed2567`. Hidden factors are
 summarised as count×cardinality (a symbolic cardinality such as
 `num_legal_moves` is resolved at run time by the rules oracle). Digests are the
 first twelve hexadecimal digits of each document's SHA-256 in the package
@@ -2234,19 +2240,19 @@ manifest.
 
 | Model | Family | Tier | Hidden factors | Controls | Inline tensors | Edges | SHA-256 |
 |---|---|---|---|---|---:|---:|---|
-| `hexapawn_m0_black` | M0 | T-A | 1×40 | 4 | 7 | 13 | `6565f5ca356d` |
-| `hexapawn_m0_white` | M0 | T-A | 1×36 | 4 | 7 | 13 | `44a5a7560ae6` |
-| `minichess_gardner_m1` | M1 | T-C | 25×13, 1×2, 1×11, 1×4, 1×3 | num_legal_moves | 16 | 213 | `b2a3a4c075fb` |
-| `perception_m10` | M10 | T-C | 64×13, 1×2, 1×16, 1×9, 1×11, 1×4, 1×3 | num_legal_moves | 18 | 500 | `571320878ab7` |
-| `multiagent_m11` | M11 | T-C | 64×13, 1×2, 1×16, 1×9, 1×11, 1×5, 1×3 | num_legal_moves | 18 | 500 | `90eb25cc96e9` |
-| `learning_m12` | M12 | T-A | 1×4 | num_legal_moves | 5 | 10 | `cd133e7766da` |
-| `endgame_kpk_m2` | M2 | T-B+T-C | 1×81665 | 12 | 3 | 13 | `fcafb75afb6c` |
-| `endgame_krk_m3` | M3 | T-B+T-C | 1×21962 | 22 | 3 | 13 | `9a4b3ee377e4` |
-| `endgame_kqk_m4` | M4 | T-B+T-C | 1×18084 | 35 | 3 | 13 | `347ab5a6e016` |
-| `full_board_m5` | M5+M6 | T-C | 64×13, 1×2, 1×16, 1×9, 1×11, 1×4, 1×3 | num_legal_moves | 18 | 500 | `4ea1a935d0d8` |
-| `eval_uncertainty_m7` | M7 | T-A | 1×4 | 2 | 7 | 17 | `c5a80f8ad564` |
-| `hierarchical_m8` | M8 | T-A | 2×4 | 4 | 14 | 23 | `048ba2984c65` |
-| `kriegspiel_krk_m9` | M9 | T-C | 2×64, 1×65 | num_attempts | 7 | 38 | `7672581aedd3` |
+| `hexapawn_m0_black` | M0 | T-A | 1×40 | 4 | 7 | 13 | `c3f0511c1e6d` |
+| `hexapawn_m0_white` | M0 | T-A | 1×36 | 4 | 7 | 13 | `bcf20785a313` |
+| `minichess_gardner_m1` | M1 | T-C | 25×13, 1×2, 1×11, 1×4, 1×3 | num_legal_moves | 16 | 213 | `902f61ab7e8f` |
+| `perception_m10` | M10 | T-C | 64×13, 1×2, 1×16, 1×9, 1×11, 1×4, 1×3 | num_legal_moves | 18 | 500 | `fe8991f4352c` |
+| `multiagent_m11` | M11 | T-C | 64×13, 1×2, 1×16, 1×9, 1×11, 1×5, 1×3 | num_legal_moves | 18 | 500 | `c47fb2e2bcb3` |
+| `learning_m12` | M12 | T-A | 1×4 | num_legal_moves | 5 | 10 | `b11924866333` |
+| `endgame_kpk_m2` | M2 | T-B+T-C | 1×81665 | 12 | 3 | 13 | `74546ea2754f` |
+| `endgame_krk_m3` | M3 | T-B+T-C | 1×21962 | 22 | 3 | 13 | `4ba51d9ed17f` |
+| `endgame_kqk_m4` | M4 | T-B+T-C | 1×18084 | 35 | 3 | 13 | `9d1b66c514de` |
+| `full_board_m5` | M5+M6 | T-C | 64×13, 1×2, 1×16, 1×9, 1×11, 1×4, 1×3 | num_legal_moves | 18 | 500 | `4360ec6cb25e` |
+| `eval_uncertainty_m7` | M7 | T-A | 1×4 | 2 | 7 | 17 | `a141c8445985` |
+| `hierarchical_m8` | M8 | T-A | 2×4 | 4 | 14 | 23 | `f6404bb01ac6` |
+| `kriegspiel_krk_m9` | M9 | T-C | 2×64, 1×65 | num_attempts | 7 | 38 | `dc4f720b1574` |
 | `strategic_regime` | strategic_exemplar | T-A | 1×3 | 1 | 5 | 11 | `1876194e979a` |
 
 
@@ -2266,30 +2272,30 @@ experiment when it was run alone).
 
 | Key | Experiment | Commit | Date | Seconds | Environment |
 |---|---|---|---|---:|---|
-| V | Rules-oracle validation | `af19ae86494f` | 2026-12-01 | 31.6 | Python 3.12.16, NumPy 2.5.5 |
-| M | GNN model inventory | `fc388ba9d527` | 2026-12-01 | 3.2 | Python 3.12.16, NumPy 2.5.5 |
-| C1 | Computational complexity (GNN estimator, exact sizes, chess) | `9f17b605f9f9` | 2026-12-01 | 170.5 | Python 3.12.16, NumPy 2.5.5 |
-| E1 | Hexapawn exact agents (M0) | `fc388ba9d527` | 2026-12-01 | 0.2 | Python 3.12.16, NumPy 2.5.5 |
-| E1m | Gardner minichess agent (M1) | `af19ae86494f` | 2026-12-01 | 4.0 | Python 3.12.16, NumPy 2.5.5 |
-| TB | Endgame tablebases (packaged sidecars) | `af19ae86494f` | 2026-12-01 | 0.2 | Python 3.12.16, NumPy 2.5.5 |
-| E2 | KPK result class against the tablebase (M2) | `af19ae86494f` | 2026-12-01 | 8.2 | Python 3.12.16, NumPy 2.5.5 |
-| E3 | KRK and KQK moves-to-mate regret (M3, M4) | `af19ae86494f` | 2026-12-01 | 15.1 | Python 3.12.16, NumPy 2.5.5 |
-| E4 | Metareasoning: when to search deeper (M7) | `af19ae86494f` | 2026-12-01 | 119.9 | Python 3.12.16, NumPy 2.5.5 |
-| E5 | Opponent-type identification (M6) | `af19ae86494f` | 2026-12-01 | 124.9 | Python 3.12.16, NumPy 2.5.5 |
-| A1 | Objective ablation: KL risk vs expected cost | `fc388ba9d527` | 2026-12-01 | 6.0 | Python 3.12.16, NumPy 2.5.5 |
-| E6 | Probing moves: the epistemic term (M6) | `af19ae86494f` | 2026-12-01 | 79.0 | Python 3.12.16, NumPy 2.5.5 |
-| E7 | Hierarchy ablation: flat vs M8 | `af19ae86494f` | 2026-12-01 | 56.5 | Python 3.12.16, NumPy 2.5.5 |
-| E8 | Blind KRK Kriegspiel (M9) | `af19ae86494f` | 2026-12-01 | 38.2 | Python 3.12.16, NumPy 2.5.5 |
-| E9 | Perception: noisy board readings (M10) | `af19ae86494f` | 2026-12-01 | 9.3 | Python 3.12.16, NumPy 2.5.5 |
-| E10 | Learning from games (M12) | `af19ae86494f` | 2026-12-01 | 81.0 | Python 3.12.16, NumPy 2.5.5 |
-| E11 | Theory of mind in self-play (M11) | `af19ae86494f` | 2026-12-01 | 77.1 | Python 3.12.16, NumPy 2.5.5 |
-| E12 | Rated tournament (internal Elo) | `4373701d3f8e` | 2026-12-01 | 3222.2 | Python 3.12.16, NumPy 2.5.5 |
-| E13 | Scaling of internal Elo with compute | `0925c3848661` | 2026-12-01 | 0.3 | Python 3.12.16, NumPy 2.5.5 |
-| E14 | Strength across generative-model dimensions | `54952a34cde3` | 2026-12-01 | 1319.6 | Python 3.12.16, NumPy 2.5.5 |
-| E15 | Functional form of strength scaling | `f76bb4603101` | 2026-12-01 | 7.3 | Python 3.14.10, NumPy 2.5.5 |
-| E16 | Interactions of model dimensions with planning depth | `4bee31fd392a` | 2026-12-02 | 43.7 | Python 3.14.10, NumPy 2.5.5 |
-| E17 | Probing against hard-to-distinguish opponent types | `7918149dc1cf` | 2026-12-02 | 16.8 | Python 3.14.10, NumPy 2.5.5 |
-| B | Baselines (model-only track) | `af19ae86494f` | 2026-12-01 | 61.8 | Python 3.12.16, NumPy 2.5.5 |
+| V | Rules-oracle validation | `9a5fb6e4a031` | 2026-12-09 | 17.5 | Python 3.14.10, NumPy 2.5.5 |
+| M | GNN model inventory | `9a5fb6e4a031` | 2026-12-09 | 4.8 | Python 3.14.10, NumPy 2.5.5 |
+| C1 | Computational complexity (GNN estimator, exact sizes, chess) | `9a5fb6e4a031` | 2026-12-09 | 89.0 | Python 3.14.10, NumPy 2.5.5 |
+| E1 | Hexapawn exact agents (M0) | `9a5fb6e4a031` | 2026-12-09 | 0.1 | Python 3.14.10, NumPy 2.5.5 |
+| E1m | Gardner minichess agent (M1) | `9a5fb6e4a031` | 2026-12-09 | 2.1 | Python 3.14.10, NumPy 2.5.5 |
+| TB | Endgame tablebases (packaged sidecars) | `9a5fb6e4a031` | 2026-12-09 | 0.0 | Python 3.14.10, NumPy 2.5.5 |
+| E2 | KPK result class against the tablebase (M2) | `9a5fb6e4a031` | 2026-12-09 | 5.6 | Python 3.14.10, NumPy 2.5.5 |
+| E3 | KRK and KQK moves-to-mate regret (M3, M4) | `9a5fb6e4a031` | 2026-12-09 | 9.4 | Python 3.14.10, NumPy 2.5.5 |
+| E4 | Metareasoning: when to search deeper (M7) | `9a5fb6e4a031` | 2026-12-09 | 88.0 | Python 3.14.10, NumPy 2.5.5 |
+| E5 | Opponent-type identification (M6) | `9a5fb6e4a031` | 2026-12-09 | 70.9 | Python 3.14.10, NumPy 2.5.5 |
+| A1 | Objective ablation: KL risk vs expected cost | `9a5fb6e4a031` | 2026-12-09 | 3.1 | Python 3.14.10, NumPy 2.5.5 |
+| E6 | Probing moves: the epistemic term (M6) | `9a5fb6e4a031` | 2026-12-09 | 41.1 | Python 3.14.10, NumPy 2.5.5 |
+| E7 | Hierarchy ablation: flat vs M8 | `9a5fb6e4a031` | 2026-12-09 | 28.6 | Python 3.14.10, NumPy 2.5.5 |
+| E8 | Blind KRK Kriegspiel (M9) | `9a5fb6e4a031` | 2026-12-09 | 17.7 | Python 3.14.10, NumPy 2.5.5 |
+| E9 | Perception: noisy board readings (M10) | `9a5fb6e4a031` | 2026-12-09 | 4.7 | Python 3.14.10, NumPy 2.5.5 |
+| E10 | Learning from games (M12) | `9a5fb6e4a031` | 2026-12-09 | 38.8 | Python 3.14.10, NumPy 2.5.5 |
+| E11 | Theory of mind in self-play (M11) | `9a5fb6e4a031` | 2026-12-09 | 36.2 | Python 3.14.10, NumPy 2.5.5 |
+| E12 | Rated tournament (internal Elo) | `9a5fb6e4a031` | 2026-12-09 | 2103.7 | Python 3.14.10, NumPy 2.5.5 |
+| E13 | Scaling of internal Elo with compute | `9a5fb6e4a031` | 2026-12-09 | 0.2 | Python 3.14.10, NumPy 2.5.5 |
+| E14 | Strength across generative-model dimensions | `9a5fb6e4a031` | 2026-12-09 | 4.1 | Python 3.14.10, NumPy 2.5.5 |
+| E15 | Functional form of strength scaling | `9a5fb6e4a031` | 2026-12-09 | 3.1 | Python 3.14.10, NumPy 2.5.5 |
+| E16 | Interactions of model dimensions with planning depth | `9a5fb6e4a031` | 2026-12-09 | 124.4 | Python 3.14.10, NumPy 2.5.5 |
+| E17 | Probing against hard-to-distinguish opponent types | `9a5fb6e4a031` | 2026-12-09 | 9.3 | Python 3.14.10, NumPy 2.5.5 |
+| B | Baselines (model-only track) | `9a5fb6e4a031` | 2026-12-09 | 27.7 | Python 3.14.10, NumPy 2.5.5 |
 
 
 

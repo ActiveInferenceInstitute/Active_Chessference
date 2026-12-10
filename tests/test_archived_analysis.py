@@ -39,8 +39,8 @@ class ArchivedAnalysisTests(unittest.TestCase):
         self.assertEqual(e16["replicates"], 1000)
         self.assertEqual(len(e16["contrasts"]), 10)
         gamma = next(row for row in e16["contrasts"] if row["symbol"] == "γ")
-        self.assertEqual(gamma["pointwise_interval"], [-272.1, 58.6])
-        self.assertEqual(gamma["simultaneous_interval"], [-343.0445, 128.4445])
+        self.assertEqual(gamma["pointwise_interval"], [-267.2, 64.6])
+        self.assertEqual(gamma["simultaneous_interval"], [-336.0711, 130.8711])
         epistemic = e16["contrasts"][0]
         self.assertEqual(epistemic["rated_players"][2:], ["gnn-h1", "gnn-h1"])
         self.assertEqual(e17["total_games"], 1536)

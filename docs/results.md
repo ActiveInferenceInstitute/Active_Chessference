@@ -8,7 +8,7 @@ claims (SPEC §18.2): no Elo is estimated and the opponents are deliberately wea
 
 ## V: Rules-oracle validation
 
-Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `af19ae86494f751fccf9abb56f0f26e56416dae7` · Python 3.12.16, NumPy 2.5.5, Linux x86_64 · measured 2026-12-01 · 31.6 s
+Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `9a5fb6e4a0319b7350639d6051f697396afb5737` · Python 3.14.10, NumPy 2.5.5, Darwin arm64 · measured 2026-12-09 · 17.5 s
 
 | Position | Depth | Nodes | Reference | Match |
 | --- | ---: | ---: | ---: | --- |
@@ -37,28 +37,28 @@ Differential check against python-chess 1.11.2: 200 random games, 74843 plies; l
 
 ## M: GNN model inventory
 
-Command `uv run --locked --no-sync python scripts/run_experiments.py --only M,E1,A1` · commit `fc388ba9d52797ae9f1eb3da7bf24cfa56636188` · Python 3.12.16, NumPy 2.5.5, Linux x86_64 · measured 2026-12-01 · 3.2 s
+Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `9a5fb6e4a0319b7350639d6051f697396afb5737` · Python 3.14.10, NumPy 2.5.5, Darwin arm64 · measured 2026-12-09 · 4.8 s
 
 | Model | Family | Tier | Hidden factors | Modalities | Edges | Inline tensors | Conforms | SHA-256 |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| `endgame_kpk_m2` | M2 | T-B+T-C | 1 | 2 | 13 | 3 | yes | fcafb75afb6c |
-| `endgame_kqk_m4` | M4 | T-B+T-C | 1 | 2 | 13 | 3 | yes | 347ab5a6e016 |
-| `endgame_krk_m3` | M3 | T-B+T-C | 1 | 2 | 13 | 3 | yes | 9a4b3ee377e4 |
-| `eval_uncertainty_m7` | M7 | T-A | 1 | 4 | 17 | 7 | yes | c5a80f8ad564 |
-| `full_board_m5` | M5+M6 | T-C | 70 | 71 | 500 | 18 | yes | 4ea1a935d0d8 |
-| `hexapawn_m0_black` | M0 | T-A | 1 | 2 | 13 | 7 | yes | 6565f5ca356d |
-| `hexapawn_m0_white` | M0 | T-A | 1 | 2 | 13 | 7 | yes | 44a5a7560ae6 |
-| `hierarchical_m8` | M8 | T-A | 2 | 3 | 23 | 14 | yes | 048ba2984c65 |
-| `kriegspiel_krk_m9` | M9 | T-C | 3 | 6 | 38 | 7 | yes | 7672581aedd3 |
-| `learning_m12` | M12 | T-A | 1 | 1 | 10 | 5 | yes | cd133e7766da |
-| `minichess_gardner_m1` | M1 | T-C | 29 | 30 | 213 | 16 | yes | b2a3a4c075fb |
-| `multiagent_m11` | M11 | T-C | 70 | 71 | 500 | 18 | yes | 90eb25cc96e9 |
-| `perception_m10` | M10 | T-C | 70 | 71 | 500 | 18 | yes | 571320878ab7 |
+| `endgame_kpk_m2` | M2 | T-B+T-C | 1 | 2 | 13 | 3 | yes | 74546ea2754f |
+| `endgame_kqk_m4` | M4 | T-B+T-C | 1 | 2 | 13 | 3 | yes | 9d1b66c514de |
+| `endgame_krk_m3` | M3 | T-B+T-C | 1 | 2 | 13 | 3 | yes | 4ba51d9ed17f |
+| `eval_uncertainty_m7` | M7 | T-A | 1 | 4 | 17 | 7 | yes | a141c8445985 |
+| `full_board_m5` | M5+M6 | T-C | 70 | 71 | 500 | 18 | yes | 4360ec6cb25e |
+| `hexapawn_m0_black` | M0 | T-A | 1 | 2 | 13 | 7 | yes | c3f0511c1e6d |
+| `hexapawn_m0_white` | M0 | T-A | 1 | 2 | 13 | 7 | yes | bcf20785a313 |
+| `hierarchical_m8` | M8 | T-A | 2 | 3 | 23 | 14 | yes | f6404bb01ac6 |
+| `kriegspiel_krk_m9` | M9 | T-C | 3 | 6 | 38 | 7 | yes | dc4f720b1574 |
+| `learning_m12` | M12 | T-A | 1 | 1 | 10 | 5 | yes | b11924866333 |
+| `minichess_gardner_m1` | M1 | T-C | 29 | 30 | 213 | 16 | yes | 902f61ab7e8f |
+| `multiagent_m11` | M11 | T-C | 70 | 71 | 500 | 18 | yes | c47fb2e2bcb3 |
+| `perception_m10` | M10 | T-C | 70 | 71 | 500 | 18 | yes | fe8991f4352c |
 | `strategic_regime` | strategic_exemplar | T-A | 1 | 1 | 11 | 5 | yes | 1876194e979a |
 
 ## C1: Computational complexity (GNN estimator, exact sizes, chess)
 
-Command `uv run --locked --no-sync python scripts/run_experiments.py --only C1` · commit `9f17b605f9f9cd9065fa235e4d0abc02681bb36b` · Python 3.12.16, NumPy 2.5.5, Linux x86_64 · measured 2026-12-01 · 170.5 s
+Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `9a5fb6e4a0319b7350639d6051f697396afb5737` · Python 3.14.10, NumPy 2.5.5, Darwin arm64 · measured 2026-12-09 · 89.0 s
 
 Exact accounting (log10 sizes, from the parsed documents) beside the pinned GNN
 resource estimator's heuristics (`gnn.type_checker.estimation`, memory in KB at
@@ -69,16 +69,16 @@ its per-type element widths, symbolic dimensions resolved by its own rules).
 | `endgame_kpk_m2` | T-B+T-C | 4.912 | — | 10.9033 | 17 | 1325986 | 3.387e+08 | 1.667e+11 |
 | `endgame_kqk_m4` | T-B+T-C | 4.2573 | — | 10.0587 | 40 | 369664 | 4.599e+07 | 8.179e+09 |
 | `endgame_krk_m3` | T-B+T-C | 4.3417 | — | 10.0258 | 27 | 400689 | 4.333e+07 | 1.206e+10 |
-| `eval_uncertainty_m7` | T-A | 0.6021 | — | 1.5051 | 75 | 0 | 0.3711 | 795 |
-| `full_board_m5` | T-C | 75.8723 | 151.9 | 77.0 | 1036 | 0 | 12.18 | 1.411e+05 |
-| `hexapawn_m0_black` | T-A | 1.6021 | — | 3.8062 | 8248 | 0 | 32.57 | 4.18e+04 |
-| `hexapawn_m0_white` | T-A | 1.5563 | — | 3.7147 | 6704 | 0 | 26.51 | 3.404e+04 |
-| `hierarchical_m8` | T-A | 1.2041 | — | 1.8062 | 215 | 0 | 0.9297 | 1170 |
-| `kriegspiel_krk_m9` | T-C | 5.4253 | — | 3.6258 | 8403 | 0 | 70.91 | 4.18e+05 |
-| `learning_m12` | T-A | 0.6021 | — | 2.9405 | 39 | 0 | 0.2031 | 885 |
-| `minichess_gardner_m1` | T-C | 30.2702 | 60.72 | 30.8038 | 449 | 0 | 4.793 | 5.497e+04 |
-| `multiagent_m11` | T-C | 75.9693 | 151.9 | 77.0 | 1054 | 0 | 12.26 | 1.46e+05 |
-| `perception_m10` | T-C | 75.8723 | 151.9 | 77.0 | 1036 | 0 | 12.18 | 1.411e+05 |
+| `eval_uncertainty_m7` | T-A | 0.6021 | — | 1.5051 | 75 | 0 | 0.3828 | 795 |
+| `full_board_m5` | T-C | 75.8723 | 151.9 | 77.0 | 1036 | 0 | 3.93e+74 | 3.202e+78 |
+| `hexapawn_m0_black` | T-A | 1.6021 | — | 3.8062 | 8248 | 0 | 32.6 | 4.18e+04 |
+| `hexapawn_m0_white` | T-A | 1.5563 | — | 3.7147 | 6704 | 0 | 26.54 | 3.404e+04 |
+| `hierarchical_m8` | T-A | 1.2041 | — | 1.8062 | 215 | 0 | 0.957 | 1170 |
+| `kriegspiel_krk_m9` | T-C | 5.4253 | — | 3.6258 | 8403 | 0 | 166.7 | 4.382e+05 |
+| `learning_m12` | T-A | 0.6021 | — | 2.9405 | 39 | 0 | 8.688 | 5225 |
+| `minichess_gardner_m1` | T-C | 30.2702 | 60.72 | 30.8038 | 449 | 0 | 2.547e+28 | 2.942e+32 |
+| `multiagent_m11` | T-C | 75.9693 | 151.9 | 77.0 | 1054 | 0 | 3.93e+74 | 3.202e+78 |
+| `perception_m10` | T-C | 75.8723 | 151.9 | 77.0 | 1036 | 0 | 3.93e+74 | 3.202e+78 |
 | `strategic_regime` | T-A | 0.4771 | — | 1.4314 | 45 | 0 | 0.2422 | 225 |
 
 Random games (200, rules oracle): mean branching 22.942, max 73, mean length 327.9 plies. GNN self-play (4 games, capped): mean branching 32.851, mean length 73.8 plies. python-chess histogram identical: True. The 218-move record position: oracle 218, python-chess 218.
@@ -89,28 +89,28 @@ Random games (200, rules oracle): mean branching 22.942, max 73, mean length 327
 | 2 | 4/4 | 8 | 809.5 | 849.1 | 400–1134 |
 | 3 | 2/2 | 8 | 2281.9 | 2659.9 | 1370–4318 |
 | 3 | 4/4 | 8 | 4252.6 | 4695.6 | 2502–8430 |
-| 4 | 2/2 | 8 | 5472.1 | 5943.9 | 3625–8277 |
-| 4 | 4/4 | 8 | 16608.2 | 17831.6 | 11023–24937 |
+| 4 | 2/2 | 8 | 5472.2 | 5943.9 | 3625–8276 |
+| 4 | 4/4 | 8 | 16610.6 | 17831.6 | 11043–24937 |
 
-Exact models: Hexapawn 135 reachable positions; KPK 165676 canonical of 524288 raw; KQK 46137 canonical of 524288 raw; KRK 50015 canonical of 524288 raw; Gardner minichess perft [7, 53, 506, 4775, 52512].
+Exact models: Hexapawn 135 reachable positions; KQK 46137 canonical of 524288 raw; KRK 50015 canonical of 524288 raw; KPK 165676 canonical of 524288 raw; Gardner minichess perft [7, 53, 506, 4775, 52512].
 
 ## E1: Hexapawn exact agents (M0)
 
-Command `uv run --locked --no-sync python scripts/run_experiments.py --only M,E1,A1` · commit `fc388ba9d52797ae9f1eb3da7bf24cfa56636188` · Python 3.12.16, NumPy 2.5.5, Linux x86_64 · measured 2026-12-01 · 0.2 s
+Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `9a5fb6e4a0319b7350639d6051f697396afb5737` · Python 3.14.10, NumPy 2.5.5, Darwin arm64 · measured 2026-12-09 · 0.1 s
 
 | Agent | Opponent | Games | Wins |
 | --- | --- | ---: | ---: |
-| black | perfect | 500 | 500 |
-| black | uniform | 500 | 500 |
-| white | perfect | 500 | 0 |
 | white | uniform | 500 | 436 |
+| white | perfect | 500 | 0 |
+| black | uniform | 500 | 500 |
+| black | perfect | 500 | 500 |
 
 Hexapawn is a second-player win; a perfect Black never loses, so the white
 agent's zero against the perfect opponent is the theoretical value.
 
 ## E1m: Gardner minichess agent (M1)
 
-Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `af19ae86494f751fccf9abb56f0f26e56416dae7` · Python 3.12.16, NumPy 2.5.5, Linux x86_64 · measured 2026-12-01 · 4.0 s
+Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `9a5fb6e4a0319b7350639d6051f697396afb5737` · Python 3.14.10, NumPy 2.5.5, Darwin arm64 · measured 2026-12-09 · 2.1 s
 
 Gardner 5x5 start-position perft, depths 1-4: 7, 53, 506, 4775 (self-computed; cross-checked against an independent naive generator in `tests/test_minichess.py`).
 
@@ -119,24 +119,24 @@ unfinished games hit 150 plies.
 
 | Opponent | Games | Win | Draw | Loss | Unfinished | Mean plies | Game wall s per agent move |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| greedy-material | 10 | 10 | 0 | 0 | 0 | 38.3 | 0.0129 |
-| random | 10 | 10 | 0 | 0 | 0 | 17.9 | 0.0168 |
+| random | 10 | 10 | 0 | 0 | 0 | 17.9 | 0.0082 |
+| greedy-material | 10 | 10 | 0 | 0 | 0 | 38.3 | 0.0068 |
 
 Illegal moves: 0 in 562 plies, each replayed through the minichess oracle.
 
 ## TB: Endgame tablebases (packaged sidecars)
 
-Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `af19ae86494f751fccf9abb56f0f26e56416dae7` · Python 3.12.16, NumPy 2.5.5, Linux x86_64 · measured 2026-12-01 · 0.2 s
+Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `9a5fb6e4a0319b7350639d6051f697396afb5737` · Python 3.14.10, NumPy 2.5.5, Darwin arm64 · measured 2026-12-09 · 0.0 s
 
 | Endgame | black_draws | black_max_dtm | black_to_move | black_wins | canonical_positions | max_white_mate_moves | max_white_moves | white_draws | white_max_dtm | white_nonterminal | white_to_move | white_wins |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| KPK | 35210 | 56 | 84012 | 48802 | 165676 | 28 | 12 | 19184 | 55 | 81662 | 81664 | 62480 |
 | KQK | 2896 | 20 | 28056 | 25160 | 46137 | 10 | 35 | 0 | 19 | 18081 | 18081 | 18081 |
 | KRK | 2796 | 32 | 28056 | 25260 | 50015 | 16 | 22 | 0 | 31 | 21959 | 21959 | 21959 |
+| KPK | 35210 | 56 | 84012 | 48802 | 165676 | 28 | 12 | 19184 | 55 | 81662 | 81664 | 62480 |
 
 ## E2: KPK result class against the tablebase (M2)
 
-Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `af19ae86494f751fccf9abb56f0f26e56416dae7` · Python 3.12.16, NumPy 2.5.5, Linux x86_64 · measured 2026-12-01 · 8.2 s
+Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `9a5fb6e4a0319b7350639d6051f697396afb5737` · Python 3.14.10, NumPy 2.5.5, Darwin arm64 · measured 2026-12-09 · 5.6 s
 
 The M2 agent plays 2000 seeded canonical KPK positions (White to
 move) to mate, handing over to the M4 (KQK) or M3 (KRK) agent after promotion, for at
@@ -154,7 +154,7 @@ positions.
 
 ## E3: KRK and KQK moves-to-mate regret (M3, M4)
 
-Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `af19ae86494f751fccf9abb56f0f26e56416dae7` · Python 3.12.16, NumPy 2.5.5, Linux x86_64 · measured 2026-12-01 · 15.1 s
+Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `9a5fb6e4a0319b7350639d6051f697396afb5737` · Python 3.14.10, NumPy 2.5.5, Darwin arm64 · measured 2026-12-09 · 9.4 s
 
 Seeded White-to-move positions (every one a tablebase win) are played to mate for at
 most 60 White moves. Regret is White moves minus the
@@ -173,7 +173,7 @@ over the games that ended in mate.
 | KQK | tablebase optimal | 16.0 | 12 | 500/500 | 0.0 | 0 | 500/500 | 5.166 |
 | KQK | tablebase optimal | 16.0 | 6 | 371/500 | 0.55 | 41 | 500/500 | 6.594 |
 | KQK | uniform | 0.25 | 12 | 500/500 | 0.59 | 4 | 500/500 | 4.698 |
-| KQK | uniform | 0.25 | 6 | 481/500 | 1.401 | 11 | 500/500 | 4.892 |
+| KQK | uniform | 0.25 | 6 | 479/500 | 1.374 | 15 | 500/500 | 4.89 |
 | KQK | uniform | 2.0 | 12 | 500/500 | 0.712 | 4 | 500/500 | 4.682 |
 | KQK | uniform | 2.0 | 6 | 481/500 | 0.757 | 5 | 500/500 | 4.682 |
 | KQK | uniform | 16.0 | 12 | 477/500 | 0.771 | 4 | 500/500 | 4.708 |
@@ -193,15 +193,15 @@ over the games that ended in mate.
 
 ## E4: Metareasoning: when to search deeper (M7)
 
-Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `af19ae86494f751fccf9abb56f0f26e56416dae7` · Python 3.12.16, NumPy 2.5.5, Linux x86_64 · measured 2026-12-01 · 119.9 s
+Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `9a5fb6e4a0319b7350639d6051f697396afb5737` · Python 3.14.10, NumPy 2.5.5, Darwin arm64 · measured 2026-12-09 · 88.0 s
 
 30 held-out positions (seeds from 1000); the EFE policy queried the deep search on 30% of them. 'Agreement' compares the move each policy plays with the deep search's choice; seconds count the shallow search plus, when queried, the deep one.
 
 | Policy | Agreement with deep choice | Seconds per move |
 | --- | ---: | ---: |
-| always_shallow | 0.6 | 0.265 |
-| efe_query | 0.733 | 0.778 |
-| always_deep | 1.0 | 1.977 |
+| always_shallow | 0.6 | 0.203 |
+| efe_query | 0.733 | 0.591 |
+| always_deep | 1.0 | 1.497 |
 
 | Gap bin | Positions | Query rate | Shallow agrees with deep |
 | --- | ---: | ---: | ---: |
@@ -210,37 +210,37 @@ Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit 
 | 2 | 12 | 0.0 | 0.583 |
 | 3 | 4 | 0.0 | 0.75 |
 
-Against greedy-material (2 game(s), colours alternate): 2 wins, 0 draws, 0 losses, 0 unfinished; deep-query rate 37%; 0.918 s per agent move.
+Against greedy-material (2 game(s), colours alternate): 2 wins, 0 draws, 0 losses, 0 unfinished; deep-query rate 37%; 0.651 s per agent move.
 
 ## E5: Opponent-type identification (M6)
 
-Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `af19ae86494f751fccf9abb56f0f26e56416dae7` · Python 3.12.16, NumPy 2.5.5, Linux x86_64 · measured 2026-12-01 · 124.9 s
+Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `9a5fb6e4a0319b7350639d6051f697396afb5737` · Python 3.14.10, NumPy 2.5.5, Darwin arm64 · measured 2026-12-09 · 70.9 s
 
 The full-board agent (White) plays 40 plies against a synthetic opponent that samples from one declared type.
 
 | True type | Games | Mode correct | Mean posterior on true type | Median opponent moves until the mode stays correct |
 | --- | ---: | ---: | ---: | ---: |
+| uniform | 8 | 8 | 0.9069 | 1.0 |
 | materialist | 8 | 7 | 0.841 | 5.5 |
 | positional | 8 | 8 | 0.9879 | 1.5 |
 | tactician | 8 | 8 | 1.0 | 2.0 |
-| uniform | 8 | 8 | 0.9069 | 1.0 |
 
 ## A1: Objective ablation: KL risk vs expected cost
 
-Command `uv run --locked --no-sync python scripts/run_experiments.py --only M,E1,A1` · commit `fc388ba9d52797ae9f1eb3da7bf24cfa56636188` · Python 3.12.16, NumPy 2.5.5, Linux x86_64 · measured 2026-12-01 · 6.0 s
+Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `9a5fb6e4a0319b7350639d6051f697396afb5737` · Python 3.14.10, NumPy 2.5.5, Darwin arm64 · measured 2026-12-09 · 3.1 s
 
 | Variant | Mate-in-one choice (Ra8#) | Hanging-queen choice (Bxg5) | Mates vs random from `4k3/8/8/8/8/8/8/R2QK3 w Q - 0 1` | Mean plies |
 | --- | --- | --- | ---: | ---: |
+| kl_c2 | Ra5 | Qd3 | 0/4 | 58.5 |
+| kl_c8 | Ra8# | Bxg5 | 3/4 | 81.75 |
 | cost_c8 | Ra8# | Bxg5 | 4/4 | 16.5 |
 | declared | Ra8# | Bxg5 | 4/4 | 5.0 |
-| kl_c2 | Ra5 | Qd3 | 0/4 | 58.5 |
-| kl_c8 | Ra8# | Bxg5 | 3/4 | 79.75 |
 
 KL risk against softmax(-2, 0, 2): certain win 0.1429 nats, 97.55% win 0.0872 nats (the target puts 0.1173 on a draw). Against softmax(-8, 0, 8): 0.000336 and 0.1732 nats.
 
 ## E6: Probing moves: the epistemic term (M6)
 
-Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `af19ae86494f751fccf9abb56f0f26e56416dae7` · Python 3.12.16, NumPy 2.5.5, Linux x86_64 · measured 2026-12-01 · 79.0 s
+Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `9a5fb6e4a0319b7350639d6051f697396afb5737` · Python 3.14.10, NumPy 2.5.5, Darwin arm64 · measured 2026-12-09 · 41.1 s
 
 Each agent plays 30-ply games (3 seeds per type) against synthetic typed opponents. 'Changed' counts decisions where the chosen move is not the pragmatic-only minimum (expected cost plus continuation); for the ablation, which excludes the epistemic term from G, it is zero by construction.
 
@@ -253,42 +253,42 @@ Median opponent moves until the posterior mode stays on the true type:
 
 | True type | gnn-epistemic | gnn-pragmatic-only |
 | --- | ---: | ---: |
+| uniform | 2.0 | 2.0 |
 | materialist | 5.0 | 5.0 |
 | positional | 2.0 | 2.0 |
 | tactician | 2.0 | 2.0 |
-| uniform | 2.0 | 2.0 |
 
 ## E7: Hierarchy ablation: flat vs M8
 
-Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `af19ae86494f751fccf9abb56f0f26e56416dae7` · Python 3.12.16, NumPy 2.5.5, Linux x86_64 · measured 2026-12-01 · 56.5 s
+Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `9a5fb6e4a0319b7350639d6051f697396afb5737` · Python 3.14.10, NumPy 2.5.5, Darwin arm64 · measured 2026-12-09 · 28.6 s
 
 2 game(s) per opponent (colours alternate, at most 120 plies) at the same level-1 horizon.
 
 | Agent | Opponent | Win | Draw | Loss | Unfinished | Seconds per agent move |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| flat | greedy-material | 2 | 0 | 0 | 0 | 0.208 |
-| flat | random | 2 | 0 | 0 | 0 | 0.208 |
-| flat | typed-tactician | 2 | 0 | 0 | 0 | 0.208 |
-| hierarchical | greedy-material | 2 | 0 | 0 | 0 | 0.209 |
-| hierarchical | random | 2 | 0 | 0 | 0 | 0.209 |
-| hierarchical | typed-tactician | 2 | 0 | 0 | 0 | 0.209 |
+| flat | random | 2 | 0 | 0 | 0 | 0.113 |
+| flat | greedy-material | 2 | 0 | 0 | 0 | 0.113 |
+| flat | typed-tactician | 2 | 0 | 0 | 0 | 0.113 |
+| hierarchical | random | 2 | 0 | 0 | 0 | 0.098 |
+| hierarchical | greedy-material | 2 | 0 | 0 | 0 | 0.098 |
+| hierarchical | typed-tactician | 2 | 0 | 0 | 0 | 0.098 |
 
 Plan selections over 51 level-3 updates: attack 49%, consolidate 0%, convert 49%, defend 2%; 7 switches.
 
 ## E8: Blind KRK Kriegspiel (M9)
 
-Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `af19ae86494f751fccf9abb56f0f26e56416dae7` · Python 3.12.16, NumPy 2.5.5, Linux x86_64 · measured 2026-12-01 · 38.2 s
+Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `9a5fb6e4a0319b7350639d6051f697396afb5737` · Python 3.14.10, NumPy 2.5.5, Darwin arm64 · measured 2026-12-09 · 17.7 s
 
 White (king and rook) cannot see the Black king; start positions are seeded from 2000, disjoint from the pilot seeds used to choose the declared preference constants. Games stop after 60 White moves.
 
 | White agent | Defender | Games | Mate | Stalemate | Rook lost | Unfinished | Mean moves to mate | Mean illegal attempts | Min belief on true square |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| efe | capturing | 30 | 19 | 0 | 1 | 10 | 25.6 | 2.0 | 0.002573 |
 | efe | uniform | 30 | 19 | 0 | 1 | 10 | 25.6 | 2.0 | 0.002573 |
-| no-epistemic | capturing | 30 | 2 | 0 | 3 | 25 | 22.5 | 0.87 | 0.000154 |
 | no-epistemic | uniform | 30 | 2 | 0 | 3 | 25 | 22.5 | 0.87 | 0.000154 |
-| random | capturing | 30 | 0 | 0 | 30 | 0 | — | 0.6 | 0.002242 |
 | random | uniform | 30 | 0 | 1 | 22 | 7 | — | 0.83 | 0.000591 |
+| efe | capturing | 30 | 19 | 0 | 1 | 10 | 25.6 | 2.0 | 0.002573 |
+| no-epistemic | capturing | 30 | 2 | 0 | 3 | 25 | 22.5 | 0.87 | 0.000154 |
+| random | capturing | 30 | 0 | 0 | 30 | 0 | — | 0.6 | 0.002242 |
 
 The last column is the smallest probability the exact filter gave the king's true
 square at the start of any White turn; it stays positive because the declared
@@ -296,7 +296,7 @@ defender model keeps every legal move in its support.
 
 ## E9: Perception: noisy board readings (M10)
 
-Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `af19ae86494f751fccf9abb56f0f26e56416dae7` · Python 3.12.16, NumPy 2.5.5, Linux x86_64 · measured 2026-12-01 · 9.3 s
+Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `9a5fb6e4a0319b7350639d6051f697396afb5737` · Python 3.14.10, NumPy 2.5.5, Darwin arm64 · measured 2026-12-09 · 4.7 s
 
 12 seeded games against typed opponents. At each noise level the same noisy readings feed both methods. The M10 document declares noise 0.1; the other levels use the same camera function.
 
@@ -315,7 +315,7 @@ update marginalised over the reply.
 
 ## E10: Learning from games (M12)
 
-Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `af19ae86494f751fccf9abb56f0f26e56416dae7` · Python 3.12.16, NumPy 2.5.5, Linux x86_64 · measured 2026-12-01 · 81.0 s
+Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `9a5fb6e4a0319b7350639d6051f697396afb5737` · Python 3.14.10, NumPy 2.5.5, Darwin arm64 · measured 2026-12-09 · 38.8 s
 
 Parameter recovery: in independent synthetic corpora White samples from one declared
 type with a chosen precision against a random mover; beta is refitted by maximum
@@ -345,14 +345,14 @@ Calibration of the M6 opponent-type posterior (10 games per type,
 | Opponent moves observed | n | Accuracy | ECE | Brier | Log loss |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 1 | 40 | 0.375 | 0.164 | 0.6784 | 1.2419 |
-| 10 | 40 | 0.975 | 0.0457 | 0.0333 | 0.0606 |
-| 15 | 39 | 0.9744 | 0.0175 | 0.0172 | 0.0247 |
 | 3 | 40 | 0.425 | 0.2148 | 0.6355 | 1.1084 |
 | 5 | 40 | 0.925 | 0.136 | 0.1645 | 0.3002 |
+| 10 | 40 | 0.975 | 0.0457 | 0.0333 | 0.0606 |
+| 15 | 39 | 0.9744 | 0.0175 | 0.0172 | 0.0247 |
 
 ## E11: Theory of mind in self-play (M11)
 
-Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `af19ae86494f751fccf9abb56f0f26e56416dae7` · Python 3.12.16, NumPy 2.5.5, Linux x86_64 · measured 2026-12-01 · 77.1 s
+Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `9a5fb6e4a0319b7350639d6051f697396afb5737` · Python 3.14.10, NumPy 2.5.5, Darwin arm64 · measured 2026-12-09 · 36.2 s
 
 4 game(s) from seeded random 4-ply openings, both colours, at most 120 plies.
 
@@ -360,199 +360,199 @@ Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit 
 | --- | ---: | ---: | ---: | ---: |
 | vs k = 0 | 2 | 1 | 1 | 0 |
 
-Mean final type posterior of the k = 1 agent against the k = 0 agent: materialist 0.00, mirror 0.56, positional 0.00, tactician 0.44, uniform 0.00. Against a synthetic opponent sampling from the mirror type, the mean final posterior on mirror is 1.00. Seconds per move: k = 1 0.315, k = 0 0.291.
+Mean final type posterior of the k = 1 agent against the k = 0 agent: uniform 0.00, materialist 0.00, positional 0.00, tactician 0.44, mirror 0.56. Against a synthetic opponent sampling from the mirror type, the mean final posterior on mirror is 1.00. Seconds per move: k = 1 0.145, k = 0 0.14.
 
 ## E12: Rated tournament (internal Elo)
 
-Command `uv run --locked --no-sync python scripts/run_experiments.py --only E12,E13` · commit `4373701d3f8e17854f93e8998f6e556471f27cb1` · Python 3.12.16, NumPy 2.5.5, Linux x86_64 · measured 2026-12-01 · 3222.2 s
+Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `9a5fb6e4a0319b7350639d6051f697396afb5737` · Python 3.14.10, NumPy 2.5.5, Darwin arm64 · measured 2026-12-09 · 2103.7 s
 
-816 games over 51 pairings (8 openings, both colours), ply cap 80 after the opening, adjudication at a material lead of 3.0 pawns (260 games adjudicated); 4 worker processes, 3216.1 s wall time (12712.4 s spent choosing moves in total).
+816 games over 51 pairings (8 openings, both colours), ply cap 80 after the opening, adjudication at a material lead of 3.0 pawns (262 games adjudicated); 4 worker processes, 2100.5 s wall time (8315.5 s spent choosing moves in total).
 
 Bradley-Terry ratings on the Elo scale, random mover = 0, with one virtual draw per pairing; 95% intervals from 1000 bootstrap resamples of games within pairings. LOS is the bootstrap probability of out-rating the next player. These are internal ratings in this pool, not FIDE Elo. 'Positions evaluated' counts feature-vector evaluations (the planner's leaf and reply evaluations, and the typed samplers' move scoring); the greedy and random movers compute no features.
 
 | Rank | Player | Elo | 95% interval | Games | Score | LOS vs next | Positions evaluated / move | Seconds / move |
 | ---: | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | gnn-meta | 1051.8 | [930.7, 1211.2] | 48 | 42.0 | 0.828 | 2611.69 | 0.58537 |
-| 2 | gnn-h4 | 983.5 | [897.2, 1092.4] | 128 | 113.0 | 0.566 | 7359.69 | 1.65092 |
-| 3 | gnn-h3 | 978.0 | [882.1, 1093.5] | 128 | 112.5 | 0.584 | 6577.25 | 1.42318 |
-| 4 | gnn-tom | 966.7 | [869.2, 1089.7] | 48 | 39.0 | 0.615 | 1129.32 | 0.26925 |
-| 5 | gnn-kl8 | 941.7 | [842.9, 1087.0] | 48 | 38.0 | 0.585 | 1020.7 | 0.24555 |
-| 6 | gnn-h2 | 931.8 | [863.9, 1027.2] | 208 | 146.5 | 0.499 | 1096.11 | 0.26675 |
-| 7 | gnn-noepi | 929.6 | [823.0, 1071.0] | 48 | 37.5 | 0.881 | 1085.01 | 0.25014 |
-| 8 | gnn-hier | 840.3 | [723.5, 976.5] | 48 | 33.5 | 1.0 | 986.46 | 0.23307 |
-| 9 | gnn-h1 | 632.3 | [568.4, 712.5] | 208 | 88.5 | 1.0 | 28.04 | 0.00807 |
-| 10 | typed-tactician | 416.9 | [350.6, 507.6] | 208 | 56.5 | 1.0 | 30.13 | 0.00582 |
-| 11 | greedy | 297.2 | [233.4, 373.6] | 128 | 40.5 | 0.971 | 0.0 | 0.00023 |
-| 12 | typed-positional | 231.0 | [167.1, 300.7] | 128 | 32.5 | 0.893 | 23.5 | 0.00418 |
-| 13 | typed-materialist | 188.5 | [125.0, 257.8] | 128 | 27.5 | 1.0 | 21.2 | 0.00397 |
-| 14 | random | 0.0 | [0.0, 0.0] | 128 | 8.5 | — | 0.0 | 6e-05 |
+| 1 | gnn-meta | 1048.7 | [930.6, 1206.6] | 48 | 42.0 | 0.775 | 2609.59 | 0.27272 |
+| 2 | gnn-h4 | 994.7 | [907.5, 1110.4] | 128 | 114.5 | 0.717 | 7333.64 | 1.40003 |
+| 3 | gnn-tom | 963.9 | [866.6, 1086.8] | 48 | 39.0 | 0.553 | 1129.39 | 0.13489 |
+| 4 | gnn-h3 | 951.0 | [858.4, 1061.8] | 128 | 110.5 | 0.558 | 6555.27 | 0.78549 |
+| 5 | gnn-kl8 | 938.9 | [840.9, 1083.6] | 48 | 38.0 | 0.591 | 1020.77 | 0.12186 |
+| 6 | gnn-h2 | 927.9 | [858.0, 1021.0] | 208 | 146.5 | 0.492 | 1097.08 | 0.14375 |
+| 7 | gnn-noepi | 926.8 | [820.7, 1069.7] | 48 | 37.5 | 0.881 | 1085.09 | 0.13662 |
+| 8 | gnn-hier | 837.8 | [722.4, 973.7] | 48 | 33.5 | 1.0 | 986.46 | 0.11506 |
+| 9 | gnn-h1 | 629.8 | [568.1, 708.8] | 208 | 88.5 | 1.0 | 28.02 | 0.00383 |
+| 10 | typed-tactician | 419.5 | [353.1, 510.2] | 208 | 57.0 | 1.0 | 30.17 | 0.00319 |
+| 11 | greedy | 297.1 | [233.2, 373.6] | 128 | 40.5 | 0.971 | 0.0 | 0.00013 |
+| 12 | typed-positional | 230.9 | [167.1, 300.6] | 128 | 32.5 | 0.893 | 23.5 | 0.00231 |
+| 13 | typed-materialist | 188.4 | [125.0, 257.6] | 128 | 27.5 | 1.0 | 21.19 | 0.0022 |
+| 14 | random | 0.0 | [0.0, 0.0] | 128 | 8.5 | — | 0.0 | 3e-05 |
 
 Sensitivity of the point ratings to adjudication:
 
 | Player | Without adjudicated games | Adjudicated games as draws |
 | --- | ---: | ---: |
 | random | 0.0 | 0.0 |
-| greedy | -2.7 | 21.8 |
-| typed-materialist | 72.3 | 43.1 |
-| typed-positional | 94.4 | 53.5 |
-| typed-tactician | 204.8 | 210.2 |
-| gnn-h1 | 446.0 | 362.2 |
-| gnn-h2 | 767.5 | 519.1 |
-| gnn-h3 | 773.0 | 554.7 |
-| gnn-h4 | 804.8 | 571.7 |
-| gnn-meta | 890.0 | 592.4 |
-| gnn-hier | 726.3 | 474.1 |
-| gnn-tom | 820.3 | 543.7 |
-| gnn-kl8 | 725.8 | 425.9 |
-| gnn-noepi | 805.9 | 543.7 |
+| greedy | -2.8 | 18.1 |
+| typed-materialist | 72.2 | 39.3 |
+| typed-positional | 94.2 | 49.7 |
+| typed-tactician | 204.4 | 202.8 |
+| gnn-h1 | 446.8 | 358.6 |
+| gnn-h2 | 767.4 | 513.0 |
+| gnn-h3 | 763.5 | 545.7 |
+| gnn-h4 | 814.0 | 571.3 |
+| gnn-meta | 887.0 | 576.7 |
+| gnn-hier | 726.3 | 468.7 |
+| gnn-tom | 820.3 | 538.2 |
+| gnn-kl8 | 725.9 | 420.4 |
+| gnn-noepi | 805.9 | 538.2 |
 
-Terminations: adjudicated 260, checkmate 512, stalemate 34, threefold_repetition 10.
+Terminations: adjudicated 262, checkmate 510, stalemate 34, threefold_repetition 10.
 
 ## E13: Scaling of internal Elo with compute
 
-Command `uv run --locked --no-sync python scripts/run_experiments.py --only E13` · commit `0925c38486610b200fb5af82566c636f35c0f5f8` · Python 3.12.16, NumPy 2.5.5, Linux x86_64 · measured 2026-12-01 · 0.3 s
+Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `9a5fb6e4a0319b7350639d6051f697396afb5737` · Python 3.14.10, NumPy 2.5.5, Darwin arm64 · measured 2026-12-09 · 0.2 s
 
 | GNN player | Horizon | Elo | Positions evaluated / move | Seconds / move |
 | --- | ---: | ---: | ---: | ---: |
-| gnn-h1 | 1 | 632.3 | 28.04 | 0.00807 |
-| gnn-h2 | 2 | 931.8 | 1096.11 | 0.26675 |
-| gnn-h3 | 3 | 978.0 | 6577.25 | 1.42318 |
-| gnn-h4 | 4 | 983.5 | 7359.69 | 1.65092 |
-| gnn-hier | — | 840.3 | 986.46 | 0.23307 |
-| gnn-kl8 | — | 941.7 | 1020.7 | 0.24555 |
-| gnn-meta | — | 1051.8 | 2611.69 | 0.58537 |
-| gnn-noepi | — | 929.6 | 1085.01 | 0.25014 |
-| gnn-tom | — | 966.7 | 1129.32 | 0.26925 |
+| gnn-h1 | 1 | 629.8 | 28.02 | 0.00383 |
+| gnn-h2 | 2 | 927.9 | 1097.08 | 0.14375 |
+| gnn-h3 | 3 | 951.0 | 6555.27 | 0.78549 |
+| gnn-h4 | 4 | 994.7 | 7333.64 | 1.40003 |
+| gnn-meta | — | 1048.7 | 2609.59 | 0.27272 |
+| gnn-hier | — | 837.8 | 986.46 | 0.11506 |
+| gnn-tom | — | 963.9 | 1129.39 | 0.13489 |
+| gnn-kl8 | — | 938.9 | 1020.77 | 0.12186 |
+| gnn-noepi | — | 926.8 | 1085.09 | 0.13662 |
 
-Depth family (gnn-h1, gnn-h2, gnn-h3, gnn-h4): Elo = 425.03 + 151.11 log10(positions/move), slope 95% interval [125.84, 181.8]; 45.5 Elo per doubling of positions evaluated (interval [37.9, 54.7]). Against wall time: slope 158.71 [132.27, 191.0] per decade. Per ply of horizon: 121.96 [97.59, 152.44].
+Depth family (gnn-h1, gnn-h2, gnn-h3, gnn-h4): Elo = 424.36 + 149.81 log10(positions/move), slope 95% interval [124.94, 180.87]; 45.1 Elo per doubling of positions evaluated (interval [37.6, 54.4]). Against wall time: slope 146.53 [122.12, 177.33] per decade. Per ply of horizon: 124.0 [100.26, 153.98].
 
 Marginal gain of each extra ply (paired bootstrap differences; the last column is the deeper player's own score in their direct games):
 
 | Step | Elo gain | 95% interval | P(gain > 0) | Cost ratio | Elo per doubling [95%] | P(smaller per doubling than first step) | Head-to-head |
 | --- | ---: | --- | ---: | ---: | --- | ---: | ---: |
-| gnn-h1 → gnn-h2 | 299.4 | [242.2, 368.2] | 1.0 | 39.09 | 56.6 [45.8, 69.6] | — | 14.5 / 16 |
-| gnn-h2 → gnn-h3 | 46.2 | [-51.9, 150.5] | 0.815 | 6.0 | 17.9 [-20.1, 58.2] | 0.954 | 9.5 / 16 |
-| gnn-h3 → gnn-h4 | 5.5 | [-104.7, 110.8] | 0.563 | 1.12 | 33.8 [-645.5, 683.0] | 0.499 | 7.0 / 16 |
+| gnn-h1 → gnn-h2 | 298.1 | [240.5, 366.1] | 1.0 | 39.15 | 56.3 [45.4, 69.2] | — | 14.5 / 16 |
+| gnn-h2 → gnn-h3 | 23.1 | [-70.3, 125.2] | 0.683 | 5.98 | 9.0 [-27.3, 48.5] | 0.982 | 9.5 / 16 |
+| gnn-h3 → gnn-h4 | 43.7 | [-61.9, 156.6] | 0.814 | 1.12 | 269.8 [-382.4, 967.3] | 0.235 | 8.5 / 16 |
 
-All GNN configurations: slope 159.8 [138.57, 188.43] per decade of positions evaluated (48.1 per doubling); weighted RMSE 44.73 Elo.
+All GNN configurations: slope 158.68 [137.77, 187.93] per decade of positions evaluated (47.8 per doubling); weighted RMSE 46.11 Elo.
 
 For orientation only: self-play experiments with full-width alpha-beta programs reported roughly 200-250 rating points per extra ply at depths of about 3-8 plies (Thompson, 1982); diminishing returns at greater depths were later found with 95% confidence (Heinz, 2001). The depth family here plans 1-4 plies with narrowing beams and a few declared features, so only the form of the relation is comparable; see docs/ratings.md.
 
 | Player | Measured positions / move | Beam model |
 | --- | ---: | ---: |
-| gnn-h1 | 28.04 | 28.0 |
-| gnn-h2 | 1096.11 | 1096.1 |
-| gnn-h3 | 6577.25 | 5929.2 |
-| gnn-h4 | 7359.69 | 7672.8 |
+| gnn-h1 | 28.02 | 28.0 |
+| gnn-h2 | 1097.08 | 1097.1 |
+| gnn-h3 | 6555.27 | 5933.7 |
+| gnn-h4 | 7333.64 | 7679.6 |
 
 ## E14: Strength across generative-model dimensions
 
-Command `uv run --locked --no-sync python scripts/run_experiments.py --only E14` · commit `54952a34cde3ad4f285d36778c6e5ff1e30a02fd` · Python 3.12.16, NumPy 2.5.5, Linux x86_64 · measured 2026-12-01 · 1319.6 s
+Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `9a5fb6e4a0319b7350639d6051f697396afb5737` · Python 3.14.10, NumPy 2.5.5, Darwin arm64 · measured 2026-12-09 · 4.1 s
 
 736 new games over 46 pairings, fitted jointly with E12 (1552 games); anchor random = 0, 1000 stratified bootstrap replicates; 292 new games adjudicated.
-
-**Belief anticipation** (type belief updated inside the plan; reference gnn-h4):
-
-| Player | Value | Elo | 95% interval | Positions / move | vs reference | P(better) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| gnn-h4-static | 0 | 945.4 | 835.2–1064.6 | 7204.64 | -22.6 [-116.1, 71.4] | 0.292 |
-| gnn-h4 | 1 | 968.0 | 892.8–1068.0 | 7157.43 | — | — |
-
-Adjacent steps: gnn-h4-static → gnn-h4 22.6 [-71.4, 116.1].
-
-Best: gnn-h4 (value 1, best in 0.708 of replicates); best minus worst (gnn-h4-static, value 0): 22.6 Elo [-71.4, 116.1], P(> 0) 0.708.
 
 **Depth** (planning horizon (plies); reference gnn-h2):
 
 | Player | Value | Elo | 95% interval | Positions / move | vs reference | P(better) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| gnn-h1 | 1 | 621.3 | 561.5–692.1 | 26.97 | -305.4 [-359.9, -259.6] | 0.0 |
-| gnn-h2 | 2 | 926.7 | 865.3–1012.0 | 1142.92 | — | — |
-| gnn-h3 | 3 | 1003.4 | 935.7–1090.6 | 5998.54 | 76.7 [28.8, 127.7] | 1.0 |
-| gnn-h4 | 4 | 968.0 | 892.8–1068.0 | 7157.43 | 41.3 [-17.4, 96.2] | 0.913 |
+| gnn-h1 | 1 | 618.8 | 558.1–689.7 | 26.95 | -304.7 [-359.5, -259.3] | 0.0 |
+| gnn-h2 | 2 | 923.5 | 863.0–1008.8 | 1143.38 | — | — |
+| gnn-h3 | 3 | 995.2 | 926.7–1083.6 | 5993.67 | 71.7 [25.3, 124.7] | 0.999 |
+| gnn-h4 | 4 | 970.5 | 893.9–1071.6 | 7147.71 | 47.0 [-10.8, 102.2] | 0.937 |
 
-Adjacent steps: gnn-h1 → gnn-h2 305.4 [259.6, 359.9] (56.5 per doubling of cost); gnn-h2 → gnn-h3 76.7 [28.8, 127.7] (32.1 per doubling of cost); gnn-h3 → gnn-h4 -35.4 [-93.4, 21.8].
+Adjacent steps: gnn-h1 → gnn-h2 304.7 [259.3, 359.5] (56.4 per doubling of cost); gnn-h2 → gnn-h3 71.7 [25.3, 124.7] (30.0 per doubling of cost); gnn-h3 → gnn-h4 -24.7 [-83.3, 30.9].
 
-Best: gnn-h3 (value 3, best in 0.888 of replicates); best minus worst (gnn-h1, value 1): 382.1 Elo [331.3, 447.0], P(> 0) 1.0.
+Best: gnn-h3 (value 3, best in 0.798 of replicates); best minus worst (gnn-h1, value 1): 376.4 Elo [326.7, 440.3], P(> 0) 1.0.
 
 **Epistemic** (weight of opponent-type information gain; reference gnn-h2):
 
 | Player | Value | Elo | 95% interval | Positions / move | vs reference | P(better) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| gnn-noepi | 0 | 923.8 | 809.6–1053.3 | 1085.01 | -2.9 [-112.7, 107.0] | 0.463 |
-| gnn-h2 | 1 | 926.7 | 865.3–1012.0 | 1142.92 | — | — |
-| gnn-h2-epi4 | 4 | 892.0 | 796.4–998.5 | 1031.28 | -34.7 [-117.9, 45.2] | 0.19 |
-| gnn-h2-epi16 | 16 | 985.7 | 890.0–1102.1 | 1147.27 | 59.0 [-26.7, 145.7] | 0.912 |
-| gnn-h2-epi64 | 64 | 914.8 | 811.0–1039.6 | 1027.14 | -11.9 [-103.1, 86.3] | 0.417 |
+| gnn-noepi | 0 | 921.4 | 806.9–1049.9 | 1085.09 | -2.1 [-111.3, 108.1] | 0.468 |
+| gnn-h2 | 1 | 923.5 | 863.0–1008.8 | 1143.38 | — | — |
+| gnn-h2-epi4 | 4 | 887.7 | 793.3–996.7 | 1031.28 | -35.8 [-118.3, 43.3] | 0.186 |
+| gnn-h2-epi16 | 16 | 980.9 | 884.9–1095.6 | 1147.27 | 57.4 [-26.7, 144.6] | 0.907 |
+| gnn-h2-epi64 | 64 | 910.4 | 809.3–1032.4 | 1027.14 | -13.1 [-103.7, 84.0] | 0.404 |
 
-Adjacent steps: gnn-noepi → gnn-h2 2.9 [-107.0, 112.7]; gnn-h2 → gnn-h2-epi4 -34.7 [-117.9, 45.2]; gnn-h2-epi4 → gnn-h2-epi16 93.7 [-14.8, 212.0]; gnn-h2-epi16 → gnn-h2-epi64 -70.9 [-186.2, 50.4].
+Adjacent steps: gnn-noepi → gnn-h2 2.1 [-108.1, 111.3]; gnn-h2 → gnn-h2-epi4 -35.8 [-118.3, 43.3]; gnn-h2-epi4 → gnn-h2-epi16 93.2 [-14.7, 211.1]; gnn-h2-epi16 → gnn-h2-epi64 -70.5 [-185.9, 50.2].
 
-Best: gnn-h2-epi16 (value 16, best in 0.701 of replicates); best minus worst (gnn-h2-epi4, value 4): 93.7 Elo [-14.8, 212.0], P(> 0) 0.947.
+Best: gnn-h2-epi16 (value 16, best in 0.694 of replicates); best minus worst (gnn-h2-epi4, value 4): 93.2 Elo [-14.7, 211.1], P(> 0) 0.947.
 
 **Pragmatic** (evaluation preference slope (per pawn); reference gnn-h2):
 
 | Player | Value | Elo | 95% interval | Positions / move | vs reference | P(better) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| gnn-h2-lam0 | 0 | 961.5 | 862.3–1092.5 | 1075.62 | 34.8 [-55.2, 131.2] | 0.77 |
-| gnn-h2 | 0.3 | 926.7 | 865.3–1012.0 | 1142.92 | — | — |
-| gnn-h2-lam1 | 1 | 985.7 | 880.6–1107.7 | 1050.38 | 59.0 [-28.8, 154.3] | 0.899 |
-| gnn-h2-lam3 | 3 | 985.7 | 890.6–1097.6 | 1047.72 | 59.0 [-28.5, 148.2] | 0.911 |
+| gnn-h2-lam0 | 0 | 956.8 | 857.0–1090.2 | 1075.62 | 33.3 [-56.7, 129.5] | 0.764 |
+| gnn-h2 | 0.3 | 923.5 | 863.0–1008.8 | 1143.38 | — | — |
+| gnn-h2-lam1 | 1 | 980.9 | 877.1–1101.3 | 1050.38 | 57.4 [-30.4, 152.6] | 0.895 |
+| gnn-h2-lam3 | 3 | 980.9 | 885.1–1092.4 | 1047.72 | 57.4 [-29.4, 146.1] | 0.909 |
 
-Adjacent steps: gnn-h2-lam0 → gnn-h2 -34.8 [-131.2, 55.2]; gnn-h2 → gnn-h2-lam1 59.0 [-28.8, 154.3]; gnn-h2-lam1 → gnn-h2-lam3 0.0 [-123.3, 124.0].
+Adjacent steps: gnn-h2-lam0 → gnn-h2 -33.3 [-129.5, 56.7]; gnn-h2 → gnn-h2-lam1 57.4 [-30.4, 152.6]; gnn-h2-lam1 → gnn-h2-lam3 0.0 [-122.6, 123.6].
 
-Best: gnn-h2-lam1 (value 1, best in 0.428 of replicates); best minus worst (gnn-h2, value 0.3): 59.0 Elo [-28.8, 154.3], P(> 0) 0.899.
+Best: gnn-h2-lam1 (value 1, best in 0.428 of replicates); best minus worst (gnn-h2, value 0.3): 57.4 Elo [-30.4, 152.6], P(> 0) 0.895.
 
 **Sophistication** (precision over own future choices; reference gnn-h3-b2):
 
 | Player | Value | Elo | 95% interval | Positions / move | vs reference | P(better) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| gnn-h3b2-gam0 | 0 | 945.4 | 833.4–1073.0 | 3544.15 | -104.6 [-231.7, 21.1] | 0.044 |
-| gnn-h3-b2 | 16 | 1050.0 | 940.9–1175.1 | 3591.54 | — | — |
-| gnn-h3b2-gam64 | 64 | 1050.0 | 941.4–1180.3 | 3582.93 | 0.0 [-129.8, 129.6] | 0.491 |
+| gnn-h3b2-gam0 | 0 | 942.5 | 828.9–1070.2 | 3544.15 | -104.5 [-231.5, 21.1] | 0.044 |
+| gnn-h3-b2 | 16 | 1047.0 | 936.1–1171.0 | 3591.54 | — | — |
+| gnn-h3b2-gam64 | 64 | 1047.0 | 937.2–1176.3 | 3582.93 | 0.0 [-129.6, 129.6] | 0.491 |
 
-Adjacent steps: gnn-h3b2-gam0 → gnn-h3-b2 104.6 [-21.1, 231.7]; gnn-h3-b2 → gnn-h3b2-gam64 0.0 [-129.8, 129.6].
+Adjacent steps: gnn-h3b2-gam0 → gnn-h3-b2 104.5 [-21.1, 231.5]; gnn-h3-b2 → gnn-h3b2-gam64 0.0 [-129.6, 129.6].
 
-Best: gnn-h3-b2 (value 16, best in 0.504 of replicates); best minus worst (gnn-h3b2-gam0, value 0): 104.6 Elo [-21.1, 231.7], P(> 0) 0.949.
+Best: gnn-h3-b2 (value 16, best in 0.504 of replicates); best minus worst (gnn-h3b2-gam0, value 0): 104.5 Elo [-21.1, 231.5], P(> 0) 0.949.
+
+**Belief anticipation** (type belief updated inside the plan; reference gnn-h4):
+
+| Player | Value | Elo | 95% interval | Positions / move | vs reference | P(better) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| gnn-h4-static | 0 | 942.5 | 832.2–1062.4 | 7204.64 | -28.0 [-120.0, 65.7] | 0.256 |
+| gnn-h4 | 1 | 970.5 | 893.9–1071.6 | 7147.71 | — | — |
+
+Adjacent steps: gnn-h4-static → gnn-h4 28.0 [-65.7, 120.0].
+
+Best: gnn-h4 (value 1, best in 0.744 of replicates); best minus worst (gnn-h4-static, value 0): 28.0 Elo [-65.7, 120.0], P(> 0) 0.744.
 
 **Depth and width grid:**
 
 | Cell | Horizon | Beams | Elo | 95% interval | Positions / move | Seconds / move |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| gnn-h3-b1 | 3 | 1/1 | 979.8 | 865.6–1105.7 | 2209.42 | 0.45531 |
-| gnn-h3-b2 | 3 | 2/2 | 1050.0 | 940.9–1175.1 | 3591.54 | 0.74139 |
-| gnn-h3 | 3 | 4/4 | 1003.4 | 935.7–1090.6 | 5998.54 | 1.27215 |
-| gnn-h3-b8 | 3 | 8/8 | 857.2 | 730.1–990.9 | 9996.18 | 2.23148 |
-| gnn-h4-b1 | 4 | 1/1 | 972.9 | 873.7–1095.6 | 3014.29 | 0.62267 |
-| gnn-h4 | 4 | 2/2 | 968.0 | 892.8–1068.0 | 7157.43 | 1.62138 |
-| gnn-h4-b4 | 4 | 4/4 | 1006.2 | 881.2–1158.1 | 19333.5 | 4.73583 |
+| gnn-h3-b1 | 3 | 1/1 | 976.8 | 865.0–1101.6 | 2209.42 | 0.45531 |
+| gnn-h3-b2 | 3 | 2/2 | 1047.0 | 936.1–1171.0 | 3591.54 | 0.74139 |
+| gnn-h3 | 3 | 4/4 | 995.2 | 926.7–1083.6 | 5993.67 | 1.08319 |
+| gnn-h3-b8 | 3 | 8/8 | 854.5 | 728.2–990.5 | 9996.18 | 2.23148 |
+| gnn-h4-b1 | 4 | 1/1 | 969.9 | 867.3–1092.1 | 3014.29 | 0.62267 |
+| gnn-h4 | 4 | 2/2 | 970.5 | 893.9–1071.6 | 7147.71 | 1.51719 |
+| gnn-h4-b4 | 4 | 4/4 | 1003.3 | 880.6–1154.3 | 19333.5 | 4.73583 |
 
 One more ply at equal beams:
 
 | From | To | Elo gain | 95% interval | P(gain > 0) | Cost ratio | Elo per doubling |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| gnn-h3-b1 | gnn-h4-b1 | -6.9 | -132.7–118.9 | 0.447 | 1.36 | None |
-| gnn-h3-b2 | gnn-h4 | -82.0 | -173.1–8.0 | 0.036 | 1.99 | -82.4 |
-| gnn-h3 | gnn-h4-b4 | 2.8 | -106.5–115.2 | 0.525 | 3.22 | 1.7 |
+| gnn-h3-b1 | gnn-h4-b1 | -6.9 | -132.6–118.8 | 0.447 | 1.36 | None |
+| gnn-h3-b2 | gnn-h4 | -76.5 | -165.3–13.5 | 0.045 | 1.99 | -77.0 |
+| gnn-h3 | gnn-h4-b4 | 8.1 | -98.8–118.6 | 0.563 | 3.23 | 4.8 |
 
 Doubled beams at equal horizon:
 
 | From | To | Elo gain | 95% interval | P(gain > 0) | Cost ratio | Elo per doubling |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| gnn-h3-b1 | gnn-h3-b2 | 70.2 | -51.3–202.5 | 0.854 | 1.63 | 100.2 |
-| gnn-h3-b2 | gnn-h3 | -46.6 | -149.2–49.4 | 0.175 | 1.67 | -63.0 |
-| gnn-h3 | gnn-h3-b8 | -146.2 | -267.8–-46.1 | 0.002 | 1.67 | -198.4 |
-| gnn-h4-b1 | gnn-h4 | -4.9 | -103.2–90.3 | 0.438 | 2.37 | -3.9 |
-| gnn-h4 | gnn-h4-b4 | 38.2 | -74.6–154.3 | 0.76 | 2.7 | 26.6 |
+| gnn-h3-b1 | gnn-h3-b2 | 70.2 | -51.3–202.4 | 0.854 | 1.63 | 100.2 |
+| gnn-h3-b2 | gnn-h3 | -51.8 | -152.0–43.1 | 0.145 | 1.67 | -70.1 |
+| gnn-h3 | gnn-h3-b8 | -140.7 | -265.8–-42.3 | 0.004 | 1.67 | -190.7 |
+| gnn-h4-b1 | gnn-h4 | 0.6 | -98.3–96.3 | 0.49 | 2.37 | 0.5 |
+| gnn-h4 | gnn-h4-b4 | 32.8 | -79.6–148.5 | 0.733 | 2.7 | 22.8 |
 
-Pooled over gnn-h1, gnn-h2, gnn-h3-b1, gnn-h3-b2, gnn-h3, gnn-h3-b8, gnn-h4-b1, gnn-h4, gnn-h4-b4: Elo = 439.9 + 145.45 log10(positions/move), slope interval [124.35, 171.17] (43.8 per doubling). Quadratic term -64.1 [-96.7, -31.6], P(negative) 1.0. Elo-cost frontier of the depth and width grid: gnn-h1, gnn-h2, gnn-h3-b1, gnn-h3-b2.
+Pooled over gnn-h1, gnn-h2, gnn-h3-b1, gnn-h3-b2, gnn-h3, gnn-h3-b8, gnn-h4-b1, gnn-h4, gnn-h4-b4: Elo = 437.44 + 145.28 log10(positions/move), slope interval [123.74, 170.81] (43.7 per doubling). Quadratic term -63.5 [-96.0, -31.0], P(negative) 1.0. Elo-cost frontier of the depth and width grid: gnn-h1, gnn-h2, gnn-h3-b1, gnn-h3-b2.
 
-Elo-cost frontier over all 23 searching GNN configurations (cheapest first): gnn-h1 (621.3 at 26.97 positions/move), gnn-hier (834.5 at 986.46 positions/move), gnn-kl8 (935.9 at 1020.7 positions/move), gnn-h2-lam3 (985.7 at 1047.72 positions/move), gnn-meta (1046.1 at 2611.69 positions/move), gnn-h3b2-gam64 (1050.0 at 3582.93 positions/move).
+Elo-cost frontier over all 23 searching GNN configurations (cheapest first): gnn-h1 (618.8 at 26.95 positions/move), gnn-hier (832.3 at 986.46 positions/move), gnn-kl8 (933.5 at 1020.77 positions/move), gnn-h2-lam3 (980.9 at 1047.72 positions/move), gnn-meta (1043.4 at 2609.59 positions/move), gnn-h3b2-gam64 (1047.0 at 3582.93 positions/move).
 
-Sensitivity (best minus worst value of each dimension, Elo): depth 382.1 [331.3, 447.0]; sophistication 104.6 [-21.1, 231.7]; epistemic 93.7 [-14.8, 212.0]; pragmatic 59.0 [-28.8, 154.3]; belief_anticipation 22.6 [-71.4, 116.1].
+Sensitivity (best minus worst value of each dimension, Elo): depth 376.4 [326.7, 440.3]; sophistication 104.5 [-21.1, 231.5]; epistemic 93.2 [-14.7, 211.1]; pragmatic 57.4 [-30.4, 152.6]; belief_anticipation 28.0 [-65.7, 120.0].
 
 ## E15: Functional form of strength scaling
 
-Command `uv run --locked --no-sync python scripts/run_experiments.py --only E15` · commit `f76bb460310133d7f9b18ea452ee5e9e1eb0de35` · Python 3.14.10, NumPy 2.5.5, Linux x86_64 · measured 2026-12-01 · 7.3 s
+Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `9a5fb6e4a0319b7350639d6051f697396afb5737` · Python 3.14.10, NumPy 2.5.5, Darwin arm64 · measured 2026-12-09 · 3.1 s
 
 Laws of internal Elo against x = log10(cost per move), fitted to E14's joint ratings (1552 games, commit `54952a34cde3ad4f285d36778c6e5ff1e30a02fd`) with inverse bootstrap-variance weights. Noise model: each configuration's rating is Gaussian about the law with its bootstrap variance (floored at 1 Elo^2), known and independent; -2 log L = chi2 + const, AICc = chi2 + 2k + 2k(k+1)/(n-k-1) with k the parameters of the mean. Every form is refitted on each of 1000 bootstrap replicates for the intervals and for the share of replicates in which it has the lowest AICc. The full-covariance weight repeats the comparison with the bootstrap covariance of the ratings (generalised least squares). Interior leave-one-out errors are pooled as a weighted RMSE; leaving out the cheapest or costliest configuration makes prediction an extrapolation, so the ends are listed separately. A saturating exponential in x is the power law in N (alpha = r / ln 10).
 
@@ -567,84 +567,84 @@ Laws of internal Elo against x = log10(cost per move), fitted to E14's joint rat
 
 | Form | k | χ² | χ²/dof | ΔAICc | Akaike weight | Weight, full covariance | Selected in replicates | LOO RMSE, interior (worst point), Elo | LOO error at the ends, Elo |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| linear in log N | 2 | 12.62 | 1.8 | 2.05 | 0.162 | 0.005 | 0.245 | 70.2 (h3-b8 -183) | h1 -275.4; h4-b4 -66 |
-| quadratic in log N | 3 | 5.77 | 0.96 | 0.0 | 0.452 | 0.597 | 0.672 | 54.3 (h3-b8 -144.4) | h1 283.1; h4-b4 71 |
-| saturating power law | 3 | 6.17 | 1.03 | 0.4 | 0.37 | 0.365 | 0.083 | 58.7 (h3-b8 -147.2) | h1 unidentified (refit on a search bound); h4-b4 22.8 |
-| logistic in log N | 4 | 5.25 | 1.05 | 6.68 | 0.016 | 0.034 | 0.0 | 156.4 (h2 297.1) | h1 -305.4; h4-b4 26.6 |
+| linear in log N | 2 | 12.69 | 1.81 | 2.09 | 0.159 | 0.004 | 0.252 | 70.1 (h3-b8 -182.9) | h1 -274.9; h4-b4 -65.9 |
+| quadratic in log N | 3 | 5.8 | 0.97 | 0.0 | 0.454 | 0.599 | 0.662 | 54.2 (h3-b8 -144.3) | h1 282.8; h4-b4 70.9 |
+| saturating power law | 3 | 6.2 | 1.03 | 0.4 | 0.371 | 0.363 | 0.086 | 58.6 (h3-b8 -147.1) | h1 unidentified (refit on a search bound); h4-b4 22.9 |
+| logistic in log N | 4 | 5.27 | 1.05 | 6.68 | 0.016 | 0.034 | 0.0 | 156.9 (h2 297.4) | h1 -305.4; h4-b4 26.7 |
 
 | Form | Parameters, 95% bootstrap interval | Replicates on a search bound |
 | --- | --- | ---: |
-| linear in log N | intercept 439.9 [355.9, 524.5]; slope 145.45 [124.35, 171.17] | 0.0 |
-| quadratic in log N | a 53.8 [-143.76, 251.29]; b 487.67 [319.76, 661.28]; c -64.13 [-96.7, -31.55]; peak at N = 6339 [2356, 1.28e+05] (P(c < 0) 1; P(peak inside the observed range) 0.858) | 0.0 |
-| saturating power law | E_inf 1000.6 [924.1, 1220.6]; G (gain from the cheapest) 379.6 [313.1, 586]; alpha 0.52 [0.198, 2.064] | 0.013 |
-| logistic in log N | E_low 621.3 [-151.4, 691.4]; E_inf 981.9 [918.8, 1100.9]; k 24.119 [0.975, 35.33]; x0 2.987 [0.931, 2.991] (N = 971) | 0.043 |
+| linear in log N | intercept 439.91 [354.9, 521.65]; slope 145.43 [123.73, 170.81] | 0.0 |
+| quadratic in log N | a 54.19 [-140.6, 253.83]; b 487.32 [317.86, 656.68]; c -64.07 [-96.01, -31.03]; peak at N = 6349 [2388, 1.36e+05] (P(c < 0) 1; P(peak inside the observed range) 0.853) | 0.0 |
+| saturating power law | E_inf 1000.6 [921.8, 1226.6]; G (gain from the cheapest) 379.6 [312.3, 595.3]; alpha 0.519 [0.192, 2.065] | 0.014 |
+| logistic in log N | E_low 621.3 [-156.5, 688.3]; E_inf 981.8 [914.8, 1098.3]; k 24.144 [0.975, 35.357]; x0 2.987 [0.931, 2.991] (N = 971) | 0.044 |
 
-Highest Akaike weight: quadratic in log N (0.452); most often selected across replicates: quadratic in log N (0.672). Best saturating form: saturating power law (Akaike weight 0.37; logistic in log N 0.016). It gains 379.6 [313.1, 586] Elo from gnn-h1 to its asymptote E_inf = 1000.6 [924.1, 1220.6]; 90% of that gain is reached at 2259 [82.28, 2.99e+06] positions per move, inside the observed range at the point estimate, but 18.7% of replicates put it beyond the costliest configuration, so the upper part of the interval is an extrapolation (costliest configuration: 19330). The costliest configuration realises 0.967 [0.728, 1] of the fitted gain. The logistic in log N puts the 90% point at 1197 [887.8, 18700].
+Highest Akaike weight: quadratic in log N (0.454); most often selected across replicates: quadratic in log N (0.662). Best saturating form: saturating power law (Akaike weight 0.371; logistic in log N 0.016). It gains 379.6 [312.3, 595.3] Elo from gnn-h1 to its asymptote E_inf = 1000.6 [921.8, 1226.6]; 90% of that gain is reached at 2273 [82.25, 4.3e+06] positions per move, inside the observed range at the point estimate, but 18.6% of replicates put it beyond the costliest configuration, so the upper part of the interval is an extrapolation (costliest configuration: 19330). The costliest configuration realises 0.967 [0.717, 1] of the fitted gain. The logistic in log N puts the 90% point at 1197 [888.6, 18660].
 
-**Every searching GNN configuration** (23 configurations from gnn-h1 at 26.97 to gnn-h4-b4 at 19330 positions per move; mean correlation between their bootstrap ratings 0.392):
+**Every searching GNN configuration** (23 configurations from gnn-h1 at 26.97 to gnn-h4-b4 at 19330 positions per move; mean correlation between their bootstrap ratings 0.391):
 
 | Form | k | χ² | χ²/dof | ΔAICc | Akaike weight | Weight, full covariance | Selected in replicates | LOO RMSE, interior (worst point), Elo | LOO error at the ends, Elo |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| linear in log N | 2 | 29.74 | 1.42 | 12.0 | 0.001 | 0.0 | 0.002 | 63.3 (h3-b8 -200.5) | h1 -253.1; h4-b4 -86.6 |
-| quadratic in log N | 3 | 15.08 | 0.75 | 0.0 | 0.431 | 0.475 | 0.555 | 49.6 (h3-b8 -140.4) | h1 366.1; h4-b4 57.4 |
-| saturating power law | 3 | 15.94 | 0.8 | 0.86 | 0.28 | 0.23 | 0.08 | 51.4 (h3-b8 -146.5) | h1 unidentified (refit on a search bound); h4-b4 14.4 |
-| logistic in log N | 4 | 12.93 | 0.68 | 0.81 | 0.288 | 0.295 | 0.363 | 47.6 (h3-b8 -137.2) | h1 unidentified (refit on a search bound); h4-b4 23.5 |
+| linear in log N | 2 | 29.96 | 1.43 | 12.11 | 0.001 | 0.0 | 0.002 | 63.3 (h3-b8 -200.5) | h1 -253.1; h4-b4 -86.6 |
+| quadratic in log N | 3 | 15.18 | 0.76 | 0.0 | 0.43 | 0.475 | 0.549 | 49.6 (h3-b8 -140.3) | h1 366.4; h4-b4 57.5 |
+| saturating power law | 3 | 16.05 | 0.8 | 0.87 | 0.279 | 0.228 | 0.081 | 51.4 (h3-b8 -146.4) | h1 unidentified (refit on a search bound); h4-b4 14.5 |
+| logistic in log N | 4 | 13.02 | 0.69 | 0.79 | 0.289 | 0.297 | 0.368 | 47.6 (h3-b8 -137.1) | h1 unidentified (refit on a search bound); h4-b4 23.5 |
 
 | Form | Parameters, 95% bootstrap interval | Replicates on a search bound |
 | --- | --- | ---: |
-| linear in log N | intercept 482.39 [395.45, 573.86]; slope 140.43 [117.68, 167.79] | 0.0 |
-| quadratic in log N | a 43.92 [-116.53, 199.03]; b 495.08 [371.85, 633.79]; c -65.31 [-91.62, -39.39]; peak at N = 6173 [2448, 57260] (P(c < 0) 1; P(peak inside the observed range) 0.906) | 0.0 |
-| saturating power law | E_inf 1010.7 [929, 1209.7]; G (gain from the cheapest) 390.2 [321.5, 580]; alpha 0.48 [0.216, 1.315] | 0.008 |
-| logistic in log N | E_low 620.9 [553.2, 691.9]; E_inf 986.1 [926.1, 1075.3]; k 19.473 [5.872, 40]; x0 2.933 [2.669, 2.987] (N = 857) | 0.239 |
+| linear in log N | intercept 482.33 [392.74, 569.98]; slope 140.45 [117.56, 167.31] | 0.0 |
+| quadratic in log N | a 43.92 [-113.47, 199.71]; b 495.1 [370.16, 630.61]; c -65.32 [-91.16, -38.98]; peak at N = 6166 [2480, 60920] (P(c < 0) 1; P(peak inside the observed range) 0.905) | 0.0 |
+| saturating power law | E_inf 1010.6 [925.9, 1201.3]; G (gain from the cheapest) 390.1 [320.7, 576]; alpha 0.48 [0.215, 1.241] | 0.005 |
+| logistic in log N | E_low 620.9 [552.9, 689.2]; E_inf 986 [922.4, 1068.7]; k 19.483 [5.783, 40]; x0 2.933 [2.668, 2.987] (N = 857) | 0.238 |
 
-Highest Akaike weight: quadratic in log N (0.431); most often selected across replicates: quadratic in log N (0.555). Best saturating form: logistic in log N (Akaike weight 0.288; saturating power law 0.28). It gains 365.2 [321.5, 422.8] Elo from gnn-h1 to its asymptote E_inf = 986.1 [926.1, 1075.3]; 90% of that gain is reached at 1112 [966.8, 1378] positions per move, inside the observed range in at least 97.5% of replicates (costliest configuration: 19330). The costliest configuration realises 1 [1, 1] of the fitted gain. The saturating power law puts the 90% point at 3278 [155.4, 1.13e+06].
+Highest Akaike weight: quadratic in log N (0.43); most often selected across replicates: quadratic in log N (0.549). Best saturating form: logistic in log N (Akaike weight 0.289; saturating power law 0.279). It gains 365.1 [321.2, 422.2] Elo from gnn-h1 to its asymptote E_inf = 986 [922.4, 1068.7]; 90% of that gain is reached at 1112 [969.9, 1382] positions per move, inside the observed range in at least 97.5% of replicates (costliest configuration: 19330). The costliest configuration realises 1 [1, 1] of the fitted gain. The saturating power law puts the 90% point at 3270 [172.5, 1.2e+06].
 
 Marginal Elo per doubling of positions evaluated (the derivative of each law times log10 2) at the depth family's measured cost per move, with 95% bootstrap intervals:
 
 | Configurations | Form | h1 (26.97) | h2 (1143) | h3 (5999) | h4 (7157) |
 | --- | --- | --- | --- | --- | --- |
-| depth_width | linear in log N | 43.8 [37.4, 51.5] | 43.8 [37.4, 51.5] | 43.8 [37.4, 51.5] | 43.8 [37.4, 51.5] |
-| depth_width | quadratic in log N | 91.6 [69.3, 115.2] | 28.7 [17.9, 41.5] | 0.9 [-23.6, 26.5] | -2 [-28.1, 24.9] |
-| depth_width | saturating power law | 136.8 [78.6, 465.4] | 19.5 [0.2, 38.4] | 8.2 [0, 27.6] | 7.5 [0, 26.7] |
-| depth_width | logistic in log N | 0 [0, 90] | 339.5 [21.3, 388.4] | 0 [0, 19.4] | 0 [0, 18.2] |
-| all_gnn | linear in log N | 42.3 [35.4, 50.5] | 42.3 [35.4, 50.5] | 42.3 [35.4, 50.5] | 42.3 [35.4, 50.5] |
-| all_gnn | quadratic in log N | 92.8 [77, 112.1] | 28.8 [18, 41.3] | 0.5 [-21.7, 23.4] | -2.5 [-25.9, 21.5] |
-| all_gnn | saturating power law | 129.7 [85.9, 308.4] | 21.5 [2, 39] | 9.7 [0.2, 26.8] | 8.9 [0.2, 25.8] |
-| all_gnn | logistic in log N | 0 [0, 0.5] | 159.2 [33.6, 284.9] | 0 [0, 1.4] | 0 [0, 0.9] |
+| depth_width | linear in log N | 43.8 [37.2, 51.4] | 43.8 [37.2, 51.4] | 43.8 [37.2, 51.4] | 43.8 [37.2, 51.4] |
+| depth_width | quadratic in log N | 91.5 [68.9, 114.6] | 28.7 [17.9, 41.4] | 1 [-23.3, 26.7] | -2 [-27.7, 25.1] |
+| depth_width | saturating power law | 136.6 [77.7, 460.8] | 19.5 [0.2, 38.6] | 8.3 [0, 28.1] | 7.5 [0, 27.1] |
+| depth_width | logistic in log N | 0 [0, 92.9] | 339.3 [20.8, 387.6] | 0 [0, 19.7] | 0 [0, 18.5] |
+| all_gnn | linear in log N | 42.3 [35.4, 50.4] | 42.3 [35.4, 50.4] | 42.3 [35.4, 50.4] | 42.3 [35.4, 50.4] |
+| all_gnn | quadratic in log N | 92.8 [76.6, 111.8] | 28.8 [18.1, 41.3] | 0.5 [-20.9, 23.5] | -2.5 [-24.9, 21.8] |
+| all_gnn | saturating power law | 129.8 [84.9, 300.3] | 21.5 [2.6, 38.7] | 9.7 [0.3, 26.7] | 8.9 [0.3, 25.7] |
+| all_gnn | logistic in log N | 0 [0, 0.5] | 159.1 [33.4, 288.1] | 0 [0, 1.5] | 0 [0, 0.9] |
 
 E14's adjacent depth steps per doubling of positions evaluated (observed: the paired bootstrap interval of the gain divided by the doublings), beside each law's average slope over the same step. A step whose cost changes by less than √2 is not expressed per doubling, as in E14:
 
 | Configurations | Step | Cost ratio | Observed | linear in log N | quadratic in log N | saturating power law | logistic in log N |
 | --- | --- | ---: | --- | --- | --- | --- | --- |
-| depth_width | h1 → h2 | 42.38 | 56.5 [48, 66.6] | 43.8 [37.4, 51.5] | 60.1 [51.6, 70.9] | 60.2 [52.1, 70.4] | 56.5 [48, 66.4] |
-| depth_width | h2 → h3 | 5.25 | 32.1 [12, 53.4] | 43.8 [37.4, 51.5] | 14.8 [-2.7, 33.3] | 13.1 [0.1, 32.6] | 23.1 [4.1, 43.4] |
+| depth_width | h1 → h2 | 42.38 | 56.5 [48, 66.6] | 43.8 [37.2, 51.4] | 60.1 [51.5, 70.5] | 60.2 [51.8, 70.2] | 56.5 [47.9, 66.2] |
+| depth_width | h2 → h3 | 5.25 | 32.1 [12, 53.4] | 43.8 [37.2, 51.4] | 14.8 [-2.3, 34] | 13.1 [0.1, 32.9] | 23 [4.1, 43.4] |
 | depth_width | h3 → h4 | 1.19 | — | — | — | — | — |
-| all_gnn | h1 → h2 | 42.38 | 56.5 [48, 66.6] | 42.3 [35.4, 50.5] | 60.8 [54.8, 69.5] | 60.2 [54.2, 68.9] | 62.1 [55.8, 72.1] |
-| all_gnn | h2 → h3 | 5.25 | 32.1 [12, 53.4] | 42.3 [35.4, 50.5] | 14.6 [-1.6, 32] | 14.8 [0.8, 32.5] | 12.4 [1.6, 29] |
+| all_gnn | h1 → h2 | 42.38 | 56.5 [48, 66.6] | 42.3 [35.4, 50.4] | 60.8 [54.8, 69.2] | 60.2 [54.1, 68.6] | 62.1 [55.8, 71.8] |
+| all_gnn | h2 → h3 | 5.25 | 32.1 [12, 53.4] | 42.3 [35.4, 50.4] | 14.6 [-1.2, 32] | 14.8 [1.1, 32.1] | 12.3 [1.8, 29.4] |
 | all_gnn | h3 → h4 | 1.19 | — | — | — | — | — |
 
 Robustness: the same laws against wall seconds per move. Wall time depends on the machine and its load during the tournament; positions evaluated do not.
 
 | Configurations | Form | Weight (positions) | Weight (seconds) | Selected (positions) | Selected (seconds) | Key parameter against seconds |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| depth_width | linear in log N | 0.162 | 0.098 | 0.245 | 0.153 | slope 150.93 [128.57, 178.18] |
-| depth_width | quadratic in log N | 0.452 | 0.484 | 0.672 | 0.695 | c -71.24 [-105.43, -36.61] |
-| depth_width | saturating power law | 0.37 | 0.4 | 0.083 | 0.152 | alpha 0.585 [0.234, 2.402] |
-| depth_width | logistic in log N | 0.016 | 0.018 | 0.0 | 0.0 | k 19.466 [1.032, 40] |
-| all_gnn | linear in log N | 0.001 | 0.0 | 0.002 | 0.001 | slope 144.86 [120.65, 173.71] |
-| all_gnn | quadratic in log N | 0.431 | 0.501 | 0.555 | 0.727 | c -73.31 [-101.23, -46.14] |
-| all_gnn | saturating power law | 0.28 | 0.321 | 0.08 | 0.133 | alpha 0.534 [0.251, 1.577] |
-| all_gnn | logistic in log N | 0.288 | 0.177 | 0.363 | 0.139 | k 10.698 [2.439, 37.092] |
+| depth_width | linear in log N | 0.159 | 0.096 | 0.252 | 0.16 | slope 150.92 [128.27, 177.57] |
+| depth_width | quadratic in log N | 0.454 | 0.485 | 0.662 | 0.685 | c -71.18 [-104.53, -36.5] |
+| depth_width | saturating power law | 0.371 | 0.401 | 0.086 | 0.155 | alpha 0.584 [0.227, 2.41] |
+| depth_width | logistic in log N | 0.016 | 0.018 | 0.0 | 0.0 | k 19.488 [1.017, 40] |
+| all_gnn | linear in log N | 0.001 | 0.0 | 0.002 | 0.001 | slope 144.88 [120.85, 173.24] |
+| all_gnn | quadratic in log N | 0.43 | 0.501 | 0.549 | 0.715 | c -73.32 [-100.44, -45.39] |
+| all_gnn | saturating power law | 0.279 | 0.321 | 0.081 | 0.134 | alpha 0.534 [0.25, 1.485] |
+| all_gnn | logistic in log N | 0.289 | 0.178 | 0.368 | 0.15 | k 10.703 [2.443, 37.921] |
 
-depth_width, against seconds: Best saturating form: saturating power law (Akaike weight 0.4; logistic in log N 0.018). It gains 374.8 [312.5, 551.6] Elo from gnn-h1 to its asymptote E_inf = 995.7 [922.6, 1184.4]; 90% of that gain is reached at 0.3931 [0.02006, 143.9] s, inside the observed range at the point estimate, but 13.3% of replicates put it beyond the costliest configuration, so the upper part of the interval is an extrapolation (costliest configuration: 4.736). The costliest configuration realises 0.977 [0.778, 1] of the fitted gain. The logistic in log N puts the 90% point at 0.2862 [0.2196, 3.425].
+depth_width, against seconds: Best saturating form: saturating power law (Akaike weight 0.401; logistic in log N 0.018). It gains 374.7 [311.1, 556] Elo from gnn-h1 to its asymptote E_inf = 995.7 [919.5, 1194.1]; 90% of that gain is reached at 0.3958 [0.01999, 194.3] s, inside the observed range at the point estimate, but 13.5% of replicates put it beyond the costliest configuration, so the upper part of the interval is an extrapolation (costliest configuration: 4.736). The costliest configuration realises 0.977 [0.768, 1] of the fitted gain. The logistic in log N puts the 90% point at 0.2861 [0.2173, 3.759].
 
-all_gnn, against seconds: Best saturating form: saturating power law (Akaike weight 0.321; logistic in log N 0.177). It gains 384.8 [320.6, 557.4] Elo from gnn-h1 to its asymptote E_inf = 1005.3 [926.5, 1175]; 90% of that gain is reached at 0.5743 [0.03312, 75.26] s, inside the observed range at the point estimate, but 11.8% of replicates put it beyond the costliest configuration, so the upper part of the interval is an extrapolation (costliest configuration: 4.736). The costliest configuration realises 0.968 [0.8, 1] of the fitted gain. The logistic in log N puts the 90% point at 0.2631 [0.1653, 0.385].
+all_gnn, against seconds: Best saturating form: saturating power law (Akaike weight 0.321; logistic in log N 0.178). It gains 384.6 [319, 552.8] Elo from gnn-h1 to its asymptote E_inf = 1005.2 [923.7, 1180]; 90% of that gain is reached at 0.573 [0.03624, 76.25] s, inside the observed range at the point estimate, but 12.3% of replicates put it beyond the costliest configuration, so the upper part of the interval is an extrapolation (costliest configuration: 4.736). The costliest configuration realises 0.968 [0.8, 1] of the fitted gain. The logistic in log N puts the 90% point at 0.263 [0.1661, 0.3848].
 
 Ratings are internal to the tournament pool (random mover = 0), not FIDE Elo. See docs/scaling.md for the method and its limitations.
 
 ## E16: Interactions of model dimensions with planning depth
 
-Command `uv run --locked --no-sync python scripts/run_experiments.py --only E16` · commit `4bee31fd392a67f7c6cc024578e7242cdc193d41` · Python 3.14.10, NumPy 2.5.5, Linux x86_64 · measured 2026-12-02 · 43.7 s
+Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `9a5fb6e4a0319b7350639d6051f697396afb5737` · Python 3.14.10, NumPy 2.5.5, Darwin arm64 · measured 2026-12-09 · 124.4 s
 
 432 new games over 27 pairings, fitted jointly with E12 and E14 (1984 games); anchor random = 0, 1000 stratified bootstrap replicates; 108 new games adjudicated. Move time 18991.6 s summed over both sides of the new games; wall time 0.0 s in the last launch (432 games resumed from the checkpoint).
 
@@ -654,73 +654,73 @@ Command `uv run --locked --no-sync python scripts/run_experiments.py --only E16`
 | --- | ---: | --- | ---: | ---: | ---: | ---: | --- |
 | epistemic | 1 | 0 (declared 1) | 600 | 0 | 0 | 0 | inert |
 | epistemic | 1 | 16 (declared 1) | 600 | 0 | 0 | 0 | inert |
-| epistemic | 2 | 0 (declared 1) | 60 | 1 | 0 | 19 | active |
-| epistemic | 2 | 16 (declared 1) | 60 | 4 | 0 | 23 | active |
-| epistemic | 3 | 0 (declared 1) | 60 | 0 | 0 | 17 | decision-preserving |
-| epistemic | 3 | 16 (declared 1) | 60 | 5 | 0 | 24 | active |
-| pragmatic | 1 | 0 (declared 0.3) | 600 | 0 | 0 | 0 | order-preserving |
-| pragmatic | 1 | 3 (declared 0.3) | 600 | 0 | 0 | 0 | order-preserving |
-| pragmatic | 2 | 0 (declared 0.3) | 60 | 8 | 0 | 36 | active |
-| pragmatic | 2 | 3 (declared 0.3) | 60 | 1 | 0 | 24 | active |
-| pragmatic | 3 | 0 (declared 0.3) | 60 | 14 | 0 | 43 | active |
-| pragmatic | 3 | 3 (declared 0.3) | 60 | 3 | 0 | 43 | active |
+| epistemic | 2 | 0 (declared 1) | 60 | 1 | 0 | 24 | active |
+| epistemic | 2 | 16 (declared 1) | 60 | 9 | 0 | 25 | active |
+| epistemic | 3 | 0 (declared 1) | 60 | 1 | 0 | 24 | active |
+| epistemic | 3 | 16 (declared 1) | 60 | 7 | 0 | 26 | active |
+| pragmatic | 1 | 0 (declared 0.3) | 600 | 1 | 1 | 0 | order-preserving |
+| pragmatic | 1 | 3 (declared 0.3) | 600 | 1 | 1 | 0 | order-preserving |
+| pragmatic | 2 | 0 (declared 0.3) | 60 | 6 | 0 | 31 | active |
+| pragmatic | 2 | 3 (declared 0.3) | 60 | 1 | 0 | 30 | active |
+| pragmatic | 3 | 0 (declared 0.3) | 60 | 11 | 0 | 43 | active |
+| pragmatic | 3 | 3 (declared 0.3) | 60 | 3 | 0 | 44 | active |
 | sophistication | 1 | 0 (declared 16) | 600 | 0 | 0 | 0 | inert (premise) |
 | sophistication | 2 | 0 (declared 16) | 60 | 0 | 0 | 0 | inert (premise) |
-| sophistication | 3 | 0 (declared 16) | 60 | 17 | 0 | 47 | active |
-| sophistication | 4 | 0 (declared 16) | 60 | 17 | 0 | 50 | active |
+| sophistication | 3 | 0 (declared 16) | 60 | 21 | 0 | 48 | active |
+| sophistication | 4 | 0 (declared 16) | 60 | 17 | 0 | 51 | active |
 
 **Epistemic** (ω: weight of opponent-type information gain; beams 4/4; anchors typed-tactician, typed-materialist, typed-positional, gnn-h1, gnn-h2, gnn-h3):
 
 | Horizon | ω = 0 | ω = 1 | ω = 16 |
 | --- | ---: | ---: | ---: |
-| h1 | 596.9 [535.6, 666.0] (= gnn-h1) | 596.9 [535.6, 666.0] | 596.9 [535.6, 666.0] (= gnn-h1) |
-| h2 | 909.0 [817.9, 1024.6] | 917.6 [857.5, 996.8] | 961.8 [874.4, 1072.9] |
-| h3 | 961.8 [866.7, 1083.5] | 985.7 [920.2, 1066.4] | 946.4 [860.9, 1059.1] |
+| h1 | 595.0 [533.1, 663.5] (= gnn-h1) | 595.0 [533.1, 663.5] | 595.0 [533.1, 663.5] (= gnn-h1) |
+| h2 | 906.0 [815.0, 1021.3] | 915.3 [855.5, 994.6] | 958.6 [870.4, 1069.5] |
+| h3 | 958.6 [865.2, 1080.4] | 979.9 [913.9, 1061.0] | 943.2 [858.8, 1054.7] |
 
-Simple effects: h1 ω 16 − 0: 0.0 [0.0, 0.0] (zero by construction: the setting leaves every decision unchanged at this depth (decision check)); h2 ω 16 − 0: 52.8 [-68.3, 178.0], P(> 0) 0.782 (consistent with no effect (interval includes zero)); h3 ω 16 − 0: -15.4 [-142.8, 117.2], P(> 0) 0.37 (consistent with no effect (interval includes zero)).
+Simple effects: h1 ω 16 − 0: 0.0 [0.0, 0.0] (zero by construction: the setting leaves every decision unchanged at this depth (decision check)); h2 ω 16 − 0: 52.6 [-68.1, 177.1], P(> 0) 0.782 (consistent with no effect (interval includes zero)); h3 ω 16 − 0: -15.4 [-142.0, 116.4], P(> 0) 0.37 (consistent with no effect (interval includes zero)).
 
-Interaction contrasts (difference in differences): ω 16 − 0, h2 vs h1: 52.8 [-68.3, 178.0], P(> 0) 0.782 (consistent with no interaction (interval includes zero)); ω 16 − 0, h3 vs h2: -68.2 [-246.1, 110.2], P(> 0) 0.215 (consistent with no interaction (interval includes zero)); ω 16 − 0, h3 vs h1: -15.4 [-142.8, 117.2], P(> 0) 0.37 (consistent with no interaction (interval includes zero)).
+Interaction contrasts (difference in differences): ω 16 − 0, h2 vs h1: 52.6 [-68.1, 177.1], P(> 0) 0.782 (consistent with no interaction (interval includes zero)); ω 16 − 0, h3 vs h2: -68.0 [-245.5, 109.0], P(> 0) 0.215 (consistent with no interaction (interval includes zero)); ω 16 − 0, h3 vs h1: -15.4 [-142.0, 116.4], P(> 0) 0.37 (consistent with no interaction (interval includes zero)).
 
-Depth gains: ω = 0, h1 → h2: 312.1 [230.3, 408.9], P(> 0) 1.0; ω = 0, h2 → h3: 52.8 [-73.2, 184.5], P(> 0) 0.789; ω = 1, h1 → h2: 320.7 [281.5, 370.9], P(> 0) 1.0; ω = 1, h2 → h3: 68.1 [22.5, 113.9], P(> 0) 0.998; ω = 16, h1 → h2: 364.9 [280.0, 456.8], P(> 0) 1.0; ω = 16, h2 → h3: -15.4 [-123.5, 97.2], P(> 0) 0.35.
+Depth gains: ω = 0, h1 → h2: 311.0 [229.6, 406.7], P(> 0) 1.0; ω = 0, h2 → h3: 52.6 [-72.9, 183.9], P(> 0) 0.789; ω = 1, h1 → h2: 320.3 [280.0, 371.1], P(> 0) 1.0; ω = 1, h2 → h3: 64.6 [17.7, 108.9], P(> 0) 0.997; ω = 16, h1 → h2: 363.6 [277.8, 456.2], P(> 0) 1.0; ω = 16, h2 → h3: -15.4 [-122.6, 97.1], P(> 0) 0.35.
 
-Additive fit: depth explains 99% and ω 0% of the between-cell sum of squares; the interaction 1% [0%, 6%] (rating noise alone would give about 2%); Wald 2.14 on 4 df, p = 0.71: consistent with no interaction (Wald p = 0.71).
+Additive fit: depth explains 99% and ω 0% of the between-cell sum of squares; the interaction 1% [0%, 6%] (rating noise alone would give about 2%); Wald 1.98 on 4 df, p = 0.74: consistent with no interaction (Wald p = 0.74).
 
 **Pragmatic** (λ: evaluation preference slope (per pawn); beams 4/4; anchors typed-tactician, gnn-h1, gnn-h2, gnn-h3):
 
 | Horizon | λ = 0 | λ = 0.3 | λ = 3 |
 | --- | ---: | ---: | ---: |
-| h1 | 596.9 [535.6, 666.0] (= gnn-h1) | 596.9 [535.6, 666.0] | 596.9 [535.6, 666.0] (= gnn-h1) |
-| h2 | 946.3 [843.9, 1062.5] | 917.6 [857.5, 996.8] | 970.6 [885.5, 1090.9] |
-| h3 | 995.6 [896.5, 1125.7] | 985.7 [920.2, 1066.4] | 987.1 [893.8, 1112.1] |
+| h1 | 595.0 [533.1, 663.5] (= gnn-h1) | 595.0 [533.1, 663.5] | 595.0 [533.1, 663.5] (= gnn-h1) |
+| h2 | 943.1 [841.1, 1059.2] | 915.3 [855.5, 994.6] | 967.2 [883.3, 1086.1] |
+| h3 | 992.1 [893.3, 1122.8] | 979.9 [913.9, 1061.0] | 983.7 [891.1, 1103.2] |
 
-Simple effects: h1 λ 3 − 0: 0.0 [0.0, 0.0] (zero by construction: the setting leaves every decision unchanged at this depth (decision check)); h1 λ 0.3 − 0: 0.0 [0.0, 0.0] (zero by construction: the setting leaves every decision unchanged at this depth (decision check)); h2 λ 3 − 0: 24.3 [-92.8, 140.8], P(> 0) 0.634 (consistent with no effect (interval includes zero)); h2 λ 0.3 − 0: -28.7 [-127.0, 60.7], P(> 0) 0.278 (consistent with no effect (interval includes zero)); h3 λ 3 − 0: -8.5 [-145.8, 123.5], P(> 0) 0.406 (consistent with no effect (interval includes zero)); h3 λ 0.3 − 0: -9.9 [-116.2, 86.4], P(> 0) 0.412 (consistent with no effect (interval includes zero)).
+Simple effects: h1 λ 3 − 0: 0.0 [0.0, 0.0] (zero by construction: the setting leaves every decision unchanged at this depth (decision check)); h1 λ 0.3 − 0: 0.0 [0.0, 0.0] (zero by construction: the setting leaves every decision unchanged at this depth (decision check)); h2 λ 3 − 0: 24.1 [-92.6, 140.5], P(> 0) 0.634 (consistent with no effect (interval includes zero)); h2 λ 0.3 − 0: -27.8 [-126.6, 62.5], P(> 0) 0.281 (consistent with no effect (interval includes zero)); h3 λ 3 − 0: -8.4 [-145.7, 123.1], P(> 0) 0.406 (consistent with no effect (interval includes zero)); h3 λ 0.3 − 0: -12.2 [-119.8, 83.7], P(> 0) 0.394 (consistent with no effect (interval includes zero)).
 
-Interaction contrasts (difference in differences): λ 3 − 0, h2 vs h1: 24.3 [-92.8, 140.8], P(> 0) 0.634 (consistent with no interaction (interval includes zero)); λ 3 − 0, h3 vs h2: -32.8 [-222.0, 142.8], P(> 0) 0.346 (consistent with no interaction (interval includes zero)); λ 3 − 0, h3 vs h1: -8.5 [-145.8, 123.5], P(> 0) 0.406 (consistent with no interaction (interval includes zero)); λ 0.3 − 0, h2 vs h1: -28.7 [-127.0, 60.7], P(> 0) 0.278 (consistent with no interaction (interval includes zero)); λ 0.3 − 0, h3 vs h2: 18.8 [-128.3, 148.5], P(> 0) 0.607 (consistent with no interaction (interval includes zero)); λ 0.3 − 0, h3 vs h1: -9.9 [-116.2, 86.4], P(> 0) 0.412 (consistent with no interaction (interval includes zero)).
+Interaction contrasts (difference in differences): λ 3 − 0, h2 vs h1: 24.1 [-92.6, 140.5], P(> 0) 0.634 (consistent with no interaction (interval includes zero)); λ 3 − 0, h3 vs h2: -32.5 [-221.4, 142.5], P(> 0) 0.346 (consistent with no interaction (interval includes zero)); λ 3 − 0, h3 vs h1: -8.4 [-145.7, 123.1], P(> 0) 0.406 (consistent with no interaction (interval includes zero)); λ 0.3 − 0, h2 vs h1: -27.8 [-126.6, 62.5], P(> 0) 0.281 (consistent with no interaction (interval includes zero)); λ 0.3 − 0, h3 vs h2: 15.6 [-132.2, 145.6], P(> 0) 0.582 (consistent with no interaction (interval includes zero)); λ 0.3 − 0, h3 vs h1: -12.2 [-119.8, 83.7], P(> 0) 0.394 (consistent with no interaction (interval includes zero)).
 
-Depth gains: λ = 0, h1 → h2: 349.4 [264.4, 452.6], P(> 0) 1.0; λ = 0, h2 → h3: 49.3 [-81.9, 187.9], P(> 0) 0.761; λ = 0.3, h1 → h2: 320.7 [281.5, 370.9], P(> 0) 1.0; λ = 0.3, h2 → h3: 68.1 [22.5, 113.9], P(> 0) 0.998; λ = 3, h1 → h2: 373.7 [296.2, 475.6], P(> 0) 1.0; λ = 3, h2 → h3: 16.5 [-112.3, 144.0], P(> 0) 0.559.
+Depth gains: λ = 0, h1 → h2: 348.1 [263.4, 450.1], P(> 0) 1.0; λ = 0, h2 → h3: 49.0 [-81.7, 187.6], P(> 0) 0.761; λ = 0.3, h1 → h2: 320.3 [280.0, 371.1], P(> 0) 1.0; λ = 0.3, h2 → h3: 64.6 [17.7, 108.9], P(> 0) 0.997; λ = 3, h1 → h2: 372.2 [294.6, 474.4], P(> 0) 1.0; λ = 3, h2 → h3: 16.5 [-112.2, 143.5], P(> 0) 0.559.
 
-Additive fit: depth explains 100% and λ 0% of the between-cell sum of squares; the interaction 0% [0%, 5%] (rating noise alone would give about 2%); Wald 1.66 on 4 df, p = 0.798: consistent with no interaction (Wald p = 0.80).
+Additive fit: depth explains 100% and λ 0% of the between-cell sum of squares; the interaction 0% [0%, 5%] (rating noise alone would give about 2%); Wald 1.62 on 4 df, p = 0.805: consistent with no interaction (Wald p = 0.80).
 
 **Sophistication** (γ: precision over own future choices; beams 2/2; anchors gnn-h3, gnn-h4):
 
 | Horizon | γ = 0 | γ = 16 |
 | --- | ---: | ---: |
-| h3 | 933.7 [838.1, 1049.3] | 1038.1 [936.1, 1155.0] |
-| h4 | 962.4 [825.2, 1106.5] | 959.5 [889.9, 1047.7] |
+| h3 | 932.2 [837.7, 1048.6] | 1036.6 [932.2, 1155.2] |
+| h4 | 961.3 [827.5, 1103.4] | 963.1 [894.8, 1050.2] |
 
-Simple effects: h3 γ 16 − 0: 104.4 [-13.9, 217.7], P(> 0) 0.948 (consistent with no effect (interval includes zero)); h4 γ 16 − 0: -2.9 [-121.7, 116.8], P(> 0) 0.501 (consistent with no effect (interval includes zero)).
+Simple effects: h3 γ 16 − 0: 104.4 [-13.9, 218.0], P(> 0) 0.948 (consistent with no effect (interval includes zero)); h4 γ 16 − 0: 1.8 [-117.1, 123.9], P(> 0) 0.532 (consistent with no effect (interval includes zero)).
 
-Interaction contrasts (difference in differences): γ 16 − 0, h4 vs h3: -107.3 [-272.1, 58.6], P(> 0) 0.107 (consistent with no interaction (interval includes zero)).
+Interaction contrasts (difference in differences): γ 16 − 0, h4 vs h3: -102.6 [-267.2, 64.6], P(> 0) 0.117 (consistent with no interaction (interval includes zero)).
 
-Depth gains: γ = 0, h3 → h4: 28.7 [-118.6, 170.3], P(> 0) 0.643; γ = 16, h3 → h4: -78.6 [-175.2, 14.1], P(> 0) 0.048.
+Depth gains: γ = 0, h3 → h4: 29.1 [-117.8, 169.9], P(> 0) 0.643; γ = 16, h3 → h4: -73.5 [-169.8, 24.0], P(> 0) 0.061.
 
-Additive fit: depth explains 10% and γ 42% of the between-cell sum of squares; the interaction 47% [0%, 98%] (rating noise alone would give about 30%); Wald 1.57 on 1 df, p = 0.21: consistent with no interaction (Wald p = 0.21).
+Additive fit: depth explains 8% and γ 47% of the between-cell sum of squares; the interaction 44% [0%, 98%] (rating noise alone would give about 31%); Wald 1.45 on 1 df, p = 0.229: consistent with no interaction (Wald p = 0.23).
 
-Cost of γ = 0 (Elo at γ = 16 minus γ = 0, beams 2/2): h3: 104.4 [-13.9, 217.7] (consistent with no effect (interval includes zero)); h4: -2.9 [-121.7, 116.8] (consistent with no effect (interval includes zero)); h4 − h3: -107.3 [-272.1, 58.6] (consistent with no interaction (interval includes zero)).
+Cost of γ = 0 (Elo at γ = 16 minus γ = 0, beams 2/2): h3: 104.4 [-13.9, 218.0] (consistent with no effect (interval includes zero)); h4: 1.8 [-117.1, 123.9] (consistent with no effect (interval includes zero)); h4 − h3: -102.6 [-267.2, 64.6] (consistent with no interaction (interval includes zero)).
 
 ## E17: Probing against hard-to-distinguish opponent types
 
-Command `uv run --locked --no-sync python scripts/run_experiments.py --only E17` · commit `7918149dc1cf2360bc4bbf5505dd69bc93d027dd` · Python 3.14.10, NumPy 2.5.5, Linux x86_64 · measured 2026-12-02 · 16.8 s
+Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `9a5fb6e4a0319b7350639d6051f697396afb5737` · Python 3.14.10, NumPy 2.5.5, Darwin arm64 · measured 2026-12-09 · 9.3 s
 
 1536 games: shrinkage s in 0, 0.5, 0.8, 0.95 × omega in 0, 1, 4, 16 × true type (materialist, positional, tactician) × 8 openings × both colours × 2 replicate(s) (96 games per (s, omega) cell); horizon 2, ply cap 80, adjudication at 3.0 pawns (120 adjudicated); 3961.9 s of wall time playing the games on 2 workers over 1 invocation(s); this invocation re-analysed the recorded games without replaying any. Intervals: 1000 bootstrap replicates of paired units stratified by (s, true type). The omega arms share opponent seeds.
 
@@ -860,7 +860,7 @@ The agent won 99.8% of all games. Across 384 paired games at omega = 16 against 
 
 ## B: Baselines (model-only track)
 
-Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `af19ae86494f751fccf9abb56f0f26e56416dae7` · Python 3.12.16, NumPy 2.5.5, Linux x86_64 · measured 2026-12-01 · 61.8 s
+Command `uv run --locked --no-sync python scripts/run_experiments.py` · commit `9a5fb6e4a0319b7350639d6051f697396afb5737` · Python 3.14.10, NumPy 2.5.5, Darwin arm64 · measured 2026-12-09 · 27.7 s
 
 Colours alternate; draws are claimed automatically; unfinished games hit the
 ply limit. No engine assistance is used. The timing column divides a game's
@@ -868,7 +868,7 @@ wall time (both sides) by the agent's move count.
 
 | Opponent | Games | Win | Draw | Loss | Unfinished | Mean plies | Game wall s per agent move |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| greedy-material | 10 | 10 | 0 | 0 | 0 | 36.3 | 0.157 |
-| random | 10 | 10 | 0 | 0 | 0 | 28.9 | 0.229 |
+| random | 10 | 10 | 0 | 0 | 0 | 28.9 | 0.098 |
+| greedy-material | 10 | 10 | 0 | 0 | 0 | 36.3 | 0.074 |
 
 Illegal moves: 0 in 652 plies, each re-checked against the rules oracle.

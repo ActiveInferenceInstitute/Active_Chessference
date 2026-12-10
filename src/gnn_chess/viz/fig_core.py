@@ -607,8 +607,11 @@ def build_factor_graph(results: dict[str, Any], out: Path) -> list[Path]:
     from gnn_chess.models import load
 
     spec = load("full_board_m5")
+    dimensions = spec.dimension_names()
     nodes: dict[str, int] = {}
     for name in spec.variables:
+        if name in dimensions:
+            continue
         label = _group(name)
         nodes.setdefault(label, _column(name))
     edges: dict[tuple[str, str], tuple[int, str]] = {}

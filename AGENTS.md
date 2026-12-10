@@ -73,8 +73,8 @@ SPEC.md calls the project `GNN_Chess`; that is this repository.
 ## GNN integration
 
 [`.github/gnn-pin.json`](.github/gnn-pin.json) pins
-`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.4.0`
-(`e2bba8ae2bb5c656558a59cfa5927229f3f4e436`), lists every packaged specification in
+`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v6.0.0`
+(`574a43ed25670d52e1e6c0a8418ab25cb2f47041`), lists every packaged specification in
 `spec_files`, and records seven parser-file digests. The runtime is the
 upstream wheel pinned by URL and SHA-256 in `pyproject.toml`. The pointer is
 [`.github/GNN.md`](.github/GNN.md). The CI job key is `gnn-conformance`, display
@@ -84,7 +84,7 @@ name `gnn conformance (pinned)`.
 ./run.sh gnn
 # which runs:
 python -m gnn.importers check --repo . --require-pointer \
-    --workflow .github/workflows/ci.yml --job gnn-conformance
+    --workflow .github/workflows/ci.yml --job gnn-conformance --typecheck
 python -m gnn_chess.cli generate --check
 python scripts/validate_gnn_spec.py      # exit 0 pass, 1 failure, 2 runtime unavailable
 ```

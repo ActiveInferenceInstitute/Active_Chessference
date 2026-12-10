@@ -664,7 +664,7 @@ declared values. Each new configuration played anchors from the pool
 under the same protocol, 736 new games over 46 pairings, and every
 rating was refitted on the 1552 games of E12 and E14 together, so all
 points share one scale. The joint fit moves E12’s ratings slightly:
-horizon two rates 927 here and 932 in E12 alone.</p>
+horizon two rates 924 here and 928 in E12 alone.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 6: Internal Elo of every horizon-and-beam cell (agent and reply beams equal), refitted jointly with E12, and th…"><table id="tbl:grid" data-responsive-table="true">
 <caption>Table 6: Internal Elo of every horizon-and-beam cell (agent and
 reply beams equal), refitted jointly with E12, and the positions each
@@ -682,66 +682,67 @@ evaluates per move.</caption>
 <tr>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">980</td>
-<td style="text-align: right;">866–1106</td>
+<td style="text-align: right;">977</td>
+<td style="text-align: right;">865–1102</td>
 <td style="text-align: right;">2209</td>
 </tr>
 <tr>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">2</td>
-<td style="text-align: right;">1050</td>
-<td style="text-align: right;">941–1175</td>
+<td style="text-align: right;">1047</td>
+<td style="text-align: right;">936–1171</td>
 <td style="text-align: right;">3592</td>
 </tr>
 <tr>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">4</td>
-<td style="text-align: right;">1003</td>
-<td style="text-align: right;">936–1091</td>
-<td style="text-align: right;">5999</td>
+<td style="text-align: right;">995</td>
+<td style="text-align: right;">927–1084</td>
+<td style="text-align: right;">5994</td>
 </tr>
 <tr>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">8</td>
-<td style="text-align: right;">857</td>
-<td style="text-align: right;">730–991</td>
+<td style="text-align: right;">854</td>
+<td style="text-align: right;">728–990</td>
 <td style="text-align: right;">9996</td>
 </tr>
 <tr>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">973</td>
-<td style="text-align: right;">874–1096</td>
+<td style="text-align: right;">970</td>
+<td style="text-align: right;">867–1092</td>
 <td style="text-align: right;">3014</td>
 </tr>
 <tr>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">2</td>
-<td style="text-align: right;">968</td>
-<td style="text-align: right;">893–1068</td>
-<td style="text-align: right;">7157</td>
+<td style="text-align: right;">970</td>
+<td style="text-align: right;">894–1072</td>
+<td style="text-align: right;">7148</td>
 </tr>
 <tr>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">4</td>
-<td style="text-align: right;">1006</td>
-<td style="text-align: right;">881–1158</td>
+<td style="text-align: right;">1003</td>
+<td style="text-align: right;">881–1154</td>
 <td style="text-align: right;">19334</td>
 </tr>
 </tbody>
 </table></div>
 <p>In the joint fit the depth sweep confirms diminishing returns. The
-second ply gains 305 Elo [260, 360], 56 per doubling of positions
-evaluated, and the third 77 [29, 128], 32 per doubling. The fourth gains
+second ply gains 305 Elo [259, 360], 56 per doubling of positions
+evaluated, and the third 72 [25, 125], 30 per doubling. The fourth gains
 nothing measurable at any width (tbl. <a href="#tbl:grid">6</a>; fig. <a
 href="#fig:grid-contrasts">30</a>). At equal beams, one more ply changes
-the rating by -7 [-133, 119] with single beams, -82 [-173, 8] with beams
-of two, and 3 [-106, 115] with beams of four, at 3.2 times the cost.</p>
+the rating by -7 [-133, 119] with single beams, -76 [-165, 14] with
+beams of two, and 8 [-99, 119] with beams of four, at 3.2 times the
+cost.</p>
 <p>Width is not monotone. At horizon three, doubling single beams gains
-70 [-51, 202], doubling again changes the rating by -47 [-149, 49], and
-widening from four to eight changes it by -146 [-268, -46]; the widest
+70 [-51, 202], doubling again changes the rating by -52 [-152, 43], and
+widening from four to eight changes it by -141 [-266, -42]; the widest
 beams rate above the narrower ones in a fraction 0.00 of replicates. At
-horizon four, beams of four gain 38 [-75, 154] over beams of two. One
+horizon four, beams of four gain 33 [-80, 148] over beams of two. One
 reading of the loss is that a wider beam lets the plan average weaker
 continuations into its value: the agent’s own future choices are
 softened by its precision over them, and wider reply beams spread
@@ -756,14 +757,14 @@ beam. Both readings remain hypotheses.</p>
 <p>Pooled over the 9 depth and width configurations, a line gains 145
 Elo per decade of positions evaluated [124, 171], or 44 per doubling,
 with a weighted error of 56 Elo. A quadratic in log cost fits the
-curvature: its coefficient is -64 [-97, -32] and negative in a fraction
+curvature: its coefficient is -64 [-96, -31] and negative in a fraction
 1.00 of replicates, so strength is concave in log compute over this
 range (fig. <a href="#fig:grid-cost-plane">29</a>). The highest rating
-in the grid belongs to horizon three with beams of two, at 1050 for 3592
-positions per move, against 1006 for 19334 at horizon four with beams of
+in the grid belongs to horizon three with beams of two, at 1047 for 3592
+positions per move, against 1003 for 19334 at horizon four with beams of
 four. Across all 23 searching configurations of the full-board model,
 the Elo-cost frontier runs from the horizon-one agent through the
-metareasoning agent (1046 for 2612 positions per move) to the
+metareasoning agent (1043 for 2610 positions per move) to the
 horizon-three configurations with beams of two (fig. <a
 href="#fig:efficiency-frontier">31</a>). Deciding when to search deeper
 buys nearly as much as searching deeper everywhere, at a fraction of the
@@ -860,21 +861,21 @@ configuration.</caption>
 <tr>
 <td>Line in <span class="math inline">\(\log N\)</span></td>
 <td style="text-align: right;">0.16</td>
-<td style="text-align: right;">24%</td>
+<td style="text-align: right;">25%</td>
 <td style="text-align: right;">0.00</td>
 <td style="text-align: right;">0%</td>
 </tr>
 <tr>
 <td>Quadratic in <span class="math inline">\(\log N\)</span></td>
 <td style="text-align: right;">0.45</td>
-<td style="text-align: right;">67%</td>
+<td style="text-align: right;">66%</td>
 <td style="text-align: right;">0.43</td>
-<td style="text-align: right;">56%</td>
+<td style="text-align: right;">55%</td>
 </tr>
 <tr>
 <td>Saturating power law</td>
 <td style="text-align: right;">0.37</td>
-<td style="text-align: right;">8%</td>
+<td style="text-align: right;">9%</td>
 <td style="text-align: right;">0.28</td>
 <td style="text-align: right;">8%</td>
 </tr>
@@ -883,32 +884,32 @@ configuration.</caption>
 <td style="text-align: right;">0.02</td>
 <td style="text-align: right;">0%</td>
 <td style="text-align: right;">0.29</td>
-<td style="text-align: right;">36%</td>
+<td style="text-align: right;">37%</td>
 </tr>
 </tbody>
 </table></div>
 <p>The quadratic has the largest primary Akaike weight on both sets, and
 the straight line has the smallest weight once all configurations are
 included. The fitted quadratic curvature is -64 Elo per squared decade
-[-97, -32], negative in every replicate, and its peak falls at 6339
-positions per move [2356, 128200], inside the observed costs in 86% of
+[-96, -31], negative in every replicate, and its peak falls at 6349
+positions per move [2388, 135600], inside the observed costs in 85% of
 replicates. Beyond the peak the quadratic predicts decline, which these
 points cannot distinguish from the plateau of the runner-up, the
-saturating power law. That law places the asymptote at 1001 [924, 1221]
-with exponent 0.52 [0.20, 2.06], and the costliest configuration already
+saturating power law. That law places the asymptote at 1001 [922, 1227]
+with exponent 0.52 [0.19, 2.06], and the costliest configuration already
 realises 97% of its fitted gain (fig. <a
 href="#fig:scaling-forms">32</a>).</p>
 <p>The quadratic and the power law agree on the marginal value of
 compute (fig. <a href="#fig:marginal-returns">33</a>). At the cost of
 the horizon-one agent a doubling of positions evaluated is worth 92 Elo
-[69, 115] under the quadratic; at horizon two 29 [18, 42]; and at
-horizon three 1 [-24, 26], indistinguishable from nothing. The power law
+[69, 115] under the quadratic; at horizon two 29 [18, 41]; and at
+horizon three 1 [-23, 27], indistinguishable from nothing. The power law
 gives 137, 20 and 8 at the same costs. The observed depth steps sit on
 these curves: from horizon one to two the measured gain is 56 Elo per
 doubling against 60 and 60 fitted, and from two to three 32 against 15
 and 13, a larger value than either law predicts but with an interval
 wide enough to include both. Under the power law, ninety per cent of the
-attainable gain is reached at 2259 positions per move [82, 3.0e+06]; the
+attainable gain is reached at 2273 positions per move [82, 4.3e+06]; the
 upper part of that interval lies beyond the costliest configuration in
 19% of replicates and is an extrapolation.</p>
 <p>These fits rest on few points whose ratings are correlated through
@@ -966,18 +967,18 @@ data-cites="friston2021sophisticated">(<a href="index.html#ref-friston2021sophis
 each of them the plan expects the agent to pick moves in proportion to
 the softmax of their negative expected free energy, with a declared
 precision. Setting that precision to zero, so that the agent expects to
-choose uniformly among its candidate moves, changes the rating by -105
+choose uniformly among its candidate moves, changes the rating by -104
 Elo [-232, 21], and the non-sophisticated variant rates higher in a
 fraction 0.04 of replicates. Raising the precision above its declared
 value changes nothing measurable. Holding the opponent-type belief fixed
 inside the plan, rather than carrying the updates that hypothetical
-replies would cause, changes the rating by -23 [-116, 71], which this
+replies would cause, changes the rating by -28 [-120, 66], which this
 pool cannot distinguish from zero.</p>
 <p>The epistemic term has no reliable effect on strength at any weight.
 With the information gain about the opponent’s type weighted from zero
-to 64 times its declared value, the best weight (16) rates 59 [-27, 146]
-above the declared model, and the largest weight changes it by only -12
-[-103, 86]. This matches the probing experiment: the information gain is
+to 64 times its declared value, the best weight (16) rates 57 [-27, 145]
+above the declared model, and the largest weight changes it by only -13
+[-104, 84]. This matches the probing experiment: the information gain is
 small next to the pragmatic differences between moves, so it mostly
 breaks near-ties, and against the GNN anchors that make up much of the
 pool, which behave like none of the declared types, information about
@@ -986,7 +987,7 @@ Information-based objectives assume that the hypothesis space contains
 the truth <span class="citation" data-cites="mackay1992information">(<a href="index.html#ref-mackay1992information" role="doc-biblioref">MacKay
 1992</a>)</span>, and most anchors lie outside it. The pragmatic
 composition behaves similarly. The declared evaluation preference rates
-lowest of the four slopes, and a steeper slope rates 59 [-29, 154]
+lowest of the four slopes, and a steeper slope rates 57 [-30, 153]
 higher, a difference the pool does not resolve. Some configurations rate
 identically because they scored the same totals against each anchor, not
 because they played the same games; with one game per opening and
@@ -1019,36 +1020,36 @@ is positive.</caption>
 <td>Planning depth (plies)</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">3</td>
-<td style="text-align: right;">382 [331, 447]</td>
+<td style="text-align: right;">376 [327, 440]</td>
 <td style="text-align: right;">1.00</td>
 </tr>
 <tr>
 <td>Epistemic weight</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">16</td>
-<td style="text-align: right;">94 [-15, 212]</td>
+<td style="text-align: right;">93 [-15, 211]</td>
 <td style="text-align: right;">0.95</td>
 </tr>
 <tr>
 <td>Evaluation preference (per pawn)</td>
 <td style="text-align: right;">0.3</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">59 [-29, 154]</td>
+<td style="text-align: right;">57 [-30, 153]</td>
 <td style="text-align: right;">0.90</td>
 </tr>
 <tr>
 <td>Future-choice precision</td>
 <td style="text-align: right;">16</td>
 <td style="text-align: right;">16</td>
-<td style="text-align: right;">105 [-21, 232]</td>
+<td style="text-align: right;">104 [-21, 232]</td>
 <td style="text-align: right;">0.95</td>
 </tr>
 <tr>
 <td>Anticipated belief updates</td>
 <td style="text-align: right;">updated</td>
 <td style="text-align: right;">updated</td>
-<td style="text-align: right;">23 [-71, 116]</td>
-<td style="text-align: right;">0.71</td>
+<td style="text-align: right;">28 [-66, 120]</td>
+<td style="text-align: right;">0.74</td>
 </tr>
 </tbody>
 </table></div>
@@ -1070,79 +1071,79 @@ rates higher.</caption>
 <tr>
 <td>Epistemic weight</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">924</td>
-<td style="text-align: right;">-3 [-113, 107]</td>
-<td style="text-align: right;">0.46</td>
+<td style="text-align: right;">921</td>
+<td style="text-align: right;">-2 [-111, 108]</td>
+<td style="text-align: right;">0.47</td>
 </tr>
 <tr>
 <td></td>
 <td style="text-align: right;">4</td>
-<td style="text-align: right;">892</td>
-<td style="text-align: right;">-35 [-118, 45]</td>
+<td style="text-align: right;">888</td>
+<td style="text-align: right;">-36 [-118, 43]</td>
 <td style="text-align: right;">0.19</td>
 </tr>
 <tr>
 <td></td>
 <td style="text-align: right;">16</td>
-<td style="text-align: right;">986</td>
-<td style="text-align: right;">59 [-27, 146]</td>
+<td style="text-align: right;">981</td>
+<td style="text-align: right;">57 [-27, 145]</td>
 <td style="text-align: right;">0.91</td>
 </tr>
 <tr>
 <td></td>
 <td style="text-align: right;">64</td>
-<td style="text-align: right;">915</td>
-<td style="text-align: right;">-12 [-103, 86]</td>
-<td style="text-align: right;">0.42</td>
+<td style="text-align: right;">910</td>
+<td style="text-align: right;">-13 [-104, 84]</td>
+<td style="text-align: right;">0.40</td>
 </tr>
 <tr>
 <td>Evaluation preference</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">962</td>
-<td style="text-align: right;">35 [-55, 131]</td>
-<td style="text-align: right;">0.77</td>
+<td style="text-align: right;">957</td>
+<td style="text-align: right;">33 [-57, 130]</td>
+<td style="text-align: right;">0.76</td>
 </tr>
 <tr>
 <td></td>
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">986</td>
-<td style="text-align: right;">59 [-29, 154]</td>
+<td style="text-align: right;">981</td>
+<td style="text-align: right;">57 [-30, 153]</td>
 <td style="text-align: right;">0.90</td>
 </tr>
 <tr>
 <td></td>
 <td style="text-align: right;">3</td>
-<td style="text-align: right;">986</td>
-<td style="text-align: right;">59 [-28, 148]</td>
+<td style="text-align: right;">981</td>
+<td style="text-align: right;">57 [-29, 146]</td>
 <td style="text-align: right;">0.91</td>
 </tr>
 <tr>
 <td>Future-choice precision</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">945</td>
-<td style="text-align: right;">-105 [-232, 21]</td>
+<td style="text-align: right;">942</td>
+<td style="text-align: right;">-104 [-232, 21]</td>
 <td style="text-align: right;">0.04</td>
 </tr>
 <tr>
 <td></td>
 <td style="text-align: right;">64</td>
-<td style="text-align: right;">1050</td>
+<td style="text-align: right;">1047</td>
 <td style="text-align: right;">0 [-130, 130]</td>
 <td style="text-align: right;">0.49</td>
 </tr>
 <tr>
 <td>Beliefs held fixed</td>
 <td style="text-align: right;">—</td>
-<td style="text-align: right;">945</td>
-<td style="text-align: right;">-23 [-116, 71]</td>
-<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">942</td>
+<td style="text-align: right;">-28 [-120, 66]</td>
+<td style="text-align: right;">0.26</td>
 </tr>
 </tbody>
 </table></div>
 <p>Ranked by the gap between their best and worst values, the dimensions
-order as planning depth (382 Elo [331, 447]), sophistication (105),
-epistemic weight (94), pragmatic composition (59) and anticipated belief
-updates (23) (fig. <a href="#fig:dimension-sensitivity">36</a>). Only
+order as planning depth (376 Elo [327, 440]), sophistication (104),
+epistemic weight (93), pragmatic composition (57) and anticipated belief
+updates (28) (fig. <a href="#fig:dimension-sensitivity">36</a>). Only
 depth’s interval excludes zero. In this family, strength is bought by
 looking ahead and, less certainly, by planning one’s own future choices
 as choices; how much the plan values information about the opponent, or
@@ -1199,7 +1200,7 @@ weight.</li>
 <li>The evaluation slope is order-preserving at horizon one on the
 checked positions under the stated numerical tie rule. One-ply <span
 class="math inline">\(G\)</span> falls monotonically with the leaf
-evaluation for any non-negative slope. The tested slope changed 0 of 600
+evaluation for any non-negative slope. The tested slope changed 1 of 600
 choices.</li>
 <li>The precision <span class="math inline">\(\gamma\)</span> is inert
 below horizon three, where the plan holds no future choice of the
@@ -1212,41 +1213,41 @@ two-planner decision check tests selected positions under the recorded
 numerical tie tolerance. The checks of <span
 class="math inline">\(\gamma\)</span> below horizon three test a premise
 outside that design. At greater depths the settings can change
-decisions. Dropping the evaluation preference changes 14 of 60
+decisions. Dropping the evaluation preference changes 11 of 60
 horizon-three choices, and <span class="math inline">\(\gamma =
-0\)</span> changes 17 at horizon three and 17 at horizon four.</p>
+0\)</span> changes 21 at horizon three and 17 at horizon four.</p>
 <p>The contrasts for the played settings remain imprecise (fig. <a
 href="#fig:interaction-grid">37</a>). For a setting pair <span
 class="math inline">\((a,b)\)</span> at horizon <span
 class="math inline">\(h\)</span>, the simple effect is <span
 class="math inline">\(\Delta_h=R(h,a)-R(h,b)\)</span> in internal Elo.
 The effect of <span class="math inline">\(\omega = 16\)</span> over
-<span class="math inline">\(\omega = 0\)</span> is 53 [-68, 178] Elo at
-horizon two and -15 [-143, 117] at horizon three. The effect of <span
+<span class="math inline">\(\omega = 0\)</span> is 53 [-68, 177] Elo at
+horizon two and -15 [-142, 116] at horizon three. The effect of <span
 class="math inline">\(\lambda = 3\)</span> over <span
-class="math inline">\(\lambda = 0\)</span> is 24 [-93, 141] and -8
-[-146, 124]. How these effects change between depths is the difference
+class="math inline">\(\lambda = 0\)</span> is 24 [-93, 140] and -8
+[-146, 123]. How these effects change between depths is the difference
 in differences <span
 class="math inline">\(\Delta_{h_2}-\Delta_{h_1}\)</span>. The archived
 pointwise interval includes zero for every case (fig. <a
 href="#fig:interaction-contrasts">39</a>). For <span
 class="math inline">\(\omega\)</span> from horizon two to three it is
--68 [-246, 110], and for <span class="math inline">\(\lambda\)</span> it
-is -33 [-222, 143].</p>
+-68 [-246, 109], and for <span class="math inline">\(\lambda\)</span> it
+is -32 [-221, 142].</p>
 <p>An additive description fits the epistemic and evaluation-slope grids
 within the measured uncertainty. Depth carries 99% and 100% of the
 between-cell variance. The interaction carries 0.8% and 0.3%, less than
 the 1.5% that rating noise alone would produce, and Wald tests of
-additivity give <span class="math inline">\(p\)</span> = 0.71 and 0.80.
+additivity give <span class="math inline">\(p\)</span> = 0.74 and 0.81.
 The lines of fig. <a href="#fig:interaction-lines">38</a> are parallel
-within their intervals. The second ply is worth between 312 and 374 Elo
+within their intervals. The second ply is worth between 311 and 372 Elo
 at every setting, each interval excluding zero.</p>
 <p>Sophistication shows the same pattern with wider intervals. Expecting
 to choose one’s own future moves uniformly (<span
 class="math inline">\(\gamma = 0\)</span>) costs 104 [-14, 218] Elo at
 horizon three, where the declared precision rates higher in a fraction
-0.95 of replicates. It costs -3 [-122, 117] at horizon four. The
-difference between the two depths is -107 [-272, 59], consistent with no
+0.95 of replicates. It costs 2 [-117, 124] at horizon four. The
+difference between the two depths is -103 [-267, 65], consistent with no
 interaction (interval includes zero).</p>
 <p>The archived contrasts span several hundred Elo in many cases. A
 nonzero interaction of practical size remains compatible with the data,
@@ -1258,10 +1259,10 @@ cells.</p>
 <p>As an exploratory family-wise check we recompute the contrasts with
 the archived joint rating draws kept aligned. Each draw supplies a
 maximum absolute standardized deviation across the displayed contrasts.
-Its quantile gives a common multiplier of 2.755 for the simultaneous
+Its quantile gives a common multiplier of 2.736 for the simultaneous
 intervals (sec. <a href="index.html#sec:supp-formalism-contrasts">20.4</a>). For
 the future-choice precision contrast between horizons three and four,
-the pointwise interval above becomes [-343.0, 128.4] internal Elo. The
+the pointwise interval above becomes [-336.1, 130.9] internal Elo. The
 simultaneous intervals also all include zero. This comparison accounts
 for the recorded family of contrasts and retains the fixed opening
 schedule and rating fit of the original bootstrap.</p>
@@ -1348,7 +1349,7 @@ class="header-section-number">12.6</span> Limits of the internal rating
 sweep</h2>
 <p>The ratings are internal; the cognition, ablation and E14 players met
 only two to four anchors each; many games were decided by adjudication
-(260 in E12, 292 in E14 and 108 in E16); E14 moves one dimension at a
+(262 in E12, 292 in E14 and 108 in E16); E14 moves one dimension at a
 time, and E16 crosses three dimensions with depth but cannot resolve
 interactions smaller than its wide intervals, nor interactions between
 two non-depth dimensions; and two deterministic agents play one game per
