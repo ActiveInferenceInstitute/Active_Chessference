@@ -39375,10 +39375,10 @@
     "E17_TREND_SCORE_W4_SLOPE",
     "E17_WON_FRACTION"
   ],
-  "generated_at_utc": null,
+  "generated_at_utc": "2026-12-10T00:06:56Z",
   "producer": "scripts/manuscript/hydrate.py",
   "schema_version": "manuscript-hydration-receipt-v1",
-  "source_date_epoch": null,
+  "source_date_epoch": "1796861216",
   "tokens_in_prose": {
     "A1_COST8_MATES": [
       "06_full_board.md",

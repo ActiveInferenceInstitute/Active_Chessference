@@ -592,12 +592,14 @@ conformance checks</h2>
 <code>Time</code>, <code>ActInfOntologyAnnotation</code>,
 <code>ModelParameters</code>) and one extension section,
 <code>ChessBinding</code>, made of <code>chess:key=value</code> lines.
-The pinned parser (GNN v5.4.0, commit <code>e2bba8ae</code>) passes the
-extension section through unchanged. The repository consumes GNN in the
-way the GNN downstream-adoption guide prescribes. A pin file names the
-release, the commit, the specification files and the SHA-256 of seven
-parser files. A pointer file names the pin, the revision and the
-conformance job. The upstream importer reader
+The pinned parser (GNN v6.0.0, commit <code>574a43ed</code>) passes the
+extension section through unchanged. Every symbolic dimension is
+declared with its concrete type-checking bound, so the pinned type
+checker reports no findings. The repository consumes GNN in the way the
+GNN downstream-adoption guide prescribes. A pin file names the release,
+the commit, the specification files and the SHA-256 of seven parser
+files. A pointer file names the pin, the revision and the conformance
+job. The upstream importer reader
 (<code>python -m gnn.importers check --require-pointer</code>) validates
 all three. At run time an agent refuses to load a model unless the
 installed parser’s version and file digests match the pin and the
@@ -665,16 +667,18 @@ passant file, and an 11-bin halfmove clock;</li>
 observed; replaced by a confusion matrix it becomes the perceptual model
 (sec. <a href="index.html#sec:hidden">7</a>). Controls index the dynamic
 legal-move list in sorted-UCI order. The symbolic dimension
-<code>num_legal_moves</code> parses as a named reference, which is how
-the declaration expresses the specification’s open question about
-dynamic action sets. Tree-search formulations of active inference face
-the same question and answer it procedurally, by expanding only the
-actions that exist at each node <span class="citation"
-data-cites="champion2022branching">(<a href="index.html#ref-champion2022branching" role="doc-biblioref">Champion et al. 2022</a>)</span>. GNN has no
-declarative counterpart yet. The document has 500 connections, written
-out explicitly: tied observations, the oracle handle’s inputs and
-outputs, the opponent-reply likelihood’s dependence on the board and
-type, and the outcome’s dependence on the board.</p>
+<code>num_legal_moves</code> is declared at its type-checking bound of
+218, the largest legal-move count known for standard chess, and the
+controls parse it as a named reference. That is how the declaration
+expresses the specification’s open question about dynamic action sets.
+Tree-search formulations of active inference face the same question and
+answer it procedurally, by expanding only the actions that exist at each
+node <span class="citation" data-cites="champion2022branching">(<a href="index.html#ref-champion2022branching" role="doc-biblioref">Champion et al.
+2022</a>)</span>. GNN has no declarative counterpart yet. The document
+has 500 connections, written out explicitly: tied observations, the
+oracle handle’s inputs and outputs, the opponent-reply likelihood’s
+dependence on the board and type, and the outcome’s dependence on the
+board.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 2: Selected packaged models. All 14 packaged models parse under the pinned GNN parser and pass their family con…"><table id="tbl:inventory" data-responsive-table="true">
 <caption>Table 2: Selected packaged models. All 14 packaged models parse
 under the pinned GNN parser and pass their family conformance checks;
