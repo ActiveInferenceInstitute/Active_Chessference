@@ -3,13 +3,13 @@
     "pdf": {
       "exists": true,
       "file_count": 1,
-      "size_mb": "12.90",
-      "total_size_bytes": 13522684,
+      "size_mb": "12.87",
+      "total_size_bytes": 13499179,
       "largest_files": [
         {
           "name": "active_chessference_combined.pdf",
-          "size_mb": "12.90",
-          "size_bytes": 13522684,
+          "size_mb": "12.87",
+          "size_bytes": 13499179,
           "path": "pdf/active_chessference_combined.pdf"
         }
       ],
@@ -19,16 +19,10 @@
     },
     "web": {
       "exists": true,
-      "file_count": 285,
-      "size_mb": "30.24",
-      "total_size_bytes": 31708550,
+      "file_count": 284,
+      "size_mb": "24.69",
+      "total_size_bytes": 25885445,
       "largest_files": [
-        {
-          "name": "tournament_explorer.html",
-          "size_mb": "5.54",
-          "size_bytes": 5807852,
-          "path": "web/tournament_explorer.html"
-        },
         {
           "name": "source-web-fonts.js",
           "size_mb": "1.88",
@@ -40,6 +34,12 @@
           "size_mb": "1.73",
           "size_bytes": 1814834,
           "path": "web/assets/mathjax-4.0.0/mathjax/tex-mml-svg.js"
+        },
+        {
+          "name": "tex-svg.js",
+          "size_mb": "1.73",
+          "size_bytes": 1814721,
+          "path": "web/assets/mathjax-4.0.0/mathjax/tex-svg.js"
         }
       ],
       "extensions": {
@@ -53,7 +53,7 @@
         ".woff2": 105,
         ".png": 1,
         ".ico": 1,
-        ".html": 28
+        ".html": 27
       }
     },
     "slides": {
@@ -77,25 +77,25 @@
     "figures": {
       "exists": true,
       "file_count": 66,
-      "size_mb": "14.89",
-      "total_size_bytes": 15617707,
+      "size_mb": "12.87",
+      "total_size_bytes": 13493534,
       "largest_files": [
         {
           "name": "matrices_hierarchical_m8.png",
-          "size_mb": "0.71",
-          "size_bytes": 748467,
+          "size_mb": "0.62",
+          "size_bytes": 647444,
           "path": "figures/matrices_hierarchical_m8.png"
         },
         {
           "name": "matrices_minichess_gardner_m1.png",
-          "size_mb": "0.52",
-          "size_bytes": 545811,
+          "size_mb": "0.44",
+          "size_bytes": 460216,
           "path": "figures/matrices_minichess_gardner_m1.png"
         },
         {
           "name": "ga_models.png",
-          "size_mb": "0.52",
-          "size_bytes": 541789,
+          "size_mb": "0.43",
+          "size_bytes": 446817,
           "path": "figures/ga_models.png"
         }
       ],
@@ -108,12 +108,12 @@
       "exists": true,
       "file_count": 1,
       "size_mb": "0.13",
-      "total_size_bytes": 133852,
+      "total_size_bytes": 133848,
       "largest_files": [
         {
           "name": "manuscript_variables.json",
           "size_mb": "0.13",
-          "size_bytes": 133852,
+          "size_bytes": 133848,
           "path": "data/manuscript_variables.json"
         }
       ],
@@ -125,12 +125,12 @@
       "exists": true,
       "file_count": 3,
       "size_mb": "1.35",
-      "total_size_bytes": 1410529,
+      "total_size_bytes": 1410763,
       "largest_files": [
         {
           "name": "hydration_receipt.json",
           "size_mb": "1.34",
-          "size_bytes": 1403930,
+          "size_bytes": 1403985,
           "path": "reports/hydration_receipt.json"
         },
         {
@@ -142,7 +142,7 @@
         {
           "name": "render_binding.json",
           "size_mb": "0.00",
-          "size_bytes": 1337,
+          "size_bytes": 1516,
           "path": "reports/render_binding.json"
         }
       ],
@@ -171,25 +171,25 @@
     "root": {
       "exists": true,
       "file_count": 3,
-      "size_mb": "13.32",
-      "total_size_bytes": 13966518,
+      "size_mb": "13.30",
+      "total_size_bytes": 13943340,
       "largest_files": [
         {
           "name": "active_chessference_combined.pdf",
-          "size_mb": "12.90",
-          "size_bytes": 13522684,
+          "size_mb": "12.87",
+          "size_bytes": 13499179,
           "path": "active_chessference_combined.pdf"
         },
         {
           "name": "results.json",
           "size_mb": "0.41",
-          "size_bytes": 434270,
+          "size_bytes": 434594,
           "path": "results.json"
         },
         {
           "name": "archived_analysis.json",
           "size_mb": "0.01",
-          "size_bytes": 9564,
+          "size_bytes": 9567,
           "path": "archived_analysis.json"
         }
       ],
@@ -202,7 +202,7 @@
       "exists": true,
       "file_count": 9,
       "size_mb": "4.84",
-      "total_size_bytes": 5070913,
+      "total_size_bytes": 5071732,
       "largest_files": [
         {
           "name": "probing_games.jsonl",
@@ -212,8 +212,8 @@
         },
         {
           "name": "games.jsonl",
-          "size_mb": "0.58",
-          "size_bytes": 613146,
+          "size_mb": "0.59",
+          "size_bytes": 613518,
           "path": "tournament/games.jsonl"
         },
         {
@@ -229,29 +229,22 @@
       }
     }
   },
-  "total_files": 368,
-  "total_size_mb": 77.65841770172119,
+  "total_files": 367,
+  "total_size_mb": 70.03578281402588,
   "largest_files": [
     {
       "name": "active_chessference_combined.pdf",
-      "size_mb": "12.90",
-      "size_bytes": 13522684,
+      "size_mb": "12.87",
+      "size_bytes": 13499179,
       "category": "root",
       "path": "active_chessference_combined.pdf"
     },
     {
       "name": "active_chessference_combined.pdf",
-      "size_mb": "12.90",
-      "size_bytes": 13522684,
+      "size_mb": "12.87",
+      "size_bytes": 13499179,
       "category": "pdf",
       "path": "pdf/active_chessference_combined.pdf"
-    },
-    {
-      "name": "tournament_explorer.html",
-      "size_mb": "5.54",
-      "size_bytes": 5807852,
-      "category": "web",
-      "path": "web/tournament_explorer.html"
     },
     {
       "name": "probing_games.jsonl",
@@ -291,7 +284,7 @@
     {
       "name": "hydration_receipt.json",
       "size_mb": "1.34",
-      "size_bytes": 1403930,
+      "size_bytes": 1403985,
       "category": "reports",
       "path": "reports/hydration_receipt.json"
     },
@@ -301,17 +294,24 @@
       "size_bytes": 961702,
       "category": "web",
       "path": "web/assets/mathjax-4.0.0/mathjax/tex-mml-chtml.js"
+    },
+    {
+      "name": "tex-chtml.js",
+      "size_mb": "0.92",
+      "size_bytes": 961589,
+      "category": "web",
+      "path": "web/assets/mathjax-4.0.0/mathjax/tex-chtml.js"
     }
   ],
   "missing_expected_files": [],
   "sizes_by_category": {
-    "pdf": 12.896236419677734,
-    "web": 30.2396297454834,
-    "figures": 14.894206047058105,
-    "data": 0.12765121459960938,
-    "reports": 1.3451852798461914,
-    "root": 13.319509506225586,
-    "tournament": 4.835999488830566
+    "pdf": 12.873820304870605,
+    "web": 24.686284065246582,
+    "figures": 12.868436813354492,
+    "data": 0.12764739990234375,
+    "reports": 1.3454084396362305,
+    "root": 13.297405242919922,
+    "tournament": 4.836780548095703
   },
   "inventory_mode": "stable-local-output-v1",
   "inventory_scope": "stage5-delivery-mirror",
@@ -328,7 +328,7 @@
     ".woff2": 105,
     ".png": 64,
     ".ico": 1,
-    ".html": 28,
+    ".html": 27,
     ".jsonl": 4
   }
 }
