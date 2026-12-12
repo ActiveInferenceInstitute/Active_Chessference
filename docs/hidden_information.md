@@ -94,7 +94,7 @@ Bolognesi and Ciancarini (2003), "Computer Programming of Kriegspiel Endings:
 The Case of KR vs. K" (Advances in Computer Games 10, pp. 325–342), programmed
 this ending, and Ciancarini and Favini (IJCAI 2009, pp. 474–479) applied Monte
 Carlo tree search to full Kriegspiel. Both entries are in
-[`../manuscript/references.bib`](../manuscript/references.bib) with their
+[the manuscript bibliography](manuscript/references.bib) with their
 verification sources. This repository's contribution is the exact Bayesian
 belief over the hidden king and the information-gain scoring of attempts, not
 the endgame itself.

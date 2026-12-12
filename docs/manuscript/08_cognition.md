@@ -39,7 +39,7 @@ sequence of them, and the likelihoods that drive it come from one recorded
 calibration run. Policies that plan over several computations
 [@hay2012selecting] were not tested.
 
-![Selective look-ahead (M7, E4). Panel (a) gives the share of tested positions where each policy agrees with the configured reference search. Panel (b) gives mean wall time in seconds per move on the recorded machine. The query rule compares expected correctness cost and information against the additional computation cost. Agreement measures reproduction of this reference's choice.](../output/figures/e04_metareasoning.png){#fig:metareasoning}
+![Selective look-ahead (M7, E4). Panel (a) gives the share of tested positions where each policy agrees with the configured reference search. Panel (b) gives mean wall time in seconds per move on the recorded machine. The query rule compares expected correctness cost and information against the additional computation cost. Agreement measures reproduction of this reference's choice.](../../output/figures/e04_metareasoning.png){#fig:metareasoning}
 
 ## Planning with persistent strategic regimes (M8, E7) {#regime-level-planning-m8-e7}
 
@@ -69,7 +69,7 @@ the game in the middlegame and the agent still ahead, it moves to convert
 nothing, but these opponents are too weak for it to change a result; the
 experiment is a working test of the hierarchy, not evidence that it helps.
 
-![The level-3 plan belief of the hierarchical agent (M8) at each plan update of its first game in E7, stacked over the four declared plans. Attack dominates through the opening; once the observed phase reaches the middlegame with the agent ahead in material, the belief moves to convert. One game, against a weak opponent: an illustration of the mechanism, not a measure of its value.](../output/figures/e07_plan_trace.png){#fig:plan-trace}
+![The level-3 plan belief of the hierarchical agent (M8) at each plan update of its first game in E7, stacked over the four declared plans. Attack dominates through the opening; once the observed phase reaches the middlegame with the agent ahead in material, the belief moves to convert. One game, against a weak opponent: an illustration of the mechanism, not a measure of its value.](../../output/figures/e07_plan_trace.png){#fig:plan-trace}
 
 ## Mirror-Opponent Inference (M11, E11)
 
@@ -111,7 +111,7 @@ little extra identification speed. Whether probing pays off against
 opponents whose types are harder to distinguish is tested next
 (@sec:probing-distinguishability).
 
-![Probing (E6): the full-board agent with the opponent-type information gain in $G$ (green) and with it excluded (rose). (a) Mean drop in the entropy of the type posterior per opponent move, in nats; (b) the median number of opponent moves before the posterior's mode is the true type, against each synthetic type. Synthetic opponents only; the effect of probing against harder-to-distinguish types is not measured.](../output/figures/e06_probing.png){#fig:probing}
+![Probing (E6): the full-board agent with the opponent-type information gain in $G$ (green) and with it excluded (rose). (a) Mean drop in the entropy of the type posterior per opponent move, in nats; (b) the median number of opponent moves before the posterior's mode is the true type, against each synthetic type. Synthetic opponents only; the effect of probing against harder-to-distinguish types is not measured.](../../output/figures/e06_probing.png){#fig:probing}
 
 Two features of the setting predict a small effect. The information gain
 is the mutual information between type and reply [@lindley1956measure], so
@@ -225,9 +225,9 @@ result needs stronger opponents, or a game in which private information
 conceals the type for longer, such as poker [@southey2005bayes] or
 Kriegspiel (@sec:hidden).
 
-![Probing as synthetic opponent types converge (E17). Panel (a) shows mean pairwise Jensen–Shannon divergence, information under an equal prior over typed opponents, and probing headroom on fixed reference positions, in nats per reply on a log scale. Shrinkage ticks in panels (a), (c), and (d) are spaced by $-\log_{10}(1-s)$. Panel (b) shows the mean posterior of the true type by observed replies, with 95% bands for the reference and strongest weight. Panel (c) shows the change at ten replies relative to the reference. Panel (d) gives the change in game points. Each contrast uses matched opening, colour, true type, and seed within shrinkage. Intervals are unadjusted 95% bootstrap intervals. The highest-shrinkage posterior gain at the middle weight is exploratory, and all score intervals include zero.](../output/figures/probing_distinguishability.png){#fig:probing-distinguishability}
+![Probing as synthetic opponent types converge (E17). Panel (a) shows mean pairwise Jensen–Shannon divergence, information under an equal prior over typed opponents, and probing headroom on fixed reference positions, in nats per reply on a log scale. Shrinkage ticks in panels (a), (c), and (d) are spaced by $-\log_{10}(1-s)$. Panel (b) shows the mean posterior of the true type by observed replies, with 95% bands for the reference and strongest weight. Panel (c) shows the change at ten replies relative to the reference. Panel (d) gives the change in game points. Each contrast uses matched opening, colour, true type, and seed within shrinkage. Intervals are unadjusted 95% bootstrap intervals. The highest-shrinkage posterior gain at the middle weight is exploratory, and all score intervals include zero.](../../output/figures/probing_distinguishability.png){#fig:probing-distinguishability}
 
-![What probing costs (E17), against the shrinkage $s$ with ticks spaced by $-\log_{10}(1-s)$. Panel (a) shows the share of decisions on which each epistemic weight chose differently from $\omega$ = 0 on the same evaluations. Panels (b) and (c) show the expected cost paid (rose) and the expected information about the type bought (green), in nats per decision, with 95% bootstrap intervals. Synthetic opponents under a matched model.](../output/figures/probing_cost.png){#fig:probing-cost}
+![What probing costs (E17), against the shrinkage $s$ with ticks spaced by $-\log_{10}(1-s)$. Panel (a) shows the share of decisions on which each epistemic weight chose differently from $\omega$ = 0 on the same evaluations. Panels (b) and (c) show the expected cost paid (rose) and the expected information about the type bought (green), in nats per decision, with 95% bootstrap intervals. Synthetic opponents under a matched model.](../../output/figures/probing_cost.png){#fig:probing-cost}
 
 ### Paired forecast and game scores from archived games {#sec:probing-archived-scores}
 
@@ -271,4 +271,4 @@ evidence about the consequence of weighting information.
 \clearpage
 ```
 
-![Archived paired forecast and score differences (E17). The strongest weight is compared with the reference over {{ARCH_E17_S_0_0_PAIRS}} complete pairs per shrinkage. Shrinkage ticks are spaced by $-\log_{10}(1-s)$. Panels (a) and (b) plot the mean multiclass Brier and log-loss differences at reply ten, with lower values favouring the strongest weight. Panel (c) shows the paired game-score contrast in points. Panel (d) counts games reaching the checkpoint in each condition. Earlier finishes retain their last forecast. All displayed score differences are exploratory point estimates.](../output/figures/probing_archived_scores.png){#fig:probing-archived-scores}
+![Archived paired forecast and score differences (E17). The strongest weight is compared with the reference over {{ARCH_E17_S_0_0_PAIRS}} complete pairs per shrinkage. Shrinkage ticks are spaced by $-\log_{10}(1-s)$. Panels (a) and (b) plot the mean multiclass Brier and log-loss differences at reply ten, with lower values favouring the strongest weight. Panel (c) shows the paired game-score contrast in points. Panel (d) counts games reaching the checkpoint in each condition. Earlier finishes retain their last forecast. All displayed score differences are exploratory point estimates.](../../output/figures/probing_archived_scores.png){#fig:probing-archived-scores}

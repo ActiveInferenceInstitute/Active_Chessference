@@ -20,7 +20,7 @@
   "complexity_ladder": {
     "caption": "Orders of magnitude of every state space, table, tensor and game tree, measured, computed or cited (C1).",
     "files": {
-      "output/figures/complexity_ladder.png": "a87b9a5be532a4fe8df7d49e8b8fc942775dc6064720a5d5bdf06b98b26a5d3a"
+      "output/figures/complexity_ladder.png": "880cf4ee9ad3d14a42d776ef1b2e243ff910fd4022282e766d98e11b7c10a71d"
     }
   },
   "complexity_planner": {

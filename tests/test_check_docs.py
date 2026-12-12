@@ -20,9 +20,9 @@ def test_docs_check_skips_only_the_hydrated_manuscript(tmp_path: Path) -> None:
     figure = tmp_path / "output" / "figures" / "example.png"
     figure.parent.mkdir(parents=True)
     figure.touch()
-    source = tmp_path / "manuscript" / "chapter.md"
+    source = tmp_path / "docs" / "manuscript" / "chapter.md"
     source.parent.mkdir()
-    source.write_text("![Caption](../output/figures/example.png)\n", encoding="utf-8")
+    source.write_text("![Caption](../../output/figures/example.png)\n", encoding="utf-8")
     hydrated = tmp_path / "output" / "manuscript" / source.name
     hydrated.parent.mkdir()
     shutil.copyfile(source, hydrated)
@@ -34,5 +34,5 @@ def test_docs_check_skips_only_the_hydrated_manuscript(tmp_path: Path) -> None:
     figure.unlink()
     broken = subprocess.run(command, check=False, capture_output=True, text=True)
     assert broken.returncode == 1
-    assert "manuscript/chapter.md: broken link" in broken.stderr
+    assert "docs/manuscript/chapter.md: broken link" in broken.stderr
     assert "output/manuscript/" not in broken.stderr

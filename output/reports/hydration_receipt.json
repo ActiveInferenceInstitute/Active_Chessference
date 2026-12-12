@@ -1,6 +1,6 @@
 {
-  "bindings_path": "manuscript/hydration_bindings.json",
-  "bindings_sha256": "4e8b51339cb9aebb75dcda525fb0f01ee9e724bdc5fed1d60988fd5d81dbe356",
+  "bindings_path": "docs/manuscript/hydration_bindings.json",
+  "bindings_sha256": "d44515d4b2d453937c5d6c365ff95e7ca54a87e8255394b2d3915ff8c29b3f9d",
   "claims": [
     {
       "extract": {
@@ -39375,10 +39375,10 @@
     "E17_TREND_SCORE_W4_SLOPE",
     "E17_WON_FRACTION"
   ],
-  "generated_at_utc": "2026-12-10T00:15:15Z",
+  "generated_at_utc": "2026-12-12T20:15:56Z",
   "producer": "scripts/manuscript/hydrate.py",
   "schema_version": "manuscript-hydration-receipt-v1",
-  "source_date_epoch": "1796861715",
+  "source_date_epoch": "1797106556",
   "tokens_in_prose": {
     "A1_COST8_MATES": [
       "06_full_board.md",

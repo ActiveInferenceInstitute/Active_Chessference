@@ -2,7 +2,7 @@
 
 The registry lists every labelled manuscript figure with its exact file name
 and alternative text. Labels and alternative text are authored in
-``manuscript/figures.json``; this script checks each file exists under
+``docs/manuscript/figures.json``; this script checks each file exists under
 ``output/figures/`` and that every ``{#fig:...}`` label used in the prose is
 registered (and vice versa), then writes the registry.
 
@@ -18,9 +18,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = ROOT / "manuscript" / "figures.json"
+SOURCE = ROOT / "docs" / "manuscript" / "figures.json"
 REGISTRY = ROOT / "output" / "figures" / "figure_registry.json"
-LABEL = re.compile(r"\]\(\.\./output/figures/([^)]+)\)\{#(fig:[A-Za-z0-9_-]+)")
+LABEL = re.compile(r"\]\(\.\./\.\./output/figures/([^)]+)\)\{#(fig:[A-Za-z0-9_-]+)")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -29,7 +29,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     authored = json.loads(SOURCE.read_text(encoding="utf-8"))["figures"]
     used: dict[str, str] = {}
-    for path in sorted((ROOT / "manuscript").glob("*.md")):
+    for path in sorted(SOURCE.parent.glob("*.md")):
         for filename, label in LABEL.findall(path.read_text(encoding="utf-8")):
             used[label] = filename
     problems = []
@@ -37,7 +37,7 @@ def main(argv: list[str] | None = None) -> int:
     for label, filename in used.items():
         entry = by_label.get(label)
         if entry is None:
-            problems.append(f"{label} is used in the prose but not in manuscript/figures.json")
+            problems.append(f"{label} is used in the prose but not in docs/manuscript/figures.json")
         elif entry["filename"] != filename:
             problems.append(
                 f"{label}: prose uses {filename}, figures.json says {entry['filename']}"

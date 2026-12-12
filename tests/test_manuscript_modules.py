@@ -44,7 +44,9 @@ def test_crossref_and_citation_patterns() -> None:
 
 
 def test_registry_is_v2_and_in_render_order() -> None:
-    registry = json.loads((ROOT / "manuscript" / "modules.json").read_text(encoding="utf-8"))
+    registry = json.loads(
+        (ROOT / "docs" / "manuscript" / "modules.json").read_text(encoding="utf-8")
+    )
     assert registry["schema"] == "gnn-chess-manuscript-modules/v2"
     files = [m["file"] for m in registry["modules"]]
     assert files == sorted(files)

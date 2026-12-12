@@ -1,4 +1,4 @@
-"""Check the manuscript's module registry (``manuscript/modules.json``).
+"""Check the manuscript's module registry (``docs/manuscript/modules.json``).
 
     uv run --locked --no-sync python scripts/manuscript/check_modules.py
 
@@ -12,7 +12,7 @@ footprint from the prose and fails when:
 - a module's tokens read an experiment it does not declare, or it declares one
   it does not read; likewise for the figures and tables it defines;
 - an experiment in ``output/results.json`` is cited by no module, or a figure
-  in ``manuscript/figures.json`` is placed in no module or in two;
+  in ``docs/manuscript/figures.json`` is placed in no module or in two;
 - a packaged model family has no family module;
 - a family or analysis module cites no measured evidence or states no limits;
 - a cross-reference (``@fig:``, ``@tbl:``, ``@sec:``, ``@eq:``) names no label
@@ -33,8 +33,8 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
-MANUSCRIPT = ROOT / "manuscript"
-SKIP = {"preamble.md", "AGENTS.md"}
+MANUSCRIPT = ROOT / "docs" / "manuscript"
+SKIP = {"preamble.md", "AGENTS.md", "README.md"}
 SCHEMA = "gnn-chess-manuscript-modules/v2"
 EVIDENCE_KINDS = {"family", "analysis"}
 LIMIT_WORDS = ("not fitted", "limitation", "synthetic", "not a", "declared", "does not")
