@@ -8,7 +8,7 @@ unchanged; this was checked with the pinned parser, as SPEC §6.2 requires.
 
 The four declarations below illustrate the Hexapawn, strategic exemplar and
 full-board models. For the complete inventory, use the [package manifest](../src/gnn_chess/models/manifest.json),
-[manuscript catalogue](../manuscript/20_supplement_models.md), or
+[manuscript catalogue](manuscript/20_supplement_models.md), or
 [model explorer](../output/web/model_explorer.html).
 
 | Model | Family | Tier | Origin | Hidden state | Controls |

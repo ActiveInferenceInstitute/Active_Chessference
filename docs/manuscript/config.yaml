@@ -2,7 +2,7 @@
 #
 # Links manuscript prose to the publication pipeline. Numeric values in prose
 # are double-brace placeholders hydrated from executed experiment receipts
-# (see ../docs/manuscript.md).
+# (see README.md).
 
 paper:
   title: "Chess as Generative Models"

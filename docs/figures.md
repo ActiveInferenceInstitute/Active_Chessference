@@ -9,7 +9,7 @@ uv run --locked --no-sync python scripts/make_figures.py --only factor_graph
 ```
 
 The [generated PNGs](../output/figures/) use the paths and SHA-256 digests in the
-[build manifest](../output/figures/manifest.json). The [manuscript registry](../manuscript/figures.json)
+[build manifest](../output/figures/manifest.json). The [manuscript registry](manuscript/figures.json)
 maps paper labels to filenames and alternative text. The [render registry](../output/figures/figure_registry.json)
 projects that metadata into the locked renderer. Builders use fixed seeds and
 showcase positions. The PNGs carry no software stamp, and `tests/test_figures.py`

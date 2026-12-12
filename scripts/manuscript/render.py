@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the Active_Chessference manuscript through the locked Template producer.
 
-The renderer lock in ``manuscript/config.yaml`` is the source of truth: the
+The renderer lock in ``docs/manuscript/config.yaml`` is the source of truth: the
 Template checkout must be the canonical ``docxology/template`` repository at
 the locked 40-hex commit with a clean worktree, and this checkout must be
 mounted at ``<template-root>/projects/working/<project>``. The driver pins
@@ -62,7 +62,7 @@ else:
     from web_chapters import finish_web_chapters
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-CONFIG_PATH = REPO_ROOT / "manuscript" / "config.yaml"
+CONFIG_PATH = REPO_ROOT / "docs" / "manuscript" / "config.yaml"
 DEFAULT_PROJECT = "active_chessference"
 PROJECT_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*")
 STAGE_SCRIPTS = {

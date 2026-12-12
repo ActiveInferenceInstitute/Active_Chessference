@@ -1,6 +1,6 @@
 # Verify and reproduce the manuscript
 
-The [reader guide](manuscript.md) links the checked-in edition and its source
+The [reader guide](manuscript/README.md) links the checked-in edition and its source
 sections. Use this page to verify a checkout, replay archived calculations,
 or rebuild the edition. See the [publication guide](publication.md) for release
 preparation.
@@ -16,7 +16,7 @@ uv run --locked --no-sync python scripts/manuscript/render.py --require-current
 ```
 
 The [manuscript gate](testing.md#arms) checks module footprints, cross-references,
-figure registry and token bindings. Each [token binding](../manuscript/hydration_bindings.json)
+figure registry and token bindings. Each [token binding](manuscript/hydration_bindings.json)
 identifies a receipt, JSON pointer, and exact SHA-256. [Hydration](../scripts/manuscript/hydrate.py)
 refuses missing receipts, changed receipt bytes, and unbound tokens.
 
@@ -31,13 +31,13 @@ validation and the broader output inventory.
 ## Rebuild the PDF and HTML
 
 Use the source commit and manuscript date recorded in the render binding
-when replaying a prior edition. Use `manuscript/config.yaml` at that source
-revision for the Template lock. The [render driver](../scripts/manuscript/render.py)
-requires `docxology/template` at the exact locked commit in a clean checkout,
+when replaying a prior edition. Use that revision's manuscript configuration
+for the Template lock. Current sources use `docs/manuscript/config.yaml`.
+The [render driver](../scripts/manuscript/render.py) requires `docxology/template` at the exact locked commit in a clean checkout,
 and the project mounted at `projects/working/active_chessference` inside it.
 Prepare Pandoc, pandoc-crossref, TeX Live, and the fonts from the locked Template
 toolchain instructions. For HTML, install the locked npm dependencies or supply
-the verified MathJax packages from that lock. [Renderer lock](../manuscript/config.yaml) · [Template browser verification guide](https://github.com/docxology/template/blob/7558ee58c624f7554d45b85dce1c9cc42f754610/docs/guides/native-browser-observers.md)
+the verified MathJax packages from that lock. [Renderer lock](manuscript/config.yaml) · [Template browser verification guide](https://github.com/docxology/template/blob/7558ee58c624f7554d45b85dce1c9cc42f754610/docs/guides/native-browser-observers.md)
 
 Run this from the Chessference checkout with an unused mount. Set the two input
 values to the recorded source commit and manuscript date for the edition you
@@ -65,7 +65,8 @@ The source pass checks the authored Markdown before injection and needs a mount
 with no existing `output/manuscript/` tree. The final pass hydrates the sources
 and produces PDF, HTML and validation outputs. The Template maintenance
 command snapshots the final output inventory for integrity checks. The render
-binding records the source and artifact hashes. The driver derives
+binding records the source and artifact hashes. Keep the current PDF untracked
+and visible to Template's artifact inventory. The driver derives
 `SOURCE_DATE_EPOCH` from its source commit unless a recorded override is passed
 with `--source-date-epoch`. The displayed paper date is set independently.
 

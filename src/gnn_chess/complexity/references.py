@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import math
 
-#: (label, log10 value, bibliography key in manuscript/references.bib)
+#: (label, log10 value, bibliography key in docs/manuscript/references.bib)
 REFERENCES: tuple[tuple[str, float, str], ...] = (
     ("Legal chess positions, (4.822 ± 0.028)×10^44", math.log10(4.822e44), "tromp2022positions"),
     ("Shannon game-tree estimate, 10^120", 120.0, "shannon1950programming"),

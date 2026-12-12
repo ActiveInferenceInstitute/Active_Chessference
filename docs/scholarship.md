@@ -1,6 +1,6 @@
 # Scholarship: where each model sits in prior work
 
-The bibliography is [`../manuscript/references.bib`](../manuscript/references.bib).
+The bibliography is [`manuscript/references.bib`](manuscript/references.bib).
 Every entry records how it was verified, either against a named primary
 record or as a standard reference. This page maps that literature onto the
 SPEC model families and states what this repository adds, and does not add,
