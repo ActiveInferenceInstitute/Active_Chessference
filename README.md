@@ -76,14 +76,17 @@ model inspector, Hexapawn). `output/web/game_explorer.html` is a
 self-contained explorer of seeded games, rebuilt by `scripts/explorer/build.py`;
 `output/web/tournament_explorer.html` browses the rated games (ladder,
 strength against compute, score matrix, replay), rebuilt by
-`scripts/explorer/build_tournament.py`. It and the combined PDF
-(`output/pdf/active_chessference_combined.pdf`) are not tracked: run
-`scripts/fetch_release_assets.sh` to download them from the `large-outputs-v2` release
-(checked against `release-manifest.tsv`), or regenerate them.
+`scripts/explorer/build_tournament.py`. The archived explorer and combined print edition are available from
+[`large-outputs-v2`](https://github.com/ActiveInferenceInstitute/Active_Chessference/releases/tag/large-outputs-v2).
+To restore those bytes and check their [digests](release-manifest.tsv), use
+`scripts/fetch_release_assets.sh` from the
+[recorded source revision](https://github.com/ActiveInferenceInstitute/Active_Chessference/tree/39c609577b244ab180db52b1d0e0587a5bc1c6ff).
+The [locked render](docs/reproduction.md#rebuild-the-pdf-and-html) produces the
+current combined PDF from the current checkout.
 The [model explorer](output/web/model_explorer.html) shows every packaged GNN
 document and every tensor it declares as an interactive heatmap, offline;
 `scripts/explorer/build_models.py` rebuilds it and `./run.sh docs` checks it.
-The [manuscript reader guide](docs/manuscript.md) links the PDF and HTML editions
+The [manuscript reader guide](docs/manuscript/README.md) links the PDF and HTML editions
 and their evidence. See [Reproduction](docs/reproduction.md) for the locked
 render workflow and [Publication](docs/publication.md) for release preparation.
 

@@ -36,7 +36,7 @@ SPEC.md calls the project `GNN_Chess`; that is this repository.
 | `src/gnn_chess/experiments/` | Registered experiments behind `docs/results.md` and the manuscript tokens | §18, §31 |
 | `src/gnn_chess/cli.py` | `gnn-chess` command line | §20.1 |
 | `scripts/` | Gate, conformance validator, docs check, experiments, figures, manuscript render | §21, §23 |
-| `manuscript/` | Paper sources, receipt-bound tokens, figure registry source, Template lock | §19 |
+| `docs/manuscript/` | Paper sources, receipt-bound tokens, figure registry source, Template lock | §19 |
 | `tests/` | Unit, property, differential, contract, golden and integration tests | §23 |
 
 ## Non-negotiable rules

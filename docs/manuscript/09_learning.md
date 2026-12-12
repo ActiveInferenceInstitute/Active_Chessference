@@ -41,9 +41,9 @@ limit how far that pattern carries. After fifteen observed opponent moves its ac
 is {{E10_ACC_LATE}} and its expected calibration error {{E10_ECE_LATE}}; after
 one move these are {{E10_ACC_EARLY}} and {{E10_ECE_EARLY}} (@fig:reliability).
 
-![Recovery of the opponent precision $\beta$ (M12, E10): the maximum-likelihood estimate (dot) and 95% game-level bootstrap interval (line) for each replicate corpus of synthetic games, for materialist and positional opponents at two true precisions (dashed). Estimates centre on the truth; the intervals are too narrow to cover it at the nominal rate. Synthetic opponents of known type, not human games.](../output/figures/e10_beta_recovery.png){#fig:beta-recovery}
+![Recovery of the opponent precision $\beta$ (M12, E10): the maximum-likelihood estimate (dot) and 95% game-level bootstrap interval (line) for each replicate corpus of synthetic games, for materialist and positional opponents at two true precisions (dashed). Estimates centre on the truth; the intervals are too narrow to cover it at the nominal rate. Synthetic opponents of known type, not human games.](../../output/figures/e10_beta_recovery.png){#fig:beta-recovery}
 
-![Calibration of the opponent-type posterior on synthetic games (E10), after one, three, five, ten and fifteen observed opponent moves (panels): the observed frequency of the predicted type against the predicted probability, marker area proportional to the games in each bin, expected calibration error in each panel title. The dashed diagonal is perfect calibration; sparse bins account for most of the scatter early in the game.](../output/figures/e10_reliability.png){#fig:reliability}
+![Calibration of the opponent-type posterior on synthetic games (E10), after one, three, five, ten and fifteen observed opponent moves (panels): the observed frequency of the predicted type against the predicted probability, marker area proportional to the games in each bin, expected calibration error in each panel title. The dashed diagonal is perfect calibration; sparse bins account for most of the scatter early in the game.](../../output/figures/e10_reliability.png){#fig:reliability}
 
 ## Testing the shared planner in Gardner minichess (M1) {#gardner-minichess-m1}
 

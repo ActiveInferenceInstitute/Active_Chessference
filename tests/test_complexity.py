@@ -109,9 +109,9 @@ def test_exact_sizes_quick() -> None:
 
 
 def test_references_carry_bibliography_keys() -> None:
-    bib = (Path(__file__).resolve().parents[1] / "manuscript" / "references.bib").read_text(
-        encoding="utf-8"
-    )
+    bib = (
+        Path(__file__).resolve().parents[1] / "docs" / "manuscript" / "references.bib"
+    ).read_text(encoding="utf-8")
     for _, value, key in REFERENCES:
         assert value > 40
         assert "{" + key + "," in bib

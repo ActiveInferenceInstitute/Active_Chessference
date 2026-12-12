@@ -4,7 +4,7 @@
 
 | Start here | What you can do |
 |---|---|
-| [Manuscript](manuscript.md) | Open the PDF or HTML reader, find a source section, and trace a figure or result to its evidence. |
+| [Manuscript](manuscript/README.md) | Open the PDF or HTML reader, find a source section, and trace a figure or result to its evidence. |
 | [Reproduction](reproduction.md) | Verify a recorded edition, replay archived analyses, or rebuild the paper with the locked renderer. |
 | [Publication](publication.md) | Prepare and qualify a preprint, software release, or DOI edition on an approved source revision. |
 | [Results](results.md) | Find a measured result and its recorded command, revision, and environment. |
