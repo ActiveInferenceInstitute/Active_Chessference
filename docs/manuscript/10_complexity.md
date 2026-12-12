@@ -55,7 +55,7 @@ not of the game it describes; the oracle replaces the tensor the estimator
 measures. For all packaged models, @fig:complexity-estimator places the
 estimator, the exact dense size and the bytes actually stored side by side.
 
-![What each packaged model costs to hold, on a log scale of bytes: the pinned GNN resource estimator's memory figure (indigo dots), the exact dense size of every declared tensor (hollow squares) and the bytes the document and its sidecars actually store (black bars). Where the three agree the model is held densely; for oracle-tier models the estimator now reads the declared dimension bounds and lands on the dense size of the declaration, while the document stores only the oracle handle; the endgame sidecars store a solved table far smaller than the dense transition they replace.](../output/figures/complexity_estimator.png){#fig:complexity-estimator}
+![What each packaged model costs to hold, on a log scale of bytes: the pinned GNN resource estimator's memory figure (indigo dots), the exact dense size of every declared tensor (hollow squares) and the bytes the document and its sidecars actually store (black bars). Where the three agree the model is held densely; for oracle-tier models the estimator now reads the declared dimension bounds and lands on the dense size of the declaration, while the document stores only the oracle handle; the endgame sidecars store a solved table far smaller than the dense transition they replace.](../../output/figures/complexity_estimator.png){#fig:complexity-estimator}
 
 ## Branching factors and game length in the recorded games {#branching-and-game-length}
 
@@ -78,9 +78,9 @@ from the initial position: {{C1_PERFT_INIT_D1}}, {{C1_PERFT_INIT_D2}} and
 {{C1_PERFT_INIT_D3}} at successive depths. Every magnitude in this section is collected on one axis
 in @fig:complexity-ladder.
 
-![Branching and game length (C1). Panel (a) compares the share of sampled positions by number of legal moves in seeded random play and full-board self-play. The independent python-chess replay of the random games coincides with their plotted distribution. In this sample the self-play distribution is shifted toward more legal moves. Panel (b) shows the distribution of random game length in plies under the recorded termination cap.](../output/figures/complexity_branching.png){#fig:complexity-branching}
+![Branching and game length (C1). Panel (a) compares the share of sampled positions by number of legal moves in seeded random play and full-board self-play. The independent python-chess replay of the random games coincides with their plotted distribution. In this sample the self-play distribution is shifted toward more legal moves. Panel (b) shows the distribution of random game length in plies under the recorded termination cap.](../../output/figures/complexity_branching.png){#fig:complexity-branching}
 
-![Orders of magnitude on one logarithmic axis: what is enumerated or solved here (Hexapawn, the three endgames, the Kriegspiel joint state), what the full-board and minichess documents declare, the self-play game tree, and the cited estimates of legal positions and game-tree size. Indigo bars are measured or computed here, grey bars are cited, and hatched hollow bars are dense tensors the representation never builds; the oracle replaces the largest of them.](../output/figures/complexity_ladder.png){#fig:complexity-ladder}
+![Orders of magnitude on one logarithmic axis: what is enumerated or solved here (Hexapawn, the three endgames, the Kriegspiel joint state), what the full-board and minichess documents declare, the self-play game tree, and the cited estimates of legal positions and game-tree size. Indigo bars are measured or computed here, grey bars are cited, and hatched hollow bars are dense tensors the representation never builds; the oracle replaces the largest of them.](../../output/figures/complexity_ladder.png){#fig:complexity-ladder}
 
 ## Positions evaluated across depths and beam widths {#what-planning-costs}
 
@@ -127,7 +127,7 @@ measured together, which is what @sec:dimensions does.
 \clearpage
 ```
 
-![Positions evaluated per decision against planning horizon (C1), on a log scale, for beams of four (filled circles) and of two (open squares): points are means over the fixed positions and bars their range; the dashed line is the analytic beam model at the mean root branching. The first two plies are exhaustive and cost roughly the branching factor and its square; beyond them each ply multiplies cost by roughly the beam width.](../output/figures/complexity_planner.png){#fig:complexity-planner}
+![Positions evaluated per decision against planning horizon (C1), on a log scale, for beams of four (filled circles) and of two (open squares): points are means over the fixed positions and bars their range; the dashed line is the analytic beam model at the mean root branching. The first two plies are exhaustive and cost roughly the branching factor and its square; beyond them each ply multiplies cost by roughly the beam width.](../../output/figures/complexity_planner.png){#fig:complexity-planner}
 
 ## Limits of the accounting {#sec:complexity-limits}
 

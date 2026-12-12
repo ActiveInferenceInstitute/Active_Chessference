@@ -112,7 +112,7 @@ def _ladder(results: dict[str, Any], out: Path) -> list[Path]:
     ax.legend(
         handles=[
             style.patch(MEASURED, "measured or computed here"),
-            style.patch(LITERATURE, "cited (manuscript/references.bib)"),
+            style.patch(LITERATURE, "cited in the bibliography"),
             style.patch(
                 "white",
                 "dense tensor the representation avoids",

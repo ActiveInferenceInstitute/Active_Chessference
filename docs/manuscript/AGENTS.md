@@ -1,7 +1,7 @@
-# Manuscript (`manuscript/`) — editing rules
+# Manuscript (`docs/manuscript/`) — editing rules
 
 Source tree for the Active_Chessference paper. Pipeline:
-[`../docs/manuscript.md`](../docs/manuscript.md).
+[Reader and source guide](README.md).
 
 - Body order is filename order (`00_*` … `16_*`, generated supplements
   `20_*`–`22_*`), `99_references.md` last. Sections may be renumbered with
@@ -16,8 +16,8 @@ Source tree for the Active_Chessference paper. Pipeline:
 - Every number in prose is a `{{TOKEN}}` bound in `hydration_bindings.json` to a
   receipt pointer and digest. Never hand-type a measured value.
 - Cite only entries in `references.bib`; each entry records its verification.
-- Figures: `../output/figures/<file>` paths, `{#fig:...}` labels, captions that
+- Figures: `../../output/figures/<file>` paths, `{#fig:...}` labels, captions that
   state what is plotted, units and the no-claim boundary; alt text lives in
   the figure registry.
-- Claims stay at the strength of their evidence (see `../docs/theory.md`
+- Claims stay at the strength of their evidence (see `../theory.md`
   "Claims not made").

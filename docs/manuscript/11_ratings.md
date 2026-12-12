@@ -74,11 +74,11 @@ rather than played. The raw results behind the ladder are in
 @fig:score-matrix: every pairing's mean score, and the schedule's structure,
 a round robin among the core players and three anchors for the rest.
 
-![Observed scores behind the ladder (E12). Each played cell gives the mean score of the row player against the column player over the fixed openings and both colours. A win is one point and a draw is half a point. The scale is centred at an even score of 0.50, which is printed as a value for played cells. Hatched cells show pairings without games. Players follow the recorded rating order.](../output/figures/score_matrix.png){#fig:score-matrix}
+![Observed scores behind the ladder (E12). Each played cell gives the mean score of the row player against the column player over the fixed openings and both colours. A win is one point and a draw is half a point. The scale is centred at an even score of 0.50, which is printed as a value for played cells. Hatched cells show pairings without games. Players follow the recorded rating order.](../../output/figures/score_matrix.png){#fig:score-matrix}
 
-![Internal Elo ladder of the rated pool (E12). Dots show point ratings and lines show 95% bootstrap intervals from games resampled within pairings, with the random mover fixed at zero. Markers identify baselines, typed opponents, depth configurations, cognition configurations, and ablations. The metareasoning agent has the highest point estimate. The ordering is conditional on this opponent pool and opening schedule.](../output/figures/elo_ladder.png){#fig:elo-ladder}
+![Internal Elo ladder of the rated pool (E12). Dots show point ratings and lines show 95% bootstrap intervals from games resampled within pairings, with the random mover fixed at zero. Markers identify baselines, typed opponents, depth configurations, cognition configurations, and ablations. The metareasoning agent has the highest point estimate. The ordering is conditional on this opponent pool and opening schedule.](../../output/figures/elo_ladder.png){#fig:elo-ladder}
 
-![Rated play against search effort (E13 and E14). Panel (a) gives internal Elo against feature evaluations per move for the depth family and the depth-by-width grid, alongside measured search effort. Panel (b) compares the best-minus-worst internal Elo over the values tested for each dimension, with bootstrap intervals. Panel (c) shows the frontier of rated configurations by point estimate and feature-call cost. The random mover is the rating anchor. The frontier describes the sampled configurations and their fixed opponents.](../output/figures/ga_strength.png){#fig:ga-strength}
+![Rated play against search effort (E13 and E14). Panel (a) gives internal Elo against feature evaluations per move for the depth family and the depth-by-width grid, alongside measured search effort. Panel (b) compares the best-minus-worst internal Elo over the values tested for each dimension, with bootstrap intervals. Panel (c) shows the frontier of rated configurations by point estimate and feature-call cost. The random mover is the rating anchor. The frontier describes the sampled configurations and their fixed opponents.](../../output/figures/ga_strength.png){#fig:ga-strength}
 
 ## How adjudicated games affect internal ratings {#sec:ratings-adjudication}
 
@@ -95,7 +95,7 @@ and no-epistemic agents. Omitting capped games changes the set of games in
 the fit. The refits show how the treatment of unfinished games affects the
 recorded comparison.
 
-![Rating sensitivity to material adjudication (E12). Each row gives the internal Elo point rating for one player under the recorded material rule, with every capped game scored as a draw, and with capped games omitted. Rows follow the recorded rating order and every fit anchors the random mover at zero. Connecting lines span the three point estimates. The comparison shows sensitivity to the scoring rule for this schedule.](../output/figures/elo_adjudication_sensitivity.png){#fig:elo-adjudication-sensitivity}
+![Rating sensitivity to material adjudication (E12). Each row gives the internal Elo point rating for one player under the recorded material rule, with every capped game scored as a draw, and with capped games omitted. Rows follow the recorded rating order and every fit anchors the random mover at zero. Connecting lines span the three point estimates. The comparison shows sensitivity to the scoring rule for this schedule.](../../output/figures/elo_adjudication_sensitivity.png){#fig:elo-adjudication-sensitivity}
 
 ## Internal strength against search effort {#sec:ratings-compute}
 
@@ -130,4 +130,4 @@ horizon three it gives {{E13_BEAM_MODEL_GNN_H3_N}} positions per move against
 {{E13_BEAM_MEASURED_GNN_H3_N}} measured, and for horizon four
 {{E13_BEAM_MODEL_GNN_H4_N}} against {{E13_BEAM_MEASURED_GNN_H4_N}}.
 
-![Internal Elo against positions evaluated per agent move (log scale) for every GNN player (E13). The depth family (indigo) carries a weighted linear fit with its 95% bootstrap band and a step line through its horizons; other players are drawn in their group colour and marker. The step line shows the concavity the linear fit averages over: the second ply buys most of the gain and later plies little.](../output/figures/elo_scaling.png){#fig:elo-scaling}
+![Internal Elo against positions evaluated per agent move (log scale) for every GNN player (E13). The depth family (indigo) carries a weighted linear fit with its 95% bootstrap band and a step line through its horizons; other players are drawn in their group colour and marker. The step line shows the concavity the linear fit averages over: the second ply buys most of the gain and later plies little.](../../output/figures/elo_scaling.png){#fig:elo-scaling}

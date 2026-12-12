@@ -61,7 +61,7 @@ and move cap. The resulting belief trace for one seeded game is shown in
 reply entropy equals information gain for this deterministic observation
 channel.
 
-![The exact belief over the hidden Black king's square at successive White turns of one seeded blind KR vs K game (M9), on one shared logarithmic colour scale; each panel title gives the number of squares still possible, and the cross marks the true square. The belief never loses the king and contracts from dozens of squares to the first rank as refused attempts and the referee's announcements prune it; this game does not reach mate within the move cap.](../output/figures/kriegspiel_belief.png){#fig:kriegspiel}
+![The exact belief over the hidden Black king's square at successive White turns of one seeded blind KR vs K game (M9), on one shared logarithmic colour scale; each panel title gives the number of squares still possible, and the cross marks the true square. The belief never loses the king and contracts from dozens of squares to the first rank as refused attempts and the referee's announcements prune it; this game does not reach mate within the move cap.](../../output/figures/kriegspiel_belief.png){#fig:kriegspiel}
 
 ## Perception with a noisy board camera (M10) {#perception-m10}
 
@@ -92,4 +92,4 @@ the structural prior that makes noisy perception decodable. The confusion
 matrix is synthetic and is not measured from any real board-recognition
 system. The noise level is swept in @fig:perception.
 
-![Decoding the opponent's reply from a noisy camera (E9, M10): reply identification accuracy (a) and posterior on the opponent's true type (b) against the per-square misread probability. Naive per-square decoding (grey, dashed) degrades quickly; the model's exact posterior over legal replies (indigo) stays accurate, because the rules of chess act as a structural prior on what the camera can have seen. The confusion matrix is synthetic.](../output/figures/perception_e9.png){#fig:perception}
+![Decoding the opponent's reply from a noisy camera (E9, M10): reply identification accuracy (a) and posterior on the opponent's true type (b) against the per-square misread probability. Naive per-square decoding (grey, dashed) degrades quickly; the model's exact posterior over legal replies (indigo) stays accurate, because the rules of chess act as a structural prior on what the camera can have seen. The confusion matrix is synthetic.](../../output/figures/perception_e9.png){#fig:perception}

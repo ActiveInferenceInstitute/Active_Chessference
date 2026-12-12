@@ -12,7 +12,7 @@ software package, and DOI record have independent metadata and checks.
 The version, package and date sources are [project metadata](../pyproject.toml),
 [the lockfile](../uv.lock), [citation metadata](../CITATION.cff),
 [CodeMeta](../codemeta.json), [the changelog](../CHANGELOG.md), and
-[manuscript configuration](../manuscript/config.yaml).
+[manuscript configuration](manuscript/config.yaml).
 
 ## Qualify the exact candidate
 

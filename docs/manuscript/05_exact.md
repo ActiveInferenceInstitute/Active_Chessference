@@ -38,9 +38,9 @@ Black decides. Dark cells are moves that let the opponent force a loss. Where
 several slots share the lowest value they lead to equally fast outcomes under
 the model, and the agent takes the first.
 
-![Exact Hexapawn policy for Black (M0): the expected free energy $G$ (nats, shading) of each legal-move slot in each Black decision state at the first planning step, from exact backward induction; the chosen minimum-$G$ slot is marked in orange and slots beyond the legal list are hatched. Rows are positions in compact board notation, split over two columns. The values are those of the declared model, not estimates.](../output/figures/hexapawn_policy.png){#fig:hexapawn-policy}
+![Exact Hexapawn policy for Black (M0): the expected free energy $G$ (nats, shading) of each legal-move slot in each Black decision state at the first planning step, from exact backward induction; the chosen minimum-$G$ slot is marked in orange and slots beyond the legal list are hatched. Rows are positions in compact board notation, split over two columns. The values are those of the declared model, not estimates.](../../output/figures/hexapawn_policy.png){#fig:hexapawn-policy}
 
-![Exact Hexapawn agents (M0) against a uniform and a perfect opponent, {{E1_GAMES}} games per bar; grey bars are against the uniform opponent and black bars against the perfect one. Because Hexapawn is a second-player win, the black agent wins every game and the white agent's empty bar against perfect play is the solved value, not a failure.](../output/figures/hexapawn_results.png){#fig:hexapawn}
+![Exact Hexapawn agents (M0) against a uniform and a perfect opponent, {{E1_GAMES}} games per bar; grey bars are against the uniform opponent and black bars against the perfect one. Because Hexapawn is a second-player win, the black agent wins every game and the white agent's empty bar against perfect play is the solved value, not a failure.](../../output/figures/hexapawn_results.png){#fig:hexapawn}
 
 ## Endgames with tablebases (M2–M4) {#sec:endgames}
 
@@ -57,7 +57,7 @@ difficulty (@fig:endgame-dtm). KQK mates are short and tightly bunched, KRK
 mates spread over a longer range, and KPK mates, which must promote the pawn
 first, have the longest tail.
 
-![Distance to mate in the solved tablebases (M2–M4): the number of canonical won White-to-move positions at each mate-in-$n$, for KQK, KRK and KPK, with each panel's title giving its counts of wins and, for KPK, draws. Exact counts from retrograde analysis.](../output/figures/endgame_dtm_histograms.png){#fig:endgame-dtm}
+![Distance to mate in the solved tablebases (M2–M4): the number of canonical won White-to-move positions at each mate-in-$n$, for KQK, KRK and KPK, with each panel's title giving its counts of wins and, for KPK, draws. Exact counts from retrograde analysis.](../../output/figures/endgame_dtm_histograms.png){#fig:endgame-dtm}
 
 The tables are tier-T-B sidecars: byte-deterministic files whose SHA-256 the
 GNN document records, which the manifest in turn pins. Each endgame model's
@@ -78,4 +78,4 @@ in only {{E3_KRK_MISSPEC_WINS}} of {{E3_POSITIONS}} positions.
 The failures are broken down by the assumed defender, the precision and the
 horizon in @fig:endgame-failures.
 
-![Share of sampled KQK and KRK starts without a mate against the tablebase-optimal defender (E3). Each group compares the agent's assumed defender, own-choice precision, and full or half planning horizon. With the correct defender model and full tested horizon, the observed failure share is zero. Some half-horizon configurations fail even with that defender model, particularly in KRK. The zero labels represent observed results.](../output/figures/endgame_mate_failures.png){#fig:endgame-failures}
+![Share of sampled KQK and KRK starts without a mate against the tablebase-optimal defender (E3). Each group compares the agent's assumed defender, own-choice precision, and full or half planning horizon. With the correct defender model and full tested horizon, the observed failure share is zero. Some half-horizon configurations fail even with that defender model, particularly in KRK. The zero labels represent observed results.](../../output/figures/endgame_mate_failures.png){#fig:endgame-failures}

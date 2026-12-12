@@ -105,7 +105,7 @@ resample games within each pairing.
 
 Every rating, interval, contrast, sweep point and sensitivity range in the
 receipt is bound to a manuscript token automatically. The token families in
-[`../manuscript/tokens.json`](../manuscript/tokens.json) are expanded by
+[Manuscript token definitions](manuscript/tokens.json) are expanded by
 `scripts/manuscript/bind_tokens.py`, so adding a player or a sweep point adds
 its tokens at the next bind without hand-editing. One example per family:
 

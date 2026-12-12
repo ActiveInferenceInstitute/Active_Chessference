@@ -1,25 +1,25 @@
 {
   "claim_boundary": "Compact evidence summary for manuscript validation; full fact dumps are opt-in debug output.",
-  "fact_count": 48441,
+  "fact_count": 48435,
   "freshness_warnings": [],
   "kind_counts": {
     "artifact": 365,
     "citation": 73,
     "equation": 12,
     "figure": 123,
-    "number": 47791,
+    "number": 47785,
     "section": 66,
     "table": 11
   },
-  "omitted_fact_count": 48241,
+  "omitted_fact_count": 48235,
   "sample_facts": [
     {
       "active": true,
-      "checked_at": "2026-12-01T13:48:37Z",
+      "checked_at": "2026-12-12T20:15:56Z",
       "kind": "number",
-      "source": "manuscript/config.yaml:$.rendering.cover_height_fraction",
+      "source": "docs/manuscript/config.yaml:$.rendering.cover_height_fraction",
       "source_field": "$.rendering.cover_height_fraction",
-      "source_path": "manuscript/config.yaml",
+      "source_path": "docs/manuscript/config.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
@@ -351,11 +351,11 @@
     },
     {
       "active": true,
-      "checked_at": "2026-12-01T13:48:37Z",
+      "checked_at": "2026-12-12T20:15:56Z",
       "kind": "number",
-      "source": "manuscript/config.yaml:$.rendering.cover_height_fraction (numeric variant)",
+      "source": "docs/manuscript/config.yaml:$.rendering.cover_height_fraction (numeric variant)",
       "source_field": "$.rendering.cover_height_fraction",
-      "source_path": "manuscript/config.yaml",
+      "source_path": "docs/manuscript/config.yaml",
       "source_tier": "configuration",
       "stale": false,
       "tolerance": 0.0,
@@ -2419,6 +2419,6 @@
     "artifact": 577,
     "bibliography": 73,
     "configuration": 17,
-    "generated_metric": 47774
+    "generated_metric": 47768
   }
 }
