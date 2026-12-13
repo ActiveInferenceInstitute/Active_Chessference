@@ -7,21 +7,21 @@ Inventory Mode: stable-local-output-v1
 Inventory Scope: stage5-delivery-mirror
 Inventory Root: output/working/active_chessference
 
-Total Files: 367
-Total Size: 70.04 MB
+Total Files: 370
+Total Size: 70.62 MB
 
 Files by Category:
-  • pdf: 1 files (12.87 MB)
-  • web: 284 files (24.69 MB)
-  • figures: 66 files (12.87 MB)
+  • pdf: 1 files (13.06 MB)
+  • web: 286 files (24.71 MB)
+  • figures: 67 files (13.05 MB)
   • data: 1 files (0.13 MB)
   • reports: 3 files (1.35 MB)
-  • root: 3 files (13.30 MB)
+  • root: 3 files (13.48 MB)
   • tournament: 9 files (4.84 MB)
 
 Largest Files:
-  • active_chessference_combined.pdf: 12.87 MB (root)
-  • active_chessference_combined.pdf: 12.87 MB (pdf)
+  • active_chessference_combined.pdf: 13.06 MB (root)
+  • active_chessference_combined.pdf: 13.06 MB (pdf)
   • probing_games.jsonl: 2.79 MB (tournament)
   • source-web-fonts.js: 1.88 MB (web)
   • tex-mml-svg.js: 1.73 MB (web)
@@ -29,9 +29,9 @@ Largest Files:
 File Types:
   • .js: 119 file(s)
   • .woff2: 105 file(s)
-  • .png: 64 file(s)
+  • .png: 65 file(s)
   • .json: 35 file(s)
-  • .html: 27 file(s)
+  • .html: 29 file(s)
   • .mjs: 4 file(s)
   • .jsonl: 4 file(s)
   • .md: 3 file(s)

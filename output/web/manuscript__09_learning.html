@@ -683,7 +683,7 @@ class="math inline">\(\beta = 3\)</span> averaged 2.97, and for a
 positional player with true <span class="math inline">\(\beta =
 1\)</span> 0.97. The 95% bootstrap intervals covered the true value less
 often than nominal: in 2/4, 3/4, 4/4 and 3/4 replicates for the four
-configurations (fig. <a href="#fig:beta-recovery">18</a>). Game-level
+configurations (fig. <a href="#fig:beta-recovery">20</a>). Game-level
 bootstraps over 12-game corpora are narrow. We report this as a
 limitation rather than adjusting the intervals. In the matched synthetic
 evaluation, top-label calibration summaries improve at the later
@@ -691,11 +691,11 @@ checkpoints as the posterior concentrates. Sample sizes and the known
 generating types limit how far that pattern carries. After fifteen
 observed opponent moves its accuracy is 0.97 and its expected
 calibration error 0.018; after one move these are 0.38 and 0.164
-(fig. <a href="#fig:reliability">19</a>).</p>
+(fig. <a href="#fig:reliability">21</a>).</p>
 <figure id="fig:beta-recovery">
-<a class="figure-full-size-link" href="../figures/e10_beta_recovery.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 18, Recovery of the opponent precision \beta"><img src="../figures/e10_beta_recovery.png"
+<a class="figure-full-size-link" href="../figures/e10_beta_recovery.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 20, Recovery of the opponent precision \beta"><img src="../figures/e10_beta_recovery.png"
 alt="Point-and-interval plot of estimated opponent precision for four configurations (materialist and positional, true beta 1 and 3), four replicates each, with dashed lines at the true values. Estimates sit near 1 and near 3 respectively; several intervals miss the dashed line." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 18: Recovery of the opponent
+<figcaption>Figure 20: Recovery of the opponent
 precision <span class="math inline">\(\beta\)</span> (M12, E10): the
 maximum-likelihood estimate (dot) and 95% game-level bootstrap interval
 (line) for each replicate corpus of synthetic games, for materialist and
@@ -704,9 +704,9 @@ on the truth; the intervals are too narrow to cover it at the nominal
 rate. Synthetic opponents of known type, not human games.</figcaption>
 </figure>
 <figure id="fig:reliability">
-<a class="figure-full-size-link" href="../figures/e10_reliability.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 19, Calibration of the opponent-type posterior on synthetic games"><img src="../figures/e10_reliability.png"
+<a class="figure-full-size-link" href="../figures/e10_reliability.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 21, Calibration of the opponent-type posterior on synthetic games"><img src="../figures/e10_reliability.png"
 alt="Five small reliability diagrams for checkpoints after one, three, five, ten and fifteen observed opponent moves, each plotting observed frequency against predicted probability with marker area proportional to the number of games in the bin and a dashed diagonal for perfect calibration; each title gives the expected calibration error, which falls as moves accumulate." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 19: Calibration of the
+<figcaption>Figure 21: Calibration of the
 opponent-type posterior on synthetic games (E10), after one, three,
 five, ten and fifteen observed opponent moves (panels): the observed
 frequency of the predicted type against the predicted probability,

@@ -1,0 +1,3 @@
+# Graphical abstract IV — Search effort and playing strength {.unnumbered .unlisted}
+
+![Rated play against search effort (E13 and E14). Panel (a) gives internal Elo against feature evaluations per move for the depth family and the depth-by-width grid, alongside measured search effort. Panel (b) compares the best-minus-worst internal Elo over the values tested for each dimension, with bootstrap intervals. Panel (c) shows the frontier of rated configurations by point estimate and feature-call cost. The random mover is the rating anchor. The frontier describes the sampled configurations and their fixed opponents.](../../output/figures/ga_strength.png){#fig:ga-strength}

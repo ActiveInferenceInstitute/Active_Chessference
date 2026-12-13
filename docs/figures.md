@@ -236,8 +236,9 @@ Tensors declared without inline values are listed with the inventory's reason.
 
 ## Cover and graphical abstract (`gnn_chess.viz.fig_cover`)
 
-Front matter opens with a cover and two graphical abstracts. The strength plate
-appears next to the rating and compute evidence. The cover is 7.0 × 5.4 in and
+Front matter opens with a cover and four graphical abstracts. The
+[reading guide](manuscript/README.md) connects each page to the experiments.
+The cover is 7.0 × 5.4 in and
 each plate is 7.0 × 7.0 in at 300 dpi.
 
 | Name | What it shows | Evidence |
@@ -245,6 +246,7 @@ each plate is 7.0 × 7.0 in at 300 dpi.
 | `cover` | Observed rule state, legal candidates, opponent-belief update, and the selected move’s conditional forecast. | [Worked decision receipt](../output/figures/cover_receipt.json) from a seeded tactician replay |
 | `ga_models` | Chess as a family of executable GNN documents. | M and C1, the parser pin, packaged models and sidecars |
 | `ga_agent` | The declared two-ply choice and a separate three-ply planning trace at the same position. | M and E5, declared decision and seeded replay |
+| `ga_probing` | Reply separation on fixed positions and posterior contrasts across paired games. | E17, shrinkage grid and paired bootstrap intervals |
 | `ga_strength` | What planning costs and what it buys. | C1, E13 and E14 |
 
 The example is the declared agent’s third decision, at ply four of a seeded
@@ -258,10 +260,13 @@ and the calculation behind the choice.
 update each causes, and the agent's continuations softened by its precision.
 The trace re-walks the planner's recursion with the planner's own methods and
 fails unless it reproduces the planner's information gain and continuation
-value. Every number on the four images is read from `output/results.json` or
+value. Each measured quantity on these five images is read from `output/results.json` or
 computed from the packaged models and the planner when the figure is built;
 `tests/test_fig_cover.py` checks the sizes, byte-determinism, that the headline
-numbers follow the receipt, and the trace.
+numbers follow the receipt, and the trace. The probing figure joins the
+fixed-position and paired-game results by shrinkage. The two designs share
+the grid while their sampling units differ. [The E17 checks](../tests/test_probing_plate.py)
+exercise the join, the plotted estimates and the digest of every opening image.
 
 ## Figure files and manuscript labels
 
@@ -294,6 +299,7 @@ The manuscript labels open the matching figures in the combined HTML reader. Com
 | `factor_graph` | [`fig:factor-graph`](../output/web/index.html#fig:factor-graph) | [`factor_graph.png`](../output/figures/factor_graph.png) |
 | `ga_agent` | [`fig:ga-agent`](../output/web/index.html#fig:ga-agent) | [`ga_agent.png`](../output/figures/ga_agent.png) |
 | `ga_models` | [`fig:ga-models`](../output/web/index.html#fig:ga-models) | [`ga_models.png`](../output/figures/ga_models.png) |
+| `ga_probing` | [`fig:ga-probing`](../output/web/index.html#fig:ga-probing) | [`ga_probing.png`](../output/figures/ga_probing.png) |
 | `ga_strength` | [`fig:ga-strength`](../output/web/index.html#fig:ga-strength) | [`ga_strength.png`](../output/figures/ga_strength.png) |
 | `graphical_abstract` | Standalone three-panel summary | [`graphical_abstract.png`](../output/figures/graphical_abstract.png) |
 | `grid_contrasts` | [`fig:grid-contrasts`](../output/web/index.html#fig:grid-contrasts) | [`grid_contrasts.png`](../output/figures/grid_contrasts.png) |

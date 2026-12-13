@@ -78,7 +78,8 @@ a round robin among the core players and three anchors for the rest.
 
 ![Internal Elo ladder of the rated pool (E12). Dots show point ratings and lines show 95% bootstrap intervals from games resampled within pairings, with the random mover fixed at zero. Markers identify baselines, typed opponents, depth configurations, cognition configurations, and ablations. The metareasoning agent has the highest point estimate. The ordering is conditional on this opponent pool and opening schedule.](../../output/figures/elo_ladder.png){#fig:elo-ladder}
 
-![Rated play against search effort (E13 and E14). Panel (a) gives internal Elo against feature evaluations per move for the depth family and the depth-by-width grid, alongside measured search effort. Panel (b) compares the best-minus-worst internal Elo over the values tested for each dimension, with bootstrap intervals. Panel (c) shows the frontier of rated configurations by point estimate and feature-call cost. The random mover is the rating anchor. The frontier describes the sampled configurations and their fixed opponents.](../../output/figures/ga_strength.png){#fig:ga-strength}
+The opening comparison (@fig:ga-strength) places these internal ratings
+alongside the cost of evaluating moves across the search grid.
 
 ## How adjudicated games affect internal ratings {#sec:ratings-adjudication}
 

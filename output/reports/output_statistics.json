@@ -3,13 +3,13 @@
     "pdf": {
       "exists": true,
       "file_count": 1,
-      "size_mb": "12.87",
-      "total_size_bytes": 13499179,
+      "size_mb": "13.06",
+      "total_size_bytes": 13693280,
       "largest_files": [
         {
           "name": "active_chessference_combined.pdf",
-          "size_mb": "12.87",
-          "size_bytes": 13499179,
+          "size_mb": "13.06",
+          "size_bytes": 13693280,
           "path": "pdf/active_chessference_combined.pdf"
         }
       ],
@@ -19,9 +19,9 @@
     },
     "web": {
       "exists": true,
-      "file_count": 284,
-      "size_mb": "24.69",
-      "total_size_bytes": 25885445,
+      "file_count": 286,
+      "size_mb": "24.71",
+      "total_size_bytes": 25913675,
       "largest_files": [
         {
           "name": "source-web-fonts.js",
@@ -53,7 +53,7 @@
         ".woff2": 105,
         ".png": 1,
         ".ico": 1,
-        ".html": 27
+        ".html": 29
       }
     },
     "slides": {
@@ -76,9 +76,9 @@
     },
     "figures": {
       "exists": true,
-      "file_count": 66,
-      "size_mb": "12.87",
-      "total_size_bytes": 13493534,
+      "file_count": 67,
+      "size_mb": "13.05",
+      "total_size_bytes": 13687694,
       "largest_files": [
         {
           "name": "matrices_hierarchical_m8.png",
@@ -100,7 +100,7 @@
         }
       ],
       "extensions": {
-        ".png": 63,
+        ".png": 64,
         ".json": 3
       }
     },
@@ -125,7 +125,7 @@
       "exists": true,
       "file_count": 3,
       "size_mb": "1.35",
-      "total_size_bytes": 1410763,
+      "total_size_bytes": 1411361,
       "largest_files": [
         {
           "name": "hydration_receipt.json",
@@ -136,13 +136,13 @@
         {
           "name": "manuscript_composition.json",
           "size_mb": "0.01",
-          "size_bytes": 5262,
+          "size_bytes": 5653,
           "path": "reports/manuscript_composition.json"
         },
         {
           "name": "render_binding.json",
           "size_mb": "0.00",
-          "size_bytes": 1516,
+          "size_bytes": 1723,
           "path": "reports/render_binding.json"
         }
       ],
@@ -171,13 +171,13 @@
     "root": {
       "exists": true,
       "file_count": 3,
-      "size_mb": "13.30",
-      "total_size_bytes": 13943340,
+      "size_mb": "13.48",
+      "total_size_bytes": 14137441,
       "largest_files": [
         {
           "name": "active_chessference_combined.pdf",
-          "size_mb": "12.87",
-          "size_bytes": 13499179,
+          "size_mb": "13.06",
+          "size_bytes": 13693280,
           "path": "active_chessference_combined.pdf"
         },
         {
@@ -229,20 +229,20 @@
       }
     }
   },
-  "total_files": 367,
-  "total_size_mb": 70.03578281402588,
+  "total_files": 370,
+  "total_size_mb": 70.61865901947021,
   "largest_files": [
     {
       "name": "active_chessference_combined.pdf",
-      "size_mb": "12.87",
-      "size_bytes": 13499179,
+      "size_mb": "13.06",
+      "size_bytes": 13693280,
       "category": "root",
       "path": "active_chessference_combined.pdf"
     },
     {
       "name": "active_chessference_combined.pdf",
-      "size_mb": "12.87",
-      "size_bytes": 13499179,
+      "size_mb": "13.06",
+      "size_bytes": 13693280,
       "category": "pdf",
       "path": "pdf/active_chessference_combined.pdf"
     },
@@ -305,12 +305,12 @@
   ],
   "missing_expected_files": [],
   "sizes_by_category": {
-    "pdf": 12.873820304870605,
-    "web": 24.686284065246582,
-    "figures": 12.868436813354492,
+    "pdf": 13.058929443359375,
+    "web": 24.71320629119873,
+    "figures": 13.05360221862793,
     "data": 0.12764739990234375,
-    "reports": 1.3454084396362305,
-    "root": 13.297405242919922,
+    "reports": 1.3459787368774414,
+    "root": 13.482514381408691,
     "tournament": 4.836780548095703
   },
   "inventory_mode": "stable-local-output-v1",
@@ -326,9 +326,9 @@
     ".cjs": 1,
     ".mts": 1,
     ".woff2": 105,
-    ".png": 64,
+    ".png": 65,
     ".ico": 1,
-    ".html": 27,
+    ".html": 29,
     ".jsonl": 4
   }
 }

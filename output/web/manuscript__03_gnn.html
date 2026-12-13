@@ -731,20 +731,20 @@ the full inventory is in Supplement S1 (sec. <a href="index.html#sec:supp-model
 </tbody>
 </table></div>
 <p>The full-board document, drawn from its parsed declarations, is in
-fig. <a href="#fig:factor-graph">3</a>. The graph shows which tensors
+fig. <a href="#fig:factor-graph">5</a>. The graph shows which tensors
 exist; Supplement S3 (sec. <a href="index.html#sec:supp-matrices">19</a>)
 inventories their representations using drawn values, sidecar summaries,
 and listings for arrays whose values are supplied by an oracle or
 position-dependent rule. For the full board, the identity likelihoods
-(fig. <a href="index.html#fig:matrices-full-board-m5-part1">46</a>) are what make
+(fig. <a href="index.html#fig:matrices-full-board-m5-part1">47</a>) are what make
 the board fully observed, and the opponent-type precisions, weights and
-outcome preferences follow in fig. <a href="index.html#fig:matrices-full-board-m5-part2">47</a>. The perceptual model
+outcome preferences follow in fig. <a href="index.html#fig:matrices-full-board-m5-part2">48</a>. The perceptual model
 differs only in its square likelihood, a confusion matrix whose
-off-diagonal mass is the noise (fig. <a href="index.html#fig:matrices-perception-m10-part1">53</a>).</p>
+off-diagonal mass is the noise (fig. <a href="index.html#fig:matrices-perception-m10-part1">54</a>).</p>
 <figure id="fig:factor-graph">
-<a class="figure-full-size-link" href="../figures/factor_graph.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 3, The full-board GNN document as a factor graph, drawn from the parsed declarations rather…"><img src="../figures/factor_graph.png"
+<a class="figure-full-size-link" href="../figures/factor_graph.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 5, The full-board GNN document as a factor graph, drawn from the parsed declarations rather…"><img src="../figures/factor_graph.png"
 alt="A network diagram of the full-board GNN document. The 64 square factors form a grouped block linked to one shared square likelihood; side to move, castling, en passant and clock factors link to their own likelihoods; the rules-oracle handle connects every board factor to the move control; the opponent-type factor connects to the reply likelihood with its precisions and weights; the outcome factor connects to its preferences." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 3: The full-board GNN document as
+<figcaption>Figure 5: The full-board GNN document as
 a factor graph, drawn from the parsed declarations rather than by hand.
 Columns run from parameters and priors through likelihoods and
 transitions to hidden factors, observations and the policy. The

@@ -828,22 +828,22 @@ a win/draw/loss outcome space, the choice of objective changes play.</p>
 class="header-section-number">6.5</span> Measured play and opponent-type
 identification</h2>
 <p>The decomposition behind the agent’s choice in three positions is
-shown in fig. <a href="#fig:decomposition">8</a>, and one seeded game
-against each synthetic opponent in fig. <a href="#fig:posteriors">9</a>.
-The uniform, positional and tactical types are identified within a few
-moves. The materialist game ends with the agent’s mate after eleven
-opponent moves, before the materialist and positional hypotheses
-separate: the two types differ only when material is at stake. Over 8
-games per type (E5), the posterior mode was correct for the uniform type
-in 8, the materialist in 7, the positional player in 8 and the tactician
-in 8. Against the baselines the agent won 10 of 10 games against a
-random mover and 10 of 10 against the greedy material player, with 0
-illegal moves in 652 re-checked plies. These opponents are synthetic and
-the counts are not ratings; ratings are in sec. <a href="index.html#sec:ratings">11</a>.</p>
+shown in fig. <a href="#fig:decomposition">10</a>, and one seeded game
+against each synthetic opponent in fig. <a
+href="#fig:posteriors">11</a>. The uniform, positional and tactical
+types are identified within a few moves. The materialist game ends with
+the agent’s mate after eleven opponent moves, before the materialist and
+positional hypotheses separate: the two types differ only when material
+is at stake. Over 8 games per type (E5), the posterior mode was correct
+for the uniform type in 8, the materialist in 7, the positional player
+in 8 and the tactician in 8. Against the baselines the agent won 10 of
+10 games against a random mover and 10 of 10 against the greedy material
+player, with 0 illegal moves in 652 re-checked plies. These opponents
+are synthetic and the counts are not ratings; ratings are in sec. <a href="index.html#sec:ratings">11</a>.</p>
 <figure id="fig:decomposition">
-<a class="figure-full-size-link" href="../figures/efe_decomposition.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 8, Why the agent chose its move, in three positions: the expected free energy of the eight…"><img src="../figures/efe_decomposition.png"
+<a class="figure-full-size-link" href="../figures/efe_decomposition.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 10, Why the agent chose its move, in three positions: the expected free energy of the eight…"><img src="../figures/efe_decomposition.png"
 alt="Three horizontal bar charts, one per position (start position, queen en prise, mate in one), each listing eight candidate moves with the chosen move at the top in orange. Rose bars show the difference in expected cost from the chosen move, green bars the negated difference in epistemic value, and a black tick the total difference in G. Differences grow down each list; the green bars are small, largest in the queen-en-prise position." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 8: Why the agent chose its move,
+<figcaption>Figure 10: Why the agent chose its move,
 in three positions: the expected free energy of the eight lowest-G
 candidates, as differences from the chosen move (orange label). Rose
 bars are differences in expected cost, green bars the negated difference
@@ -853,9 +853,9 @@ epistemic term is visible but small, and largest in the queen-en-prise
 position.</figcaption>
 </figure>
 <figure id="fig:posteriors">
-<a class="figure-full-size-link" href="../figures/opponent_posteriors.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 9, The opponent-type posterior after each observed opponent move, in one seeded game against…"><img src="../figures/opponent_posteriors.png"
+<a class="figure-full-size-link" href="../figures/opponent_posteriors.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 11, The opponent-type posterior after each observed opponent move, in one seeded game against…"><img src="../figures/opponent_posteriors.png"
 alt="Four small line charts of the posterior probability of each opponent type after each observed opponent move, one per true opponent type, sharing an x axis. Line patterns distinguish the four types. The true type&#x27;s line is thicker and a dotted line marks the uniform prior of one quarter. In three panels the true type&#x27;s line rises to near one within a few moves; in the materialist panel the materialist and positional lines remain close until the game ends." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 9: The opponent-type posterior
+<figcaption>Figure 11: The opponent-type posterior
 after each observed opponent move, in one seeded game against each
 synthetic type (panel titles), updated by Bayes’ rule with the reply
 likelihood of eq. <a href="#eq:reply">3</a>. The true type’s line is

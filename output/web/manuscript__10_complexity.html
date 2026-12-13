@@ -782,13 +782,13 @@ the joint board size. It therefore reports 3.930e+74 KB for the full
 board, the dense size of the declared readout tensor at four bytes per
 element. That figure is the cost of the declaration, not of the game it
 describes; the oracle replaces the tensor the estimator measures. For
-all packaged models, fig. <a href="#fig:complexity-estimator">20</a>
+all packaged models, fig. <a href="#fig:complexity-estimator">22</a>
 places the estimator, the exact dense size and the bytes actually stored
 side by side.</p>
 <figure id="fig:complexity-estimator">
-<a class="figure-full-size-link" href="../figures/complexity_estimator.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 20, What each packaged model costs to hold, on a log scale of bytes: the pinned GNN resource…"><img src="../figures/complexity_estimator.png"
+<a class="figure-full-size-link" href="../figures/complexity_estimator.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 22, What each packaged model costs to hold, on a log scale of bytes: the pinned GNN resource…"><img src="../figures/complexity_estimator.png"
 alt="A dot plot with one row per packaged GNN model on a log10 axis of bytes: indigo dots for the GNN estimator&#x27;s memory figure, hollow squares for the exact dense size of the declared tensors, and black bars for the bytes stored. For small inline models all three coincide; for the endgame models the dot and square sit near ten to the eleventh bytes while the stored bytes are near a million; for the full-board, perception and multi-agent models the dot and square both sit near ten to the seventy-eighth bytes while the bar stays near ten kilobytes." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 20: What each packaged model costs
+<figcaption>Figure 22: What each packaged model costs
 to hold, on a log scale of bytes: the pinned GNN resource estimator’s
 memory figure (indigo dots), the exact dense size of every declared
 tensor (hollow squares) and the bytes the document and its sidecars
@@ -805,7 +805,7 @@ length in the recorded games</h2>
 <p>Over 200 seeded random games (65,579 positions), the oracle’s
 legal-move counts had mean 22.9 and maximum 73, and python-chess,
 replaying the same moves, produced an identical histogram (fig. <a
-href="#fig:complexity-branching">21</a>). Random games are long: they
+href="#fig:complexity-branching">23</a>). Random games are long: they
 averaged 327.9 plies, only 31 ended in mate, and 74 reached the cap.
 Purposeful play is branchier and shorter. In 4 self-play games of the
 full-board agent (295 positions), the mean branching was 32.9 over a
@@ -820,11 +820,11 @@ the assumed length. The reference perft counts that experiment V
 verifies give the exact effective branching from the initial position:
 20.0, 22.3 and 22.2 at successive depths. Every magnitude in this
 section is collected on one axis in fig. <a
-href="#fig:complexity-ladder">22</a>.</p>
+href="#fig:complexity-ladder">24</a>.</p>
 <figure id="fig:complexity-branching">
-<a class="figure-full-size-link" href="../figures/complexity_branching.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 21, Branching and game length (C1)."><img src="../figures/complexity_branching.png"
+<a class="figure-full-size-link" href="../figures/complexity_branching.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 23, Branching and game length (C1)."><img src="../figures/complexity_branching.png"
 alt="Two panels. Panel a: histograms of legal moves per position; random play is a filled grey histogram with a coinciding black python-chess outline, centred near twenty-three; GNN self-play is an indigo step line shifted right, centred near thirty-three. Panel b: a histogram of random-game lengths in plies rising towards the cap of four hundred, where the tallest bar sits." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 21: Branching and game length
+<figcaption>Figure 23: Branching and game length
 (C1). Panel (a) compares the share of sampled positions by number of
 legal moves in seeded random play and full-board self-play. The
 independent python-chess replay of the random games coincides with their
@@ -834,9 +834,9 @@ random game length in plies under the recorded termination
 cap.</figcaption>
 </figure>
 <figure id="fig:complexity-ladder">
-<a class="figure-full-size-link" href="../figures/complexity_ladder.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 22, Orders of magnitude on one logarithmic axis: what is enumerated or solved here"><img src="../figures/complexity_ladder.png"
+<a class="figure-full-size-link" href="../figures/complexity_ladder.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 24, Orders of magnitude on one logarithmic axis: what is enumerated or solved here"><img src="../figures/complexity_ladder.png"
 alt="A horizontal bar chart of orders of magnitude on a log10 axis from one to about ten to the hundred-and-sixtieth. Indigo bars (measured or computed here) include Hexapawn&#x27;s reachable positions near ten squared, the endgame tables near ten to the fifth, the minichess state space near ten to the thirtieth, the raw square encoding and full-board factor state space in the seventies, and the self-play game tree near ten to the hundred-and-twenty-first. Grey bars (cited) mark legal positions near ten to the forty-fifth and the Shannon and Allis game trees. Hatched hollow bars mark the KPK dense transition and, longest of all, the full-board dense transition near ten to the hundred-and-fifty-second." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 22: Orders of magnitude on one
+<figcaption>Figure 24: Orders of magnitude on one
 logarithmic axis: what is enumerated or solved here (Hexapawn, the three
 endgames, the Kriegspiel joint state), what the full-board and minichess
 documents declare, the self-play game tree, and the cited estimates of
@@ -930,7 +930,7 @@ class="math inline">\(b\)</span> and <span
 class="math inline">\(b^2\)</span>. Beyond them the beams cap the
 growth, so each further ply multiplies the cost by roughly the beam
 width rather than by <span class="math inline">\(b\)</span> (fig. <a
-href="#fig:complexity-planner">23</a>).</p>
+href="#fig:complexity-planner">25</a>).</p>
 <p>This is the selective regime that Shannon contrasted with full-width
 search <span class="citation" data-cites="shannon1950programming">(<a href="index.html#ref-shannon1950programming" role="doc-biblioref">Shannon
 1950</a>)</span>. Alpha-beta pruning lowers the cost of full-width
@@ -943,9 +943,9 @@ therefore says nothing about its quality on its own; the two have to be
 measured together, which is what sec. <a href="index.html#sec:dimensions">12</a>
 does.</p>
 <figure id="fig:complexity-planner">
-<a class="figure-full-size-link" href="../figures/complexity_planner.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 23, Positions evaluated per decision against planning horizon"><img src="../figures/complexity_planner.png"
+<a class="figure-full-size-link" href="../figures/complexity_planner.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 25, Positions evaluated per decision against planning horizon"><img src="../figures/complexity_planner.png"
 alt="A log-scale plot of positions evaluated per decision against horizon one to four. Filled circles for beams of four rise from about thirty to about eight hundred, four thousand and seventeen thousand; open squares for beams of two sit near two thousand and five and a half thousand at horizons three and four. Range bars span each mean and dashed lines for the analytic model pass through or close to every point." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 23: Positions evaluated per
+<figcaption>Figure 25: Positions evaluated per
 decision against planning horizon (C1), on a log scale, for beams of
 four (filled circles) and of two (open squares): points are means over
 the fixed positions and bars their range; the dashed line is the
