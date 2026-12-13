@@ -9,7 +9,7 @@ first twelve hexadecimal digits of each document's SHA-256 in the package
 manifest.
 
 | Model | Family | Tier | Hidden factors | Controls | Inline tensors | Edges | SHA-256 |
-|---|---|---|---|---|---:|---:|---|
+|------------------|------------------|--------|--------------|-----------------|------:|----:|-------------|
 | `hexapawn_m0_black` | M0 | T-A | 1×40 | 4 | 7 | 13 | `c3f0511c1e6d` |
 | `hexapawn_m0_white` | M0 | T-A | 1×36 | 4 | 7 | 13 | `bcf20785a313` |
 | `minichess_gardner_m1` | M1 | T-C | 25×13, 1×2, 1×11, 1×4, 1×3 | num_legal_moves | 16 | 213 | `902f61ab7e8f` |
