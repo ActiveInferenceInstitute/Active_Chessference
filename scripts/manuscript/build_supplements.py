@@ -71,7 +71,10 @@ def models_page() -> str:
             "",
             "| Model | Family | Tier | Hidden factors | Controls | Inline tensors | Edges "
             "| SHA-256 |",
-            "|---|---|---|---|---|---:|---:|---|",
+            # Pandoc uses each separator length as a fraction of the available width.
+            # Reserve room for code identifiers, control labels and twelve-digit hashes.
+            "|------------------|------------------|--------|----------"
+            "----|-----------------|------:|----:|-------------|",
             *rows,
             "",
         ]
@@ -244,7 +247,8 @@ def matrices_page() -> str:
                 ),
             ),
             "| Model | Family | Declared | Drawn | Summarised | Listed | Figures |",
-            "|------------------------|--------------|--------:|------:|----------:|------:|--------------------|",
+            "|-----------------------|-----------------|--------:|"
+            "------:|----------:|------:|------------------|",
             *table,
             "",
             ": Declared tensors of each packaged document and how the heatmap supplement",

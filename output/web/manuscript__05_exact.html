@@ -681,18 +681,18 @@ declared recursion in this enumerated game. The black agent wins 500 of
 The white agent wins 0 of 500 against a perfect Black, which is the
 theoretical value because Hexapawn is a second-player win <span
 class="citation" data-cites="gardner1962hexapawn">(<a href="index.html#ref-gardner1962hexapawn" role="doc-biblioref">Gardner
-1962</a>)</span>; fig. <a href="#fig:hexapawn">5</a> shows all four
+1962</a>)</span>; fig. <a href="#fig:hexapawn">7</a> shows all four
 match-ups.</p>
 <p>The policy behind those results is laid out in fig. <a
-href="#fig:hexapawn-policy">4</a>, which gives the expected free energy
+href="#fig:hexapawn-policy">6</a>, which gives the expected free energy
 of every legal-move slot in every state where Black decides. Dark cells
 are moves that let the opponent force a loss. Where several slots share
 the lowest value they lead to equally fast outcomes under the model, and
 the agent takes the first.</p>
 <figure id="fig:hexapawn-policy">
-<a class="figure-full-size-link" href="../figures/hexapawn_policy.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 4, Exact Hexapawn policy for Black (M0): the expected free energy G"><img src="../figures/hexapawn_policy.png"
+<a class="figure-full-size-link" href="../figures/hexapawn_policy.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 6, Exact Hexapawn policy for Black (M0): the expected free energy G"><img src="../figures/hexapawn_policy.png"
 alt="Two side-by-side heatmaps, one row per Hexapawn position with Black to move (written in compact board notation) and one column per legal-move slot from 0 to 3. Cells shade from pale lavender (low expected free energy, about 12 nats) to dark purple (high, about 23 nats); slots beyond the legal list are grey hatched. An orange dot marks the chosen slot in each row; it always sits on a pale cell, usually slot 0 or 1." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 4: Exact Hexapawn policy for Black
+<figcaption>Figure 6: Exact Hexapawn policy for Black
 (M0): the expected free energy <span class="math inline">\(G\)</span>
 (nats, shading) of each legal-move slot in each Black decision state at
 the first planning step, from exact backward induction; the chosen
@@ -702,9 +702,9 @@ compact board notation, split over two columns. The values are those of
 the declared model, not estimates.</figcaption>
 </figure>
 <figure id="fig:hexapawn">
-<a class="figure-full-size-link" href="../figures/hexapawn_results.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 5, Exact Hexapawn agents (M0) against a uniform"><img src="../figures/hexapawn_results.png"
+<a class="figure-full-size-link" href="../figures/hexapawn_results.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 7, Exact Hexapawn agents (M0) against a uniform"><img src="../figures/hexapawn_results.png"
 alt="A grouped bar chart of win rates for the exact Hexapawn agents. For the black agent, grey (against a uniform opponent) and black (against a perfect opponent) bars both reach one. For the white agent, the grey bar is near 0.87 and the black bar is flat at zero." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 5: Exact Hexapawn agents (M0)
+<figcaption>Figure 7: Exact Hexapawn agents (M0)
 against a uniform and a perfect opponent, 500 games per bar; grey bars
 are against the uniform opponent and black bars against the perfect one.
 Because Hexapawn is a second-player win, the black agent wins every game
@@ -724,13 +724,13 @@ positions. The longest White-to-move mates are 10 moves in KQK and 16 in
 KRK; both are the literature values and serve as golden checks. In KPK,
 62,480 of 81,664 White-to-move positions are wins. The distribution of
 mate lengths over the won positions shows how the three endings differ
-in difficulty (fig. <a href="#fig:endgame-dtm">6</a>). KQK mates are
+in difficulty (fig. <a href="#fig:endgame-dtm">8</a>). KQK mates are
 short and tightly bunched, KRK mates spread over a longer range, and KPK
 mates, which must promote the pawn first, have the longest tail.</p>
 <figure id="fig:endgame-dtm">
-<a class="figure-full-size-link" href="../figures/endgame_dtm_histograms.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 6, Distance to mate in the solved tablebases"><img src="../figures/endgame_dtm_histograms.png"
+<a class="figure-full-size-link" href="../figures/endgame_dtm_histograms.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 8, Distance to mate in the solved tablebases"><img src="../figures/endgame_dtm_histograms.png"
 alt="Three histograms of mate-in-n moves for won White-to-move positions. KQK (18,081 wins, no draws) peaks at six to seven moves and ends at ten. KRK (21,959 wins, no draws) is broader, peaking around nine to twelve moves and ending at sixteen. KPK (62,480 wins, 19,184 draws) peaks near eleven moves with a long right tail to about twenty-eight." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 6: Distance to mate in the solved
+<figcaption>Figure 8: Distance to mate in the solved
 tablebases (M2–M4): the number of canonical won White-to-move positions
 at each mate-in-<span class="math inline">\(n\)</span>, for KQK, KRK and
 KPK, with each panel’s title giving its counts of wins and, for KPK,
@@ -753,11 +753,11 @@ winning promotion. Model misspecification matters: an agent that assumes
 a uniformly random defender mated the optimal KRK defender in only 70 of
 500 positions. The failures are broken down by the assumed defender, the
 precision and the horizon in fig. <a
-href="#fig:endgame-failures">7</a>.</p>
+href="#fig:endgame-failures">9</a>.</p>
 <figure id="fig:endgame-failures">
-<a class="figure-full-size-link" href="../figures/endgame_mate_failures.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 7, Share of sampled KQK and KRK starts without a mate against the tablebase-optimal defender"><img src="../figures/endgame_mate_failures.png"
+<a class="figure-full-size-link" href="../figures/endgame_mate_failures.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 9, Share of sampled KQK and KRK starts without a mate against the tablebase-optimal defender"><img src="../figures/endgame_mate_failures.png"
 alt="Grouped bar charts for KQK and KRK of the share of start positions the agent fails to mate, by assumed defender model (indigo optimal, grey uniform), precision and horizon (hatched for half horizon). Indigo bars at the full horizon are zero and labelled 0; grey and hatched bars are higher, most visibly for KRK." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 7: Share of sampled KQK and KRK
+<figcaption>Figure 9: Share of sampled KQK and KRK
 starts without a mate against the tablebase-optimal defender (E3). Each
 group compares the agent’s assumed defender, own-choice precision, and
 full or half planning horizon. With the correct defender model and full

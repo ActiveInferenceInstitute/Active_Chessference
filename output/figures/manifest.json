@@ -150,6 +150,12 @@
       "output/figures/ga_models.png": "a2c47b6d2113ad9b7ee6bde6e28114e9182e4b49718bf3128f79328a609b6ff6"
     }
   },
+  "ga_probing": {
+    "caption": "Opponent shrinkage, reply separation and paired belief changes (E17).",
+    "files": {
+      "output/figures/ga_probing.png": "df46b0d63f14b135389a5f31e7c0efdc6a720ffdf642da0614fd304a15385362"
+    }
+  },
   "ga_strength": {
     "caption": "Rating-study evidence plate: what planning costs and what it buys.",
     "files": {

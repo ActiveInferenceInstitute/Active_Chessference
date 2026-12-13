@@ -1,11 +1,18 @@
 # Read the manuscript
 
 Start with the [combined PDF](https://github.com/ActiveInferenceInstitute/Active_Chessference/releases/download/paper-v1/active_chessference_paper_v1.pdf)
-or the [HTML reader](../../output/web/index.html). The cover follows one worked
-position. The two graphical abstracts introduce the GNN model family and the
-agent's move selection, search and opponent inference. Cite Preprint v1 by its
+for the archived edition or the [HTML reader](../../output/web/index.html)
+for the working edition. In the current build, a worked position on the cover
+leads to four graphical abstracts on pages 2–5. Cite Preprint v1 by its
 [version DOI](https://doi.org/10.5281/zenodo.24837996). For measured results,
 start at [the evidence map](13_results.md).
+
+| Page | Question | Evidence |
+|---|---|---|
+| 2 | [How do rules become model documents?](00_ga1_models.md) | Packaged models and the pinned parser |
+| 3 | [How does the agent select a move?](00_ga2_agent.md) | Seeded decision and separate planning trace |
+| 4 | [When are simulated types distinguishable?](00_ga3_probing.md) | [E17 paired comparisons](08_cognition.md#sec:probing-distinguishability) |
+| 5 | [How does playing strength vary with search effort?](00_ga4_strength.md) | [Internal ratings and compute](11_ratings.md) |
 
 ## Read offline
 
@@ -27,7 +34,7 @@ by each section.
 
 | Module | Responsibility |
 |---|---|
-| [`00` front matter](00_abstract.md) | Abstract, [model-family graphical abstract](00_ga1_models.md), and [agent graphical abstract](00_ga2_agent.md) |
+| [`00` front matter](00_abstract.md) | Abstract, [model-family graphical abstract](00_ga1_models.md), [agent](00_ga2_agent.md), [probing](00_ga3_probing.md) and [strength](00_ga4_strength.md) graphical abstracts |
 | [`01`–`04` foundations](01_introduction.md) | Research question, decision models, GNN declarations, and the rules oracle |
 | [`05`–`09` model families](05_exact.md) | Exact games, the full-board agent, hidden conditions, planning variants, and learning |
 | [`10`–`12` analyses](10_complexity.md) | Computational cost, internal ratings, sensitivity, and interactions |

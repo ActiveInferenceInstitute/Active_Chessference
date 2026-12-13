@@ -707,12 +707,12 @@ illegal attempts per game on average.</li>
 the confinement preferences fixed. Its observed benefit is the increase
 in mates in this restricted ending, with the declared referee, defender,
 and move cap. The resulting belief trace for one seeded game is shown in
-fig. <a href="#fig:kriegspiel">10</a>. The identity in eq. <a href="index.html#eq:modal-risk-identity">12</a> explains why reply entropy equals
+fig. <a href="#fig:kriegspiel">12</a>. The identity in eq. <a href="index.html#eq:modal-risk-identity">12</a> explains why reply entropy equals
 information gain for this deterministic observation channel.</p>
 <figure id="fig:kriegspiel">
-<a class="figure-full-size-link" href="../figures/kriegspiel_belief.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 10, The exact belief over the hidden Black king’s square at successive White turns of one seeded…"><img src="../figures/kriegspiel_belief.png"
+<a class="figure-full-size-link" href="../figures/kriegspiel_belief.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 12, The exact belief over the hidden Black king’s square at successive White turns of one seeded…"><img src="../figures/kriegspiel_belief.png"
 alt="Six small chessboards showing the probability that the hidden Black king is on each square at successive White turns, on a shared logarithmic blue colour scale with a colour bar, with White&#x27;s king and rook drawn and a cross on the true square. Panel titles give the move number and the number of possible squares, falling from over forty to a handful on the first rank and finally two; the last panel is marked unfinished." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 10: The exact belief over the
+<figcaption>Figure 12: The exact belief over the
 hidden Black king’s square at successive White turns of one seeded blind
 KR vs K game (M9), on one shared logarithmic colour scale; each panel
 title gives the number of squares still possible, and the cross marks
@@ -748,11 +748,11 @@ posterior on the opponent’s true type is 0.38 with the naive decoder and
 0.98 with the model. The rules of chess act as the structural prior that
 makes noisy perception decodable. The confusion matrix is synthetic and
 is not measured from any real board-recognition system. The noise level
-is swept in fig. <a href="#fig:perception">11</a>.</p>
+is swept in fig. <a href="#fig:perception">13</a>.</p>
 <figure id="fig:perception">
-<a class="figure-full-size-link" href="../figures/perception_e9.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 11, Decoding the opponent’s reply from a noisy camera"><img src="../figures/perception_e9.png"
+<a class="figure-full-size-link" href="../figures/perception_e9.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 13, Decoding the opponent’s reply from a noisy camera"><img src="../figures/perception_e9.png"
 alt="Two line charts against per-square misread probability. Panel a shows reply identification accuracy: the indigo model line stays near one while the grey dashed naive line falls steeply. Panel b shows the mean posterior on the opponent&#x27;s true type: the model line stays higher than the naive line as noise grows." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 11: Decoding the opponent’s reply
+<figcaption>Figure 13: Decoding the opponent’s reply
 from a noisy camera (E9, M10): reply identification accuracy (a) and
 posterior on the opponent’s true type (b) against the per-square misread
 probability. Naive per-square decoding (grey, dashed) degrades quickly;

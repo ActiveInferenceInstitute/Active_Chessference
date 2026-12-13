@@ -26,7 +26,7 @@ Kb8 Rg1 (FEN `1K2k3/8/8/8/8/8/8/6R1 w - - 0 1`, the start of E8's first game,
 seed 2000), and their panels are titled with it.
 
 | Model | Family | Declared | Drawn | Summarised | Listed | Figures |
-|------------------------|--------------|--------:|------:|----------:|------:|--------------------|
+|-----------------------|-----------------|--------:|------:|----------:|------:|------------------|
 | `hexapawn_m0_black` | M0 | 7 | 7 | 0 | 0 | @fig:matrices-hexapawn-m0-black |
 | `hexapawn_m0_white` | M0 | 7 | 7 | 0 | 0 | @fig:matrices-hexapawn-m0-white |
 | `minichess_gardner_m1` | M1 | 20 | 16 | 0 | 4 | @fig:matrices-minichess-gardner-m1 |

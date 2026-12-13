@@ -676,7 +676,7 @@ Notation Notation, from Hexapawn to Full Chess</p>
 <p class="orcid"><a href="https://orcid.org/0000-0001-6232-9096">ORCID 0000-0001-6232-9096</a></p>
 <p class="edition">Preprint v1</p>
 <p class="doi">DOI: <a href="https://doi.org/10.5281/zenodo.24837996">10.5281/zenodo.24837996</a></p>
-<p class="date"><time datetime="2026-12-12">2026-12-12</time></p>
+<p class="date"><time datetime="2026-12-03">2026-12-03</time></p>
 </div>
 </header>
 
@@ -718,6 +718,40 @@ depth Qg5 ranks first. (c) The declared two-ply agent selects Qe5. The
 bars decompose the leading scores relative to Qe5 and show its forecast
 under the current type belief. (d) One seeded game’s type posterior sits
 above the separate E5 identification counts.</figcaption>
+</figure>
+</div>
+<div id="paper-frontmatter-3" class="paper-frontmatter-page">
+<h1 class="unnumbered unlisted"
+id="graphical-abstract-iii-identifying-a-simulated-opponent">Graphical
+abstract III — Identifying a simulated opponent</h1>
+<figure id="fig:ga-probing">
+<a class="figure-full-size-link" href="../figures/ga_probing.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 3, Identifiability and the value of probing (E17)."><img src="../figures/ga_probing.png"
+alt="Shrinkage levels 0, 0.5, 0.8 and 0.95 give mean pairwise Jensen-Shannon divergences of 0.16534, 0.06154, 0.01411 and 0.00111 nats across 64 positions. For the same levels, increasing the epistemic weight from 0 to 16 changes the posterior on the true type after ten replies by +0.065, +0.019, -0.012 and +0.013. The first paired bootstrap interval excludes zero. All others include it." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 3: Identifiability and the value
+of probing (E17). (a) As the typed policies converge, mean pairwise
+Jensen–Shannon divergence between reply distributions falls on a fixed
+set of positions. (b) Dots compare the posterior mass on the true type
+with and without a strong information gain term. The paired games share
+opening, color, type and seed within each shrinkage level. Only the
+unshrunk case has an interval wholly above zero.</figcaption>
+</figure>
+</div>
+<div id="paper-frontmatter-4" class="paper-frontmatter-page">
+<h1 class="unnumbered unlisted"
+id="graphical-abstract-iv-search-effort-and-playing-strength">Graphical
+abstract IV — Search effort and playing strength</h1>
+<figure id="fig:ga-strength">
+<a class="figure-full-size-link" href="../figures/ga_strength.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 4, Rated play against search effort (E13 and E14)."><img src="../figures/ga_strength.png"
+alt="A square infographic. Four headline boxes read: +299 Elo from a second ply for 39 times the positions; +46 and +5.5 from a third and fourth ply; 382 Elo swing across planning depth while the other four dimensions&#x27; intervals include zero; 1,046 Elo for metareasoning, 4 below the best at 73% of its cost. Panel a plots internal Elo against positions evaluated per move on a log axis, rising steeply from h1 near 620 to h2 near 930 and flattening around 1000 for the horizon-3 and horizon-4 beam cells, with a dashed pooled quadratic, and beneath it a cost ladder of horizontal bands from 28 to 16,608 positions. Panel b is a bar chart of best-minus-worst Elo per dimension: planning depth 382, future-choice precision 105, epistemic weight 94, evaluation preference 59 and anticipated belief updates 23, with intervals. Panel c is a step-shaped Elo-cost frontier over 23 configurations from h1 to metareasoning and h3 with beams 2/2 and precision 64." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 4: Rated play against search
+effort (E13 and E14). Panel (a) gives internal Elo against feature
+evaluations per move for the depth family and the depth-by-width grid,
+alongside measured search effort. Panel (b) compares the
+best-minus-worst internal Elo over the values tested for each dimension,
+with bootstrap intervals. Panel (c) shows the frontier of rated
+configurations by point estimate and feature-call cost. The random mover
+is the rating anchor. The frontier describes the sampled configurations
+and their fixed opponents.</figcaption>
 </figure>
 </div>
 </div>
@@ -1169,11 +1203,12 @@ simple baselines. Human move prediction and the strength of established
 chess engines provide context from other studies.</p>
 <h2 data-number="1.5" id="sec:intro-organisation"><span
 class="header-section-number">1.5</span> Organisation of the study</h2>
-<p>Two orientation figures show chess as a family of GNN documents
-(fig. <a href="#fig:ga-models">1</a>) and trace how the full-board agent
-chooses a move (fig. <a href="#fig:ga-agent">2</a>). The rating section
-places the summary of search effort and performance beside the
-experimental evidence (fig. <a href="#fig:ga-strength">26</a>).</p>
+<p>The opening figures connect chess as a family of GNN documents
+(fig. <a href="#fig:ga-models">1</a>) to the full-board agent’s choice
+of move (fig. <a href="#fig:ga-agent">2</a>). The next pair separates
+the evidence for learning an opponent’s type (fig. <a
+href="#fig:ga-probing">3</a>) from the comparison of search cost and
+playing strength (fig. <a href="#fig:ga-strength">4</a>).</p>
 <p>The paper moves from specification to behaviour to cost and strength.
 The background in sec. <a href="#sec:background">2</a> introduces active
 inference, opponent models and the computer-chess literature the models
@@ -1660,22 +1695,22 @@ href="#sec:supp-models">17</a>).</caption>
 </tbody>
 </table></div>
 <p>The full-board document, drawn from its parsed declarations, is in
-fig. <a href="#fig:factor-graph">3</a>. The graph shows which tensors
+fig. <a href="#fig:factor-graph">5</a>. The graph shows which tensors
 exist; Supplement S3 (sec. <a href="#sec:supp-matrices">19</a>)
 inventories their representations using drawn values, sidecar summaries,
 and listings for arrays whose values are supplied by an oracle or
 position-dependent rule. For the full board, the identity likelihoods
-(fig. <a href="#fig:matrices-full-board-m5-part1">46</a>) are what make
+(fig. <a href="#fig:matrices-full-board-m5-part1">47</a>) are what make
 the board fully observed, and the opponent-type precisions, weights and
 outcome preferences follow in fig. <a
-href="#fig:matrices-full-board-m5-part2">47</a>. The perceptual model
+href="#fig:matrices-full-board-m5-part2">48</a>. The perceptual model
 differs only in its square likelihood, a confusion matrix whose
 off-diagonal mass is the noise (fig. <a
-href="#fig:matrices-perception-m10-part1">53</a>).</p>
+href="#fig:matrices-perception-m10-part1">54</a>).</p>
 <figure id="fig:factor-graph">
-<a class="figure-full-size-link" href="../figures/factor_graph.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 3, The full-board GNN document as a factor graph, drawn from the parsed declarations rather…"><img src="../figures/factor_graph.png"
+<a class="figure-full-size-link" href="../figures/factor_graph.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 5, The full-board GNN document as a factor graph, drawn from the parsed declarations rather…"><img src="../figures/factor_graph.png"
 alt="A network diagram of the full-board GNN document. The 64 square factors form a grouped block linked to one shared square likelihood; side to move, castling, en passant and clock factors link to their own likelihoods; the rules-oracle handle connects every board factor to the move control; the opponent-type factor connects to the reply likelihood with its precisions and weights; the outcome factor connects to its preferences." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 3: The full-board GNN document as
+<figcaption>Figure 5: The full-board GNN document as
 a factor graph, drawn from the parsed declarations rather than by hand.
 Columns run from parameters and priors through likelihoods and
 transitions to hidden factors, observations and the policy. The
@@ -1757,18 +1792,18 @@ The white agent wins 0 of 500 against a perfect Black, which is the
 theoretical value because Hexapawn is a second-player win <span
 class="citation" data-cites="gardner1962hexapawn">(<a
 href="#ref-gardner1962hexapawn" role="doc-biblioref">Gardner
-1962</a>)</span>; fig. <a href="#fig:hexapawn">5</a> shows all four
+1962</a>)</span>; fig. <a href="#fig:hexapawn">7</a> shows all four
 match-ups.</p>
 <p>The policy behind those results is laid out in fig. <a
-href="#fig:hexapawn-policy">4</a>, which gives the expected free energy
+href="#fig:hexapawn-policy">6</a>, which gives the expected free energy
 of every legal-move slot in every state where Black decides. Dark cells
 are moves that let the opponent force a loss. Where several slots share
 the lowest value they lead to equally fast outcomes under the model, and
 the agent takes the first.</p>
 <figure id="fig:hexapawn-policy">
-<a class="figure-full-size-link" href="../figures/hexapawn_policy.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 4, Exact Hexapawn policy for Black (M0): the expected free energy G"><img src="../figures/hexapawn_policy.png"
+<a class="figure-full-size-link" href="../figures/hexapawn_policy.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 6, Exact Hexapawn policy for Black (M0): the expected free energy G"><img src="../figures/hexapawn_policy.png"
 alt="Two side-by-side heatmaps, one row per Hexapawn position with Black to move (written in compact board notation) and one column per legal-move slot from 0 to 3. Cells shade from pale lavender (low expected free energy, about 12 nats) to dark purple (high, about 23 nats); slots beyond the legal list are grey hatched. An orange dot marks the chosen slot in each row; it always sits on a pale cell, usually slot 0 or 1." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 4: Exact Hexapawn policy for Black
+<figcaption>Figure 6: Exact Hexapawn policy for Black
 (M0): the expected free energy <span class="math inline">\(G\)</span>
 (nats, shading) of each legal-move slot in each Black decision state at
 the first planning step, from exact backward induction; the chosen
@@ -1778,9 +1813,9 @@ compact board notation, split over two columns. The values are those of
 the declared model, not estimates.</figcaption>
 </figure>
 <figure id="fig:hexapawn">
-<a class="figure-full-size-link" href="../figures/hexapawn_results.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 5, Exact Hexapawn agents (M0) against a uniform"><img src="../figures/hexapawn_results.png"
+<a class="figure-full-size-link" href="../figures/hexapawn_results.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 7, Exact Hexapawn agents (M0) against a uniform"><img src="../figures/hexapawn_results.png"
 alt="A grouped bar chart of win rates for the exact Hexapawn agents. For the black agent, grey (against a uniform opponent) and black (against a perfect opponent) bars both reach one. For the white agent, the grey bar is near 0.87 and the black bar is flat at zero." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 5: Exact Hexapawn agents (M0)
+<figcaption>Figure 7: Exact Hexapawn agents (M0)
 against a uniform and a perfect opponent, 500 games per bar; grey bars
 are against the uniform opponent and black bars against the perfect one.
 Because Hexapawn is a second-player win, the black agent wins every game
@@ -1801,13 +1836,13 @@ positions. The longest White-to-move mates are 10 moves in KQK and 16 in
 KRK; both are the literature values and serve as golden checks. In KPK,
 62,480 of 81,664 White-to-move positions are wins. The distribution of
 mate lengths over the won positions shows how the three endings differ
-in difficulty (fig. <a href="#fig:endgame-dtm">6</a>). KQK mates are
+in difficulty (fig. <a href="#fig:endgame-dtm">8</a>). KQK mates are
 short and tightly bunched, KRK mates spread over a longer range, and KPK
 mates, which must promote the pawn first, have the longest tail.</p>
 <figure id="fig:endgame-dtm">
-<a class="figure-full-size-link" href="../figures/endgame_dtm_histograms.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 6, Distance to mate in the solved tablebases"><img src="../figures/endgame_dtm_histograms.png"
+<a class="figure-full-size-link" href="../figures/endgame_dtm_histograms.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 8, Distance to mate in the solved tablebases"><img src="../figures/endgame_dtm_histograms.png"
 alt="Three histograms of mate-in-n moves for won White-to-move positions. KQK (18,081 wins, no draws) peaks at six to seven moves and ends at ten. KRK (21,959 wins, no draws) is broader, peaking around nine to twelve moves and ending at sixteen. KPK (62,480 wins, 19,184 draws) peaks near eleven moves with a long right tail to about twenty-eight." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 6: Distance to mate in the solved
+<figcaption>Figure 8: Distance to mate in the solved
 tablebases (M2–M4): the number of canonical won White-to-move positions
 at each mate-in-<span class="math inline">\(n\)</span>, for KQK, KRK and
 KPK, with each panel’s title giving its counts of wins and, for KPK,
@@ -1830,11 +1865,11 @@ winning promotion. Model misspecification matters: an agent that assumes
 a uniformly random defender mated the optimal KRK defender in only 70 of
 500 positions. The failures are broken down by the assumed defender, the
 precision and the horizon in fig. <a
-href="#fig:endgame-failures">7</a>.</p>
+href="#fig:endgame-failures">9</a>.</p>
 <figure id="fig:endgame-failures">
-<a class="figure-full-size-link" href="../figures/endgame_mate_failures.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 7, Share of sampled KQK and KRK starts without a mate against the tablebase-optimal defender"><img src="../figures/endgame_mate_failures.png"
+<a class="figure-full-size-link" href="../figures/endgame_mate_failures.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 9, Share of sampled KQK and KRK starts without a mate against the tablebase-optimal defender"><img src="../figures/endgame_mate_failures.png"
 alt="Grouped bar charts for KQK and KRK of the share of start positions the agent fails to mate, by assumed defender model (indigo optimal, grey uniform), precision and horizon (hatched for half horizon). Indigo bars at the full horizon are zero and labelled 0; grey and hatched bars are higher, most visibly for KRK." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 7: Share of sampled KQK and KRK
+<figcaption>Figure 9: Share of sampled KQK and KRK
 starts without a mate against the tablebase-optimal defender (E3). Each
 group compares the agent’s assumed defender, own-choice precision, and
 full or half planning horizon. With the correct defender model and full
@@ -2036,23 +2071,23 @@ a win/draw/loss outcome space, the choice of objective changes play.</p>
 class="header-section-number">6.5</span> Measured play and opponent-type
 identification</h2>
 <p>The decomposition behind the agent’s choice in three positions is
-shown in fig. <a href="#fig:decomposition">8</a>, and one seeded game
-against each synthetic opponent in fig. <a href="#fig:posteriors">9</a>.
-The uniform, positional and tactical types are identified within a few
-moves. The materialist game ends with the agent’s mate after eleven
-opponent moves, before the materialist and positional hypotheses
-separate: the two types differ only when material is at stake. Over 8
-games per type (E5), the posterior mode was correct for the uniform type
-in 8, the materialist in 7, the positional player in 8 and the tactician
-in 8. Against the baselines the agent won 10 of 10 games against a
-random mover and 10 of 10 against the greedy material player, with 0
-illegal moves in 652 re-checked plies. These opponents are synthetic and
-the counts are not ratings; ratings are in sec. <a
+shown in fig. <a href="#fig:decomposition">10</a>, and one seeded game
+against each synthetic opponent in fig. <a
+href="#fig:posteriors">11</a>. The uniform, positional and tactical
+types are identified within a few moves. The materialist game ends with
+the agent’s mate after eleven opponent moves, before the materialist and
+positional hypotheses separate: the two types differ only when material
+is at stake. Over 8 games per type (E5), the posterior mode was correct
+for the uniform type in 8, the materialist in 7, the positional player
+in 8 and the tactician in 8. Against the baselines the agent won 10 of
+10 games against a random mover and 10 of 10 against the greedy material
+player, with 0 illegal moves in 652 re-checked plies. These opponents
+are synthetic and the counts are not ratings; ratings are in sec. <a
 href="#sec:ratings">11</a>.</p>
 <figure id="fig:decomposition">
-<a class="figure-full-size-link" href="../figures/efe_decomposition.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 8, Why the agent chose its move, in three positions: the expected free energy of the eight…"><img src="../figures/efe_decomposition.png"
+<a class="figure-full-size-link" href="../figures/efe_decomposition.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 10, Why the agent chose its move, in three positions: the expected free energy of the eight…"><img src="../figures/efe_decomposition.png"
 alt="Three horizontal bar charts, one per position (start position, queen en prise, mate in one), each listing eight candidate moves with the chosen move at the top in orange. Rose bars show the difference in expected cost from the chosen move, green bars the negated difference in epistemic value, and a black tick the total difference in G. Differences grow down each list; the green bars are small, largest in the queen-en-prise position." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 8: Why the agent chose its move,
+<figcaption>Figure 10: Why the agent chose its move,
 in three positions: the expected free energy of the eight lowest-G
 candidates, as differences from the chosen move (orange label). Rose
 bars are differences in expected cost, green bars the negated difference
@@ -2062,9 +2097,9 @@ epistemic term is visible but small, and largest in the queen-en-prise
 position.</figcaption>
 </figure>
 <figure id="fig:posteriors">
-<a class="figure-full-size-link" href="../figures/opponent_posteriors.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 9, The opponent-type posterior after each observed opponent move, in one seeded game against…"><img src="../figures/opponent_posteriors.png"
+<a class="figure-full-size-link" href="../figures/opponent_posteriors.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 11, The opponent-type posterior after each observed opponent move, in one seeded game against…"><img src="../figures/opponent_posteriors.png"
 alt="Four small line charts of the posterior probability of each opponent type after each observed opponent move, one per true opponent type, sharing an x axis. Line patterns distinguish the four types. The true type&#x27;s line is thicker and a dotted line marks the uniform prior of one quarter. In three panels the true type&#x27;s line rises to near one within a few moves; in the materialist panel the materialist and positional lines remain close until the game ends." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 9: The opponent-type posterior
+<figcaption>Figure 11: The opponent-type posterior
 after each observed opponent move, in one seeded game against each
 synthetic type (panel titles), updated by Bayes’ rule with the reply
 likelihood of eq. <a href="#eq:reply">3</a>. The true type’s line is
@@ -2138,13 +2173,13 @@ illegal attempts per game on average.</li>
 the confinement preferences fixed. Its observed benefit is the increase
 in mates in this restricted ending, with the declared referee, defender,
 and move cap. The resulting belief trace for one seeded game is shown in
-fig. <a href="#fig:kriegspiel">10</a>. The identity in eq. <a
+fig. <a href="#fig:kriegspiel">12</a>. The identity in eq. <a
 href="#eq:modal-risk-identity">12</a> explains why reply entropy equals
 information gain for this deterministic observation channel.</p>
 <figure id="fig:kriegspiel">
-<a class="figure-full-size-link" href="../figures/kriegspiel_belief.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 10, The exact belief over the hidden Black king’s square at successive White turns of one seeded…"><img src="../figures/kriegspiel_belief.png"
+<a class="figure-full-size-link" href="../figures/kriegspiel_belief.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 12, The exact belief over the hidden Black king’s square at successive White turns of one seeded…"><img src="../figures/kriegspiel_belief.png"
 alt="Six small chessboards showing the probability that the hidden Black king is on each square at successive White turns, on a shared logarithmic blue colour scale with a colour bar, with White&#x27;s king and rook drawn and a cross on the true square. Panel titles give the move number and the number of possible squares, falling from over forty to a handful on the first rank and finally two; the last panel is marked unfinished." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 10: The exact belief over the
+<figcaption>Figure 12: The exact belief over the
 hidden Black king’s square at successive White turns of one seeded blind
 KR vs K game (M9), on one shared logarithmic colour scale; each panel
 title gives the number of squares still possible, and the cross marks
@@ -2180,11 +2215,11 @@ posterior on the opponent’s true type is 0.38 with the naive decoder and
 0.98 with the model. The rules of chess act as the structural prior that
 makes noisy perception decodable. The confusion matrix is synthetic and
 is not measured from any real board-recognition system. The noise level
-is swept in fig. <a href="#fig:perception">11</a>.</p>
+is swept in fig. <a href="#fig:perception">13</a>.</p>
 <figure id="fig:perception">
-<a class="figure-full-size-link" href="../figures/perception_e9.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 11, Decoding the opponent’s reply from a noisy camera"><img src="../figures/perception_e9.png"
+<a class="figure-full-size-link" href="../figures/perception_e9.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 13, Decoding the opponent’s reply from a noisy camera"><img src="../figures/perception_e9.png"
 alt="Two line charts against per-square misread probability. Panel a shows reply identification accuracy: the indigo model line stays near one while the grey dashed naive line falls steeply. Panel b shows the mean posterior on the opponent&#x27;s true type: the model line stays higher than the naive line as noise grows." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 11: Decoding the opponent’s reply
+<figcaption>Figure 13: Decoding the opponent’s reply
 from a noisy camera (E9, M10): reply identification accuracy (a) and
 posterior on the opponent’s true type (b) against the per-square misread
 probability. Naive per-square decoding (grey, dashed) degrades quickly;
@@ -2240,16 +2275,16 @@ bit for bit. In the metareasoning experiment, the agent queried the deep
 search on 30% of positions. Its choice agreed with the deep choice on
 73% of positions, against 60% for always-shallow, at 0.59 s per move
 against 1.50 s for always-deep (fig. <a
-href="#fig:metareasoning">12</a>). The rule is myopic: it weighs one
+href="#fig:metareasoning">14</a>). The rule is myopic: it weighs one
 deeper search, not a sequence of them, and the likelihoods that drive it
 come from one recorded calibration run. Policies that plan over several
 computations <span class="citation" data-cites="hay2012selecting">(<a
 href="#ref-hay2012selecting" role="doc-biblioref">Hay et al.
 2012</a>)</span> were not tested.</p>
 <figure id="fig:metareasoning">
-<a class="figure-full-size-link" href="../figures/e04_metareasoning.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 12, Selective look-ahead (M7, E4)."><img src="../figures/e04_metareasoning.png"
+<a class="figure-full-size-link" href="../figures/e04_metareasoning.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 14, Selective look-ahead (M7, E4)."><img src="../figures/e04_metareasoning.png"
 alt="Two bar charts comparing always-shallow, the EFE query policy (deep on 30% of positions) and always-deep. Agreement with the deep choice: 0.60, 0.73 and 1.00. Time per move: 0.27, 0.78 and 1.98 seconds." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 12: Selective look-ahead (M7, E4).
+<figcaption>Figure 14: Selective look-ahead (M7, E4).
 Panel (a) gives the share of tested positions where each policy agrees
 with the configured reference search. Panel (b) gives mean wall time in
 seconds per move on the recorded machine. The query rule compares
@@ -2278,7 +2313,7 @@ same level-1 horizon each played 2 games against each baseline. Both won
 greedy material player, at 0.113 and 0.098 s per move. Over 51 level-3
 updates the plan was attack in 49% and convert in 49%, with 7 switches.
 The trace of the first game shows the plan following the situation
-(fig. <a href="#fig:plan-trace">13</a>). The belief favours attack from
+(fig. <a href="#fig:plan-trace">15</a>). The belief favours attack from
 the first update (0.78) and sharpens to 0.99 through the opening, even
 after the agent goes ahead in material. At ply 24, with the game in the
 middlegame and the agent still ahead, it moves to convert (0.70). The
@@ -2286,9 +2321,9 @@ level-3 model therefore acts and costs almost nothing, but these
 opponents are too weak for it to change a result; the experiment is a
 working test of the hierarchy, not evidence that it helps.</p>
 <figure id="fig:plan-trace">
-<a class="figure-full-size-link" href="../figures/e07_plan_trace.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 13, The level-3 plan belief of the hierarchical agent"><img src="../figures/e07_plan_trace.png"
+<a class="figure-full-size-link" href="../figures/e07_plan_trace.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 15, The level-3 plan belief of the hierarchical agent"><img src="../figures/e07_plan_trace.png"
 alt="Stacked bars of the level-3 plan belief at plies 0, 4, 8, 16 and 24 of one game. The attack share (dark magenta) rises from about 0.78 to nearly 1 by ply 16, with small slices for consolidate, convert and defend; at ply 24 the bar is about 0.30 attack and 0.70 convert (olive)." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 13: The level-3 plan belief of the
+<figcaption>Figure 15: The level-3 plan belief of the
 hierarchical agent (M8) at each plan update of its first game in E7,
 stacked over the four declared plans. Attack dominates through the
 opening; once the observed phase reaches the middlegame with the agent
@@ -2335,7 +2370,7 @@ chosen move in 3.1% of them, at a mean pragmatic cost of 0.069 nats. The
 type-entropy drop per opponent move was 0.098 nats with the term and
 0.090 without it, and the median number of opponent moves needed to
 identify each type was the same in both conditions (fig. <a
-href="#fig:probing">14</a>). Within the preference scale of sec. <a
+href="#fig:probing">16</a>). Within the preference scale of sec. <a
 href="#sec:fullboard-objective">6.4</a>, probing is rare and cheap: the
 term acts as a tie-breaker among nearly equal moves. Against these
 synthetic opponents, whose moves are informative whatever the agent
@@ -2343,9 +2378,9 @@ plays, it buys little extra identification speed. Whether probing pays
 off against opponents whose types are harder to distinguish is tested
 next (sec. <a href="#sec:probing-distinguishability">8.5</a>).</p>
 <figure id="fig:probing">
-<a class="figure-full-size-link" href="../figures/e06_probing.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 14, Probing (E6): the full-board agent with the opponent-type information gain in G"><img src="../figures/e06_probing.png"
+<a class="figure-full-size-link" href="../figures/e06_probing.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 16, Probing (E6): the full-board agent with the opponent-type information gain in G"><img src="../figures/e06_probing.png"
 alt="Two grouped bar charts comparing the agent with the epistemic term (green) and without it (rose). Panel a: type-entropy drop per opponent move, 0.098 against 0.090 nats. Panel b: median opponent moves to identify the type, equal in both conditions: 5 against the materialist and 2 against the positional, tactician and uniform opponents." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 14: Probing (E6): the full-board
+<figcaption>Figure 16: Probing (E6): the full-board
 agent with the opponent-type information gain in <span
 class="math inline">\(G\)</span> (green) and with it excluded (rose).
 (a) Mean drop in the entropy of the type posterior per opponent move, in
@@ -2393,7 +2428,7 @@ href="#ref-lin1991divergence" role="doc-biblioref">Lin
 1991</a>)</span>). On the fixed positions, the information one reply
 carries under an equal prior over the three typed hypotheses falls from
 0.2272 to 0.0015 nats (fig. <a
-href="#fig:probing-distinguishability">15</a>). Identical
+href="#fig:probing-distinguishability">17</a>). Identical
 type-conditioned reply distributions would give zero information about
 which of those types replied. The independent uniform hypothesis can
 remain distinguishable from that group. The declared horizon-two agent,
@@ -2428,7 +2463,7 @@ class="math inline">\(\omega\)</span> = 4 posterior benefit is 0.015
 [0.002, 0.029]. This small gain is exploratory because the intervals are
 unadjusted across weight-by-shrinkage contrasts.</p>
 <p>The agent does not stop probing; what it can buy shrinks (fig. <a
-href="#fig:probing-cost">16</a>). At <span
+href="#fig:probing-cost">18</a>). At <span
 class="math inline">\(\omega\)</span> = 16 it changes 17.2%, 19.1%,
 18.4% and 8.7% of its decisions across the four values of <span
 class="math inline">\(s\)</span>. The expected information bought per
@@ -2466,9 +2501,9 @@ data-cites="southey2005bayes">(<a href="#ref-southey2005bayes"
 role="doc-biblioref">Southey et al. 2005</a>)</span> or Kriegspiel
 (sec. <a href="#sec:hidden">7</a>).</p>
 <figure id="fig:probing-distinguishability">
-<a class="figure-full-size-link" href="../figures/probing_distinguishability.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 15, Probing as synthetic opponent types converge (E17)."><img src="../figures/probing_distinguishability.png"
+<a class="figure-full-size-link" href="../figures/probing_distinguishability.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 17, Probing as synthetic opponent types converge (E17)."><img src="../figures/probing_distinguishability.png"
 alt="Four panels. Panel a shows divergence, information under a typed prior, and headroom falling on a log scale as shrinkage increases. The shrinkage ticks use a negative base-ten log transform of one minus shrinkage. Panel b shows posteriors of the true type over opponent replies for weight 16 in solid green and zero weight in dashed grey. Panel c shows paired posterior gains against zero weight at ten replies. Its largest gain is for weight 16 at the declared types. At the highest shrinkage, the interval for weight 4 also excludes zero. Panel d gives paired score changes, with every interval including zero." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 15: Probing as synthetic opponent
+<figcaption>Figure 17: Probing as synthetic opponent
 types converge (E17). Panel (a) shows mean pairwise Jensen–Shannon
 divergence, information under an equal prior over typed opponents, and
 probing headroom on fixed reference positions, in nats per reply on a
@@ -2483,9 +2518,9 @@ The highest-shrinkage posterior gain at the middle weight is
 exploratory, and all score intervals include zero.</figcaption>
 </figure>
 <figure id="fig:probing-cost">
-<a class="figure-full-size-link" href="../figures/probing_cost.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 16, What probing costs (E17), against the shrinkage s with ticks spaced by -\log_{10}(1-s) ."><img src="../figures/probing_cost.png"
+<a class="figure-full-size-link" href="../figures/probing_cost.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 18, What probing costs (E17), against the shrinkage s with ticks spaced by -\log_{10}(1-s) ."><img src="../figures/probing_cost.png"
 alt="Three panels against shrinkage s, with ticks spaced by the negative base-ten logarithm of one minus s. Panel a: the share of decisions changed by epistemic weight 16 stays between about 17 and 19 percent before falling to 9 percent at s = 0.95; weights 4 and 1 change fewer, falling from about 14 and 11 percent to about 4 and 3 percent. Panel b: the expected cost paid per decision at weight 16 is about 0.13 to 0.15 nats, falling to 0.05; weights 1 and 4 pay almost nothing. Panel c: the information bought per decision at weight 16 falls from about 0.018 to 0.008 nats; weights 4 and 1 buy less." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 16: What probing costs (E17),
+<figcaption>Figure 18: What probing costs (E17),
 against the shrinkage <span class="math inline">\(s\)</span> with ticks
 spaced by <span class="math inline">\(-\log_{10}(1-s)\)</span>. Panel
 (a) shows the share of decisions on which each epistemic weight chose
@@ -2574,14 +2609,14 @@ replies, which would use different subsets for the two weights. Across
 the reported shrinkage levels, the mean game-score contrasts for the
 strongest weight are zero. At the declared types the pairs with a
 changed score offset each other. The companion comparison in fig. <a
-href="#fig:probing-archived-scores">17</a> shows support for each
+href="#fig:probing-archived-scores">19</a> shows support for each
 checkpoint alongside the contrasts. The posterior, forecast scores, and
 game outcomes provide separate evidence about the consequence of
 weighting information.</p>
 <figure id="fig:probing-archived-scores">
-<a class="figure-full-size-link" href="../figures/probing_archived_scores.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 17, Archived paired forecast and score differences (E17)."><img src="../figures/probing_archived_scores.png"
+<a class="figure-full-size-link" href="../figures/probing_archived_scores.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 19, Archived paired forecast and score differences (E17)."><img src="../figures/probing_archived_scores.png"
 alt="Four panels compare weight 16 with zero weight in 96 matched game pairs per shrinkage. Shrinkage ticks use a negative base-ten log transform of one minus shrinkage. Mean paired Brier and log loss differences favour weight 16 at the declared types and favour weight zero at shrinkage 0.8. Mean game-score differences sit at zero. Paired bars give the number of games reaching ten opponent replies for each weight; games finishing earlier keep their final forecast." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 17: Archived paired forecast and
+<figcaption>Figure 19: Archived paired forecast and
 score differences (E17). The strongest weight is compared with the
 reference over 96 complete pairs per shrinkage. Shrinkage ticks are
 spaced by <span class="math inline">\(-\log_{10}(1-s)\)</span>. Panels
@@ -2634,7 +2669,7 @@ class="math inline">\(\beta = 3\)</span> averaged 2.97, and for a
 positional player with true <span class="math inline">\(\beta =
 1\)</span> 0.97. The 95% bootstrap intervals covered the true value less
 often than nominal: in 2/4, 3/4, 4/4 and 3/4 replicates for the four
-configurations (fig. <a href="#fig:beta-recovery">18</a>). Game-level
+configurations (fig. <a href="#fig:beta-recovery">20</a>). Game-level
 bootstraps over 12-game corpora are narrow. We report this as a
 limitation rather than adjusting the intervals. In the matched synthetic
 evaluation, top-label calibration summaries improve at the later
@@ -2642,11 +2677,11 @@ checkpoints as the posterior concentrates. Sample sizes and the known
 generating types limit how far that pattern carries. After fifteen
 observed opponent moves its accuracy is 0.97 and its expected
 calibration error 0.018; after one move these are 0.38 and 0.164
-(fig. <a href="#fig:reliability">19</a>).</p>
+(fig. <a href="#fig:reliability">21</a>).</p>
 <figure id="fig:beta-recovery">
-<a class="figure-full-size-link" href="../figures/e10_beta_recovery.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 18, Recovery of the opponent precision \beta"><img src="../figures/e10_beta_recovery.png"
+<a class="figure-full-size-link" href="../figures/e10_beta_recovery.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 20, Recovery of the opponent precision \beta"><img src="../figures/e10_beta_recovery.png"
 alt="Point-and-interval plot of estimated opponent precision for four configurations (materialist and positional, true beta 1 and 3), four replicates each, with dashed lines at the true values. Estimates sit near 1 and near 3 respectively; several intervals miss the dashed line." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 18: Recovery of the opponent
+<figcaption>Figure 20: Recovery of the opponent
 precision <span class="math inline">\(\beta\)</span> (M12, E10): the
 maximum-likelihood estimate (dot) and 95% game-level bootstrap interval
 (line) for each replicate corpus of synthetic games, for materialist and
@@ -2655,9 +2690,9 @@ on the truth; the intervals are too narrow to cover it at the nominal
 rate. Synthetic opponents of known type, not human games.</figcaption>
 </figure>
 <figure id="fig:reliability">
-<a class="figure-full-size-link" href="../figures/e10_reliability.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 19, Calibration of the opponent-type posterior on synthetic games"><img src="../figures/e10_reliability.png"
+<a class="figure-full-size-link" href="../figures/e10_reliability.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 21, Calibration of the opponent-type posterior on synthetic games"><img src="../figures/e10_reliability.png"
 alt="Five small reliability diagrams for checkpoints after one, three, five, ten and fifteen observed opponent moves, each plotting observed frequency against predicted probability with marker area proportional to the number of games in the bin and a dashed diagonal for perfect calibration; each title gives the expected calibration error, which falls as moves accumulate." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 19: Calibration of the
+<figcaption>Figure 21: Calibration of the
 opponent-type posterior on synthetic games (E10), after one, three,
 five, ten and fifteen observed opponent moves (panels): the observed
 frequency of the predicted type against the predicted probability,
@@ -2826,13 +2861,13 @@ the joint board size. It therefore reports 3.930e+74 KB for the full
 board, the dense size of the declared readout tensor at four bytes per
 element. That figure is the cost of the declaration, not of the game it
 describes; the oracle replaces the tensor the estimator measures. For
-all packaged models, fig. <a href="#fig:complexity-estimator">20</a>
+all packaged models, fig. <a href="#fig:complexity-estimator">22</a>
 places the estimator, the exact dense size and the bytes actually stored
 side by side.</p>
 <figure id="fig:complexity-estimator">
-<a class="figure-full-size-link" href="../figures/complexity_estimator.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 20, What each packaged model costs to hold, on a log scale of bytes: the pinned GNN resource…"><img src="../figures/complexity_estimator.png"
+<a class="figure-full-size-link" href="../figures/complexity_estimator.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 22, What each packaged model costs to hold, on a log scale of bytes: the pinned GNN resource…"><img src="../figures/complexity_estimator.png"
 alt="A dot plot with one row per packaged GNN model on a log10 axis of bytes: indigo dots for the GNN estimator&#x27;s memory figure, hollow squares for the exact dense size of the declared tensors, and black bars for the bytes stored. For small inline models all three coincide; for the endgame models the dot and square sit near ten to the eleventh bytes while the stored bytes are near a million; for the full-board, perception and multi-agent models the dot and square both sit near ten to the seventy-eighth bytes while the bar stays near ten kilobytes." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 20: What each packaged model costs
+<figcaption>Figure 22: What each packaged model costs
 to hold, on a log scale of bytes: the pinned GNN resource estimator’s
 memory figure (indigo dots), the exact dense size of every declared
 tensor (hollow squares) and the bytes the document and its sidecars
@@ -2849,7 +2884,7 @@ length in the recorded games</h2>
 <p>Over 200 seeded random games (65,579 positions), the oracle’s
 legal-move counts had mean 22.9 and maximum 73, and python-chess,
 replaying the same moves, produced an identical histogram (fig. <a
-href="#fig:complexity-branching">21</a>). Random games are long: they
+href="#fig:complexity-branching">23</a>). Random games are long: they
 averaged 327.9 plies, only 31 ended in mate, and 74 reached the cap.
 Purposeful play is branchier and shorter. In 4 self-play games of the
 full-board agent (295 positions), the mean branching was 32.9 over a
@@ -2866,11 +2901,11 @@ the assumed length. The reference perft counts that experiment V
 verifies give the exact effective branching from the initial position:
 20.0, 22.3 and 22.2 at successive depths. Every magnitude in this
 section is collected on one axis in fig. <a
-href="#fig:complexity-ladder">22</a>.</p>
+href="#fig:complexity-ladder">24</a>.</p>
 <figure id="fig:complexity-branching">
-<a class="figure-full-size-link" href="../figures/complexity_branching.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 21, Branching and game length (C1)."><img src="../figures/complexity_branching.png"
+<a class="figure-full-size-link" href="../figures/complexity_branching.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 23, Branching and game length (C1)."><img src="../figures/complexity_branching.png"
 alt="Two panels. Panel a: histograms of legal moves per position; random play is a filled grey histogram with a coinciding black python-chess outline, centred near twenty-three; GNN self-play is an indigo step line shifted right, centred near thirty-three. Panel b: a histogram of random-game lengths in plies rising towards the cap of four hundred, where the tallest bar sits." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 21: Branching and game length
+<figcaption>Figure 23: Branching and game length
 (C1). Panel (a) compares the share of sampled positions by number of
 legal moves in seeded random play and full-board self-play. The
 independent python-chess replay of the random games coincides with their
@@ -2880,9 +2915,9 @@ random game length in plies under the recorded termination
 cap.</figcaption>
 </figure>
 <figure id="fig:complexity-ladder">
-<a class="figure-full-size-link" href="../figures/complexity_ladder.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 22, Orders of magnitude on one logarithmic axis: what is enumerated or solved here"><img src="../figures/complexity_ladder.png"
+<a class="figure-full-size-link" href="../figures/complexity_ladder.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 24, Orders of magnitude on one logarithmic axis: what is enumerated or solved here"><img src="../figures/complexity_ladder.png"
 alt="A horizontal bar chart of orders of magnitude on a log10 axis from one to about ten to the hundred-and-sixtieth. Indigo bars (measured or computed here) include Hexapawn&#x27;s reachable positions near ten squared, the endgame tables near ten to the fifth, the minichess state space near ten to the thirtieth, the raw square encoding and full-board factor state space in the seventies, and the self-play game tree near ten to the hundred-and-twenty-first. Grey bars (cited) mark legal positions near ten to the forty-fifth and the Shannon and Allis game trees. Hatched hollow bars mark the KPK dense transition and, longest of all, the full-board dense transition near ten to the hundred-and-fifty-second." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 22: Orders of magnitude on one
+<figcaption>Figure 24: Orders of magnitude on one
 logarithmic axis: what is enumerated or solved here (Hexapawn, the three
 endgames, the Kriegspiel joint state), what the full-board and minichess
 documents declare, the self-play game tree, and the cited estimates of
@@ -2977,7 +3012,7 @@ class="math inline">\(b\)</span> and <span
 class="math inline">\(b^2\)</span>. Beyond them the beams cap the
 growth, so each further ply multiplies the cost by roughly the beam
 width rather than by <span class="math inline">\(b\)</span> (fig. <a
-href="#fig:complexity-planner">23</a>).</p>
+href="#fig:complexity-planner">25</a>).</p>
 <p>This is the selective regime that Shannon contrasted with full-width
 search <span class="citation" data-cites="shannon1950programming">(<a
 href="#ref-shannon1950programming" role="doc-biblioref">Shannon
@@ -2992,9 +3027,9 @@ therefore says nothing about its quality on its own; the two have to be
 measured together, which is what sec. <a href="#sec:dimensions">12</a>
 does.</p>
 <figure id="fig:complexity-planner">
-<a class="figure-full-size-link" href="../figures/complexity_planner.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 23, Positions evaluated per decision against planning horizon"><img src="../figures/complexity_planner.png"
+<a class="figure-full-size-link" href="../figures/complexity_planner.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 25, Positions evaluated per decision against planning horizon"><img src="../figures/complexity_planner.png"
 alt="A log-scale plot of positions evaluated per decision against horizon one to four. Filled circles for beams of four rise from about thirty to about eight hundred, four thousand and seventeen thousand; open squares for beams of two sit near two thousand and five and a half thousand at horizons three and four. Range bars span each mean and dashed lines for the analytic model pass through or close to every point." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 23: Positions evaluated per
+<figcaption>Figure 25: Positions evaluated per
 decision against planning horizon (C1), on a log scale, for beams of
 four (filled circles) and of two (open squares): points are means over
 the fixed positions and bars their range; the dashed line is the
@@ -3081,7 +3116,7 @@ games use the model’s shared anchors.</p>
 <h2 data-number="11.2" id="sec:ratings-ladder"><span
 class="header-section-number">11.2</span> Internal rating ladder and
 bootstrap uncertainty</h2>
-<p>The ladder is in fig. <a href="#fig:elo-ladder">25</a>. Search depth
+<p>The ladder is in fig. <a href="#fig:elo-ladder">27</a>. Search depth
 separates the field first: the horizon-one agent rates 630 [568, 709]
 and the horizon-two agent 928 [858, 1021], above every baseline and
 typed opponent; the typed tactician, the strongest of those, rates 420.
@@ -3099,13 +3134,13 @@ reach. The plan hierarchy costs strength (838). The theory-of-mind agent
 rates 964. The cognition and ablation players met only three anchors, so
 their intervals are wide and their places relative to horizons three and
 four are inferred rather than played. The raw results behind the ladder
-are in fig. <a href="#fig:score-matrix">24</a>: every pairing’s mean
+are in fig. <a href="#fig:score-matrix">26</a>: every pairing’s mean
 score, and the schedule’s structure, a round robin among the core
 players and three anchors for the rest.</p>
 <figure id="fig:score-matrix">
-<a class="figure-full-size-link" href="../figures/score_matrix.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 24, Observed scores behind the ladder (E12)."><img src="../figures/score_matrix.png"
+<a class="figure-full-size-link" href="../figures/score_matrix.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 26, Observed scores behind the ladder (E12)."><img src="../figures/score_matrix.png"
 alt="A heatmap of row-player mean scores against column players, ordered by recorded rating. Played cells print the empirical value, including 0.50 for even scores. Hatched cells with a dash mark pairings without games." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 24: Observed scores behind the
+<figcaption>Figure 26: Observed scores behind the
 ladder (E12). Each played cell gives the mean score of the row player
 against the column player over the fixed openings and both colours. A
 win is one point and a draw is half a point. The scale is centred at an
@@ -3114,9 +3149,9 @@ Hatched cells show pairings without games. Players follow the recorded
 rating order.</figcaption>
 </figure>
 <figure id="fig:elo-ladder">
-<a class="figure-full-size-link" href="../figures/elo_ladder.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 25, Internal Elo ladder of the rated pool (E12)."><img src="../figures/elo_ladder.png"
+<a class="figure-full-size-link" href="../figures/elo_ladder.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 27, Internal Elo ladder of the rated pool (E12)."><img src="../figures/elo_ladder.png"
 alt="A horizontal interval plot of fourteen players sorted by internal Elo, each with a dot at its rating and a bar for its 95% bootstrap interval. From the top: the metareasoning agent near 1050, horizons four and three near 980, the theory-of-mind agent, the KL-risk ablation, horizon two and the no-epistemic ablation between about 930 and 970, the hierarchy agent near 840, horizon one near 630, the typed tactician near 420, the greedy player near 300, the positional and materialist typed opponents near 230 and 190, and the random mover at zero. Colours mark baselines, typed opponents, the depth family, the cognition family and the ablations." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 25: Internal Elo ladder of the
+<figcaption>Figure 27: Internal Elo ladder of the
 rated pool (E12). Dots show point ratings and lines show 95% bootstrap
 intervals from games resampled within pairings, with the random mover
 fixed at zero. Markers identify baselines, typed opponents, depth
@@ -3124,25 +3159,15 @@ configurations, cognition configurations, and ablations. The
 metareasoning agent has the highest point estimate. The ordering is
 conditional on this opponent pool and opening schedule.</figcaption>
 </figure>
-<figure id="fig:ga-strength">
-<a class="figure-full-size-link" href="../figures/ga_strength.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 26, Rated play against search effort (E13 and E14)."><img src="../figures/ga_strength.png"
-alt="A square infographic. Four headline boxes read: +299 Elo from a second ply for 39 times the positions; +46 and +5.5 from a third and fourth ply; 382 Elo swing across planning depth while the other four dimensions&#x27; intervals include zero; 1,046 Elo for metareasoning, 4 below the best at 73% of its cost. Panel a plots internal Elo against positions evaluated per move on a log axis, rising steeply from h1 near 620 to h2 near 930 and flattening around 1000 for the horizon-3 and horizon-4 beam cells, with a dashed pooled quadratic, and beneath it a cost ladder of horizontal bands from 28 to 16,608 positions. Panel b is a bar chart of best-minus-worst Elo per dimension: planning depth 382, future-choice precision 105, epistemic weight 94, evaluation preference 59 and anticipated belief updates 23, with intervals. Panel c is a step-shaped Elo-cost frontier over 23 configurations from h1 to metareasoning and h3 with beams 2/2 and precision 64." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 26: Rated play against search
-effort (E13 and E14). Panel (a) gives internal Elo against feature
-evaluations per move for the depth family and the depth-by-width grid,
-alongside measured search effort. Panel (b) compares the
-best-minus-worst internal Elo over the values tested for each dimension,
-with bootstrap intervals. Panel (c) shows the frontier of rated
-configurations by point estimate and feature-call cost. The random mover
-is the rating anchor. The frontier describes the sampled configurations
-and their fixed opponents.</figcaption>
-</figure>
+<p>The opening comparison (fig. <a href="#fig:ga-strength">4</a>) places
+these internal ratings alongside the cost of evaluating moves across the
+search grid.</p>
 <h2 data-number="11.3" id="sec:ratings-adjudication"><span
 class="header-section-number">11.3</span> How adjudicated games affect
 internal ratings</h2>
 <p>The material rule decides how unfinished games contribute to the
 ratings. The comparison in fig. <a
-href="#fig:elo-adjudication-sensitivity">27</a> refits the same pool
+href="#fig:elo-adjudication-sensitivity">28</a> refits the same pool
 under the recorded rule, with capped games scored as draws, and with
 those games omitted. Without the adjudicated games the horizon-two agent
 rates 767 and the metareasoning agent 887. Scoring them all as draws
@@ -3152,9 +3177,9 @@ the declared horizon-two and no-epistemic agents. Omitting capped games
 changes the set of games in the fit. The refits show how the treatment
 of unfinished games affects the recorded comparison.</p>
 <figure id="fig:elo-adjudication-sensitivity">
-<a class="figure-full-size-link" href="../figures/elo_adjudication_sensitivity.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 27, Rating sensitivity to material adjudication (E12)."><img src="../figures/elo_adjudication_sensitivity.png"
+<a class="figure-full-size-link" href="../figures/elo_adjudication_sensitivity.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 28, Rating sensitivity to material adjudication (E12)."><img src="../figures/elo_adjudication_sensitivity.png"
 alt="Fourteen player rows compare internal Elo with material adjudication, with capped games scored as draws, and with capped games omitted. Three markers show each set of point ratings on the same scale. Lines span the three values within a row. The random mover remains at zero. The metareasoning agent has the highest point value in all three fits, and some intermediate ranks change." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 27: Rating sensitivity to material
+<figcaption>Figure 28: Rating sensitivity to material
 adjudication (E12). Each row gives the internal Elo point rating for one
 player under the recorded material rule, with every capped game scored
 as a draw, and with capped games omitted. Rows follow the recorded
@@ -3166,7 +3191,7 @@ to the scoring rule for this schedule.</figcaption>
 class="header-section-number">11.4</span> Internal strength against
 search effort</h2>
 <p>Across the depth family, internal Elo grows with the logarithm of the
-positions evaluated per move (fig. <a href="#fig:elo-scaling">28</a>). A
+positions evaluated per move (fig. <a href="#fig:elo-scaling">29</a>). A
 weighted line gains 150 Elo per decade [125, 181], or 45 per doubling
 [38, 54], and 124 per ply of horizon [100, 154]. Against wall time the
 slope is 147 Elo per decade. Over all 9 GNN configurations, the
@@ -3186,9 +3211,9 @@ predicts the measured cost of these players closely: for horizon three
 it gives 5934 positions per move against 6555 measured, and for horizon
 four 7680 against 7334.</p>
 <figure id="fig:elo-scaling">
-<a class="figure-full-size-link" href="../figures/elo_scaling.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 28, Internal Elo against positions evaluated per agent move"><img src="../figures/elo_scaling.png"
+<a class="figure-full-size-link" href="../figures/elo_scaling.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 29, Internal Elo against positions evaluated per agent move"><img src="../figures/elo_scaling.png"
 alt="A scatter plot of internal Elo against positions evaluated per move on a log axis from about twenty to ten thousand. The indigo depth family runs from horizon one near 630 through horizon two near 930 to horizons three and four near 980, with a straight fit line and shaded band and a step line that flattens after horizon two. Cognition and ablation agents in other colours and markers cluster near a thousand positions; the metareasoning agent sits highest near 1,050 at about 2,600 positions." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 28: Internal Elo against positions
+<figcaption>Figure 29: Internal Elo against positions
 evaluated per agent move (log scale) for every GNN player (E13). The
 depth family (indigo) carries a weighted linear fit with its 95%
 bootstrap band and a step line through its horizons; other players are
@@ -3285,7 +3310,7 @@ evaluates per move.</caption>
 second ply gains 305 Elo [259, 360], 56 per doubling of positions
 evaluated, and the third 72 [25, 125], 30 per doubling. The fourth gains
 nothing measurable at any width (tbl. <a href="#tbl:grid">6</a>; fig. <a
-href="#fig:grid-contrasts">30</a>). At equal beams, one more ply changes
+href="#fig:grid-contrasts">31</a>). At equal beams, one more ply changes
 the rating by -7 [-133, 119] with single beams, -76 [-165, 14] with
 beams of two, and 8 [-99, 119] with beams of four, at 3.2 times the
 cost.</p>
@@ -3311,14 +3336,14 @@ Elo per decade of positions evaluated [124, 171], or 44 per doubling,
 with a weighted error of 56 Elo. A quadratic in log cost fits the
 curvature: its coefficient is -64 [-96, -31] and negative in a fraction
 1.00 of replicates, so strength is concave in log compute over this
-range (fig. <a href="#fig:grid-cost-plane">29</a>). The highest rating
+range (fig. <a href="#fig:grid-cost-plane">30</a>). The highest rating
 in the grid belongs to horizon three with beams of two, at 1047 for 3592
 positions per move, against 1003 for 19334 at horizon four with beams of
 four. Across all 23 searching configurations of the full-board model,
 the Elo-cost frontier runs from the horizon-one agent through the
 metareasoning agent (1043 for 2610 positions per move) to the
 horizon-three configurations with beams of two (fig. <a
-href="#fig:efficiency-frontier">31</a>). Deciding when to search deeper
+href="#fig:efficiency-frontier">32</a>). Deciding when to search deeper
 buys nearly as much as searching deeper everywhere, at a fraction of the
 cost. For board-game agents, compute spent on training trades off
 against compute spent on search at play time <span class="citation"
@@ -3328,9 +3353,9 @@ corresponding trade at play time alone, between depth, width and
 selective deepening. Over this range it favours a third ply with narrow
 beams, or a third ply bought only where it is expected to pay.</p>
 <figure id="fig:grid-cost-plane">
-<a class="figure-full-size-link" href="../figures/grid_cost_plane.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 29, The horizon-and-beam grid on the Elo-cost plane"><img src="../figures/grid_cost_plane.png"
+<a class="figure-full-size-link" href="../figures/grid_cost_plane.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 30, The horizon-and-beam grid on the Elo-cost plane"><img src="../figures/grid_cost_plane.png"
 alt="A scatter plot of internal Elo against positions evaluated per move on a log axis. Horizon one sits near 620 and horizon two near 930 in light indigo. Horizon-three circles labelled one, two, four and eight sit near 980, 1050, 1000 and 860, joined by a line that rises then falls; darker horizon-four squares labelled one, two and four sit near 970, 970 and 1010. Dotted lines join equal beams; rings mark the frontier at horizons one and two and horizon three with beams of one and two; a dashed quadratic rises steeply and flattens." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 29: The horizon-and-beam grid on
+<figcaption>Figure 30: The horizon-and-beam grid on
 the Elo-cost plane (E14), with every rating refitted jointly with E12:
 internal Elo against positions evaluated per move (log scale). Horizons
 are a light-to-dark indigo ramp; horizon three (circles) and horizon
@@ -3342,9 +3367,9 @@ ply and flattens after; at horizon three the widest beams rate
 lowest.</figcaption>
 </figure>
 <figure id="fig:grid-contrasts">
-<a class="figure-full-size-link" href="../figures/grid_contrasts.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 30, Elo gained by one more ply at equal beams"><img src="../figures/grid_contrasts.png"
+<a class="figure-full-size-link" href="../figures/grid_contrasts.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 31, Elo gained by one more ply at equal beams"><img src="../figures/grid_contrasts.png"
 alt="A horizontal interval plot of eight contrasts with 95% bootstrap intervals, separated into two groups by a line. Three dark indigo rows (one more ply at equal beams) sit near zero or below. Five light blue rows (doubled beams) read about plus 70 and minus 47 at horizon three from beams one and two, minus 146 from four to eight beams with an interval entirely below zero, and about minus 5 and plus 38 at horizon four. Each row shows its cost ratio." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 30: Elo gained by one more ply at
+<figcaption>Figure 31: Elo gained by one more ply at
 equal beams (dark indigo) and by doubled beams at equal horizon (light
 blue), with 95% bootstrap intervals and the ratio of positions evaluated
 (E14). No added fourth ply separates from zero; widening the beams at
@@ -3352,9 +3377,9 @@ horizon three from four to eight is the one contrast whose interval lies
 wholly below zero.</figcaption>
 </figure>
 <figure id="fig:efficiency-frontier">
-<a class="figure-full-size-link" href="../figures/efficiency_frontier.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 31, Every searching configuration of the full-board model on the Elo-cost plane"><img src="../figures/efficiency_frontier.png"
+<a class="figure-full-size-link" href="../figures/efficiency_frontier.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 32, Every searching configuration of the full-board model on the Elo-cost plane"><img src="../figures/efficiency_frontier.png"
 alt="A scatter plot of all searching configurations of the full-board model, internal Elo against positions evaluated per move on a log axis, coloured by group, with off-frontier points small and faded and a black step line for the frontier. The frontier rises from horizon one near 620 at about 27 positions through the hierarchy, KL-risk and steep-evaluation-preference agents near 830 to 990 at about a thousand positions, to the metareasoning agent near 1,050 at about 2,600 positions and horizon three with beams of two near 1,050 at about 3,600 positions." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 31: Every searching configuration
+<figcaption>Figure 32: Every searching configuration
 of the full-board model on the Elo-cost plane (E14), coloured by group
 with 95% bootstrap intervals; configurations off the frontier are small
 and faded. The step line is the frontier of configurations that no other
@@ -3385,7 +3410,7 @@ href="#ref-hurvich1989regression" role="doc-biblioref">Hurvich and Tsai
 1989</a>)</span> and by how often each is selected when every law is
 refitted on every bootstrap replicate (tbl. <a
 href="#tbl:scaling-laws">7</a>; fig. <a
-href="#fig:scaling-selection">34</a>). The primary fit uses inverse
+href="#fig:scaling-selection">35</a>). The primary fit uses inverse
 bootstrap variances. A sensitivity fit uses the estimated covariance of
 ratings from the shared pool. The weights compare the stipulated
 candidate curves and error models, and the bootstrap frequencies
@@ -3454,9 +3479,9 @@ points cannot distinguish from the plateau of the runner-up, the
 saturating power law. That law places the asymptote at 1001 [922, 1227]
 with exponent 0.52 [0.19, 2.06], and the costliest configuration already
 realises 97% of its fitted gain (fig. <a
-href="#fig:scaling-forms">32</a>).</p>
+href="#fig:scaling-forms">33</a>).</p>
 <p>The quadratic and the power law agree on the marginal value of
-compute (fig. <a href="#fig:marginal-returns">33</a>). At the cost of
+compute (fig. <a href="#fig:marginal-returns">34</a>). At the cost of
 the horizon-one agent a doubling of positions evaluated is worth 92 Elo
 [69, 115] under the quadratic; at horizon two 29 [18, 41]; and at
 horizon three 1 [-23, 27], indistinguishable from nothing. The power law
@@ -3474,9 +3499,9 @@ horizon-two agents, which is where the laws disagree most: the logistic
 places its whole rise in that gap. Configurations in that range, and
 cheaper ones with learned evaluations, would tell the laws apart.</p>
 <figure id="fig:scaling-forms">
-<a class="figure-full-size-link" href="../figures/scaling_forms.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 32, Four laws of internal Elo against positions evaluated per move"><img src="../figures/scaling_forms.png"
+<a class="figure-full-size-link" href="../figures/scaling_forms.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 33, Four laws of internal Elo against positions evaluated per move"><img src="../figures/scaling_forms.png"
 alt="Eight panels in two rows (depth-and-width configurations; all searching configurations) and four columns (linear, quadratic, saturating power law and logistic in log compute). Each plots internal Elo against positions evaluated per move on a log axis with the depth family in indigo and other configurations as grey squares, the panel&#x27;s law with a shaded bootstrap band and the other laws faint. The line rises straight; the quadratic rises and bends over near ten thousand positions; the power law rises and flattens towards about a thousand Elo; the logistic jumps between the horizon-one and horizon-two costs and stays flat." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 32: Four laws of internal Elo
+<figcaption>Figure 33: Four laws of internal Elo
 against positions evaluated per move (log scale), fitted to the
 depth-and-width configurations (top row) and to every searching
 configuration (bottom row) (E15). Points are ratings with 95% intervals
@@ -3488,9 +3513,9 @@ panel reports the law’s Akaike weight and the share of replicates
 selecting it.</figcaption>
 </figure>
 <figure id="fig:marginal-returns">
-<a class="figure-full-size-link" href="../figures/marginal_returns.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 33, Marginal value of compute: Elo per doubling of positions evaluated against positions…"><img src="../figures/marginal_returns.png"
+<a class="figure-full-size-link" href="../figures/marginal_returns.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 34, Marginal value of compute: Elo per doubling of positions evaluated against positions…"><img src="../figures/marginal_returns.png"
 alt="Two panels of Elo per doubling of positions evaluated against positions evaluated per move on a log axis. The quadratic (teal) and power-law (maroon, dashed) curves fall from about a hundred Elo per doubling at the horizon-one cost to near zero at the horizon-three cost; the linear law is a flat dotted line. Diamonds mark the measured depth steps from one to two plies near fifty-seven and from two to three plies near thirty-two, with intervals. In the second panel the logistic is a narrow spike between the horizon-one and horizon-two costs." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 33: Marginal value of compute: Elo
+<figcaption>Figure 34: Marginal value of compute: Elo
 per doubling of positions evaluated against positions evaluated per
 move, for each fitted law with its 95% bootstrap band, on the
 depth-and-width configurations (a) and every searching configuration (b)
@@ -3501,9 +3526,9 @@ three; the logistic concentrates all of its gain in the cost gap between
 one and two plies.</figcaption>
 </figure>
 <figure id="fig:scaling-selection">
-<a class="figure-full-size-link" href="../figures/scaling_selection.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 34, Model selection among the four laws on the depth-and-width configurations"><img src="../figures/scaling_selection.png"
+<a class="figure-full-size-link" href="../figures/scaling_selection.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 35, Model selection among the four laws on the depth-and-width configurations"><img src="../figures/scaling_selection.png"
 alt="Two horizontal bar charts, one per configuration set, with three bars per law: Akaike weight, Akaike weight under a full-covariance noise model, and the share of bootstrap replicates selecting the law (hatched). The quadratic leads on every measure in both sets; the saturating power law is second on the depth-and-width set; the logistic is competitive only on all configurations; the linear law falls to zero on all configurations." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 34: Model selection among the four
+<figcaption>Figure 35: Model selection among the four
 laws on the depth-and-width configurations (a) and every searching
 configuration (b) (E15): Akaike weights with independent and
 full-covariance noise models, and the share of bootstrap replicates in
@@ -3516,7 +3541,7 @@ class="header-section-number">12.3</span> Future-Choice Precision and
 Objective Weighting (E14)</h2>
 <p>The remaining dimensions concern how the plan is scored rather than
 how far it looks (tbl. <a href="#tbl:dimensions">8</a>; tbl. <a
-href="#tbl:sweeps">9</a>; fig. <a href="#fig:dimension-sweeps">35</a>).
+href="#tbl:sweeps">9</a>; fig. <a href="#fig:dimension-sweeps">36</a>).
 Sophisticated planning <span class="citation"
 data-cites="friston2021sophisticated">(<a
 href="#ref-friston2021sophisticated" role="doc-biblioref">Friston et al.
@@ -3701,16 +3726,16 @@ rates higher.</caption>
 <p>Ranked by the gap between their best and worst values, the dimensions
 order as planning depth (376 Elo [327, 440]), sophistication (104),
 epistemic weight (93), pragmatic composition (57) and anticipated belief
-updates (28) (fig. <a href="#fig:dimension-sensitivity">36</a>). Only
+updates (28) (fig. <a href="#fig:dimension-sensitivity">37</a>). Only
 depth’s interval excludes zero. In this family, strength is bought by
 looking ahead and, less certainly, by planning one’s own future choices
 as choices; how much the plan values information about the opponent, or
 how its pragmatic value is composed, barely matters against this
 pool.</p>
 <figure id="fig:dimension-sweeps">
-<a class="figure-full-size-link" href="../figures/dimension_sweeps.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 35, Internal Elo along each swept dimension of the generative model"><img src="../figures/dimension_sweeps.png"
+<a class="figure-full-size-link" href="../figures/dimension_sweeps.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 36, Internal Elo along each swept dimension of the generative model"><img src="../figures/dimension_sweeps.png"
 alt="One row of five small panels sharing one internal Elo axis from about 550 to 1,200. Planning depth rises steeply from about 620 at one ply to about 930 at two and 1,000 at three, then dips slightly at four. Epistemic weight, evaluation preference, future-choice precision and anticipated belief updates stay between about 890 and 1,050 with overlapping intervals. Open markers show the declared values." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 35: Internal Elo along each swept
+<figcaption>Figure 36: Internal Elo along each swept
 dimension of the generative model (E14), on one shared Elo axis so that
 effect sizes compare directly: (a) planning depth, (b) the weight of the
 opponent-type information gain, (c) the slope of the evaluation
@@ -3721,9 +3746,9 @@ are the declared values and lines 95% bootstrap intervals. Only depth
 moves strength by more than the intervals.</figcaption>
 </figure>
 <figure id="fig:dimension-sensitivity">
-<a class="figure-full-size-link" href="../figures/dimension_sensitivity.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 36, Sensitivity of internal Elo to each model dimension"><img src="../figures/dimension_sensitivity.png"
+<a class="figure-full-size-link" href="../figures/dimension_sensitivity.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 37, Sensitivity of internal Elo to each model dimension"><img src="../figures/dimension_sensitivity.png"
 alt="A horizontal chart of the Elo difference between the best and worst value of each model dimension, with a light bar, a dot and an interval line in the dimension&#x27;s colour. Planning depth is about 380 with an interval from about 330 to 450, well clear of zero; future-choice precision is about 105, epistemic weight about 94, evaluation preference about 59 and anticipated belief updates about 23, all with intervals crossing zero." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 36: Sensitivity of internal Elo to
+<figcaption>Figure 37: Sensitivity of internal Elo to
 each model dimension (E14): the difference between the best and worst
 swept value (light bar and dot) with the 95% bootstrap interval of that
 one contrast (line), in each dimension’s colour. Only planning depth’s
@@ -3775,7 +3800,7 @@ decisions. Dropping the evaluation preference changes 11 of 60
 horizon-three choices, and <span class="math inline">\(\gamma =
 0\)</span> changes 21 at horizon three and 17 at horizon four.</p>
 <p>The contrasts for the played settings remain imprecise (fig. <a
-href="#fig:interaction-grid">37</a>). For a setting pair <span
+href="#fig:interaction-grid">38</a>). For a setting pair <span
 class="math inline">\((a,b)\)</span> at horizon <span
 class="math inline">\(h\)</span>, the simple effect is <span
 class="math inline">\(\Delta_h=R(h,a)-R(h,b)\)</span> in internal Elo.
@@ -3788,7 +3813,7 @@ class="math inline">\(\lambda = 0\)</span> is 24 [-93, 140] and -8
 in differences <span
 class="math inline">\(\Delta_{h_2}-\Delta_{h_1}\)</span>. The archived
 pointwise interval includes zero for every case (fig. <a
-href="#fig:interaction-contrasts">39</a>). For <span
+href="#fig:interaction-contrasts">40</a>). For <span
 class="math inline">\(\omega\)</span> from horizon two to three it is
 -68 [-246, 109], and for <span class="math inline">\(\lambda\)</span> it
 is -32 [-221, 142].</p>
@@ -3797,7 +3822,7 @@ within the measured uncertainty. Depth carries 99% and 100% of the
 between-cell variance. The interaction carries 0.8% and 0.3%, less than
 the 1.5% that rating noise alone would produce, and Wald tests of
 additivity give <span class="math inline">\(p\)</span> = 0.74 and 0.81.
-The lines of fig. <a href="#fig:interaction-lines">38</a> are parallel
+The lines of fig. <a href="#fig:interaction-lines">39</a> are parallel
 within their intervals. The second ply is worth between 311 and 372 Elo
 at every setting, each interval excluding zero.</p>
 <p>Sophistication shows the same pattern with wider intervals. Expecting
@@ -3826,9 +3851,9 @@ simultaneous intervals also all include zero. This comparison accounts
 for the recorded family of contrasts and retains the fixed opening
 schedule and rating fit of the original bootstrap.</p>
 <figure id="fig:interaction-grid">
-<a class="figure-full-size-link" href="../figures/interaction_grid.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 37, Internal Elo (random mover = 0) of every planning-horizon by setting cell"><img src="../figures/interaction_grid.png"
+<a class="figure-full-size-link" href="../figures/interaction_grid.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 38, Internal Elo (random mover = 0) of every planning-horizon by setting cell"><img src="../figures/interaction_grid.png"
 alt="Three heatmaps of internal Elo with planning horizon as rows. Panel a, epistemic weight 0, 1 and 16 at horizons 1 to 3: every horizon-1 cell reads 597, with the non-declared ones hatched as degenerate; horizon 2 reads 909, 918 and 962; horizon 3 reads 962, 986 and 946, each with an interval about 200 Elo wide. Panel b, evaluation-preference slope 0, 0.3 and 3: horizon 1 is 597 throughout (two cells hatched), horizon 2 reads 946, 918 and 971, horizon 3 reads 996, 986 and 987. Panel c, future-choice precision 0 and 16 at horizons 3 and 4 with beams of two: 934 and 1038 at horizon 3, 962 and 960 at horizon 4. Declared settings are bold." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 37: Internal Elo (random mover =
+<figcaption>Figure 38: Internal Elo (random mover =
 0) of every planning-horizon by setting cell (E16) for (a) the epistemic
 weight <span class="math inline">\(\omega\)</span> and (b) the
 evaluation-preference slope <span class="math inline">\(\lambda\)</span>
@@ -3841,23 +3866,23 @@ rule. Ratings come from a joint fit of E12, E14 and E16 and are internal
 to the pool.</figcaption>
 </figure>
 <figure id="fig:interaction-lines">
-<a class="figure-full-size-link" href="../figures/interaction_lines.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 38, Interaction plots (E16)."><img src="../figures/interaction_lines.png"
+<a class="figure-full-size-link" href="../figures/interaction_lines.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 39, Interaction plots (E16)."><img src="../figures/interaction_lines.png"
 alt="Three interaction plots of internal Elo against planning horizon with 95% intervals. In panels a (epistemic weight 0, 1, 16) and b (evaluation slope 0, 0.3, 3) all lines rise steeply from about 600 at horizon 1 to about 910-970 at horizon 2 and flatten near 950-1000 at horizon 3, overlapping throughout; horizon-1 markers for non-declared settings are hollow. Panel c shows future-choice precision 0 and 16 at horizons 3 and 4: the declared precision is higher at horizon 3 (about 1040 against 930) and the two meet near 960 at horizon 4, with wide overlapping intervals." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 38: Interaction plots (E16).
+<figcaption>Figure 39: Interaction plots (E16).
 Internal Elo against planning horizon, one line per setting of each
 dimension, with 95% bootstrap intervals. Hollow markers denote cells
 that inherit the declared player’s rating. Parallel lines represent
 additivity, and the contrasts in fig. <a
-href="#fig:interaction-contrasts">39</a> quantify the uncertainty about
+href="#fig:interaction-contrasts">40</a> quantify the uncertainty about
 departures from this pattern. Depth explains 99% (<span
 class="math inline">\(\omega\)</span>) and 100% (<span
 class="math inline">\(\lambda\)</span>) of the between-cell
 variance.</figcaption>
 </figure>
 <figure id="fig:interaction-contrasts">
-<a class="figure-full-size-link" href="../figures/interaction_contrasts.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 39, Planning-depth interactions (E16)."><img src="../figures/interaction_contrasts.png"
+<a class="figure-full-size-link" href="../figures/interaction_contrasts.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 40, Planning-depth interactions (E16)."><img src="../figures/interaction_contrasts.png"
 alt="Forest plot of ten differences in differences in internal Elo, grouped by epistemic weight, evaluation slope, and future-choice precision. Solid lines display pointwise intervals and longer dashed lines show simultaneous intervals. Filled markers compare adjacent horizons and hollow markers compare the extreme horizons. All pointwise and simultaneous intervals include zero." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 39: Planning-depth interactions
+<figcaption>Figure 40: Planning-depth interactions
 (E16). Each point gives the change in the high-minus-low setting
 contrast between two horizons, in internal Elo. Shorter lines show the
 archived pointwise 95% bootstrap intervals. Wider lines show exploratory
@@ -4439,14 +4464,14 @@ oracle). Digests are the first twelve hexadecimal digits of each
 document’s SHA-256 in the package manifest.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable data table"><table data-responsive-table="true">
 <colgroup>
-<col style="width: 11%" />
-<col style="width: 11%" />
-<col style="width: 11%" />
-<col style="width: 11%" />
-<col style="width: 11%" />
-<col style="width: 15%" />
-<col style="width: 15%" />
-<col style="width: 11%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 8%" />
+<col style="width: 14%" />
+<col style="width: 17%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 13%" />
 </colgroup>
 <thead>
 <tr>
@@ -4862,13 +4887,13 @@ the heatmap supplement shows them (138 drawn in all): in full, by slice
 or at a stated position, summarised from a tablebase sidecar, or listed
 because the document declares them without inline values.</caption>
 <colgroup>
-<col style="width: 26%" />
-<col style="width: 15%" />
+<col style="width: 25%" />
+<col style="width: 18%" />
 <col style="width: 9%" />
 <col style="width: 7%" />
 <col style="width: 11%" />
 <col style="width: 7%" />
-<col style="width: 21%" />
+<col style="width: 19%" />
 </colgroup>
 <thead>
 <tr>
@@ -4889,7 +4914,7 @@ because the document declares them without inline values.</caption>
 <td style="text-align: right;">7</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td>fig. <a href="#fig:matrices-hexapawn-m0-black">40</a></td>
+<td>fig. <a href="#fig:matrices-hexapawn-m0-black">41</a></td>
 </tr>
 <tr>
 <td><code>hexapawn_m0_white</code></td>
@@ -4898,7 +4923,7 @@ because the document declares them without inline values.</caption>
 <td style="text-align: right;">7</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td>fig. <a href="#fig:matrices-hexapawn-m0-white">41</a></td>
+<td>fig. <a href="#fig:matrices-hexapawn-m0-white">42</a></td>
 </tr>
 <tr>
 <td><code>minichess_gardner_m1</code></td>
@@ -4907,7 +4932,7 @@ because the document declares them without inline values.</caption>
 <td style="text-align: right;">16</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">4</td>
-<td>fig. <a href="#fig:matrices-minichess-gardner-m1">42</a></td>
+<td>fig. <a href="#fig:matrices-minichess-gardner-m1">43</a></td>
 </tr>
 <tr>
 <td><code>endgame_kpk_m2</code></td>
@@ -4916,7 +4941,7 @@ because the document declares them without inline values.</caption>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">3</td>
-<td>fig. <a href="#fig:matrices-endgame-kpk-m2">43</a></td>
+<td>fig. <a href="#fig:matrices-endgame-kpk-m2">44</a></td>
 </tr>
 <tr>
 <td><code>endgame_krk_m3</code></td>
@@ -4925,7 +4950,7 @@ because the document declares them without inline values.</caption>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">3</td>
-<td>fig. <a href="#fig:matrices-endgame-krk-m3">44</a></td>
+<td>fig. <a href="#fig:matrices-endgame-krk-m3">45</a></td>
 </tr>
 <tr>
 <td><code>endgame_kqk_m4</code></td>
@@ -4934,7 +4959,7 @@ because the document declares them without inline values.</caption>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">3</td>
-<td>fig. <a href="#fig:matrices-endgame-kqk-m4">45</a></td>
+<td>fig. <a href="#fig:matrices-endgame-kqk-m4">46</a></td>
 </tr>
 <tr>
 <td><code>full_board_m5</code></td>
@@ -4943,8 +4968,8 @@ because the document declares them without inline values.</caption>
 <td style="text-align: right;">18</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">4</td>
-<td>fig. <a href="#fig:matrices-full-board-m5-part1">46</a>, fig. <a
-href="#fig:matrices-full-board-m5-part2">47</a></td>
+<td>fig. <a href="#fig:matrices-full-board-m5-part1">47</a>, fig. <a
+href="#fig:matrices-full-board-m5-part2">48</a></td>
 </tr>
 <tr>
 <td><code>eval_uncertainty_m7</code></td>
@@ -4953,7 +4978,7 @@ href="#fig:matrices-full-board-m5-part2">47</a></td>
 <td style="text-align: right;">7</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td>fig. <a href="#fig:matrices-eval-uncertainty-m7">48</a></td>
+<td>fig. <a href="#fig:matrices-eval-uncertainty-m7">49</a></td>
 </tr>
 <tr>
 <td><code>hierarchical_m8</code></td>
@@ -4962,7 +4987,7 @@ href="#fig:matrices-full-board-m5-part2">47</a></td>
 <td style="text-align: right;">14</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td>fig. <a href="#fig:matrices-hierarchical-m8">49</a></td>
+<td>fig. <a href="#fig:matrices-hierarchical-m8">50</a></td>
 </tr>
 <tr>
 <td><code>kriegspiel_krk_m9</code></td>
@@ -4971,9 +4996,9 @@ href="#fig:matrices-full-board-m5-part2">47</a></td>
 <td style="text-align: right;">14</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td>fig. <a href="#fig:matrices-kriegspiel-krk-m9-part1">50</a>, fig. <a
-href="#fig:matrices-kriegspiel-krk-m9-part2">51</a>, fig. <a
-href="#fig:matrices-kriegspiel-krk-m9-part3">52</a></td>
+<td>fig. <a href="#fig:matrices-kriegspiel-krk-m9-part1">51</a>, fig. <a
+href="#fig:matrices-kriegspiel-krk-m9-part2">52</a>, fig. <a
+href="#fig:matrices-kriegspiel-krk-m9-part3">53</a></td>
 </tr>
 <tr>
 <td><code>perception_m10</code></td>
@@ -4982,8 +5007,8 @@ href="#fig:matrices-kriegspiel-krk-m9-part3">52</a></td>
 <td style="text-align: right;">18</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">4</td>
-<td>fig. <a href="#fig:matrices-perception-m10-part1">53</a>, fig. <a
-href="#fig:matrices-perception-m10-part2">54</a></td>
+<td>fig. <a href="#fig:matrices-perception-m10-part1">54</a>, fig. <a
+href="#fig:matrices-perception-m10-part2">55</a></td>
 </tr>
 <tr>
 <td><code>multiagent_m11</code></td>
@@ -4992,8 +5017,8 @@ href="#fig:matrices-perception-m10-part2">54</a></td>
 <td style="text-align: right;">18</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">4</td>
-<td>fig. <a href="#fig:matrices-multiagent-m11-part1">55</a>, fig. <a
-href="#fig:matrices-multiagent-m11-part2">56</a></td>
+<td>fig. <a href="#fig:matrices-multiagent-m11-part1">56</a>, fig. <a
+href="#fig:matrices-multiagent-m11-part2">57</a></td>
 </tr>
 <tr>
 <td><code>learning_m12</code></td>
@@ -5002,7 +5027,7 @@ href="#fig:matrices-multiagent-m11-part2">56</a></td>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">2</td>
-<td>fig. <a href="#fig:matrices-learning-m12">57</a></td>
+<td>fig. <a href="#fig:matrices-learning-m12">58</a></td>
 </tr>
 <tr>
 <td><code>strategic_regime</code></td>
@@ -5011,14 +5036,14 @@ href="#fig:matrices-multiagent-m11-part2">56</a></td>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td>fig. <a href="#fig:matrices-strategic-regime">58</a></td>
+<td>fig. <a href="#fig:matrices-strategic-regime">59</a></td>
 </tr>
 </tbody>
 </table></div>
 <figure id="fig:matrices-hexapawn-m0-black">
-<a class="figure-full-size-link" href="../figures/matrices_hexapawn_m0_black.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 40, Hexapawn exact active inference agent"><img src="../figures/matrices_hexapawn_m0_black.png"
+<a class="figure-full-size-link" href="../figures/matrices_hexapawn_m0_black.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 41, Hexapawn exact active inference agent"><img src="../figures/matrices_hexapawn_m0_black.png"
 alt="A page of lettered heatmap panels for the GNN document hexapawn_m0_black (Hexapawn exact active inference agent (black)). Panels, in letter order: A_m0, A_m1, C_m0, D_f0, B_f0 (one panel per slice), E, C_m1. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 40: Hexapawn exact active
+<figcaption>Figure 41: Hexapawn exact active
 inference agent (black) (<code>hexapawn_m0_black</code>; family M0, tier
 T-A): every declared tensor, one heatmap panel per tensor or slice,
 titled with its GNN name and declared shape. Panels: <code>A_m0</code>
@@ -5031,9 +5056,9 @@ sidecar: these are declared parameters, not fitted
 estimates.</figcaption>
 </figure>
 <figure id="fig:matrices-hexapawn-m0-white">
-<a class="figure-full-size-link" href="../figures/matrices_hexapawn_m0_white.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 41, Hexapawn exact active inference agent"><img src="../figures/matrices_hexapawn_m0_white.png"
+<a class="figure-full-size-link" href="../figures/matrices_hexapawn_m0_white.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 42, Hexapawn exact active inference agent"><img src="../figures/matrices_hexapawn_m0_white.png"
 alt="A page of lettered heatmap panels for the GNN document hexapawn_m0_white (Hexapawn exact active inference agent (white)). Panels, in letter order: A_m0, A_m1, C_m0, D_f0, B_f0 (one panel per slice), E, C_m1. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 41: Hexapawn exact active
+<figcaption>Figure 42: Hexapawn exact active
 inference agent (white) (<code>hexapawn_m0_white</code>; family M0, tier
 T-A): every declared tensor, one heatmap panel per tensor or slice,
 titled with its GNN name and declared shape. Panels: <code>A_m0</code>
@@ -5046,9 +5071,9 @@ sidecar: these are declared parameters, not fitted
 estimates.</figcaption>
 </figure>
 <figure id="fig:matrices-minichess-gardner-m1">
-<a class="figure-full-size-link" href="../figures/matrices_minichess_gardner_m1.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 42, Gardner 5x5 minichess active inference agent"><img src="../figures/matrices_minichess_gardner_m1.png"
+<a class="figure-full-size-link" href="../figures/matrices_minichess_gardner_m1.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 43, Gardner 5x5 minichess active inference agent"><img src="../figures/matrices_minichess_gardner_m1.png"
 alt="A page of lettered heatmap panels for the GNN document minichess_gardner_m1 (Gardner 5x5 minichess active inference agent). Panels, in letter order: A_sq, A_m25, A_m26, C_m28, A_m28, B_f27, B_f28, D_f27, W_opp, C_m29, eval_bins, beta_opp, W_eval. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values. A box prints the scalars k_eval, draw_band, gamma. A note lists the tensors declared without inline values: A_m27, A_m29, B_board, E." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 42: Gardner 5x5 minichess active
+<figcaption>Figure 43: Gardner 5x5 minichess active
 inference agent (<code>minichess_gardner_m1</code>; family M1, tier
 T-C): every declared tensor, one heatmap panel per tensor or slice,
 titled with its GNN name and declared shape. Panels: <code>A_sq</code>
@@ -5067,9 +5092,9 @@ sidecar: these are declared parameters, not fitted
 estimates.</figcaption>
 </figure>
 <figure id="fig:matrices-endgame-kpk-m2">
-<a class="figure-full-size-link" href="../figures/matrices_endgame_kpk_m2.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 43, KPvK exact endgame active inference agent"><img src="../figures/matrices_endgame_kpk_m2.png"
+<a class="figure-full-size-link" href="../figures/matrices_endgame_kpk_m2.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 44, KPvK exact endgame active inference agent"><img src="../figures/matrices_endgame_kpk_m2.png"
 alt="A page of lettered heatmap panels for the GNN document endgame_kpk_m2 (KPvK exact endgame active inference agent). Panels, in letter order: B_f0 (sidecar summary panels), C_m1, E. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values. A box prints the scalars gamma. A note lists the tensors declared without inline values: A_m0, A_m1, D_f0." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 43: KPvK exact endgame active
+<figcaption>Figure 44: KPvK exact endgame active
 inference agent (<code>endgame_kpk_m2</code>; family M2, tier T-B+T-C):
 every declared tensor, one heatmap panel per tensor or slice, titled
 with its GNN name and declared shape. Panels: <code>B_f0</code> (a–d,
@@ -5083,9 +5108,9 @@ its digest-pinned sidecar: these are declared parameters, not fitted
 estimates.</figcaption>
 </figure>
 <figure id="fig:matrices-endgame-krk-m3">
-<a class="figure-full-size-link" href="../figures/matrices_endgame_krk_m3.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 44, KRvK exact endgame active inference agent"><img src="../figures/matrices_endgame_krk_m3.png"
+<a class="figure-full-size-link" href="../figures/matrices_endgame_krk_m3.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 45, KRvK exact endgame active inference agent"><img src="../figures/matrices_endgame_krk_m3.png"
 alt="A page of lettered heatmap panels for the GNN document endgame_krk_m3 (KRvK exact endgame active inference agent). Panels, in letter order: B_f0 (sidecar summary panels), C_m1, E. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values. A box prints the scalars gamma. A note lists the tensors declared without inline values: A_m0, A_m1, D_f0." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 44: KRvK exact endgame active
+<figcaption>Figure 45: KRvK exact endgame active
 inference agent (<code>endgame_krk_m3</code>; family M3, tier T-B+T-C):
 every declared tensor, one heatmap panel per tensor or slice, titled
 with its GNN name and declared shape. Panels: <code>B_f0</code> (a, b,
@@ -5099,9 +5124,9 @@ its digest-pinned sidecar: these are declared parameters, not fitted
 estimates.</figcaption>
 </figure>
 <figure id="fig:matrices-endgame-kqk-m4">
-<a class="figure-full-size-link" href="../figures/matrices_endgame_kqk_m4.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 45, KQvK exact endgame active inference agent"><img src="../figures/matrices_endgame_kqk_m4.png"
+<a class="figure-full-size-link" href="../figures/matrices_endgame_kqk_m4.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 46, KQvK exact endgame active inference agent"><img src="../figures/matrices_endgame_kqk_m4.png"
 alt="A page of lettered heatmap panels for the GNN document endgame_kqk_m4 (KQvK exact endgame active inference agent). Panels, in letter order: B_f0 (sidecar summary panels), C_m1, E. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values. A box prints the scalars gamma. A note lists the tensors declared without inline values: A_m0, A_m1, D_f0." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 45: KQvK exact endgame active
+<figcaption>Figure 46: KQvK exact endgame active
 inference agent (<code>endgame_kqk_m4</code>; family M4, tier T-B+T-C):
 every declared tensor, one heatmap panel per tensor or slice, titled
 with its GNN name and declared shape. Panels: <code>B_f0</code> (a, b,
@@ -5115,9 +5140,9 @@ its digest-pinned sidecar: these are declared parameters, not fitted
 estimates.</figcaption>
 </figure>
 <figure id="fig:matrices-full-board-m5-part1">
-<a class="figure-full-size-link" href="../figures/matrices_full_board_m5_part1.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 46, Full-board chess active inference agent with opponent-type inference"><img src="../figures/matrices_full_board_m5_part1.png"
+<a class="figure-full-size-link" href="../figures/matrices_full_board_m5_part1.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 47, Full-board chess active inference agent with opponent-type inference"><img src="../figures/matrices_full_board_m5_part1.png"
 alt="A page of lettered heatmap panels for the GNN document full_board_m5 (Full-board chess active inference agent with opponent-type inference). Panels, in letter order: A_sq, A_m64, A_m65, A_m66, A_m67, A_m69, D_f68. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 46: Full-board chess active
+<figcaption>Figure 47: Full-board chess active
 inference agent with opponent-type inference
 (<code>full_board_m5</code>; family M5+M6, tier T-C), part 1 of 2: every
 declared tensor, one heatmap panel per tensor or slice, titled with its
@@ -5130,9 +5155,9 @@ value is read from the parsed document or its digest-pinned sidecar:
 these are declared parameters, not fitted estimates.</figcaption>
 </figure>
 <figure id="fig:matrices-full-board-m5-part2">
-<a class="figure-full-size-link" href="../figures/matrices_full_board_m5_part2.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 47, Full-board chess active inference agent with opponent-type inference"><img src="../figures/matrices_full_board_m5_part2.png"
+<a class="figure-full-size-link" href="../figures/matrices_full_board_m5_part2.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 48, Full-board chess active inference agent with opponent-type inference"><img src="../figures/matrices_full_board_m5_part2.png"
 alt="A page of lettered heatmap panels for the GNN document full_board_m5 (Full-board chess active inference agent with opponent-type inference). Panels, in letter order: B_f68, B_f69, W_opp, C_m70, C_m69, beta_opp, eval_bins, W_eval. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values. A box prints the scalars k_eval, draw_band, gamma. A note lists the tensors declared without inline values: A_m68, A_m70, B_board, E." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 47: Full-board chess active
+<figcaption>Figure 48: Full-board chess active
 inference agent with opponent-type inference
 (<code>full_board_m5</code>; family M5+M6, tier T-C), part 2 of 2: every
 declared tensor, one heatmap panel per tensor or slice, titled with its
@@ -5150,9 +5175,9 @@ sidecar: these are declared parameters, not fitted
 estimates.</figcaption>
 </figure>
 <figure id="fig:matrices-eval-uncertainty-m7">
-<a class="figure-full-size-link" href="../figures/matrices_eval_uncertainty_m7.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 48, Chess metareasoning: when to search deeper"><img src="../figures/matrices_eval_uncertainty_m7.png"
+<a class="figure-full-size-link" href="../figures/matrices_eval_uncertainty_m7.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 49, Chess metareasoning: when to search deeper"><img src="../figures/matrices_eval_uncertainty_m7.png"
 alt="A page of lettered heatmap panels for the GNN document eval_uncertainty_m7 (Chess metareasoning: when to search deeper (evaluation uncertainty)). Panels, in letter order: A_m0, A_m1, B_f0 (one panel per slice), C_m2, C_m3, D_f0, gap_thresholds. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 48: Chess metareasoning: when to
+<figcaption>Figure 49: Chess metareasoning: when to
 search deeper (evaluation uncertainty)
 (<code>eval_uncertainty_m7</code>; family M7, tier T-A): every declared
 tensor, one heatmap panel per tensor or slice, titled with its GNN name
@@ -5166,9 +5191,9 @@ its digest-pinned sidecar: these are declared parameters, not fitted
 estimates.</figcaption>
 </figure>
 <figure id="fig:matrices-hierarchical-m8">
-<a class="figure-full-size-link" href="../figures/matrices_hierarchical_m8.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 49, Hierarchical chess model: strategic plans over the full-board planner"><img src="../figures/matrices_hierarchical_m8.png"
+<a class="figure-full-size-link" href="../figures/matrices_hierarchical_m8.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 50, Hierarchical chess model: strategic plans over the full-board planner"><img src="../figures/matrices_hierarchical_m8.png"
 alt="A page of lettered heatmap panels for the GNN document hierarchical_m8 (Hierarchical chess model: strategic plans over the full-board planner). Panels, in letter order: A_m0, A_m1, A_m2, D_f0, B_f0 (one panel per slice), C_m0, B_f1 (one panel per slice), D_f1, W_plan, C_m1, C_m2, E. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values. A box prints the scalars plan_commitment, gamma_plan." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 49: Hierarchical chess model:
+<figcaption>Figure 50: Hierarchical chess model:
 strategic plans over the full-board planner
 (<code>hierarchical_m8</code>; family M8, tier T-A): every declared
 tensor, one heatmap panel per tensor or slice, titled with its GNN name
@@ -5185,9 +5210,9 @@ sidecar: these are declared parameters, not fitted
 estimates.</figcaption>
 </figure>
 <figure id="fig:matrices-kriegspiel-krk-m9-part1">
-<a class="figure-full-size-link" href="../figures/matrices_kriegspiel_krk_m9_part1.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 50, Blind KRK Kriegspiel agent with an exact belief over the hidden king"><img src="../figures/matrices_kriegspiel_krk_m9_part1.png"
+<a class="figure-full-size-link" href="../figures/matrices_kriegspiel_krk_m9_part1.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 51, Blind KRK Kriegspiel agent with an exact belief over the hidden king"><img src="../figures/matrices_kriegspiel_krk_m9_part1.png"
 alt="A page of lettered heatmap panels for the GNN document kriegspiel_krk_m9 (Blind KRK Kriegspiel agent with an exact belief over the hidden king), part 1 of 3. Panels, in letter order: A_m2, A_m3, A_m4, B_f0. A_m4, B_f0 are drawn at position Kb8 Rg1 (White king b8, rook g1, the start of E8&#x27;s first game); squares where the Black king cannot stand are blank. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 50: Blind KRK Kriegspiel agent
+<figcaption>Figure 51: Blind KRK Kriegspiel agent
 with an exact belief over the hidden king
 (<code>kriegspiel_krk_m9</code>; family M9, tier T-C), part 1 of 3:
 every declared tensor, one heatmap panel per tensor or slice, titled
@@ -5200,9 +5225,9 @@ document or its digest-pinned sidecar: these are declared parameters,
 not fitted estimates.</figcaption>
 </figure>
 <figure id="fig:matrices-kriegspiel-krk-m9-part2">
-<a class="figure-full-size-link" href="../figures/matrices_kriegspiel_krk_m9_part2.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 51, Blind KRK Kriegspiel agent with an exact belief over the hidden king"><img src="../figures/matrices_kriegspiel_krk_m9_part2.png"
+<a class="figure-full-size-link" href="../figures/matrices_kriegspiel_krk_m9_part2.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 52, Blind KRK Kriegspiel agent with an exact belief over the hidden king"><img src="../figures/matrices_kriegspiel_krk_m9_part2.png"
 alt="A page of lettered heatmap panels for the GNN document kriegspiel_krk_m9 (Blind KRK Kriegspiel agent with an exact belief over the hidden king), part 2 of 3. Panels, in letter order: B_white, A_m0. B_white, A_m0 are drawn at position Kb8 Rg1 (White king b8, rook g1, the start of E8&#x27;s first game); squares where the Black king cannot stand are blank. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 51: Blind KRK Kriegspiel agent
+<figcaption>Figure 52: Blind KRK Kriegspiel agent
 with an exact belief over the hidden king
 (<code>kriegspiel_krk_m9</code>; family M9, tier T-C), part 2 of 3:
 every declared tensor, one heatmap panel per tensor or slice, titled
@@ -5214,9 +5239,9 @@ value is read from the parsed document or its digest-pinned sidecar:
 these are declared parameters, not fitted estimates.</figcaption>
 </figure>
 <figure id="fig:matrices-kriegspiel-krk-m9-part3">
-<a class="figure-full-size-link" href="../figures/matrices_kriegspiel_krk_m9_part3.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 52, Blind KRK Kriegspiel agent with an exact belief over the hidden king"><img src="../figures/matrices_kriegspiel_krk_m9_part3.png"
+<a class="figure-full-size-link" href="../figures/matrices_kriegspiel_krk_m9_part3.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 53, Blind KRK Kriegspiel agent with an exact belief over the hidden king"><img src="../figures/matrices_kriegspiel_krk_m9_part3.png"
 alt="A page of lettered heatmap panels for the GNN document kriegspiel_krk_m9 (Blind KRK Kriegspiel agent with an exact belief over the hidden king), part 3 of 3. Panels, in letter order: A_m0, C_m0, A_m1, C_m1, A_m5, D_f0, C_m4, C_m5. A_m0, A_m1, A_m5, D_f0 are drawn at position Kb8 Rg1 (White king b8, rook g1, the start of E8&#x27;s first game); squares where the Black king cannot stand are blank. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values. A box prints the scalars p_capture." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 52: Blind KRK Kriegspiel agent
+<figcaption>Figure 53: Blind KRK Kriegspiel agent
 with an exact belief over the hidden king
 (<code>kriegspiel_krk_m9</code>; family M9, tier T-C), part 3 of 3:
 every declared tensor, one heatmap panel per tensor or slice, titled
@@ -5231,9 +5256,9 @@ document or its digest-pinned sidecar: these are declared parameters,
 not fitted estimates.</figcaption>
 </figure>
 <figure id="fig:matrices-perception-m10-part1">
-<a class="figure-full-size-link" href="../figures/matrices_perception_m10_part1.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 53, Perceptual full-board chess agent with noisy square observations"><img src="../figures/matrices_perception_m10_part1.png"
+<a class="figure-full-size-link" href="../figures/matrices_perception_m10_part1.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 54, Perceptual full-board chess agent with noisy square observations"><img src="../figures/matrices_perception_m10_part1.png"
 alt="A page of lettered heatmap panels for the GNN document perception_m10 (Perceptual full-board chess agent with noisy square observations). Panels, in letter order: A_sq, A_m64, A_m65, A_m66, A_m67. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 53: Perceptual full-board chess
+<figcaption>Figure 54: Perceptual full-board chess
 agent with noisy square observations (<code>perception_m10</code>;
 family M10, tier T-C), part 1 of 2: every declared tensor, one heatmap
 panel per tensor or slice, titled with its GNN name and declared shape.
@@ -5245,9 +5270,9 @@ value is read from the parsed document or its digest-pinned sidecar:
 these are declared parameters, not fitted estimates.</figcaption>
 </figure>
 <figure id="fig:matrices-perception-m10-part2">
-<a class="figure-full-size-link" href="../figures/matrices_perception_m10_part2.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 54, Perceptual full-board chess agent with noisy square observations"><img src="../figures/matrices_perception_m10_part2.png"
+<a class="figure-full-size-link" href="../figures/matrices_perception_m10_part2.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 55, Perceptual full-board chess agent with noisy square observations"><img src="../figures/matrices_perception_m10_part2.png"
 alt="A page of lettered heatmap panels for the GNN document perception_m10 (Perceptual full-board chess agent with noisy square observations). Panels, in letter order: A_m69, B_f68, B_f69, C_m69, W_opp, D_f68, beta_opp, W_eval, C_m70, eval_bins. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values. A box prints the scalars k_eval, draw_band, gamma. A note lists the tensors declared without inline values: A_m68, A_m70, B_board, E." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 54: Perceptual full-board chess
+<figcaption>Figure 55: Perceptual full-board chess
 agent with noisy square observations (<code>perception_m10</code>;
 family M10, tier T-C), part 2 of 2: every declared tensor, one heatmap
 panel per tensor or slice, titled with its GNN name and declared shape.
@@ -5265,9 +5290,9 @@ sidecar: these are declared parameters, not fitted
 estimates.</figcaption>
 </figure>
 <figure id="fig:matrices-multiagent-m11-part1">
-<a class="figure-full-size-link" href="../figures/matrices_multiagent_m11_part1.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 55, Full-board chess agent with a theory-of-mind opponent type"><img src="../figures/matrices_multiagent_m11_part1.png"
+<a class="figure-full-size-link" href="../figures/matrices_multiagent_m11_part1.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 56, Full-board chess agent with a theory-of-mind opponent type"><img src="../figures/matrices_multiagent_m11_part1.png"
 alt="A page of lettered heatmap panels for the GNN document multiagent_m11 (Full-board chess agent with a theory-of-mind opponent type (depth 1)). Panels, in letter order: A_sq, A_m64, A_m65, A_m66, A_m67, A_m69. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 55: Full-board chess agent with a
+<figcaption>Figure 56: Full-board chess agent with a
 theory-of-mind opponent type (depth 1) (<code>multiagent_m11</code>;
 family M11, tier T-C), part 1 of 2: every declared tensor, one heatmap
 panel per tensor or slice, titled with its GNN name and declared shape.
@@ -5280,9 +5305,9 @@ sidecar: these are declared parameters, not fitted
 estimates.</figcaption>
 </figure>
 <figure id="fig:matrices-multiagent-m11-part2">
-<a class="figure-full-size-link" href="../figures/matrices_multiagent_m11_part2.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 56, Full-board chess agent with a theory-of-mind opponent type"><img src="../figures/matrices_multiagent_m11_part2.png"
+<a class="figure-full-size-link" href="../figures/matrices_multiagent_m11_part2.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 57, Full-board chess agent with a theory-of-mind opponent type"><img src="../figures/matrices_multiagent_m11_part2.png"
 alt="A page of lettered heatmap panels for the GNN document multiagent_m11 (Full-board chess agent with a theory-of-mind opponent type (depth 1)). Panels, in letter order: B_f68, B_f69, W_opp, C_m69, D_f68, beta_opp, W_eval, C_m70, eval_bins. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values. A box prints the scalars k_eval, draw_band, gamma. A note lists the tensors declared without inline values: A_m68, A_m70, B_board, E." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 56: Full-board chess agent with a
+<figcaption>Figure 57: Full-board chess agent with a
 theory-of-mind opponent type (depth 1) (<code>multiagent_m11</code>;
 family M11, tier T-C), part 2 of 2: every declared tensor, one heatmap
 panel per tensor or slice, titled with its GNN name and declared shape.
@@ -5300,9 +5325,9 @@ sidecar: these are declared parameters, not fitted
 estimates.</figcaption>
 </figure>
 <figure id="fig:matrices-learning-m12">
-<a class="figure-full-size-link" href="../figures/matrices_learning_m12.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 57, Learning opponent precisions and opening habits from games"><img src="../figures/matrices_learning_m12.png"
+<a class="figure-full-size-link" href="../figures/matrices_learning_m12.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 58, Learning opponent precisions and opening habits from games"><img src="../figures/matrices_learning_m12.png"
 alt="A page of lettered heatmap panels for the GNN document learning_m12 (Learning opponent precisions and opening habits from games). Panels, in letter order: W_opp, D_f0, beta_prior, beta_bounds. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values. A box prints the scalars e_alpha. A note lists the tensors declared without inline values: A_m0, E." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 57: Learning opponent precisions
+<figcaption>Figure 58: Learning opponent precisions
 and opening habits from games (<code>learning_m12</code>; family M12,
 tier T-A): every declared tensor, one heatmap panel per tensor or slice,
 titled with its GNN name and declared shape. Panels: <code>W_opp</code>
@@ -5316,9 +5341,9 @@ document or its digest-pinned sidecar: these are declared parameters,
 not fitted estimates.</figcaption>
 </figure>
 <figure id="fig:matrices-strategic-regime">
-<a class="figure-full-size-link" href="../figures/matrices_strategic_regime.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 58, Chess Strategic Regime POMDP ( strategic_regime"><img src="../figures/matrices_strategic_regime.png"
+<a class="figure-full-size-link" href="../figures/matrices_strategic_regime.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 59, Chess Strategic Regime POMDP ( strategic_regime"><img src="../figures/matrices_strategic_regime.png"
 alt="A page of lettered heatmap panels for the GNN document strategic_regime (Chess Strategic Regime POMDP). Panels, in letter order: A, B (one panel per slice), C, D, E. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 58: Chess Strategic Regime POMDP
+<figcaption>Figure 59: Chess Strategic Regime POMDP
 (<code>strategic_regime</code>; family strategic_exemplar, tier T-A):
 every declared tensor, one heatmap panel per tensor or slice, titled
 with its GNN name and declared shape. Panels: <code>A</code> (a),

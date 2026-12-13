@@ -1,9 +1,9 @@
 {
   "algorithm": "web-renderer-paper-frontmatter-v1",
-  "binding_sha256": "6049c7b3533c89c8a8c69a2c8bd9b57a2c964dfedd2062ca24af818cc0d558d3",
+  "binding_sha256": "88d6d6f199180aea37907bfc0f2ac4c30bd7b11ff389f97b81e4a1021e6cd830",
   "combined_path": "output/web/_combined_manuscript.md",
-  "combined_sha256": "c51301b1716a460215321919c81d2069ecc1fcb3d83b481d7981c3b8f1b26ffa",
-  "combined_size_bytes": 160611,
+  "combined_sha256": "781cb519d9ddb3b11b8420197201aeb7420aa9f31f6a751ee0ef8ca17a9b360b",
+  "combined_size_bytes": 161920,
   "input_root_kind": "hydrated",
   "ordered_inputs": [
     {
@@ -20,138 +20,150 @@
     },
     {
       "ordinal": 3,
+      "path": "output/manuscript/00_ga3_probing.md",
+      "sha256": "3995ca2fd41a75c926c8bdfcbc0d3b054284b5f2c27b25b3108a55e4a8d41b96",
+      "size_bytes": 575
+    },
+    {
+      "ordinal": 4,
+      "path": "output/manuscript/00_ga4_strength.md",
+      "sha256": "8faed4d0d4e81828b22a862f69237b8b2490c18ba9d46efa45e317176fc804f7",
+      "size_bytes": 677
+    },
+    {
+      "ordinal": 5,
       "path": "output/manuscript/00_abstract.md",
       "sha256": "2b99e3216f005cbee3bf77402f78d296172cddcadb6e5a2482dd0278b118684f",
       "size_bytes": 2322
     },
     {
-      "ordinal": 4,
+      "ordinal": 6,
       "path": "output/manuscript/01_introduction.md",
-      "sha256": "7517e62a2c35a5afda48166b8b689a917cb2c214730689680d8dc81c51d70fb4",
-      "size_bytes": 5779
+      "sha256": "1b508d804dd007a73dba7d52ea94dd2f0e0ba695d8a9c54860b83db178976185",
+      "size_bytes": 5808
     },
     {
-      "ordinal": 5,
+      "ordinal": 7,
       "path": "output/manuscript/02_background.md",
       "sha256": "74516051f80d23bb616edd2976c1eb781aa7c7b3fcc687703888bfd99760360f",
       "size_bytes": 10206
     },
     {
-      "ordinal": 6,
+      "ordinal": 8,
       "path": "output/manuscript/03_gnn.md",
       "sha256": "8320d8c988e486a5f1206da97a8bf795f913f6695f36651cb3c346baffa9733f",
       "size_bytes": 6695
     },
     {
-      "ordinal": 7,
+      "ordinal": 9,
       "path": "output/manuscript/04_oracle.md",
       "sha256": "5eddf2ed28320cd2a9f4089c5d1a646c5bca024c4f3d7edb780cee595de947a1",
       "size_bytes": 1848
     },
     {
-      "ordinal": 8,
+      "ordinal": 10,
       "path": "output/manuscript/05_exact.md",
       "sha256": "fae6caf534ea5dbd3908d03dfc16edb394cc36a8f3096d2b5a17e1cefc21c6ec",
       "size_bytes": 5855
     },
     {
-      "ordinal": 9,
+      "ordinal": 11,
       "path": "output/manuscript/06_full_board.md",
       "sha256": "81a49a8b2b3157b68c5bbbdfb1f17a51bb57a9d8842f44e14569d7e5e58b6260",
       "size_bytes": 10559
     },
     {
-      "ordinal": 10,
+      "ordinal": 12,
       "path": "output/manuscript/07_hidden.md",
       "sha256": "70c0635a07a0407f912962a72761bfe6c84482b45db9bfaac5fa1ac6734f383b",
       "size_bytes": 5507
     },
     {
-      "ordinal": 11,
+      "ordinal": 13,
       "path": "output/manuscript/08_cognition.md",
       "sha256": "327065648aecade8c61c7bf0729ca61689bde9c0e1d3dc1e50b5483ac6a6eb23",
       "size_bytes": 17705
     },
     {
-      "ordinal": 12,
+      "ordinal": 14,
       "path": "output/manuscript/09_learning.md",
       "sha256": "344636122e94ca7f9cde4ed2590515a651987571e3eda72fb2760f9cbf3d091d",
       "size_bytes": 4570
     },
     {
-      "ordinal": 13,
+      "ordinal": 15,
       "path": "output/manuscript/10_complexity.md",
       "sha256": "105fb3ceaa4fa8b62ca42741b0b769b605fcfc5a01bc8d3ab4a670bf3beef02e",
       "size_bytes": 9381
     },
     {
-      "ordinal": 14,
+      "ordinal": 16,
       "path": "output/manuscript/11_ratings.md",
-      "sha256": "bc83770897538ba2a406fb20ebc40e33fabceb0075b223ccde3df7199a0bb263",
-      "size_bytes": 9005
+      "sha256": "ccbae4d0073b46f12902f3e55fe0819bb26be8e9df1ee5c03acfeba9eca1b808",
+      "size_bytes": 8551
     },
     {
-      "ordinal": 15,
+      "ordinal": 17,
       "path": "output/manuscript/12_dimensions.md",
       "sha256": "9ddec67d8a71841bd2a8bf548360ff93edb3025fc16f3c47f88febc3a5de48ff",
       "size_bytes": 25422
     },
     {
-      "ordinal": 16,
+      "ordinal": 18,
       "path": "output/manuscript/13_results.md",
       "sha256": "cd0e91c3f73fcba7e26e904e2403cf03fe6286610dbfa4dde88ce2429efd135d",
       "size_bytes": 4314
     },
     {
-      "ordinal": 17,
+      "ordinal": 19,
       "path": "output/manuscript/14_discussion.md",
       "sha256": "65299b1356db86df67ca0d66cfdab7ae554f4c23e20e0d60488e9dee32f33188",
       "size_bytes": 7232
     },
     {
-      "ordinal": 18,
+      "ordinal": 20,
       "path": "output/manuscript/15_reproducibility.md",
       "sha256": "14c1ab2749eeb48e7a74f4a047570d77dbe8b0008f5a6cd005fda8c3df594ac8",
       "size_bytes": 2930
     },
     {
-      "ordinal": 19,
+      "ordinal": 21,
       "path": "output/manuscript/16_conclusion.md",
       "sha256": "6da43bebb3b9a4796e5e589ea840219af57dd6426e059f7d487a53f50034f7a0",
       "size_bytes": 1670
     },
     {
-      "ordinal": 20,
+      "ordinal": 22,
       "path": "output/manuscript/20_supplement_models.md",
-      "sha256": "f7b49a6f83cd985fa106fd3ca0e2f812be182f32c4e2ebf169ab2dfa8dd97ba6",
-      "size_bytes": 1906
+      "sha256": "616d51e87f52230e58106c7aea914a520841c284505dd0bee1e680ab43bac816",
+      "size_bytes": 1980
     },
     {
-      "ordinal": 21,
+      "ordinal": 23,
       "path": "output/manuscript/21_supplement_provenance.md",
       "sha256": "c1aaedbe289805764aaa16170deee0cb40638cc8f702e942c1cea7d012309f98",
       "size_bytes": 3229
     },
     {
-      "ordinal": 22,
+      "ordinal": 24,
       "path": "output/manuscript/22_supplement_matrices.md",
-      "sha256": "328d0b405d4e7cad41ac854a25885e77f45c502b6725eee3adb3be9360465262",
+      "sha256": "f8ac63d45b217b43cb58c14d498d08ef24d3372071e082dfaa6678ba0ba644fc",
       "size_bytes": 17403
     },
     {
-      "ordinal": 23,
+      "ordinal": 25,
       "path": "output/manuscript/23_supplement_formalism.md",
       "sha256": "ed221d94e54d8dec45f21ca32f736e5d375d8d881810f71638801c869b9a591e",
       "size_bytes": 5352
     },
     {
-      "ordinal": 24,
+      "ordinal": 26,
       "path": "output/manuscript/99_references.md",
       "sha256": "fec3c74377339ae7da444bce547dce6a7ba5a5c255e4bcecda165c034980c94d",
       "size_bytes": 30
     }
   ],
-  "ordered_inputs_sha256": "9f9b7a2328b551d5570d33d84e03aa5eb48da64b589dda2ced67b6143e00447e",
+  "ordered_inputs_sha256": "e4948cc23a15f725a9e3178c543c6273f8bd916f1b3a05d55aa14cb765155b12",
   "project": "working/active_chessference",
   "schema_version": "template-manuscript-composition-v1"
 }
