@@ -1,9 +1,9 @@
 {
   "algorithm": "web-renderer-paper-frontmatter-v1",
-  "binding_sha256": "99e49222b0d0a9c8a8860d07ac4bf624ec7b6182df3bc6732beeafbb44596e0c",
+  "binding_sha256": "88d6d6f199180aea37907bfc0f2ac4c30bd7b11ff389f97b81e4a1021e6cd830",
   "combined_path": "output/web/_combined_manuscript.md",
-  "combined_sha256": "3b1e339dc639deb67cec66d987c911d211b6485b2975515c17cc474ffb19c9d9",
-  "combined_size_bytes": 161846,
+  "combined_sha256": "781cb519d9ddb3b11b8420197201aeb7420aa9f31f6a751ee0ef8ca17a9b360b",
+  "combined_size_bytes": 161920,
   "input_root_kind": "hydrated",
   "ordered_inputs": [
     {
@@ -135,8 +135,8 @@
     {
       "ordinal": 22,
       "path": "output/manuscript/20_supplement_models.md",
-      "sha256": "f7b49a6f83cd985fa106fd3ca0e2f812be182f32c4e2ebf169ab2dfa8dd97ba6",
-      "size_bytes": 1906
+      "sha256": "616d51e87f52230e58106c7aea914a520841c284505dd0bee1e680ab43bac816",
+      "size_bytes": 1980
     },
     {
       "ordinal": 23,
@@ -147,7 +147,7 @@
     {
       "ordinal": 24,
       "path": "output/manuscript/22_supplement_matrices.md",
-      "sha256": "328d0b405d4e7cad41ac854a25885e77f45c502b6725eee3adb3be9360465262",
+      "sha256": "f8ac63d45b217b43cb58c14d498d08ef24d3372071e082dfaa6678ba0ba644fc",
       "size_bytes": 17403
     },
     {
@@ -163,7 +163,7 @@
       "size_bytes": 30
     }
   ],
-  "ordered_inputs_sha256": "b8d2a4425cddcb2e9083af421a35e4da4acd3621e80d71a0bf5afa63d733670b",
+  "ordered_inputs_sha256": "e4948cc23a15f725a9e3178c543c6273f8bd916f1b3a05d55aa14cb765155b12",
   "project": "working/active_chessference",
   "schema_version": "template-manuscript-composition-v1"
 }
