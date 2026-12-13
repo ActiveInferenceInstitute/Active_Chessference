@@ -38,7 +38,7 @@ Black decides. Dark cells are moves that let the opponent force a loss. Where
 several slots share the lowest value they lead to equally fast outcomes under
 the model, and the agent takes the first.
 
-![Exact Hexapawn policy for Black (M0): the expected free energy $G$ (nats, shading) of each legal-move slot in each Black decision state at the first planning step, from exact backward induction; the chosen minimum-$G$ slot is marked in orange and slots beyond the legal list are hatched. Rows are positions in compact board notation, split over two columns. The values are those of the declared model, not estimates.](../../output/figures/hexapawn_policy.png){#fig:hexapawn-policy}
+![Exact Hexapawn policy for Black (M0): the expected free energy $G$ (nats, shading) of each legal-move slot in each Black decision state at the first planning step, from exact backward induction; the chosen minimum-$G$ slot is marked in bright red and slots beyond the legal list are hatched. Rows are positions in compact board notation, split over two columns. The values are those of the declared model, not estimates.](../../output/figures/hexapawn_policy.png){#fig:hexapawn-policy}
 
 ![Exact Hexapawn agents (M0) against a uniform and a perfect opponent, {{E1_GAMES}} games per bar; grey bars are against the uniform opponent and black bars against the perfect one. Because Hexapawn is a second-player win, the black agent wins every game and the white agent's empty bar against perfect play is the solved value, not a failure.](../../output/figures/hexapawn_results.png){#fig:hexapawn}
 

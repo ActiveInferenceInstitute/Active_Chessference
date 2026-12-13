@@ -18,7 +18,7 @@
     {
       "label": "fig:ga-strength",
       "filename": "ga_strength.png",
-      "alt_text": "A square infographic. Four headline boxes read: +299 Elo from a second ply for 39 times the positions; +46 and +5.5 from a third and fourth ply; 382 Elo swing across planning depth while the other four dimensions' intervals include zero; 1,046 Elo for metareasoning, 4 below the best at 73% of its cost. Panel a plots internal Elo against positions evaluated per move on a log axis, rising steeply from h1 near 620 to h2 near 930 and flattening around 1000 for the horizon-3 and horizon-4 beam cells, with a dashed pooled quadratic, and beneath it a cost ladder of horizontal bands from 28 to 16,608 positions. Panel b is a bar chart of best-minus-worst Elo per dimension: planning depth 382, future-choice precision 105, epistemic weight 94, evaluation preference 59 and anticipated belief updates 23, with intervals. Panel c is a step-shaped Elo-cost frontier over 23 configurations from h1 to metareasoning and h3 with beams 2/2 and precision 64."
+      "alt_text": "Panel a plots internal Elo against evaluated positions per move on a logarithmic scale. In the depth family each successive ply adds +298.1 Elo, +23.1 Elo and +43.7 Elo. The second ply costs 39 times as many positions as the first. A separate cost ladder shows the horizon and beam settings. Panel b compares best and worst fitted ratings within each dimension. Only depth (376.4 Elo) has an interval entirely above zero. Ranges for future-choice precision (104.5 Elo), epistemic weight (93.2 Elo), evaluation preference (57.4 Elo) and anticipated belief updates (28.0 Elo) have intervals containing zero. Panel c traces the point-estimate frontier. Metareasoning achieves 1,043.4 Elo, 3.6 below the best fitted rating at 73% of its search cost."
     },
     {
       "label": "fig:factor-graph",
@@ -33,12 +33,12 @@
     {
       "label": "fig:endgame-failures",
       "filename": "endgame_mate_failures.png",
-      "alt_text": "Grouped bar charts for KQK and KRK of the share of start positions the agent fails to mate, by assumed defender model (indigo optimal, grey uniform), precision and horizon (hatched for half horizon). Indigo bars at the full horizon are zero and labelled 0; grey and hatched bars are higher, most visibly for KRK."
+      "alt_text": "Grouped bar charts for KQK and KRK of the share of start positions the agent fails to mate, by assumed defender model (charcoal optimal, grey uniform), precision and horizon (hatched for half horizon). Charcoal bars at the full horizon are zero and labelled 0; grey and hatched bars are higher, most visibly for KRK."
     },
     {
       "label": "fig:decomposition",
       "filename": "efe_decomposition.png",
-      "alt_text": "Three horizontal bar charts, one per position (start position, queen en prise, mate in one), each listing eight candidate moves with the chosen move at the top in orange. Rose bars show the difference in expected cost from the chosen move, green bars the negated difference in epistemic value, and a black tick the total difference in G. Differences grow down each list; the green bars are small, largest in the queen-en-prise position."
+      "alt_text": "Three horizontal bar charts, one per position (start position, queen en prise, mate in one), each listing eight candidate moves with the chosen move at the top in bright red. Dark grey bars show the difference in expected cost from the chosen move, dark red bars the negated difference in epistemic value, and a black tick the total difference in G. Differences grow down each list; the dark red bars are small, largest in the queen-en-prise position."
     },
     {
       "label": "fig:posteriors",
@@ -48,12 +48,12 @@
     {
       "label": "fig:kriegspiel",
       "filename": "kriegspiel_belief.png",
-      "alt_text": "Six small chessboards showing the probability that the hidden Black king is on each square at successive White turns, on a shared logarithmic blue colour scale with a colour bar, with White's king and rook drawn and a cross on the true square. Panel titles give the move number and the number of possible squares, falling from over forty to a handful on the first rank and finally two; the last panel is marked unfinished."
+      "alt_text": "Six small chessboards showing the probability that the hidden Black king is on each square at successive White turns, on a shared logarithmic grey colour scale with a colour bar, with White's king and rook drawn and a cross on the true square. Panel titles give the move number and the number of possible squares, falling from over forty to a handful on the first rank and finally two; the last panel is marked unfinished."
     },
     {
       "label": "fig:perception",
       "filename": "perception_e9.png",
-      "alt_text": "Two line charts against per-square misread probability. Panel a shows reply identification accuracy: the indigo model line stays near one while the grey dashed naive line falls steeply. Panel b shows the mean posterior on the opponent's true type: the model line stays higher than the naive line as noise grows."
+      "alt_text": "Two line charts against per-square misread probability. Panel a shows reply identification accuracy: the charcoal model line stays near one while the grey dashed naive line falls steeply. Panel b shows the mean posterior on the opponent's true type: the model line stays higher than the naive line as noise grows."
     },
     {
       "label": "fig:reliability",
@@ -63,17 +63,17 @@
     {
       "label": "fig:complexity-estimator",
       "filename": "complexity_estimator.png",
-      "alt_text": "A dot plot with one row per packaged GNN model on a log10 axis of bytes: indigo dots for the GNN estimator's memory figure, hollow squares for the exact dense size of the declared tensors, and black bars for the bytes stored. For small inline models all three coincide; for the endgame models the dot and square sit near ten to the eleventh bytes while the stored bytes are near a million; for the full-board, perception and multi-agent models the dot and square both sit near ten to the seventy-eighth bytes while the bar stays near ten kilobytes."
+      "alt_text": "A dot plot with one row per packaged GNN model on a log10 axis of bytes: charcoal dots for the GNN estimator's memory figure, hollow squares for the exact dense size of the declared tensors, and black bars for the bytes stored. For small inline models all three coincide; for the endgame models the dot and square sit near ten to the eleventh bytes while the stored bytes are near a million; for the full-board, perception and multi-agent models the dot and square both sit near ten to the seventy-eighth bytes while the bar stays near ten kilobytes."
     },
     {
       "label": "fig:complexity-branching",
       "filename": "complexity_branching.png",
-      "alt_text": "Two panels. Panel a: histograms of legal moves per position; random play is a filled grey histogram with a coinciding black python-chess outline, centred near twenty-three; GNN self-play is an indigo step line shifted right, centred near thirty-three. Panel b: a histogram of random-game lengths in plies rising towards the cap of four hundred, where the tallest bar sits."
+      "alt_text": "Two panels. Panel a: histograms of legal moves per position; random play is a filled grey histogram with a coinciding black python-chess outline, centred near twenty-three; GNN self-play is a charcoal step line shifted right, centred near thirty-three. Panel b: a histogram of random-game lengths in plies rising towards the cap of four hundred, where the tallest bar sits."
     },
     {
       "label": "fig:complexity-ladder",
       "filename": "complexity_ladder.png",
-      "alt_text": "A horizontal bar chart of orders of magnitude on a log10 axis from one to about ten to the hundred-and-sixtieth. Indigo bars (measured or computed here) include Hexapawn's reachable positions near ten squared, the endgame tables near ten to the fifth, the minichess state space near ten to the thirtieth, the raw square encoding and full-board factor state space in the seventies, and the self-play game tree near ten to the hundred-and-twenty-first. Grey bars (cited) mark legal positions near ten to the forty-fifth and the Shannon and Allis game trees. Hatched hollow bars mark the KPK dense transition and, longest of all, the full-board dense transition near ten to the hundred-and-fifty-second."
+      "alt_text": "A horizontal bar chart of orders of magnitude on a log10 axis from one to about ten to the hundred-and-sixtieth. Charcoal bars (measured or computed here) include Hexapawn's reachable positions near ten squared, the endgame tables near ten to the fifth, the minichess state space near ten to the thirtieth, the raw square encoding and full-board factor state space in the seventies, and the self-play game tree near ten to the hundred-and-twenty-first. Grey bars (cited) mark legal positions near ten to the forty-fifth and the Shannon and Allis game trees. Hatched hollow bars mark the KPK dense transition and, longest of all, the full-board dense transition near ten to the hundred-and-fifty-second."
     },
     {
       "label": "fig:complexity-planner",
@@ -93,17 +93,17 @@
     {
       "label": "fig:elo-scaling",
       "filename": "elo_scaling.png",
-      "alt_text": "A scatter plot of internal Elo against positions evaluated per move on a log axis from about twenty to ten thousand. The indigo depth family runs from horizon one near 630 through horizon two near 930 to horizons three and four near 980, with a straight fit line and shaded band and a step line that flattens after horizon two. Cognition and ablation agents in other colours and markers cluster near a thousand positions; the metareasoning agent sits highest near 1,050 at about 2,600 positions."
+      "alt_text": "A scatter plot of internal Elo against positions evaluated per move on a log axis from about twenty to ten thousand. The charcoal depth family runs from horizon one near 630 through horizon two near 930 to horizons three and four near 980, with a straight fit line and shaded band and a step line that flattens after horizon two. Cognition and ablation agents in other colours and markers cluster near a thousand positions; the metareasoning agent sits highest near 1,050 at about 2,600 positions."
     },
     {
       "label": "fig:grid-cost-plane",
       "filename": "grid_cost_plane.png",
-      "alt_text": "A scatter plot of internal Elo against positions evaluated per move on a log axis. Horizon one sits near 620 and horizon two near 930 in light indigo. Horizon-three circles labelled one, two, four and eight sit near 980, 1050, 1000 and 860, joined by a line that rises then falls; darker horizon-four squares labelled one, two and four sit near 970, 970 and 1010. Dotted lines join equal beams; rings mark the frontier at horizons one and two and horizon three with beams of one and two; a dashed quadratic rises steeply and flattens."
+      "alt_text": "A scatter plot of internal Elo against positions evaluated per move on a log axis. Horizon one sits near 620 and horizon two near 930 in light grey. Horizon-three circles labelled one, two, four and eight sit near 980, 1050, 1000 and 860, joined by a line that rises then falls; darker horizon-four squares labelled one, two and four sit near 970, 970 and 1010. Dotted lines join equal beams; rings mark the frontier at horizons one and two and horizon three with beams of one and two; a dashed quadratic rises steeply and flattens."
     },
     {
       "label": "fig:grid-contrasts",
       "filename": "grid_contrasts.png",
-      "alt_text": "A horizontal interval plot of eight contrasts with 95% bootstrap intervals, separated into two groups by a line. Three dark indigo rows (one more ply at equal beams) sit near zero or below. Five light blue rows (doubled beams) read about plus 70 and minus 47 at horizon three from beams one and two, minus 146 from four to eight beams with an interval entirely below zero, and about minus 5 and plus 38 at horizon four. Each row shows its cost ratio."
+      "alt_text": "A horizontal interval plot of eight contrasts with 95% bootstrap intervals, separated into two groups by a line. Three charcoal rows (one more ply at equal beams) sit near zero or below. Five light grey rows (doubled beams) read about plus 70 and minus 47 at horizon three from beams one and two, minus 146 from four to eight beams with an interval entirely below zero, and about minus 5 and plus 38 at horizon four. Each row shows its cost ratio."
     },
     {
       "label": "fig:efficiency-frontier",
@@ -123,12 +123,12 @@
     {
       "label": "fig:scaling-forms",
       "filename": "scaling_forms.png",
-      "alt_text": "Eight panels in two rows (depth-and-width configurations; all searching configurations) and four columns (linear, quadratic, saturating power law and logistic in log compute). Each plots internal Elo against positions evaluated per move on a log axis with the depth family in indigo and other configurations as grey squares, the panel's law with a shaded bootstrap band and the other laws faint. The line rises straight; the quadratic rises and bends over near ten thousand positions; the power law rises and flattens towards about a thousand Elo; the logistic jumps between the horizon-one and horizon-two costs and stays flat."
+      "alt_text": "Eight panels in two rows (depth-and-width configurations; all searching configurations) and four columns (linear, quadratic, saturating power law and logistic in log compute). Each plots internal Elo against positions evaluated per move on a log axis with the depth family in charcoal and other configurations as grey squares, the panel's law with a shaded bootstrap band and the other laws faint. The line rises straight; the quadratic rises and bends over near ten thousand positions; the power law rises and flattens towards about a thousand Elo; the logistic jumps between the horizon-one and horizon-two costs and stays flat."
     },
     {
       "label": "fig:marginal-returns",
       "filename": "marginal_returns.png",
-      "alt_text": "Two panels of Elo per doubling of positions evaluated against positions evaluated per move on a log axis. The quadratic (teal) and power-law (maroon, dashed) curves fall from about a hundred Elo per doubling at the horizon-one cost to near zero at the horizon-three cost; the linear law is a flat dotted line. Diamonds mark the measured depth steps from one to two plies near fifty-seven and from two to three plies near thirty-two, with intervals. In the second panel the logistic is a narrow spike between the horizon-one and horizon-two costs."
+      "alt_text": "Two panels of Elo per doubling of positions evaluated against positions evaluated per move on a log axis. The quadratic (grey) and power-law (maroon, dashed) curves fall from about a hundred Elo per doubling at the horizon-one cost to near zero at the horizon-three cost; the linear law is a flat dotted line. Diamonds mark the measured depth steps from one to two plies near fifty-seven and from two to three plies near thirty-two, with intervals. In the second panel the logistic is a narrow spike between the horizon-one and horizon-two costs."
     },
     {
       "label": "fig:scaling-selection",
@@ -138,102 +138,102 @@
     {
       "label": "fig:matrices-endgame-kpk-m2",
       "filename": "matrices_endgame_kpk_m2.png",
-      "alt_text": "A page of lettered heatmap panels for the GNN document endgame_kpk_m2 (KPvK exact endgame active inference agent). Panels, in letter order: B_f0 (sidecar summary panels), C_m1, E. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values. A box prints the scalars gamma. A note lists the tensors declared without inline values: A_m0, A_m1, D_f0."
+      "alt_text": "A page of lettered heatmap panels for the GNN document endgame_kpk_m2 (KPvK exact endgame active inference agent). Panels, in letter order: B_f0 (sidecar summary panels), C_m1, E. Probability panels shade from white (zero) to black (one); preference and weight panels shade from red (negative) through white to charcoal (positive); small panels print their values. A box prints the scalars gamma. A note lists the tensors declared without inline values: A_m0, A_m1, D_f0."
     },
     {
       "label": "fig:matrices-endgame-kqk-m4",
       "filename": "matrices_endgame_kqk_m4.png",
-      "alt_text": "A page of lettered heatmap panels for the GNN document endgame_kqk_m4 (KQvK exact endgame active inference agent). Panels, in letter order: B_f0 (sidecar summary panels), C_m1, E. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values. A box prints the scalars gamma. A note lists the tensors declared without inline values: A_m0, A_m1, D_f0."
+      "alt_text": "A page of lettered heatmap panels for the GNN document endgame_kqk_m4 (KQvK exact endgame active inference agent). Panels, in letter order: B_f0 (sidecar summary panels), C_m1, E. Probability panels shade from white (zero) to black (one); preference and weight panels shade from red (negative) through white to charcoal (positive); small panels print their values. A box prints the scalars gamma. A note lists the tensors declared without inline values: A_m0, A_m1, D_f0."
     },
     {
       "label": "fig:matrices-endgame-krk-m3",
       "filename": "matrices_endgame_krk_m3.png",
-      "alt_text": "A page of lettered heatmap panels for the GNN document endgame_krk_m3 (KRvK exact endgame active inference agent). Panels, in letter order: B_f0 (sidecar summary panels), C_m1, E. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values. A box prints the scalars gamma. A note lists the tensors declared without inline values: A_m0, A_m1, D_f0."
+      "alt_text": "A page of lettered heatmap panels for the GNN document endgame_krk_m3 (KRvK exact endgame active inference agent). Panels, in letter order: B_f0 (sidecar summary panels), C_m1, E. Probability panels shade from white (zero) to black (one); preference and weight panels shade from red (negative) through white to charcoal (positive); small panels print their values. A box prints the scalars gamma. A note lists the tensors declared without inline values: A_m0, A_m1, D_f0."
     },
     {
       "label": "fig:matrices-eval-uncertainty-m7",
       "filename": "matrices_eval_uncertainty_m7.png",
-      "alt_text": "A page of lettered heatmap panels for the GNN document eval_uncertainty_m7 (Chess metareasoning: when to search deeper (evaluation uncertainty)). Panels, in letter order: A_m0, A_m1, B_f0 (one panel per slice), C_m2, C_m3, D_f0, gap_thresholds. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values."
+      "alt_text": "A page of lettered heatmap panels for the GNN document eval_uncertainty_m7 (Chess metareasoning: when to search deeper (evaluation uncertainty)). Panels, in letter order: A_m0, A_m1, B_f0 (one panel per slice), C_m2, C_m3, D_f0, gap_thresholds. Probability panels shade from white (zero) to black (one); preference and weight panels shade from red (negative) through white to charcoal (positive); small panels print their values."
     },
     {
       "label": "fig:matrices-full-board-m5-part1",
       "filename": "matrices_full_board_m5_part1.png",
-      "alt_text": "A page of lettered heatmap panels for the GNN document full_board_m5 (Full-board chess active inference agent with opponent-type inference). Panels, in letter order: A_sq, A_m64, A_m65, A_m66, A_m67, A_m69, D_f68. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values."
+      "alt_text": "A page of lettered heatmap panels for the GNN document full_board_m5 (Full-board chess active inference agent with opponent-type inference). Panels, in letter order: A_sq, A_m64, A_m65, A_m66, A_m67, A_m69, D_f68. Probability panels shade from white (zero) to black (one); preference and weight panels shade from red (negative) through white to charcoal (positive); small panels print their values."
     },
     {
       "label": "fig:matrices-full-board-m5-part2",
       "filename": "matrices_full_board_m5_part2.png",
-      "alt_text": "A page of lettered heatmap panels for the GNN document full_board_m5 (Full-board chess active inference agent with opponent-type inference). Panels, in letter order: B_f68, B_f69, W_opp, C_m70, C_m69, beta_opp, eval_bins, W_eval. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values. A box prints the scalars k_eval, draw_band, gamma. A note lists the tensors declared without inline values: A_m68, A_m70, B_board, E."
+      "alt_text": "A page of lettered heatmap panels for the GNN document full_board_m5 (Full-board chess active inference agent with opponent-type inference). Panels, in letter order: B_f68, B_f69, W_opp, C_m70, C_m69, beta_opp, eval_bins, W_eval. Probability panels shade from white (zero) to black (one); preference and weight panels shade from red (negative) through white to charcoal (positive); small panels print their values. A box prints the scalars k_eval, draw_band, gamma. A note lists the tensors declared without inline values: A_m68, A_m70, B_board, E."
     },
     {
       "label": "fig:matrices-hexapawn-m0-black",
       "filename": "matrices_hexapawn_m0_black.png",
-      "alt_text": "A page of lettered heatmap panels for the GNN document hexapawn_m0_black (Hexapawn exact active inference agent (black)). Panels, in letter order: A_m0, A_m1, C_m0, D_f0, B_f0 (one panel per slice), E, C_m1. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values."
+      "alt_text": "A page of lettered heatmap panels for the GNN document hexapawn_m0_black (Hexapawn exact active inference agent (black)). Panels, in letter order: A_m0, A_m1, C_m0, D_f0, B_f0 (one panel per slice), E, C_m1. Probability panels shade from white (zero) to black (one); preference and weight panels shade from red (negative) through white to charcoal (positive); small panels print their values."
     },
     {
       "label": "fig:matrices-hexapawn-m0-white",
       "filename": "matrices_hexapawn_m0_white.png",
-      "alt_text": "A page of lettered heatmap panels for the GNN document hexapawn_m0_white (Hexapawn exact active inference agent (white)). Panels, in letter order: A_m0, A_m1, C_m0, D_f0, B_f0 (one panel per slice), E, C_m1. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values."
+      "alt_text": "A page of lettered heatmap panels for the GNN document hexapawn_m0_white (Hexapawn exact active inference agent (white)). Panels, in letter order: A_m0, A_m1, C_m0, D_f0, B_f0 (one panel per slice), E, C_m1. Probability panels shade from white (zero) to black (one); preference and weight panels shade from red (negative) through white to charcoal (positive); small panels print their values."
     },
     {
       "label": "fig:matrices-hierarchical-m8",
       "filename": "matrices_hierarchical_m8.png",
-      "alt_text": "A page of lettered heatmap panels for the GNN document hierarchical_m8 (Hierarchical chess model: strategic plans over the full-board planner). Panels, in letter order: A_m0, A_m1, A_m2, D_f0, B_f0 (one panel per slice), C_m0, B_f1 (one panel per slice), D_f1, W_plan, C_m1, C_m2, E. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values. A box prints the scalars plan_commitment, gamma_plan."
+      "alt_text": "A page of lettered heatmap panels for the GNN document hierarchical_m8 (Hierarchical chess model: strategic plans over the full-board planner). Panels, in letter order: A_m0, A_m1, A_m2, D_f0, B_f0 (one panel per slice), C_m0, B_f1 (one panel per slice), D_f1, W_plan, C_m1, C_m2, E. Probability panels shade from white (zero) to black (one); preference and weight panels shade from red (negative) through white to charcoal (positive); small panels print their values. A box prints the scalars plan_commitment, gamma_plan."
     },
     {
       "label": "fig:matrices-kriegspiel-krk-m9-part1",
       "filename": "matrices_kriegspiel_krk_m9_part1.png",
-      "alt_text": "A page of lettered heatmap panels for the GNN document kriegspiel_krk_m9 (Blind KRK Kriegspiel agent with an exact belief over the hidden king), part 1 of 3. Panels, in letter order: A_m2, A_m3, A_m4, B_f0. A_m4, B_f0 are drawn at position Kb8 Rg1 (White king b8, rook g1, the start of E8's first game); squares where the Black king cannot stand are blank. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values."
+      "alt_text": "A page of lettered heatmap panels for the GNN document kriegspiel_krk_m9 (Blind KRK Kriegspiel agent with an exact belief over the hidden king), part 1 of 3. Panels, in letter order: A_m2, A_m3, A_m4, B_f0. A_m4, B_f0 are drawn at position Kb8 Rg1 (White king b8, rook g1, the start of E8's first game); squares where the Black king cannot stand are blank. Probability panels shade from white (zero) to black (one); preference and weight panels shade from red (negative) through white to charcoal (positive); small panels print their values."
     },
     {
       "label": "fig:matrices-kriegspiel-krk-m9-part2",
       "filename": "matrices_kriegspiel_krk_m9_part2.png",
-      "alt_text": "A page of lettered heatmap panels for the GNN document kriegspiel_krk_m9 (Blind KRK Kriegspiel agent with an exact belief over the hidden king), part 2 of 3. Panels, in letter order: B_white, A_m0. B_white, A_m0 are drawn at position Kb8 Rg1 (White king b8, rook g1, the start of E8's first game); squares where the Black king cannot stand are blank. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values."
+      "alt_text": "A page of lettered heatmap panels for the GNN document kriegspiel_krk_m9 (Blind KRK Kriegspiel agent with an exact belief over the hidden king), part 2 of 3. Panels, in letter order: B_white, A_m0. B_white, A_m0 are drawn at position Kb8 Rg1 (White king b8, rook g1, the start of E8's first game); squares where the Black king cannot stand are blank. Probability panels shade from white (zero) to black (one); preference and weight panels shade from red (negative) through white to charcoal (positive); small panels print their values."
     },
     {
       "label": "fig:matrices-kriegspiel-krk-m9-part3",
       "filename": "matrices_kriegspiel_krk_m9_part3.png",
-      "alt_text": "A page of lettered heatmap panels for the GNN document kriegspiel_krk_m9 (Blind KRK Kriegspiel agent with an exact belief over the hidden king), part 3 of 3. Panels, in letter order: A_m0, C_m0, A_m1, C_m1, A_m5, D_f0, C_m4, C_m5. A_m0, A_m1, A_m5, D_f0 are drawn at position Kb8 Rg1 (White king b8, rook g1, the start of E8's first game); squares where the Black king cannot stand are blank. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values. A box prints the scalars p_capture."
+      "alt_text": "A page of lettered heatmap panels for the GNN document kriegspiel_krk_m9 (Blind KRK Kriegspiel agent with an exact belief over the hidden king), part 3 of 3. Panels, in letter order: A_m0, C_m0, A_m1, C_m1, A_m5, D_f0, C_m4, C_m5. A_m0, A_m1, A_m5, D_f0 are drawn at position Kb8 Rg1 (White king b8, rook g1, the start of E8's first game); squares where the Black king cannot stand are blank. Probability panels shade from white (zero) to black (one); preference and weight panels shade from red (negative) through white to charcoal (positive); small panels print their values. A box prints the scalars p_capture."
     },
     {
       "label": "fig:matrices-learning-m12",
       "filename": "matrices_learning_m12.png",
-      "alt_text": "A page of lettered heatmap panels for the GNN document learning_m12 (Learning opponent precisions and opening habits from games). Panels, in letter order: W_opp, D_f0, beta_prior, beta_bounds. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values. A box prints the scalars e_alpha. A note lists the tensors declared without inline values: A_m0, E."
+      "alt_text": "A page of lettered heatmap panels for the GNN document learning_m12 (Learning opponent precisions and opening habits from games). Panels, in letter order: W_opp, D_f0, beta_prior, beta_bounds. Probability panels shade from white (zero) to black (one); preference and weight panels shade from red (negative) through white to charcoal (positive); small panels print their values. A box prints the scalars e_alpha. A note lists the tensors declared without inline values: A_m0, E."
     },
     {
       "label": "fig:matrices-minichess-gardner-m1",
       "filename": "matrices_minichess_gardner_m1.png",
-      "alt_text": "A page of lettered heatmap panels for the GNN document minichess_gardner_m1 (Gardner 5x5 minichess active inference agent). Panels, in letter order: A_sq, A_m25, A_m26, C_m28, A_m28, B_f27, B_f28, D_f27, W_opp, C_m29, eval_bins, beta_opp, W_eval. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values. A box prints the scalars k_eval, draw_band, gamma. A note lists the tensors declared without inline values: A_m27, A_m29, B_board, E."
+      "alt_text": "A page of lettered heatmap panels for the GNN document minichess_gardner_m1 (Gardner 5x5 minichess active inference agent). Panels, in letter order: A_sq, A_m25, A_m26, C_m28, A_m28, B_f27, B_f28, D_f27, W_opp, C_m29, eval_bins, beta_opp, W_eval. Probability panels shade from white (zero) to black (one); preference and weight panels shade from red (negative) through white to charcoal (positive); small panels print their values. A box prints the scalars k_eval, draw_band, gamma. A note lists the tensors declared without inline values: A_m27, A_m29, B_board, E."
     },
     {
       "label": "fig:matrices-multiagent-m11-part1",
       "filename": "matrices_multiagent_m11_part1.png",
-      "alt_text": "A page of lettered heatmap panels for the GNN document multiagent_m11 (Full-board chess agent with a theory-of-mind opponent type (depth 1)). Panels, in letter order: A_sq, A_m64, A_m65, A_m66, A_m67, A_m69. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values."
+      "alt_text": "A page of lettered heatmap panels for the GNN document multiagent_m11 (Full-board chess agent with a theory-of-mind opponent type (depth 1)). Panels, in letter order: A_sq, A_m64, A_m65, A_m66, A_m67, A_m69. Probability panels shade from white (zero) to black (one); preference and weight panels shade from red (negative) through white to charcoal (positive); small panels print their values."
     },
     {
       "label": "fig:matrices-multiagent-m11-part2",
       "filename": "matrices_multiagent_m11_part2.png",
-      "alt_text": "A page of lettered heatmap panels for the GNN document multiagent_m11 (Full-board chess agent with a theory-of-mind opponent type (depth 1)). Panels, in letter order: B_f68, B_f69, W_opp, C_m69, D_f68, beta_opp, W_eval, C_m70, eval_bins. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values. A box prints the scalars k_eval, draw_band, gamma. A note lists the tensors declared without inline values: A_m68, A_m70, B_board, E."
+      "alt_text": "A page of lettered heatmap panels for the GNN document multiagent_m11 (Full-board chess agent with a theory-of-mind opponent type (depth 1)). Panels, in letter order: B_f68, B_f69, W_opp, C_m69, D_f68, beta_opp, W_eval, C_m70, eval_bins. Probability panels shade from white (zero) to black (one); preference and weight panels shade from red (negative) through white to charcoal (positive); small panels print their values. A box prints the scalars k_eval, draw_band, gamma. A note lists the tensors declared without inline values: A_m68, A_m70, B_board, E."
     },
     {
       "label": "fig:matrices-perception-m10-part1",
       "filename": "matrices_perception_m10_part1.png",
-      "alt_text": "A page of lettered heatmap panels for the GNN document perception_m10 (Perceptual full-board chess agent with noisy square observations). Panels, in letter order: A_sq, A_m64, A_m65, A_m66, A_m67. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values."
+      "alt_text": "A page of lettered heatmap panels for the GNN document perception_m10 (Perceptual full-board chess agent with noisy square observations). Panels, in letter order: A_sq, A_m64, A_m65, A_m66, A_m67. Probability panels shade from white (zero) to black (one); preference and weight panels shade from red (negative) through white to charcoal (positive); small panels print their values."
     },
     {
       "label": "fig:matrices-perception-m10-part2",
       "filename": "matrices_perception_m10_part2.png",
-      "alt_text": "A page of lettered heatmap panels for the GNN document perception_m10 (Perceptual full-board chess agent with noisy square observations). Panels, in letter order: A_m69, B_f68, B_f69, C_m69, W_opp, D_f68, beta_opp, W_eval, C_m70, eval_bins. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values. A box prints the scalars k_eval, draw_band, gamma. A note lists the tensors declared without inline values: A_m68, A_m70, B_board, E."
+      "alt_text": "A page of lettered heatmap panels for the GNN document perception_m10 (Perceptual full-board chess agent with noisy square observations). Panels, in letter order: A_m69, B_f68, B_f69, C_m69, W_opp, D_f68, beta_opp, W_eval, C_m70, eval_bins. Probability panels shade from white (zero) to black (one); preference and weight panels shade from red (negative) through white to charcoal (positive); small panels print their values. A box prints the scalars k_eval, draw_band, gamma. A note lists the tensors declared without inline values: A_m68, A_m70, B_board, E."
     },
     {
       "label": "fig:matrices-strategic-regime",
       "filename": "matrices_strategic_regime.png",
-      "alt_text": "A page of lettered heatmap panels for the GNN document strategic_regime (Chess Strategic Regime POMDP). Panels, in letter order: A, B (one panel per slice), C, D, E. Probability panels shade from white (zero) to dark blue (one); preference and weight panels shade from red (negative) through white to blue (positive); small panels print their values."
+      "alt_text": "A page of lettered heatmap panels for the GNN document strategic_regime (Chess Strategic Regime POMDP). Panels, in letter order: A, B (one panel per slice), C, D, E. Probability panels shade from white (zero) to black (one); preference and weight panels shade from red (negative) through white to charcoal (positive); small panels print their values."
     },
     {
       "label": "fig:hexapawn-policy",
       "filename": "hexapawn_policy.png",
-      "alt_text": "Two side-by-side heatmaps, one row per Hexapawn position with Black to move (written in compact board notation) and one column per legal-move slot from 0 to 3. Cells shade from pale lavender (low expected free energy, about 12 nats) to dark purple (high, about 23 nats); slots beyond the legal list are grey hatched. An orange dot marks the chosen slot in each row; it always sits on a pale cell, usually slot 0 or 1."
+      "alt_text": "Two side-by-side heatmaps, one row per Hexapawn position with Black to move (written in compact board notation) and one column per legal-move slot from 0 to 3. Cells shade from pale lavender (low expected free energy, about 12 nats) to dark red (high, about 23 nats); slots beyond the legal list are grey hatched. A bright red dot marks the chosen slot in each row; it always sits on a pale cell, usually slot 0 or 1."
     },
     {
       "label": "fig:endgame-dtm",
@@ -248,12 +248,12 @@
     {
       "label": "fig:plan-trace",
       "filename": "e07_plan_trace.png",
-      "alt_text": "Stacked bars of the level-3 plan belief at plies 0, 4, 8, 16 and 24 of one game. The attack share (dark magenta) rises from about 0.78 to nearly 1 by ply 16, with small slices for consolidate, convert and defend; at ply 24 the bar is about 0.30 attack and 0.70 convert (olive)."
+      "alt_text": "Stacked bars of the level-3 plan belief at plies 0, 4, 8, 16 and 24 of one game. The attack share (dark red) rises from about 0.78 to nearly 1 by ply 16, with small slices for consolidate, convert and defend; at ply 24 the bar is about 0.30 attack and 0.70 convert (muted red)."
     },
     {
       "label": "fig:probing",
       "filename": "e06_probing.png",
-      "alt_text": "Two grouped bar charts comparing the agent with the epistemic term (green) and without it (rose). Panel a: type-entropy drop per opponent move, 0.098 against 0.090 nats. Panel b: median opponent moves to identify the type, equal in both conditions: 5 against the materialist and 2 against the positional, tactician and uniform opponents."
+      "alt_text": "Two grouped bar charts comparing the agent with the epistemic term (dark red) and without it (dark grey). Panel a: type-entropy drop per opponent move, 0.098 against 0.090 nats. Panel b: median opponent moves to identify the type, equal in both conditions: 5 against the materialist and 2 against the positional, tactician and uniform opponents."
     },
     {
       "label": "fig:beta-recovery",
@@ -268,7 +268,7 @@
     {
       "label": "fig:probing-distinguishability",
       "filename": "probing_distinguishability.png",
-      "alt_text": "Four panels. Panel a shows divergence, information under a typed prior, and headroom falling on a log scale as shrinkage increases. The shrinkage ticks use a negative base-ten log transform of one minus shrinkage. Panel b shows posteriors of the true type over opponent replies for weight 16 in solid green and zero weight in dashed grey. Panel c shows paired posterior gains against zero weight at ten replies. Its largest gain is for weight 16 at the declared types. At the highest shrinkage, the interval for weight 4 also excludes zero. Panel d gives paired score changes, with every interval including zero."
+      "alt_text": "Four panels. Panel a shows divergence, information under a typed prior, and headroom falling on a log scale as shrinkage increases. The shrinkage ticks use a negative base-ten log transform of one minus shrinkage. Panel b shows posteriors of the true type over opponent replies for weight 16 in solid dark red and zero weight in dashed grey. Panel c shows paired posterior gains against zero weight at ten replies. Its largest gain is for weight 16 at the declared types. At the highest shrinkage, the interval for weight 4 also excludes zero. Panel d gives paired score changes, with every interval including zero."
     },
     {
       "label": "fig:probing-archived-scores",

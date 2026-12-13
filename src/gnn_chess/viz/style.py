@@ -4,13 +4,11 @@ Figures target the 7 in text block of a 9 pt document. Analytical labels
 default to at least 8.5 pt at native size. Reserve ``NARROW_WIDTH`` for
 single panels and add room to dense panels before reducing their type size.
 
-Colour carries one meaning everywhere. The qualitative palette is Paul Tol's
-colour-blind-safe "muted" scheme; the semantic maps below say which hue means
-what, and the same agent group, model dimension, opponent type or EFE term has
-the same colour in every figure. The Okabe-Ito orange ``ACCENT`` is reserved
-for the agent's chosen move; boards keep their light and dark greens.
-Sequential quantities use one colour map per kind: ``G_CMAP`` for expected
-free energy and ``PROBABILITY_CMAP`` for beliefs.
+The print edition uses charcoal for the depth family, grey for baselines
+and dark red for information gain. Bright red marks a chosen move.
+The legacy palette names remain available to individual figure builders.
+Use the role constants below for new plots. Numeric scales also drive the
+interactive tensor explorer.
 """
 
 from __future__ import annotations
@@ -21,27 +19,27 @@ from typing import Any
 
 # ------------------------------------------------------------------ palette
 
-INDIGO = "#332288"
-CYAN = "#88CCEE"
-TEAL = "#44AA99"
-GREEN = "#117733"
-OLIVE = "#999933"
-SAND = "#DDCC77"
-ROSE = "#CC6677"
-WINE = "#882255"
-PURPLE = "#AA4499"
+INDIGO = "#171717"
+CYAN = "#C3C3C3"
+TEAL = "#666666"
+GREEN = "#A01212"
+OLIVE = "#A57575"
+SAND = "#EAB8B8"
+ROSE = "#464646"
+WINE = "#670000"
+PURPLE = "#D87777"
 GREY = "#8C8C8C"
 LIGHT_GREY = "#DDDDDD"
 INK = "#222222"
 GRID = "#E6E6E6"
-ACCENT = "#E69F00"
-BOARD_LIGHT, BOARD_DARK = "#eceed4", "#7a9a5a"
+ACCENT = "#E61414"
+BOARD_LIGHT, BOARD_DARK = "#FFFFFF", "#BDBDBD"
 
 #: Default cycle for series without a semantic colour.
 SEQUENCE = (INDIGO, TEAL, ROSE, OLIVE, PURPLE, CYAN, WINE, GREEN, SAND)
 
 # Roles shared by many figures: the GNN agent (and anything measured on it) is
-# indigo; baselines, naive decoders, empirical frequencies and cited values are
+# charcoal; baselines, naive decoders, empirical frequencies and cited values are
 # grey; analytic models and fits are drawn dashed in ink.
 AGENT = INDIGO
 REFERENCE = GREY
@@ -99,10 +97,25 @@ TYPE_COLOURS = {
 }
 
 #: Planning horizon 1..4, a light-to-dark ramp of the depth colour.
-HORIZON_COLOURS = {1: "#CFCBEA", 2: "#A59DD8", 3: "#7A6DC6", 4: INDIGO}
+HORIZON_COLOURS = {1: "#D8D8D8", 2: "#A5A5A5", 3: "#626262", 4: INDIGO}
 
-G_CMAP = "Purples"
-PROBABILITY_CMAP = "Blues"
+G_CMAP = "chessference_cost"
+PROBABILITY_CMAP = "Greys"
+SIGNED_CMAP = "chessference_signed"
+
+
+def register_colour_maps() -> None:
+    """Load the optional plotting dependency only when drawing a figure."""
+    from matplotlib import colormaps
+    from matplotlib.colors import LinearSegmentedColormap
+
+    for name, stops in (
+        (G_CMAP, ("#FFFFFF", "#710000")),
+        (SIGNED_CMAP, ("#A01212", "#FFFFFF", "#171717")),
+    ):
+        if name not in colormaps:
+            colormaps.register(LinearSegmentedColormap.from_list(name, stops, N=257))
+
 
 # ------------------------------------------------------------------- sizes
 

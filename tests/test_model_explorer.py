@@ -101,6 +101,14 @@ def test_page_is_self_contained_and_deterministic(
     from matplotlib import colormaps
     from matplotlib.colors import to_hex
 
-    blues = colormaps[fig_matrices.COLOUR_MAPS["probability"]]
-    assert data["colours"]["probability"][0] == to_hex(blues(0))
-    assert data["colours"]["probability"][-1] == to_hex(blues(blues.N - 1))
+    probability = colormaps[fig_matrices.COLOUR_MAPS["probability"]]
+    assert data["colours"]["probability"][0] == to_hex(probability(0))
+    assert data["colours"]["probability"][-1] == to_hex(probability(probability.N - 1))
+    # Keep every sampled scale printable in neutral and red inks.
+    for samples in data["colours"].values():
+        for colour in samples:
+            red, green, blue = bytes.fromhex(colour[1:])
+            assert red >= green == blue
+    signed = data["colours"]["diverging"]
+    assert signed[0] == "#a01212"
+    assert signed[-1] == "#171717"

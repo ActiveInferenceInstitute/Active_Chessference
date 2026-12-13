@@ -124,6 +124,18 @@ def test_headline_numbers_are_read_from_the_receipt(
         pages.append(path.read_bytes())
     assert pages[0] != pages[1]
 
+    # Alternative text must track the same E13 and E14 records as the plate.
+    registry = json.loads((ROOT / "docs/manuscript/figures.json").read_text(encoding="utf-8"))
+    alt = next(f["alt_text"] for f in registry["figures"] if f["filename"] == "ga_strength.png")
+    gains = receipt["experiments"]["E13"]["result"]["depth_family"]["steps"]
+    for step in gains:
+        assert f"{step['gain']:+.1f} Elo" in alt
+    study = receipt["experiments"]["E14"]["result"]
+    for row in study["sensitivity"]:
+        assert f"{row['range']:.1f} Elo" in alt
+    meta = next(row for row in study["global_frontier"] if row["player"] == "gnn-meta")
+    assert f"{meta['elo']:,.1f} Elo" in alt
+
 
 def test_plan_trace_reproduces_the_planner() -> None:
     """Panel b of the agent page: the traced plan equals the planner's own value."""
