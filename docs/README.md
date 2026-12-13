@@ -31,3 +31,10 @@
 
 The [design specification](../SPEC.md) records the original requirements and
 proposals. The [roadmap](roadmap.md) tracks the scope implemented here.
+
+## Which uncertainty remains on a visible board?
+
+Start with the [model comparison](manuscript/00_ga1_models.md) and fix a legal board
+position. Distinguish uncertainty over the opponent’s choices from a limit on search
+effort. Read the [strength comparison](manuscript/00_ga4_strength.md) with that
+distinction in mind and keep the evaluation budget attached to the result.
