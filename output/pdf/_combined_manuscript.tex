@@ -129,14 +129,14 @@
   pdfcreator={LaTeX via pandoc}}
 
 \ifXeTeX
-\special{pdf:trailerid [ <7d8fc34d678f6b9ed691d8b9c6027afd> <7d8fc34d678f6b9ed691d8b9c6027afd> ]}
+\special{pdf:trailerid [ <5edd6d5bc019b9325e9a87128eb61c90> <5edd6d5bc019b9325e9a87128eb61c90> ]}
 \fi
 \ifPDFTeX
 \pdftrailerid{}
-\pdftrailer{/ID [ <7d8fc34d678f6b9ed691d8b9c6027afd> <7d8fc34d678f6b9ed691d8b9c6027afd> ]}
+\pdftrailer{/ID [ <5edd6d5bc019b9325e9a87128eb61c90> <5edd6d5bc019b9325e9a87128eb61c90> ]}
 \fi
 \ifLuaTeX
-\pdfvariable trailerid {[ <7d8fc34d678f6b9ed691d8b9c6027afd> <7d8fc34d678f6b9ed691d8b9c6027afd> ]}
+\pdfvariable trailerid {[ <5edd6d5bc019b9325e9a87128eb61c90> <5edd6d5bc019b9325e9a87128eb61c90> ]}
 \fi
 
 \title{Chess as Generative Models}
@@ -252,6 +252,65 @@ The declared two-ply agent selects Qe5. The bars decompose the leading
 scores relative to Qe5 and show its forecast under the current type
 belief. (d) One seeded game's type posterior sits above the separate E5
 identification counts.}\label{fig:ga-agent}
+\end{figure}
+
+
+\end{minipage}
+\end{lrbox}
+\ifdim\dimexpr\ht\templatepaperfrontmatterbox+\dp\templatepaperfrontmatterbox\relax>\textheight
+\PackageError{paperfrontmatter}{paper.frontmatter page overflow}{Shorten the authored region; text is never shrunk}
+\fi
+\noindent\usebox{\templatepaperfrontmatterbox}
+\clearpage
+
+
+\clearpage
+\begin{lrbox}{\templatepaperfrontmatterbox}
+\begin{minipage}{\textwidth}
+
+\section*{Graphical abstract III --- Identifying a simulated
+opponent}\label{graphical-abstract-iii-identifying-a-simulated-opponent}
+
+\begin{figure}[H]
+\centering
+\pandocbounded{\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,alt={Identifiability and the value of probing (E17). (a) As the typed policies converge, mean pairwise Jensen--Shannon divergence between reply distributions falls on a fixed set of positions. (b) Dots compare the posterior mass on the true type with and without a strong information gain term. The paired games share opening, color, type and seed within each shrinkage level. Only the unshrunk case has an interval wholly above zero.}]{../figures/ga_probing.png}}
+\caption{Identifiability and the value of probing (E17). (a) As the
+typed policies converge, mean pairwise Jensen--Shannon divergence
+between reply distributions falls on a fixed set of positions. (b) Dots
+compare the posterior mass on the true type with and without a strong
+information gain term. The paired games share opening, color, type and
+seed within each shrinkage level. Only the unshrunk case has an interval
+wholly above zero.}\label{fig:ga-probing}
+\end{figure}
+
+
+\end{minipage}
+\end{lrbox}
+\ifdim\dimexpr\ht\templatepaperfrontmatterbox+\dp\templatepaperfrontmatterbox\relax>\textheight
+\PackageError{paperfrontmatter}{paper.frontmatter page overflow}{Shorten the authored region; text is never shrunk}
+\fi
+\noindent\usebox{\templatepaperfrontmatterbox}
+\clearpage
+
+
+\clearpage
+\begin{lrbox}{\templatepaperfrontmatterbox}
+\begin{minipage}{\textwidth}
+
+\section*{Graphical abstract IV --- Search effort and playing
+strength}\label{graphical-abstract-iv-search-effort-and-playing-strength}
+
+\begin{figure}[H]
+\centering
+\pandocbounded{\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,alt={Rated play against search effort (E13 and E14). Panel (a) gives internal Elo against feature evaluations per move for the depth family and the depth-by-width grid, alongside measured search effort. Panel (b) compares the best-minus-worst internal Elo over the values tested for each dimension, with bootstrap intervals. Panel (c) shows the frontier of rated configurations by point estimate and feature-call cost. The random mover is the rating anchor. The frontier describes the sampled configurations and their fixed opponents.}]{../figures/ga_strength.png}}
+\caption{Rated play against search effort (E13 and E14). Panel (a) gives
+internal Elo against feature evaluations per move for the depth family
+and the depth-by-width grid, alongside measured search effort. Panel (b)
+compares the best-minus-worst internal Elo over the values tested for
+each dimension, with bootstrap intervals. Panel (c) shows the frontier
+of rated configurations by point estimate and feature-call cost. The
+random mover is the rating anchor. The frontier describes the sampled
+configurations and their fixed opponents.}\label{fig:ga-strength}
 \end{figure}
 
 
@@ -408,10 +467,11 @@ chess engines provide context from other studies.
 
 \subsection{Organisation of the study}\label{sec:intro-organisation}
 
-Two orientation figures show chess as a family of GNN documents
-(fig.~\ref{fig:ga-models}) and trace how the full-board agent chooses a
-move (fig.~\ref{fig:ga-agent}). The rating section places the summary of
-search effort and performance beside the experimental evidence
+The opening figures connect chess as a family of GNN documents
+(fig.~\ref{fig:ga-models}) to the full-board agent's choice of move
+(fig.~\ref{fig:ga-agent}). The next pair separates the evidence for
+learning an opponent's type (fig.~\ref{fig:ga-probing}) from the
+comparison of search cost and playing strength
 (fig.~\ref{fig:ga-strength}).
 
 The paper moves from specification to behaviour to cost and strength.
@@ -2163,18 +2223,9 @@ point estimate. The ordering is conditional on this opponent pool and
 opening schedule.}\label{fig:elo-ladder}
 \end{figure}
 
-\begin{figure}
-\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Rated play against search effort (E13 and E14). Panel (a) gives internal Elo against feature evaluations per move for the depth family and the depth-by-width grid, alongside measured search effort. Panel (b) compares the best-minus-worst internal Elo over the values tested for each dimension, with bootstrap intervals. Panel (c) shows the frontier of rated configurations by point estimate and feature-call cost. The random mover is the rating anchor. The frontier describes the sampled configurations and their fixed opponents.}]{../figures/ga_strength.png}}
-\caption{Rated play against search effort (E13 and E14). Panel (a) gives
-internal Elo against feature evaluations per move for the depth family
-and the depth-by-width grid, alongside measured search effort. Panel (b)
-compares the best-minus-worst internal Elo over the values tested for
-each dimension, with bootstrap intervals. Panel (c) shows the frontier
-of rated configurations by point estimate and feature-call cost. The
-random mover is the rating anchor. The frontier describes the sampled
-configurations and their fixed opponents.}\label{fig:ga-strength}
-\end{figure}
+The opening comparison (fig.~\ref{fig:ga-strength}) places these
+internal ratings alongside the cost of evaluating moves across the
+search grid.
 
 \subsection{How adjudicated games affect internal
 ratings}\label{sec:ratings-adjudication}

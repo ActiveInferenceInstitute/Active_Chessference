@@ -707,7 +707,7 @@ games use the model’s shared anchors.</p>
 <h2 data-number="11.2" id="sec:ratings-ladder"><span
 class="header-section-number">11.2</span> Internal rating ladder and
 bootstrap uncertainty</h2>
-<p>The ladder is in fig. <a href="#fig:elo-ladder">25</a>. Search depth
+<p>The ladder is in fig. <a href="#fig:elo-ladder">27</a>. Search depth
 separates the field first: the horizon-one agent rates 630 [568, 709]
 and the horizon-two agent 928 [858, 1021], above every baseline and
 typed opponent; the typed tactician, the strongest of those, rates 420.
@@ -724,13 +724,13 @@ reach. The plan hierarchy costs strength (838). The theory-of-mind agent
 rates 964. The cognition and ablation players met only three anchors, so
 their intervals are wide and their places relative to horizons three and
 four are inferred rather than played. The raw results behind the ladder
-are in fig. <a href="#fig:score-matrix">24</a>: every pairing’s mean
+are in fig. <a href="#fig:score-matrix">26</a>: every pairing’s mean
 score, and the schedule’s structure, a round robin among the core
 players and three anchors for the rest.</p>
 <figure id="fig:score-matrix">
-<a class="figure-full-size-link" href="../figures/score_matrix.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 24, Observed scores behind the ladder (E12)."><img src="../figures/score_matrix.png"
+<a class="figure-full-size-link" href="../figures/score_matrix.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 26, Observed scores behind the ladder (E12)."><img src="../figures/score_matrix.png"
 alt="A heatmap of row-player mean scores against column players, ordered by recorded rating. Played cells print the empirical value, including 0.50 for even scores. Hatched cells with a dash mark pairings without games." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 24: Observed scores behind the
+<figcaption>Figure 26: Observed scores behind the
 ladder (E12). Each played cell gives the mean score of the row player
 against the column player over the fixed openings and both colours. A
 win is one point and a draw is half a point. The scale is centred at an
@@ -739,9 +739,9 @@ Hatched cells show pairings without games. Players follow the recorded
 rating order.</figcaption>
 </figure>
 <figure id="fig:elo-ladder">
-<a class="figure-full-size-link" href="../figures/elo_ladder.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 25, Internal Elo ladder of the rated pool (E12)."><img src="../figures/elo_ladder.png"
+<a class="figure-full-size-link" href="../figures/elo_ladder.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 27, Internal Elo ladder of the rated pool (E12)."><img src="../figures/elo_ladder.png"
 alt="A horizontal interval plot of fourteen players sorted by internal Elo, each with a dot at its rating and a bar for its 95% bootstrap interval. From the top: the metareasoning agent near 1050, horizons four and three near 980, the theory-of-mind agent, the KL-risk ablation, horizon two and the no-epistemic ablation between about 930 and 970, the hierarchy agent near 840, horizon one near 630, the typed tactician near 420, the greedy player near 300, the positional and materialist typed opponents near 230 and 190, and the random mover at zero. Colours mark baselines, typed opponents, the depth family, the cognition family and the ablations." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 25: Internal Elo ladder of the
+<figcaption>Figure 27: Internal Elo ladder of the
 rated pool (E12). Dots show point ratings and lines show 95% bootstrap
 intervals from games resampled within pairings, with the random mover
 fixed at zero. Markers identify baselines, typed opponents, depth
@@ -749,25 +749,15 @@ configurations, cognition configurations, and ablations. The
 metareasoning agent has the highest point estimate. The ordering is
 conditional on this opponent pool and opening schedule.</figcaption>
 </figure>
-<figure id="fig:ga-strength">
-<a class="figure-full-size-link" href="../figures/ga_strength.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 26, Rated play against search effort (E13 and E14)."><img src="../figures/ga_strength.png"
-alt="A square infographic. Four headline boxes read: +299 Elo from a second ply for 39 times the positions; +46 and +5.5 from a third and fourth ply; 382 Elo swing across planning depth while the other four dimensions&#x27; intervals include zero; 1,046 Elo for metareasoning, 4 below the best at 73% of its cost. Panel a plots internal Elo against positions evaluated per move on a log axis, rising steeply from h1 near 620 to h2 near 930 and flattening around 1000 for the horizon-3 and horizon-4 beam cells, with a dashed pooled quadratic, and beneath it a cost ladder of horizontal bands from 28 to 16,608 positions. Panel b is a bar chart of best-minus-worst Elo per dimension: planning depth 382, future-choice precision 105, epistemic weight 94, evaluation preference 59 and anticipated belief updates 23, with intervals. Panel c is a step-shaped Elo-cost frontier over 23 configurations from h1 to metareasoning and h3 with beams 2/2 and precision 64." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 26: Rated play against search
-effort (E13 and E14). Panel (a) gives internal Elo against feature
-evaluations per move for the depth family and the depth-by-width grid,
-alongside measured search effort. Panel (b) compares the
-best-minus-worst internal Elo over the values tested for each dimension,
-with bootstrap intervals. Panel (c) shows the frontier of rated
-configurations by point estimate and feature-call cost. The random mover
-is the rating anchor. The frontier describes the sampled configurations
-and their fixed opponents.</figcaption>
-</figure>
+<p>The opening comparison (fig. <a href="index.html#fig:ga-strength">4</a>) places
+these internal ratings alongside the cost of evaluating moves across the
+search grid.</p>
 <h2 data-number="11.3" id="sec:ratings-adjudication"><span
 class="header-section-number">11.3</span> How adjudicated games affect
 internal ratings</h2>
 <p>The material rule decides how unfinished games contribute to the
 ratings. The comparison in fig. <a
-href="#fig:elo-adjudication-sensitivity">27</a> refits the same pool
+href="#fig:elo-adjudication-sensitivity">28</a> refits the same pool
 under the recorded rule, with capped games scored as draws, and with
 those games omitted. Without the adjudicated games the horizon-two agent
 rates 767 and the metareasoning agent 887. Scoring them all as draws
@@ -777,9 +767,9 @@ the declared horizon-two and no-epistemic agents. Omitting capped games
 changes the set of games in the fit. The refits show how the treatment
 of unfinished games affects the recorded comparison.</p>
 <figure id="fig:elo-adjudication-sensitivity">
-<a class="figure-full-size-link" href="../figures/elo_adjudication_sensitivity.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 27, Rating sensitivity to material adjudication (E12)."><img src="../figures/elo_adjudication_sensitivity.png"
+<a class="figure-full-size-link" href="../figures/elo_adjudication_sensitivity.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 28, Rating sensitivity to material adjudication (E12)."><img src="../figures/elo_adjudication_sensitivity.png"
 alt="Fourteen player rows compare internal Elo with material adjudication, with capped games scored as draws, and with capped games omitted. Three markers show each set of point ratings on the same scale. Lines span the three values within a row. The random mover remains at zero. The metareasoning agent has the highest point value in all three fits, and some intermediate ranks change." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 27: Rating sensitivity to material
+<figcaption>Figure 28: Rating sensitivity to material
 adjudication (E12). Each row gives the internal Elo point rating for one
 player under the recorded material rule, with every capped game scored
 as a draw, and with capped games omitted. Rows follow the recorded
@@ -791,7 +781,7 @@ to the scoring rule for this schedule.</figcaption>
 class="header-section-number">11.4</span> Internal strength against
 search effort</h2>
 <p>Across the depth family, internal Elo grows with the logarithm of the
-positions evaluated per move (fig. <a href="#fig:elo-scaling">28</a>). A
+positions evaluated per move (fig. <a href="#fig:elo-scaling">29</a>). A
 weighted line gains 150 Elo per decade [125, 181], or 45 per doubling
 [38, 54], and 124 per ply of horizon [100, 154]. Against wall time the
 slope is 147 Elo per decade. Over all 9 GNN configurations, the
@@ -811,9 +801,9 @@ predicts the measured cost of these players closely: for horizon three
 it gives 5934 positions per move against 6555 measured, and for horizon
 four 7680 against 7334.</p>
 <figure id="fig:elo-scaling">
-<a class="figure-full-size-link" href="../figures/elo_scaling.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 28, Internal Elo against positions evaluated per agent move"><img src="../figures/elo_scaling.png"
+<a class="figure-full-size-link" href="../figures/elo_scaling.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 29, Internal Elo against positions evaluated per agent move"><img src="../figures/elo_scaling.png"
 alt="A scatter plot of internal Elo against positions evaluated per move on a log axis from about twenty to ten thousand. The indigo depth family runs from horizon one near 630 through horizon two near 930 to horizons three and four near 980, with a straight fit line and shaded band and a step line that flattens after horizon two. Cognition and ablation agents in other colours and markers cluster near a thousand positions; the metareasoning agent sits highest near 1,050 at about 2,600 positions." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 28: Internal Elo against positions
+<figcaption>Figure 29: Internal Elo against positions
 evaluated per agent move (log scale) for every GNN player (E13). The
 depth family (indigo) carries a weighted linear fit with its 95%
 bootstrap band and a step line through its horizons; other players are

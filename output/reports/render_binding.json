@@ -5,39 +5,39 @@
       "sha256": "778037f7604fc60a5c1ead4a6bd986f5c8bf04cc4c529bec5d45d9c7adc7019b"
     },
     "output/pdf/active_chessference_combined.pdf": {
-      "bytes": 13499179,
-      "sha256": "7a2e9568f5aca699493b441e60e42597c4e312a456df96b8184de6cea2fca6c0"
+      "bytes": 13693239,
+      "sha256": "b6fb0708d8d23ebfea09f3fbba6280a22c717b6b3caef8fc16ad248655a03d2a"
     },
     "output/reports/hydration_receipt.json": {
       "bytes": 1403985,
-      "sha256": "9736ab7866657339a47d1f7c1417f82fed9a6a11a56db3932557374aa8dda4f2"
+      "sha256": "eba245627b0623269b144b28b052ba8fc1d0dfaf18796b1c3ae64761f18833c6"
     },
     "output/reports/rendered_provenance.json": {
-      "bytes": 9133,
-      "sha256": "1304bc54c8550e548ad562ef286fe7389027cad888727c5a65c47709f1bf63fc"
+      "bytes": 9767,
+      "sha256": "6f843e3c8dee7bd8c91c28618a720caddcebe326ef8d52b956d4ebe6b285eab2"
     },
     "output/web/index.html": {
-      "bytes": 323341,
-      "sha256": "592ed4bc9b17b9b7839730084d13f03600ab9ee058e9b70c518595bc526ade27"
+      "bytes": 325227,
+      "sha256": "d9a222f6f7d815cf51f89363470c9c3f7e80cf291b5ddac7f7a36e0a36f8941c"
     }
   },
-  "manuscript_date": "2026-12-12",
+  "manuscript_date": "2026-12-03",
   "movement_since_previous": {
     "commits": [],
     "commits_since": 0,
     "commits_truncated": false,
     "previous_reachable": true,
-    "previous_receipt_sha256": "ad714b8053b0cfa3d2e76d4e365f504298932618b536cdf11cdcc68cd41151ff",
-    "previous_source_commit": "874962a8a41693f37a1d25ce1fe654335996c91c"
+    "previous_receipt_sha256": "d7bae7f9998500adcae313fa6ab497a92bfbe592b445fc6dd46b207f773918cd",
+    "previous_source_commit": "17eb05b25c4b7785589ddba0989e2035458601ea"
   },
   "project": "working/active_chessference",
-  "receipt_sha256": "1304bc54c8550e548ad562ef286fe7389027cad888727c5a65c47709f1bf63fc",
+  "receipt_sha256": "6f843e3c8dee7bd8c91c28618a720caddcebe326ef8d52b956d4ebe6b285eab2",
   "schema_version": "manuscript-render-binding-v1",
-  "source_commit": "874962a8a41693f37a1d25ce1fe654335996c91c",
-  "source_commit_subject": "Refresh the complexity figure bibliography label",
-  "source_commit_time_utc": "2026-12-12T20:15:56Z",
-  "source_date_epoch": "1797106556",
-  "source_tree": "44caf57c085ea8a8f7855855d4dd9df74bd5ba26",
+  "source_commit": "17eb05b25c4b7785589ddba0989e2035458601ea",
+  "source_commit_subject": "Connect opponent identifiability and search cost in four graphical abstracts",
+  "source_commit_time_utc": "2026-12-13T02:32:56Z",
+  "source_date_epoch": "1797129176",
+  "source_tree": "12d7663a8f06fbbe7c74b15f303693d093d63d0c",
   "stages": [
     "render",
     "validate",
