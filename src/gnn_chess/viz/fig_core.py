@@ -105,7 +105,7 @@ def draw_board(
     position: Any,
     arrows: list[tuple[Any, float]] | None = None,
     *,
-    cmap: str = "viridis_r",
+    cmap: str = style.G_CMAP,
     vmin: float = 0.0,
     vmax: float = 1.0,
     colours: Sequence[str] | None = None,
@@ -297,7 +297,7 @@ def delta_bars(ax: Any, position: Any, evaluations: list[Any], top: int = 8) -> 
     ax.set_yticks(y, labels)
     ax.tick_params(axis="y", length=0)
     chosen = ax.get_yticklabels()[0]
-    chosen.set_color("#B07800")
+    chosen.set_color("#A01010")
     chosen.set_fontweight("bold")
     ax.set_ylim(-0.6, len(rows) - 0.4)
     ax.spines["left"].set_visible(False)
@@ -839,7 +839,8 @@ FIGURES: tuple[Figure, ...] = (
     ),
     Figure(
         "board_arrows",
-        "The five lowest-G moves drawn on the board, ranked by G, with the chosen move in orange.",
+        "The five lowest-G moves drawn on the board, ranked by G, "
+        "with the chosen move in bright red.",
         build_board_arrows,
     ),
     Figure(

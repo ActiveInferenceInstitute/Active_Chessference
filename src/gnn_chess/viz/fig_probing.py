@@ -3,7 +3,7 @@
 Two figures read the receipt (``output/results.json``): how distinguishable
 the shrunk types are and what weighting the information gain buys in
 identification and score, and what it costs in changed decisions and expected
-cost. Epistemic quantities are green and pragmatic costs rose, as everywhere.
+cost. Epistemic quantities are dark red and pragmatic costs dark grey, as everywhere.
 """
 
 from __future__ import annotations
@@ -306,11 +306,11 @@ FIGURES = (
         "E17: (a) distinguishability of the opponent types against the shrinkage s of their "
         "weights toward the mean, in nats per opponent reply on a log scale: the mean "
         "Jensen-Shannon divergence between the three typed hypotheses (black), the information "
-        "a reply carries about the type under a uniform prior on them (green) and the probing "
+        "a reply carries about the type under a uniform prior on them (dark red) and the probing "
         "headroom, the most informative agent move's information minus the average move's "
         "(dotted), over 64 fixed positions; (b) the true type's mean posterior probability after "
         "each opponent move (0 to 20; the prior is 0.25) for omega = 0 (dashed grey) and "
-        "omega = 16 (solid green) at each s, with 95% bootstrap bands; (c) and (d) the paired "
+        "omega = 16 (solid dark red) at each s, with 95% bootstrap bands; (c) and (d) the paired "
         "benefit of omega = 1, 4, 16 over omega = 0 in the truth's posterior after 10 opponent "
         "moves and in score (points per game), with 95% bootstrap intervals. The s axis is "
         "spaced by log(1 - s); 96 games per (s, omega).",
@@ -321,7 +321,7 @@ FIGURES = (
         "E17: what weighting the information gain costs against the shrinkage s of the type "
         "weights (axis spaced by log(1 - s)): (a) the percentage of decisions where omega = 1, "
         "4, 16 chose differently from omega = 0 on the same evaluations; (b) the expected cost "
-        "paid (rose) and (c) the information about the type bought (green), in nats per "
+        "paid (dark grey) and (c) the information about the type bought (dark red), in nats per "
         "decision; means over 96 games per (s, omega) with 95% bootstrap intervals.",
         _cost,
     ),

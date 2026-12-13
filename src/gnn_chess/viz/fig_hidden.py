@@ -53,7 +53,7 @@ def kriegspiel_belief(results: dict[str, Any], out: Path) -> list[Path]:
                     (file - 0.5, rank - 0.5),
                     1,
                     1,
-                    facecolor="#f3f3f0" if (file + rank) % 2 == 0 else "white",
+                    facecolor="#F3F3F3" if (file + rank) % 2 == 0 else "white",
                     linewidth=0,
                     zorder=0,
                 )

@@ -170,7 +170,7 @@ def _scores(results: dict[str, Any], out: Path) -> list[Path]:
     uniform = played.size > 0 and bool(np.all(played == played[0]))
     fig, ax = style.subplots(height=6.45)
     ax.set_facecolor("#f4f4f4")
-    image = ax.imshow(np.ma.masked_invalid(m), cmap="RdBu", vmin=0, vmax=1)
+    image = ax.imshow(np.ma.masked_invalid(m), cmap=style.SIGNED_CMAP, vmin=0, vmax=1)
     for i in range(len(order)):
         for j in range(len(order)):
             if np.isnan(m[i, j]):
