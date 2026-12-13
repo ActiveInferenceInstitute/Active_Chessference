@@ -33,7 +33,7 @@
 
 # Graphical abstract II: from legal moves to planning and opponent inference {.unnumbered .unlisted}
 
-![How the full-board agent scores moves and updates beliefs. (a) Expected free energy combines outcome and evaluation costs, subtracts information gain, and adds continuation for deeper plans. A softmax gives the policy over legal moves. (b) The three-ply trace follows Qe5 through two retained replies, updates the type belief within each branch, and scores the continuations. At this depth Qg5 ranks first. (c) The declared two-ply agent selects Qe5. The bars decompose the leading scores relative to Qe5 and show its forecast under the current type belief. (d) One seeded game's type posterior sits above the separate E5 identification counts.](../figures/ga_agent.png){#fig:ga-agent}
+![How the full-board agent scores moves and updates beliefs. (a) Predicted replies weight outcome and evaluation costs. Information about the opponent lowers the score $G$. The policy is proportional to $\exp(-\gamma G)$ under the uniform move prior. (b) The three-ply trace follows Qe5 through two retained replies, updates the type belief within each branch, and scores the continuations. At this depth Qg5 ranks first. (c) The declared two-ply agent selects Qe5. The cover gives the score difference between the runner-up and Qe5, in nats. The bars decompose the leading scores relative to Qe5 and show its forecast under the current type belief. (d) One seeded game's type posterior sits above the separate E5 identification counts.](../figures/ga_agent.png){#fig:ga-agent}
 
 ```{=latex}
 % template-paper-frontmatter-end:2
@@ -586,7 +586,7 @@ Black decides. Dark cells are moves that let the opponent force a loss. Where
 several slots share the lowest value they lead to equally fast outcomes under
 the model, and the agent takes the first.
 
-![Exact Hexapawn policy for Black (M0): the expected free energy $G$ (nats, shading) of each legal-move slot in each Black decision state at the first planning step, from exact backward induction; the chosen minimum-$G$ slot is marked in orange and slots beyond the legal list are hatched. Rows are positions in compact board notation, split over two columns. The values are those of the declared model, not estimates.](../figures/hexapawn_policy.png){#fig:hexapawn-policy}
+![Exact Hexapawn policy for Black (M0): the expected free energy $G$ (nats, shading) of each legal-move slot in each Black decision state at the first planning step, from exact backward induction; the chosen minimum-$G$ slot is marked in bright red and slots beyond the legal list are hatched. Rows are positions in compact board notation, split over two columns. The values are those of the declared model, not estimates.](../figures/hexapawn_policy.png){#fig:hexapawn-policy}
 
 ![Exact Hexapawn agents (M0) against a uniform and a perfect opponent, 500 games per bar; grey bars are against the uniform opponent and black bars against the perfect one. Because Hexapawn is a second-player win, the black agent wins every game and the white agent's empty bar against perfect play is the solved value, not a failure.](../figures/hexapawn_results.png){#fig:hexapawn}
 
@@ -715,7 +715,12 @@ G_2(x,u,q)=\sum_r m_q(r\mid x')L(F(x',r))
              -\omega I_q(K;R\mid x,u).
 $$ {#eq:fullboard}
 
-The declared agent uses $\omega=1$.
+The declared agent uses $\omega=1$. For two candidate moves $u$ and $v$
+under the uniform habit, the posterior log odds of $u$ against $v$ are
+$\gamma[G(v)-G(u)]$. The cover reports this score difference before
+precision scaling. It compares actions at the same root. The separate
+heuristic forecast conditions on the selected move and estimates the
+outcome of play. The score gap alone gives no win probability.
 For horizons beyond 2 plies, the expected continuation supplies
 the downstream costs. It averages recursively evaluated own moves under a
 softmax and carries the posterior from each retained reply into that branch.
@@ -811,7 +816,7 @@ player, with 0 illegal moves in 652 re-checked plies.
 These opponents are synthetic and the counts are not ratings; ratings are in
 @sec:ratings.
 
-![Why the agent chose its move, in three positions: the expected free energy of the eight lowest-G candidates, as differences from the chosen move (orange label). Rose bars are differences in expected cost, green bars the negated difference in information gain about the opponent's type, and the black tick the total difference in G. Pragmatic cost decides all three positions; the epistemic term is visible but small, and largest in the queen-en-prise position.](../figures/efe_decomposition.png){#fig:decomposition}
+![Why the agent chose its move, in three positions: the expected free energy of the eight lowest-G candidates, as differences from the chosen move (bright red label). Dark grey bars are differences in expected cost, dark red bars the negated difference in information gain about the opponent's type, and the black tick the total difference in G. Pragmatic cost decides all three positions; the epistemic term is visible but small, and largest in the queen-en-prise position.](../figures/efe_decomposition.png){#fig:decomposition}
 
 ![The opponent-type posterior after each observed opponent move, in one seeded game against each synthetic type (panel titles), updated by Bayes' rule with the reply likelihood of @eq:reply. The true type's line is drawn thicker and the dotted line marks the uniform prior. The uniform, positional and tactical types are identified within a few moves; the materialist game ends in mate before that type separates from the positional one, because the two differ only when material is at stake.](../figures/opponent_posteriors.png){#fig:posteriors}
 
@@ -910,7 +915,7 @@ the structural prior that makes noisy perception decodable. The confusion
 matrix is synthetic and is not measured from any real board-recognition
 system. The noise level is swept in @fig:perception.
 
-![Decoding the opponent's reply from a noisy camera (E9, M10): reply identification accuracy (a) and posterior on the opponent's true type (b) against the per-square misread probability. Naive per-square decoding (grey, dashed) degrades quickly; the model's exact posterior over legal replies (indigo) stays accurate, because the rules of chess act as a structural prior on what the camera can have seen. The confusion matrix is synthetic.](../figures/perception_e9.png){#fig:perception}
+![Decoding the opponent's reply from a noisy camera (E9, M10): reply identification accuracy (a) and posterior on the opponent's true type (b) against the per-square misread probability. Naive per-square decoding (grey, dashed) degrades quickly; the model's exact posterior over legal replies (charcoal) stays accurate, because the rules of chess act as a structural prior on what the camera can have seen. The confusion matrix is synthetic.](../figures/perception_e9.png){#fig:perception}
 
 
 # When deeper search and information-seeking moves help {#sec:cognition}
@@ -1026,7 +1031,7 @@ little extra identification speed. Whether probing pays off against
 opponents whose types are harder to distinguish is tested next
 (@sec:probing-distinguishability).
 
-![Probing (E6): the full-board agent with the opponent-type information gain in $G$ (green) and with it excluded (rose). (a) Mean drop in the entropy of the type posterior per opponent move, in nats; (b) the median number of opponent moves before the posterior's mode is the true type, against each synthetic type. Synthetic opponents only; the effect of probing against harder-to-distinguish types is not measured.](../figures/e06_probing.png){#fig:probing}
+![Probing (E6): the full-board agent with the opponent-type information gain in $G$ (dark red) and with it excluded (dark grey). (a) Mean drop in the entropy of the type posterior per opponent move, in nats; (b) the median number of opponent moves before the posterior's mode is the true type, against each synthetic type. Synthetic opponents only; the effect of probing against harder-to-distinguish types is not measured.](../figures/e06_probing.png){#fig:probing}
 
 Two features of the setting predict a small effect. The information gain
 is the mutual information between type and reply [@lindley1956measure], so
@@ -1142,7 +1147,7 @@ Kriegspiel (@sec:hidden).
 
 ![Probing as synthetic opponent types converge (E17). Panel (a) shows mean pairwise Jensen–Shannon divergence, information under an equal prior over typed opponents, and probing headroom on fixed reference positions, in nats per reply on a log scale. Shrinkage ticks in panels (a), (c), and (d) are spaced by $-\log_{10}(1-s)$. Panel (b) shows the mean posterior of the true type by observed replies, with 95% bands for the reference and strongest weight. Panel (c) shows the change at ten replies relative to the reference. Panel (d) gives the change in game points. Each contrast uses matched opening, colour, true type, and seed within shrinkage. Intervals are unadjusted 95% bootstrap intervals. The highest-shrinkage posterior gain at the middle weight is exploratory, and all score intervals include zero.](../figures/probing_distinguishability.png){#fig:probing-distinguishability}
 
-![What probing costs (E17), against the shrinkage $s$ with ticks spaced by $-\log_{10}(1-s)$. Panel (a) shows the share of decisions on which each epistemic weight chose differently from $\omega$ = 0 on the same evaluations. Panels (b) and (c) show the expected cost paid (rose) and the expected information about the type bought (green), in nats per decision, with 95% bootstrap intervals. Synthetic opponents under a matched model.](../figures/probing_cost.png){#fig:probing-cost}
+![What probing costs (E17), against the shrinkage $s$ with ticks spaced by $-\log_{10}(1-s)$. Panel (a) shows the share of decisions on which each epistemic weight chose differently from $\omega$ = 0 on the same evaluations. Panels (b) and (c) show the expected cost paid (dark grey) and the expected information about the type bought (dark red), in nats per decision, with 95% bootstrap intervals. Synthetic opponents under a matched model.](../figures/probing_cost.png){#fig:probing-cost}
 
 ### Paired forecast and game scores from archived games {#sec:probing-archived-scores}
 
@@ -1312,7 +1317,7 @@ not of the game it describes; the oracle replaces the tensor the estimator
 measures. For all packaged models, @fig:complexity-estimator places the
 estimator, the exact dense size and the bytes actually stored side by side.
 
-![What each packaged model costs to hold, on a log scale of bytes: the pinned GNN resource estimator's memory figure (indigo dots), the exact dense size of every declared tensor (hollow squares) and the bytes the document and its sidecars actually store (black bars). Where the three agree the model is held densely; for oracle-tier models the estimator now reads the declared dimension bounds and lands on the dense size of the declaration, while the document stores only the oracle handle; the endgame sidecars store a solved table far smaller than the dense transition they replace.](../figures/complexity_estimator.png){#fig:complexity-estimator}
+![What each packaged model costs to hold, on a log scale of bytes: the pinned GNN resource estimator's memory figure (charcoal dots), the exact dense size of every declared tensor (hollow squares) and the bytes the document and its sidecars actually store (black bars). Where the three agree the model is held densely; for oracle-tier models the estimator now reads the declared dimension bounds and lands on the dense size of the declaration, while the document stores only the oracle handle; the endgame sidecars store a solved table far smaller than the dense transition they replace.](../figures/complexity_estimator.png){#fig:complexity-estimator}
 
 ## Branching factors and game length in the recorded games {#branching-and-game-length}
 
@@ -1337,7 +1342,7 @@ in @fig:complexity-ladder.
 
 ![Branching and game length (C1). Panel (a) compares the share of sampled positions by number of legal moves in seeded random play and full-board self-play. The independent python-chess replay of the random games coincides with their plotted distribution. In this sample the self-play distribution is shifted toward more legal moves. Panel (b) shows the distribution of random game length in plies under the recorded termination cap.](../figures/complexity_branching.png){#fig:complexity-branching}
 
-![Orders of magnitude on one logarithmic axis: what is enumerated or solved here (Hexapawn, the three endgames, the Kriegspiel joint state), what the full-board and minichess documents declare, the self-play game tree, and the cited estimates of legal positions and game-tree size. Indigo bars are measured or computed here, grey bars are cited, and hatched hollow bars are dense tensors the representation never builds; the oracle replaces the largest of them.](../figures/complexity_ladder.png){#fig:complexity-ladder}
+![Orders of magnitude on one logarithmic axis: what is enumerated or solved here (Hexapawn, the three endgames, the Kriegspiel joint state), what the full-board and minichess documents declare, the self-play game tree, and the cited estimates of legal positions and game-tree size. Charcoal bars are measured or computed here, grey bars are cited, and hatched hollow bars are dense tensors the representation never builds; the oracle replaces the largest of them.](../figures/complexity_ladder.png){#fig:complexity-ladder}
 
 ## Positions evaluated across depths and beam widths {#what-planning-costs}
 
@@ -1529,7 +1534,7 @@ horizon three it gives 5934 positions per move against
 6555 measured, and for horizon four
 7680 against 7334.
 
-![Internal Elo against positions evaluated per agent move (log scale) for every GNN player (E13). The depth family (indigo) carries a weighted linear fit with its 95% bootstrap band and a step line through its horizons; other players are drawn in their group colour and marker. The step line shows the concavity the linear fit averages over: the second ply buys most of the gain and later plies little.](../figures/elo_scaling.png){#fig:elo-scaling}
+![Internal Elo against positions evaluated per agent move (log scale) for every GNN player (E13). The depth family (charcoal) carries a weighted linear fit with its 95% bootstrap band and a step line through its horizons; other players are drawn in their group colour and marker. The step line shows the concavity the linear fit averages over: the second ply buys most of the gain and later plies little.](../figures/elo_scaling.png){#fig:elo-scaling}
 
 
 # Sensitivity to search depth, beam width, and model assumptions {#sec:dimensions}
@@ -1613,9 +1618,9 @@ positions per move) to the horizon-three configurations with beams of two
 (@fig:efficiency-frontier). Deciding when to search deeper buys nearly as much
 as searching deeper everywhere, at a fraction of the cost. For board-game agents, compute spent on training trades off against compute spent on search at play time [@jones2021scaling]. The frontier here is the corresponding trade at play time alone, between depth, width and selective deepening. Over this range it favours a third ply with narrow beams, or a third ply bought only where it is expected to pay.
 
-![The horizon-and-beam grid on the Elo-cost plane (E14), with every rating refitted jointly with E12: internal Elo against positions evaluated per move (log scale). Horizons are a light-to-dark indigo ramp; horizon three (circles) and horizon four (squares) are each joined across widening beams, with beams labelled at each point; dotted lines join equal beams one ply apart; ringed points lie on the grid's Elo-cost frontier; the dashed curve is the pooled quadratic in log cost. Strength rises steeply to the second ply and flattens after; at horizon three the widest beams rate lowest.](../figures/grid_cost_plane.png){#fig:grid-cost-plane}
+![The horizon-and-beam grid on the Elo-cost plane (E14), with every rating refitted jointly with E12: internal Elo against positions evaluated per move (log scale). Horizons are a light-to-charcoal ramp; horizon three (circles) and horizon four (squares) are each joined across widening beams, with beams labelled at each point; dotted lines join equal beams one ply apart; ringed points lie on the grid's Elo-cost frontier; the dashed curve is the pooled quadratic in log cost. Strength rises steeply to the second ply and flattens after; at horizon three the widest beams rate lowest.](../figures/grid_cost_plane.png){#fig:grid-cost-plane}
 
-![Elo gained by one more ply at equal beams (dark indigo) and by doubled beams at equal horizon (light blue), with 95% bootstrap intervals and the ratio of positions evaluated (E14). No added fourth ply separates from zero; widening the beams at horizon three from four to eight is the one contrast whose interval lies wholly below zero.](../figures/grid_contrasts.png){#fig:grid-contrasts}
+![Elo gained by one more ply at equal beams (charcoal) and by doubled beams at equal horizon (light grey), with 95% bootstrap intervals and the ratio of positions evaluated (E14). No added fourth ply separates from zero; widening the beams at horizon three from four to eight is the one contrast whose interval lies wholly below zero.](../figures/grid_contrasts.png){#fig:grid-contrasts}
 
 ![Every searching configuration of the full-board model on the Elo-cost plane (E14), coloured by group with 95% bootstrap intervals; configurations off the frontier are small and faded. The step line is the frontier of configurations that no other beats at equal or lower cost; the metareasoning agent and horizon three with narrow beams lie on it, while deeper or wider configurations to the right buy no more strength.](../figures/efficiency_frontier.png){#fig:efficiency-frontier}
 
@@ -1693,7 +1698,7 @@ evaluations, would tell the laws apart.
 \clearpage
 ```
 
-![Four laws of internal Elo against positions evaluated per move (log scale), fitted to the depth-and-width configurations (top row) and to every searching configuration (bottom row) (E15). Points are ratings with 95% intervals (indigo: the depth family; grey squares: other configurations); each panel's law is drawn with its 95% bootstrap band and the other laws in light grey; dotted lines mark ninety per cent of a saturating law's fitted gain, and shaded margins lie beyond the observed costs. Each panel reports the law's Akaike weight and the share of replicates selecting it.](../figures/scaling_forms.png){#fig:scaling-forms}
+![Four laws of internal Elo against positions evaluated per move (log scale), fitted to the depth-and-width configurations (top row) and to every searching configuration (bottom row) (E15). Points are ratings with 95% intervals (charcoal: the depth family; grey squares: other configurations); each panel's law is drawn with its 95% bootstrap band and the other laws in light grey; dotted lines mark ninety per cent of a saturating law's fitted gain, and shaded margins lie beyond the observed costs. Each panel reports the law's Akaike weight and the share of replicates selecting it.](../figures/scaling_forms.png){#fig:scaling-forms}
 
 ![Marginal value of compute: Elo per doubling of positions evaluated against positions evaluated per move, for each fitted law with its 95% bootstrap band, on the depth-and-width configurations (a) and every searching configuration (b) (E15). Diamonds are the measured depth steps from E14 with their intervals. The quadratic and power laws agree that a doubling is worth tens of Elo at the cost of one ply and close to nothing at the cost of three; the logistic concentrates all of its gain in the cost gap between one and two plies.](../figures/marginal_returns.png){#fig:marginal-returns}
 

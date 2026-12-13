@@ -745,11 +745,19 @@ G_2(x,u,q)=\sum_r m_q(r\mid x&#39;)L(F(x&#39;,r))
              -\omega I_q(K;R\mid x,u).
 \qquad{(6)}\]</span></span></p>
 <p>The declared agent uses <span
-class="math inline">\(\omega=1\)</span>. For horizons beyond 2 plies,
-the expected continuation supplies the downstream costs. It averages
-recursively evaluated own moves under a softmax and carries the
-posterior from each retained reply into that branch. The finite
-recursion is given in eq. <a href="index.html#eq:beam-recursion">11</a>.</p>
+class="math inline">\(\omega=1\)</span>. For two candidate moves <span
+class="math inline">\(u\)</span> and <span
+class="math inline">\(v\)</span> under the uniform habit, the posterior
+log odds of <span class="math inline">\(u\)</span> against <span
+class="math inline">\(v\)</span> are <span
+class="math inline">\(\gamma[G(v)-G(u)]\)</span>. The cover reports this
+score difference before precision scaling. It compares actions at the
+same root. The separate heuristic forecast conditions on the selected
+move and estimates the outcome of play. The score gap alone gives no win
+probability. For horizons beyond 2 plies, the expected continuation
+supplies the downstream costs. It averages recursively evaluated own
+moves under a softmax and carries the posterior from each retained reply
+into that branch. The finite recursion is given in eq. <a href="index.html#eq:beam-recursion">11</a>.</p>
 <p>The reply beam keeps the replies most probable under the
 type-posterior mixture and renormalizes their weights for the
 continuation. Information gain continues to use all legal replies. At a
@@ -842,15 +850,15 @@ player, with 0 illegal moves in 652 re-checked plies. These opponents
 are synthetic and the counts are not ratings; ratings are in sec. <a href="index.html#sec:ratings">11</a>.</p>
 <figure id="fig:decomposition">
 <a class="figure-full-size-link" href="../figures/efe_decomposition.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 10, Why the agent chose its move, in three positions: the expected free energy of the eight…"><img src="../figures/efe_decomposition.png"
-alt="Three horizontal bar charts, one per position (start position, queen en prise, mate in one), each listing eight candidate moves with the chosen move at the top in orange. Rose bars show the difference in expected cost from the chosen move, green bars the negated difference in epistemic value, and a black tick the total difference in G. Differences grow down each list; the green bars are small, largest in the queen-en-prise position." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+alt="Three horizontal bar charts, one per position (start position, queen en prise, mate in one), each listing eight candidate moves with the chosen move at the top in bright red. Dark grey bars show the difference in expected cost from the chosen move, dark red bars the negated difference in epistemic value, and a black tick the total difference in G. Differences grow down each list; the dark red bars are small, largest in the queen-en-prise position." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
 <figcaption>Figure 10: Why the agent chose its move,
 in three positions: the expected free energy of the eight lowest-G
-candidates, as differences from the chosen move (orange label). Rose
-bars are differences in expected cost, green bars the negated difference
-in information gain about the opponent’s type, and the black tick the
-total difference in G. Pragmatic cost decides all three positions; the
-epistemic term is visible but small, and largest in the queen-en-prise
-position.</figcaption>
+candidates, as differences from the chosen move (bright red label). Dark
+grey bars are differences in expected cost, dark red bars the negated
+difference in information gain about the opponent’s type, and the black
+tick the total difference in G. Pragmatic cost decides all three
+positions; the epistemic term is visible but small, and largest in the
+queen-en-prise position.</figcaption>
 </figure>
 <figure id="fig:posteriors">
 <a class="figure-full-size-link" href="../figures/opponent_posteriors.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 11, The opponent-type posterior after each observed opponent move, in one seeded game against…"><img src="../figures/opponent_posteriors.png"

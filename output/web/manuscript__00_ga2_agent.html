@@ -172,6 +172,72 @@
       vertical-align: middle;
     }
   </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.loader = Object.assign({}, window.MathJax.loader, {paths: {mathjax: "assets/mathjax-4.0.0/mathjax"}});
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: new URL("assets/mathjax-4.0.0/newcm/chtml/woff2", document.baseURI).href,
+  dynamicPrefix: new URL("assets/mathjax-4.0.0/newcm/chtml/dynamic", document.baseURI).href
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "linebreak",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: true,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
+    window.MathJax.startup.defaultReady();
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. The default RERENDER
+            // state retains old container metrics and cannot reflow on zoom.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
+  }
+});
+</script>
+<script defer=""
+  type="text/javascript" src="assets/mathjax-4.0.0/mathjax/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
 
 <link data-template-favicon rel="icon" href="favicon.ico">
 
@@ -587,15 +653,18 @@ abstract II: from legal moves to planning and opponent inference</h1>
 <a class="figure-full-size-link" href="../figures/ga_agent.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 2, How the full-board agent scores moves and updates beliefs."><img src="../figures/ga_agent.png"
 alt="Panel a shows expected free energy as outcome and evaluation costs, minus information gain about the opponent type, plus continuation for deeper plans. The policy uses a softmax with precision 16. Panel b traces Qe5 at three plies with beam width two. Information gain is 0.61 nats and the retained replies f6 and Qa5 have beam weights 0.96 and 0.04. Each reply leads to an updated belief and two continuations. The three-ply ranking favours Qg5 at 14.44 nats. Panel c shows the declared two-ply agent&#x27;s leading moves and decomposes their scores relative to its choice, Qe5. Its model probabilities are win 0.605, draw 0.098, and loss 0.297 under the current type belief. Panel d shows one seeded game&#x27;s opponent-type posterior for twenty observed moves. The tactician probability rises from 0.58 to 0.97 after Qe5 and f6. Separate E5 cohort identification counts are uniform 8, materialist 7, positional 8, and tactician 8, each out of 8." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
 <figcaption>Figure 2: How the full-board agent scores
-moves and updates beliefs. (a) Expected free energy combines outcome and
-evaluation costs, subtracts information gain, and adds continuation for
-deeper plans. A softmax gives the policy over legal moves. (b) The
-three-ply trace follows Qe5 through two retained replies, updates the
-type belief within each branch, and scores the continuations. At this
-depth Qg5 ranks first. (c) The declared two-ply agent selects Qe5. The
-bars decompose the leading scores relative to Qe5 and show its forecast
-under the current type belief. (d) One seeded game’s type posterior sits
-above the separate E5 identification counts.</figcaption>
+moves and updates beliefs. (a) Predicted replies weight outcome and
+evaluation costs. Information about the opponent lowers the score <span
+class="math inline">\(G\)</span>. The policy is proportional to <span
+class="math inline">\(\exp(-\gamma G)\)</span> under the uniform move
+prior. (b) The three-ply trace follows Qe5 through two retained replies,
+updates the type belief within each branch, and scores the
+continuations. At this depth Qg5 ranks first. (c) The declared two-ply
+agent selects Qe5. The cover gives the score difference between the
+runner-up and Qe5, in nats. The bars decompose the leading scores
+relative to Qe5 and show its forecast under the current type belief. (d)
+One seeded game’s type posterior sits above the separate E5
+identification counts.</figcaption>
 </figure>
 </main>
 </body>

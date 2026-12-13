@@ -735,7 +735,7 @@ opponents are too weak for it to change a result; the experiment is a
 working test of the hierarchy, not evidence that it helps.</p>
 <figure id="fig:plan-trace">
 <a class="figure-full-size-link" href="../figures/e07_plan_trace.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 15, The level-3 plan belief of the hierarchical agent"><img src="../figures/e07_plan_trace.png"
-alt="Stacked bars of the level-3 plan belief at plies 0, 4, 8, 16 and 24 of one game. The attack share (dark magenta) rises from about 0.78 to nearly 1 by ply 16, with small slices for consolidate, convert and defend; at ply 24 the bar is about 0.30 attack and 0.70 convert (olive)." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+alt="Stacked bars of the level-3 plan belief at plies 0, 4, 8, 16 and 24 of one game. The attack share (dark red) rises from about 0.78 to nearly 1 by ply 16, with small slices for consolidate, convert and defend; at ply 24 the bar is about 0.30 attack and 0.70 convert (muted red)." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
 <figcaption>Figure 15: The level-3 plan belief of the
 hierarchical agent (M8) at each plan update of its first game in E7,
 stacked over the four declared plans. Attack dominates through the
@@ -788,15 +788,15 @@ off against opponents whose types are harder to distinguish is tested
 next (sec. <a href="#sec:probing-distinguishability">8.5</a>).</p>
 <figure id="fig:probing">
 <a class="figure-full-size-link" href="../figures/e06_probing.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 16, Probing (E6): the full-board agent with the opponent-type information gain in G"><img src="../figures/e06_probing.png"
-alt="Two grouped bar charts comparing the agent with the epistemic term (green) and without it (rose). Panel a: type-entropy drop per opponent move, 0.098 against 0.090 nats. Panel b: median opponent moves to identify the type, equal in both conditions: 5 against the materialist and 2 against the positional, tactician and uniform opponents." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+alt="Two grouped bar charts comparing the agent with the epistemic term (dark red) and without it (dark grey). Panel a: type-entropy drop per opponent move, 0.098 against 0.090 nats. Panel b: median opponent moves to identify the type, equal in both conditions: 5 against the materialist and 2 against the positional, tactician and uniform opponents." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
 <figcaption>Figure 16: Probing (E6): the full-board
 agent with the opponent-type information gain in <span
-class="math inline">\(G\)</span> (green) and with it excluded (rose).
-(a) Mean drop in the entropy of the type posterior per opponent move, in
-nats; (b) the median number of opponent moves before the posterior’s
-mode is the true type, against each synthetic type. Synthetic opponents
-only; the effect of probing against harder-to-distinguish types is not
-measured.</figcaption>
+class="math inline">\(G\)</span> (dark red) and with it excluded (dark
+grey). (a) Mean drop in the entropy of the type posterior per opponent
+move, in nats; (b) the median number of opponent moves before the
+posterior’s mode is the true type, against each synthetic type.
+Synthetic opponents only; the effect of probing against
+harder-to-distinguish types is not measured.</figcaption>
 </figure>
 <p>Two features of the setting predict a small effect. The information
 gain is the mutual information between type and reply <span
@@ -905,7 +905,7 @@ data-cites="southey2005bayes">(<a href="index.html#ref-southey2005bayes" role="d
 (sec. <a href="index.html#sec:hidden">7</a>).</p>
 <figure id="fig:probing-distinguishability">
 <a class="figure-full-size-link" href="../figures/probing_distinguishability.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 17, Probing as synthetic opponent types converge (E17)."><img src="../figures/probing_distinguishability.png"
-alt="Four panels. Panel a shows divergence, information under a typed prior, and headroom falling on a log scale as shrinkage increases. The shrinkage ticks use a negative base-ten log transform of one minus shrinkage. Panel b shows posteriors of the true type over opponent replies for weight 16 in solid green and zero weight in dashed grey. Panel c shows paired posterior gains against zero weight at ten replies. Its largest gain is for weight 16 at the declared types. At the highest shrinkage, the interval for weight 4 also excludes zero. Panel d gives paired score changes, with every interval including zero." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+alt="Four panels. Panel a shows divergence, information under a typed prior, and headroom falling on a log scale as shrinkage increases. The shrinkage ticks use a negative base-ten log transform of one minus shrinkage. Panel b shows posteriors of the true type over opponent replies for weight 16 in solid dark red and zero weight in dashed grey. Panel c shows paired posterior gains against zero weight at ten replies. Its largest gain is for weight 16 at the declared types. At the highest shrinkage, the interval for weight 4 also excludes zero. Panel d gives paired score changes, with every interval including zero." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
 <figcaption>Figure 17: Probing as synthetic opponent
 types converge (E17). Panel (a) shows mean pairwise Jensen–Shannon
 divergence, information under an equal prior over typed opponents, and
@@ -928,10 +928,10 @@ against the shrinkage <span class="math inline">\(s\)</span> with ticks
 spaced by <span class="math inline">\(-\log_{10}(1-s)\)</span>. Panel
 (a) shows the share of decisions on which each epistemic weight chose
 differently from <span class="math inline">\(\omega\)</span> = 0 on the
-same evaluations. Panels (b) and (c) show the expected cost paid (rose)
-and the expected information about the type bought (green), in nats per
-decision, with 95% bootstrap intervals. Synthetic opponents under a
-matched model.</figcaption>
+same evaluations. Panels (b) and (c) show the expected cost paid (dark
+grey) and the expected information about the type bought (dark red), in
+nats per decision, with 95% bootstrap intervals. Synthetic opponents
+under a matched model.</figcaption>
 </figure>
 <h3 data-number="8.5.1" id="sec:probing-archived-scores"><span
 class="header-section-number">8.5.1</span> Paired forecast and game
