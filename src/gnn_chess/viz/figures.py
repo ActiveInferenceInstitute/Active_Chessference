@@ -53,7 +53,9 @@ def pyplot() -> Any:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    from gnn_chess.viz.style import RC
+    from gnn_chess.viz.style import RC, register_colour_maps
+
+    register_colour_maps()
 
     matplotlib.rcdefaults()
     params: Any = plt.rcParams

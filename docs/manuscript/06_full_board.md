@@ -84,7 +84,12 @@ G_2(x,u,q)=\sum_r m_q(r\mid x')L(F(x',r))
              -\omega I_q(K;R\mid x,u).
 $$ {#eq:fullboard}
 
-The declared agent uses $\omega=1$.
+The declared agent uses $\omega=1$. For two candidate moves $u$ and $v$
+under the uniform habit, the posterior log odds of $u$ against $v$ are
+$\gamma[G(v)-G(u)]$. The cover reports this score difference before
+precision scaling. It compares actions at the same root. The separate
+heuristic forecast conditions on the selected move and estimates the
+outcome of play. The score gap alone gives no win probability.
 For horizons beyond {{FB_HORIZON}} plies, the expected continuation supplies
 the downstream costs. It averages recursively evaluated own moves under a
 softmax and carries the posterior from each retained reply into that branch.
@@ -180,6 +185,6 @@ player, with {{B_ILLEGAL}} illegal moves in {{B_PLIES}} re-checked plies.
 These opponents are synthetic and the counts are not ratings; ratings are in
 @sec:ratings.
 
-![Why the agent chose its move, in three positions: the expected free energy of the eight lowest-G candidates, as differences from the chosen move (orange label). Rose bars are differences in expected cost, green bars the negated difference in information gain about the opponent's type, and the black tick the total difference in G. Pragmatic cost decides all three positions; the epistemic term is visible but small, and largest in the queen-en-prise position.](../../output/figures/efe_decomposition.png){#fig:decomposition}
+![Why the agent chose its move, in three positions: the expected free energy of the eight lowest-G candidates, as differences from the chosen move (bright red label). Dark grey bars are differences in expected cost, dark red bars the negated difference in information gain about the opponent's type, and the black tick the total difference in G. Pragmatic cost decides all three positions; the epistemic term is visible but small, and largest in the queen-en-prise position.](../../output/figures/efe_decomposition.png){#fig:decomposition}
 
 ![The opponent-type posterior after each observed opponent move, in one seeded game against each synthetic type (panel titles), updated by Bayes' rule with the reply likelihood of @eq:reply. The true type's line is drawn thicker and the dotted line marks the uniform prior. The uniform, positional and tactical types are identified within a few moves; the materialist game ends in mate before that type separates from the positional one, because the two differ only when material is at stake.](../../output/figures/opponent_posteriors.png){#fig:posteriors}

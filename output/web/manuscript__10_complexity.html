@@ -787,10 +787,10 @@ places the estimator, the exact dense size and the bytes actually stored
 side by side.</p>
 <figure id="fig:complexity-estimator">
 <a class="figure-full-size-link" href="../figures/complexity_estimator.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 22, What each packaged model costs to hold, on a log scale of bytes: the pinned GNN resource…"><img src="../figures/complexity_estimator.png"
-alt="A dot plot with one row per packaged GNN model on a log10 axis of bytes: indigo dots for the GNN estimator&#x27;s memory figure, hollow squares for the exact dense size of the declared tensors, and black bars for the bytes stored. For small inline models all three coincide; for the endgame models the dot and square sit near ten to the eleventh bytes while the stored bytes are near a million; for the full-board, perception and multi-agent models the dot and square both sit near ten to the seventy-eighth bytes while the bar stays near ten kilobytes." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+alt="A dot plot with one row per packaged GNN model on a log10 axis of bytes: charcoal dots for the GNN estimator&#x27;s memory figure, hollow squares for the exact dense size of the declared tensors, and black bars for the bytes stored. For small inline models all three coincide; for the endgame models the dot and square sit near ten to the eleventh bytes while the stored bytes are near a million; for the full-board, perception and multi-agent models the dot and square both sit near ten to the seventy-eighth bytes while the bar stays near ten kilobytes." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
 <figcaption>Figure 22: What each packaged model costs
 to hold, on a log scale of bytes: the pinned GNN resource estimator’s
-memory figure (indigo dots), the exact dense size of every declared
+memory figure (charcoal dots), the exact dense size of every declared
 tensor (hollow squares) and the bytes the document and its sidecars
 actually store (black bars). Where the three agree the model is held
 densely; for oracle-tier models the estimator now reads the declared
@@ -823,7 +823,7 @@ section is collected on one axis in fig. <a
 href="#fig:complexity-ladder">24</a>.</p>
 <figure id="fig:complexity-branching">
 <a class="figure-full-size-link" href="../figures/complexity_branching.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 23, Branching and game length (C1)."><img src="../figures/complexity_branching.png"
-alt="Two panels. Panel a: histograms of legal moves per position; random play is a filled grey histogram with a coinciding black python-chess outline, centred near twenty-three; GNN self-play is an indigo step line shifted right, centred near thirty-three. Panel b: a histogram of random-game lengths in plies rising towards the cap of four hundred, where the tallest bar sits." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+alt="Two panels. Panel a: histograms of legal moves per position; random play is a filled grey histogram with a coinciding black python-chess outline, centred near twenty-three; GNN self-play is a charcoal step line shifted right, centred near thirty-three. Panel b: a histogram of random-game lengths in plies rising towards the cap of four hundred, where the tallest bar sits." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
 <figcaption>Figure 23: Branching and game length
 (C1). Panel (a) compares the share of sampled positions by number of
 legal moves in seeded random play and full-board self-play. The
@@ -835,15 +835,15 @@ cap.</figcaption>
 </figure>
 <figure id="fig:complexity-ladder">
 <a class="figure-full-size-link" href="../figures/complexity_ladder.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 24, Orders of magnitude on one logarithmic axis: what is enumerated or solved here"><img src="../figures/complexity_ladder.png"
-alt="A horizontal bar chart of orders of magnitude on a log10 axis from one to about ten to the hundred-and-sixtieth. Indigo bars (measured or computed here) include Hexapawn&#x27;s reachable positions near ten squared, the endgame tables near ten to the fifth, the minichess state space near ten to the thirtieth, the raw square encoding and full-board factor state space in the seventies, and the self-play game tree near ten to the hundred-and-twenty-first. Grey bars (cited) mark legal positions near ten to the forty-fifth and the Shannon and Allis game trees. Hatched hollow bars mark the KPK dense transition and, longest of all, the full-board dense transition near ten to the hundred-and-fifty-second." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+alt="A horizontal bar chart of orders of magnitude on a log10 axis from one to about ten to the hundred-and-sixtieth. Charcoal bars (measured or computed here) include Hexapawn&#x27;s reachable positions near ten squared, the endgame tables near ten to the fifth, the minichess state space near ten to the thirtieth, the raw square encoding and full-board factor state space in the seventies, and the self-play game tree near ten to the hundred-and-twenty-first. Grey bars (cited) mark legal positions near ten to the forty-fifth and the Shannon and Allis game trees. Hatched hollow bars mark the KPK dense transition and, longest of all, the full-board dense transition near ten to the hundred-and-fifty-second." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
 <figcaption>Figure 24: Orders of magnitude on one
 logarithmic axis: what is enumerated or solved here (Hexapawn, the three
 endgames, the Kriegspiel joint state), what the full-board and minichess
 documents declare, the self-play game tree, and the cited estimates of
-legal positions and game-tree size. Indigo bars are measured or computed
-here, grey bars are cited, and hatched hollow bars are dense tensors the
-representation never builds; the oracle replaces the largest of
-them.</figcaption>
+legal positions and game-tree size. Charcoal bars are measured or
+computed here, grey bars are cited, and hatched hollow bars are dense
+tensors the representation never builds; the oracle replaces the largest
+of them.</figcaption>
 </figure>
 <h2 data-number="10.3" id="what-planning-costs"><span
 class="header-section-number">10.3</span> Positions evaluated across

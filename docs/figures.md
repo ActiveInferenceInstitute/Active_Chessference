@@ -23,12 +23,12 @@ use smaller labels where needed. `FULL_WIDTH` is 7 in and `NARROW_WIDTH` is
 for a small single panel. The style resets Matplotlib defaults and uses light
 gridlines, bold panel letters (`style.panel`) and
 point estimates drawn as markers on thin interval lines
-(`style.point_interval`). One colour-blind-safe palette (Paul Tol's muted
-scheme) carries fixed meanings: the GNN agent and the depth family in indigo,
-baselines and naive or empirical references in grey, each rating group, model
-dimension, opponent type and EFE term in its own hue (`GROUP_COLOURS`,
-`DIMENSION_COLOURS`, `TYPE_COLOURS`, `COST`/`EPISTEMIC`/`FUTURE`), and the
-orange `ACCENT` only for the agent's chosen move.
+(`style.point_interval`). The print palette uses charcoal for the depth
+family, grey for reference values and a bright red `ACCENT` for the chosen
+move. Dark red marks information gain and dark grey marks expected cost.
+A darker cell means more probability on a fixed grey scale. Signed weights
+cross from red through white at zero to charcoal. The model explorer samples
+the same colour maps as the printed matrices.
 
 ## Core figures (`gnn_chess.viz.fig_core`)
 
@@ -37,7 +37,7 @@ orange `ACCENT` only for the agent's chosen move.
 | `hexapawn_results` | Hexapawn exact agents (M0): win rates against uniform and perfect opponents (E1). | E1 in `output/results.json`, else a 50-game run |
 | `opponent_posteriors` | Opponent-type posterior after each observed move, one seeded 40-ply game against each synthetic type (M6). | seeded games, `TypedOpponent(seed=100)` |
 | `efe_decomposition` | EFE decomposition of the top eight moves in three showcase positions, as differences from the chosen move. | horizon-2 planner |
-| `board_arrows` | The five lowest-G moves drawn on the board, ranked by G, with the chosen move in orange. | horizon-2 planner |
+| `board_arrows` | The five lowest-G moves drawn on the board, ranked by G, with the chosen move in bright red. | horizon-2 planner |
 | `hexapawn_policy` | Exact Hexapawn policy: G for every Black decision state and legal-move slot at the first step. | `hexapawn_m0_black` exact plan |
 | `factor_graph` | The full-board GNN document's variables and connections, with the 64 square factors grouped. | parsed `full_board_m5.gnn.md` |
 | `graphical_abstract` | Graphical abstract: oracle-constrained candidates, EFE decomposition and Bayesian opponent inference. | the three panels above |
@@ -124,12 +124,12 @@ shrinkage axis uses positions `−log10(1 − s)` and labels the original
 shrinkage values. On a logarithmic vertical axis, a power law in the remaining
 separation `1 − s` is a straight line. The trend slopes in the receipt are
 fitted against `s` itself.
-Epistemic quantities are green and pragmatic costs rose; `ω = 0` is grey.
+Epistemic quantities are dark red and pragmatic costs dark grey; `ω = 0` is grey.
 
 | Name | Caption | Source |
 |---|---|---|
-| `probing_distinguishability` | E17: (a) distinguishability of the opponent types against the shrinkage s of their weights toward the mean, in nats per opponent reply on a log scale: the mean Jensen-Shannon divergence between the three typed hypotheses (black), the information a reply carries about the type under a uniform prior on them (green) and the probing headroom, the most informative agent move's information minus the average move's (dotted), over 64 fixed positions; (b) the true type's mean posterior probability after each opponent move (0 to 20; the prior is 0.25) for ω = 0 (dashed grey) and ω = 16 (solid green) at each s, with 95% bootstrap bands; (c) and (d) the paired benefit of ω = 1, 4, 16 over ω = 0 in the truth's posterior after 10 opponent moves and in score (points per game), with 95% bootstrap intervals. The s axis is spaced by log(1 - s); 96 games per (s, ω). | E17 |
-| `probing_cost` | E17: what weighting the information gain costs against the shrinkage s of the type weights (axis spaced by log(1 - s)): (a) the percentage of decisions where ω = 1, 4, 16 chose differently from ω = 0 on the same evaluations; (b) the expected cost paid (rose) and (c) the information about the type bought (green), in nats per decision; means over 96 games per (s, ω) with 95% bootstrap intervals. | E17 |
+| `probing_distinguishability` | E17: (a) distinguishability of the opponent types against the shrinkage s of their weights toward the mean, in nats per opponent reply on a log scale: the mean Jensen-Shannon divergence between the three typed hypotheses (black), the information a reply carries about the type under a uniform prior on them (dark red) and the probing headroom, the most informative agent move's information minus the average move's (dotted), over 64 fixed positions; (b) the true type's mean posterior probability after each opponent move (0 to 20; the prior is 0.25) for ω = 0 (dashed grey) and ω = 16 (solid dark red) at each s, with 95% bootstrap bands; (c) and (d) the paired benefit of ω = 1, 4, 16 over ω = 0 in the truth's posterior after 10 opponent moves and in score (points per game), with 95% bootstrap intervals. The s axis is spaced by log(1 - s); 96 games per (s, ω). | E17 |
+| `probing_cost` | E17: what weighting the information gain costs against the shrinkage s of the type weights (axis spaced by log(1 - s)): (a) the percentage of decisions where ω = 1, 4, 16 chose differently from ω = 0 on the same evaluations; (b) the expected cost paid (dark grey) and (c) the information about the type bought (dark red), in nats per decision; means over 96 games per (s, ω) with 95% bootstrap intervals. | E17 |
 | `probing_archived_scores` | Descriptive paired changes in Brier score, log loss and game score for ω = 16 minus ω = 0, plus reach-ten counts by condition. Forecast scoring uses ten opponent replies with carry-forward after early endings and 96 pairs per shrinkage. | Archived E17 analysis |
 
 ## Interaction figures (`gnn_chess.viz.fig_interactions`)

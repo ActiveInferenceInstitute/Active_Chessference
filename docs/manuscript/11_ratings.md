@@ -131,4 +131,4 @@ horizon three it gives {{E13_BEAM_MODEL_GNN_H3_N}} positions per move against
 {{E13_BEAM_MEASURED_GNN_H3_N}} measured, and for horizon four
 {{E13_BEAM_MODEL_GNN_H4_N}} against {{E13_BEAM_MEASURED_GNN_H4_N}}.
 
-![Internal Elo against positions evaluated per agent move (log scale) for every GNN player (E13). The depth family (indigo) carries a weighted linear fit with its 95% bootstrap band and a step line through its horizons; other players are drawn in their group colour and marker. The step line shows the concavity the linear fit averages over: the second ply buys most of the gain and later plies little.](../../output/figures/elo_scaling.png){#fig:elo-scaling}
+![Internal Elo against positions evaluated per agent move (log scale) for every GNN player (E13). The depth family (charcoal) carries a weighted linear fit with its 95% bootstrap band and a step line through its horizons; other players are drawn in their group colour and marker. The step line shows the concavity the linear fit averages over: the second ply buys most of the gain and later plies little.](../../output/figures/elo_scaling.png){#fig:elo-scaling}

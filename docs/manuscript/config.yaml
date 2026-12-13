@@ -10,7 +10,7 @@ paper:
   version: "0.2.0"
   cover:
     image: "figures/cover.png"
-    alt: "The observed position shows White to move and an orange arrow from h5 to e5. The rules oracle supplies 43 legal candidates. After g6, the probability assigned to the tactician rises from 0.127 to 0.578. The agent ranks moves by expected free energy with two-ply look-ahead and selects Qe5. The heuristic forecast under that belief gives White win, draw, and loss probabilities of 0.605, 0.098, and 0.297."
+    alt: "The observed position shows White to move and a bright red arrow from h5 to e5. The rules oracle supplies 43 legal candidates. After g6, the probability assigned to the tactician rises from 0.127 to 0.578. The agent ranks moves by expected free energy with two-ply look-ahead and selects Qe5. The heuristic forecast under that belief gives White win, draw, and loss probabilities of 0.605, 0.098, and 0.297."
   # Four orientation figures follow the cover, before the contents.
   frontmatter:
     - "00_ga1_models.md"

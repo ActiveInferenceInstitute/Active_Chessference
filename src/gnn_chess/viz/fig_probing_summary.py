@@ -47,7 +47,7 @@ def build(results: Row, out: Path) -> list[Path]:
 
     rows = paired_rows(results["experiments"]["E17"]["result"])
     fig = pyplot().figure(figsize=(PAGE, PAGE), facecolor="white")
-    ink, muted, rule = style.INK, "#46495B", "#DBDFE5"
+    ink, muted, rule = style.INK, "#414141", "#DDDDDD"
     indigo, green = style.AGENT, style.EPISTEMIC
 
     def text(
