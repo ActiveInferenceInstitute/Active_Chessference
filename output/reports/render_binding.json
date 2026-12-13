@@ -5,20 +5,20 @@
       "sha256": "778037f7604fc60a5c1ead4a6bd986f5c8bf04cc4c529bec5d45d9c7adc7019b"
     },
     "output/pdf/active_chessference_combined.pdf": {
-      "bytes": 13693239,
-      "sha256": "b6fb0708d8d23ebfea09f3fbba6280a22c717b6b3caef8fc16ad248655a03d2a"
+      "bytes": 13693280,
+      "sha256": "bf98fa5b668246d03457d32dbd1c6d3c03a5ac6a0b700559e185487d148cc5d8"
     },
     "output/reports/hydration_receipt.json": {
       "bytes": 1403985,
-      "sha256": "eba245627b0623269b144b28b052ba8fc1d0dfaf18796b1c3ae64761f18833c6"
+      "sha256": "9ed776ef313f186ba3baa659fc1f5fda89fb896adc39bd43e371205e3e90be0e"
     },
     "output/reports/rendered_provenance.json": {
       "bytes": 9767,
-      "sha256": "6f843e3c8dee7bd8c91c28618a720caddcebe326ef8d52b956d4ebe6b285eab2"
+      "sha256": "f6a93f1254366ea12339d0138b27194e7a293b3cfe59293693a1bbe7ab0ec9b2"
     },
     "output/web/index.html": {
-      "bytes": 325227,
-      "sha256": "d9a222f6f7d815cf51f89363470c9c3f7e80cf291b5ddac7f7a36e0a36f8941c"
+      "bytes": 325224,
+      "sha256": "a28ae04b994d534ac1b964b96d11923c0d03bd7b760f2668ef4abd74181e92bb"
     }
   },
   "manuscript_date": "2026-12-03",
@@ -27,17 +27,17 @@
     "commits_since": 0,
     "commits_truncated": false,
     "previous_reachable": true,
-    "previous_receipt_sha256": "d7bae7f9998500adcae313fa6ab497a92bfbe592b445fc6dd46b207f773918cd",
-    "previous_source_commit": "17eb05b25c4b7785589ddba0989e2035458601ea"
+    "previous_receipt_sha256": "fae6af874cd7ea5feca89262dfa7ef7e25971c5a69ee5cbc1d2e28da7efc6c0f",
+    "previous_source_commit": "17232ee7bb9d074185a31a1f7475579c1fe71a54"
   },
   "project": "working/active_chessference",
-  "receipt_sha256": "6f843e3c8dee7bd8c91c28618a720caddcebe326ef8d52b956d4ebe6b285eab2",
+  "receipt_sha256": "f6a93f1254366ea12339d0138b27194e7a293b3cfe59293693a1bbe7ab0ec9b2",
   "schema_version": "manuscript-render-binding-v1",
-  "source_commit": "17eb05b25c4b7785589ddba0989e2035458601ea",
-  "source_commit_subject": "Connect opponent identifiability and search cost in four graphical abstracts",
-  "source_commit_time_utc": "2026-12-13T02:32:56Z",
-  "source_date_epoch": "1797129176",
-  "source_tree": "12d7663a8f06fbbe7c74b15f303693d093d63d0c",
+  "source_commit": "17232ee7bb9d074185a31a1f7475579c1fe71a54",
+  "source_commit_subject": "Allocate catalogue and matrix columns for long model identifiers",
+  "source_commit_time_utc": "2026-12-13T02:38:30Z",
+  "source_date_epoch": "1797129510",
+  "source_tree": "3c6c7b96589c74b0455f3826084c1d859db26f61",
   "stages": [
     "render",
     "validate",
