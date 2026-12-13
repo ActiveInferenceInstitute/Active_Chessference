@@ -149,3 +149,7 @@ Code and documentation are MIT ([`LICENSE`](LICENSE)). The runtime uses the
 pinned upstream GNN distribution. The development group supplies python-chess
 (GPL-3.0-or-later) for differential tests and optional research comparisons.
 See [`docs/licensing.md`](docs/licensing.md).
+
+## Active Inference Skills
+
+See the [repository skill bundle](skills/README.md) for portable procedures, their source revisions, and installation instructions.
