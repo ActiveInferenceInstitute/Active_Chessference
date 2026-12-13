@@ -73,10 +73,11 @@ the strength of established chess engines provide context from other studies.
 
 ## Organisation of the study {#sec:intro-organisation}
 
-Two orientation figures show chess as a family of GNN documents
-(@fig:ga-models) and trace how the full-board agent chooses a move
-(@fig:ga-agent). The rating section places the summary of search effort
-and performance beside the experimental evidence (@fig:ga-strength).
+The opening figures connect chess as a family of GNN documents
+(@fig:ga-models) to the full-board agent's choice of move (@fig:ga-agent).
+The next pair separates the evidence for learning an opponent's type
+(@fig:ga-probing) from the comparison of search cost and playing strength
+(@fig:ga-strength).
 
 The paper moves from specification to behaviour to cost and strength. The
 background in @sec:background introduces active inference, opponent models
