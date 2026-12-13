@@ -5,20 +5,20 @@
       "sha256": "778037f7604fc60a5c1ead4a6bd986f5c8bf04cc4c529bec5d45d9c7adc7019b"
     },
     "output/pdf/active_chessference_combined.pdf": {
-      "bytes": 13693280,
-      "sha256": "bf98fa5b668246d03457d32dbd1c6d3c03a5ac6a0b700559e185487d148cc5d8"
+      "bytes": 13427804,
+      "sha256": "78b278466eb51faa0799fa6123d15c587b748df82d6dcf51c413fa4e06539394"
     },
     "output/reports/hydration_receipt.json": {
       "bytes": 1403985,
-      "sha256": "9ed776ef313f186ba3baa659fc1f5fda89fb896adc39bd43e371205e3e90be0e"
+      "sha256": "87d44a2fb592fec3a72f4d3d091907ceaa693f43a3e7151544541b8dbc0d4296"
     },
     "output/reports/rendered_provenance.json": {
       "bytes": 9767,
-      "sha256": "f6a93f1254366ea12339d0138b27194e7a293b3cfe59293693a1bbe7ab0ec9b2"
+      "sha256": "a8be450982258064386647d18ad9e513e35b93b8d5a382cc406c9af37702bead"
     },
     "output/web/index.html": {
-      "bytes": 325224,
-      "sha256": "a28ae04b994d534ac1b964b96d11923c0d03bd7b760f2668ef4abd74181e92bb"
+      "bytes": 325802,
+      "sha256": "f9244d9d32953183f827759a0d9ccba604f6cca439bb4ceaef19d62d79435484"
     }
   },
   "manuscript_date": "2026-12-03",
@@ -27,17 +27,17 @@
     "commits_since": 0,
     "commits_truncated": false,
     "previous_reachable": true,
-    "previous_receipt_sha256": "fae6af874cd7ea5feca89262dfa7ef7e25971c5a69ee5cbc1d2e28da7efc6c0f",
-    "previous_source_commit": "17232ee7bb9d074185a31a1f7475579c1fe71a54"
+    "previous_receipt_sha256": "dd286f9ecaa6a4885fb8558e65e1b1caf3e23c6c0c65636293c21ce4035b09f6",
+    "previous_source_commit": "3fcab8c32d40ef53c976aafdceb16174cfa09b01"
   },
   "project": "working/active_chessference",
-  "receipt_sha256": "f6a93f1254366ea12339d0138b27194e7a293b3cfe59293693a1bbe7ab0ec9b2",
+  "receipt_sha256": "a8be450982258064386647d18ad9e513e35b93b8d5a382cc406c9af37702bead",
   "schema_version": "manuscript-render-binding-v1",
-  "source_commit": "17232ee7bb9d074185a31a1f7475579c1fe71a54",
-  "source_commit_subject": "Allocate catalogue and matrix columns for long model identifiers",
-  "source_commit_time_utc": "2026-12-13T02:38:30Z",
-  "source_date_epoch": "1797129510",
-  "source_tree": "3c6c7b96589c74b0455f3826084c1d859db26f61",
+  "source_commit": "3fcab8c32d40ef53c976aafdceb16174cfa09b01",
+  "source_commit_subject": "Connect chess policy odds to the worked example and align the print plates and alternative text with archived measurements",
+  "source_commit_time_utc": "2026-12-13T06:42:06Z",
+  "source_date_epoch": "1797144126",
+  "source_tree": "ddc0b1dba7dcb81b1d6421f373f069815346a8a0",
   "stages": [
     "render",
     "validate",

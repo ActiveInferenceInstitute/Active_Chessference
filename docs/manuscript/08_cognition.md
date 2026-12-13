@@ -111,7 +111,7 @@ little extra identification speed. Whether probing pays off against
 opponents whose types are harder to distinguish is tested next
 (@sec:probing-distinguishability).
 
-![Probing (E6): the full-board agent with the opponent-type information gain in $G$ (green) and with it excluded (rose). (a) Mean drop in the entropy of the type posterior per opponent move, in nats; (b) the median number of opponent moves before the posterior's mode is the true type, against each synthetic type. Synthetic opponents only; the effect of probing against harder-to-distinguish types is not measured.](../../output/figures/e06_probing.png){#fig:probing}
+![Probing (E6): the full-board agent with the opponent-type information gain in $G$ (dark red) and with it excluded (dark grey). (a) Mean drop in the entropy of the type posterior per opponent move, in nats; (b) the median number of opponent moves before the posterior's mode is the true type, against each synthetic type. Synthetic opponents only; the effect of probing against harder-to-distinguish types is not measured.](../../output/figures/e06_probing.png){#fig:probing}
 
 Two features of the setting predict a small effect. The information gain
 is the mutual information between type and reply [@lindley1956measure], so
@@ -227,7 +227,7 @@ Kriegspiel (@sec:hidden).
 
 ![Probing as synthetic opponent types converge (E17). Panel (a) shows mean pairwise Jensen–Shannon divergence, information under an equal prior over typed opponents, and probing headroom on fixed reference positions, in nats per reply on a log scale. Shrinkage ticks in panels (a), (c), and (d) are spaced by $-\log_{10}(1-s)$. Panel (b) shows the mean posterior of the true type by observed replies, with 95% bands for the reference and strongest weight. Panel (c) shows the change at ten replies relative to the reference. Panel (d) gives the change in game points. Each contrast uses matched opening, colour, true type, and seed within shrinkage. Intervals are unadjusted 95% bootstrap intervals. The highest-shrinkage posterior gain at the middle weight is exploratory, and all score intervals include zero.](../../output/figures/probing_distinguishability.png){#fig:probing-distinguishability}
 
-![What probing costs (E17), against the shrinkage $s$ with ticks spaced by $-\log_{10}(1-s)$. Panel (a) shows the share of decisions on which each epistemic weight chose differently from $\omega$ = 0 on the same evaluations. Panels (b) and (c) show the expected cost paid (rose) and the expected information about the type bought (green), in nats per decision, with 95% bootstrap intervals. Synthetic opponents under a matched model.](../../output/figures/probing_cost.png){#fig:probing-cost}
+![What probing costs (E17), against the shrinkage $s$ with ticks spaced by $-\log_{10}(1-s)$. Panel (a) shows the share of decisions on which each epistemic weight chose differently from $\omega$ = 0 on the same evaluations. Panels (b) and (c) show the expected cost paid (dark grey) and the expected information about the type bought (dark red), in nats per decision, with 95% bootstrap intervals. Synthetic opponents under a matched model.](../../output/figures/probing_cost.png){#fig:probing-cost}
 
 ### Paired forecast and game scores from archived games {#sec:probing-archived-scores}
 

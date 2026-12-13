@@ -107,8 +107,8 @@ _PARAMETER_AXES: dict[str, tuple[str | None, str]] = {
 }
 
 _SEQUENTIAL = style.PROBABILITY_CMAP  # probabilities, fixed to [0, 1]
-_DIVERGING = "RdBu"  # signed values, centred at zero: red negative, blue positive
-_MAGNITUDE = "YlOrBr"  # other non-negative values (precisions, bounds, moves to mate)
+_DIVERGING = style.SIGNED_CMAP  # negative red, zero white, positive charcoal
+_MAGNITUDE = style.G_CMAP  # other non-negative values (precisions, bounds, moves to mate)
 _MISSING = style.GRID  # cells with no value (e.g. impossible piece placements)
 #: The matplotlib colour map of each colour scale, and the colour of a cell without a value.
 COLOUR_MAPS = {"probability": _SEQUENTIAL, "diverging": _DIVERGING, "magnitude": _MAGNITUDE}

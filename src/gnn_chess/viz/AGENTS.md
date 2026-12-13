@@ -15,6 +15,6 @@ Visualisation (SPEC §19). Pure functions returning SVG text; no I/O.
   widths (`FULL_WIDTH` 7 in, `NARROW_WIDTH`), and helpers (`subplots`, `panel`,
   `point_interval`, `grid`, `save`). Take colours from its maps so a group,
   dimension, opponent type or EFE term has one colour in every figure; keep
-  `ACCENT` (orange) for the chosen move. Prefer figure-level legends or direct
+  `ACCENT` (bright red) for the chosen move. Prefer figure-level legends or direct
   labels over legends on top of data, and let the caption carry the message
   rather than an in-figure title.

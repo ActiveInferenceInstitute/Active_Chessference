@@ -776,24 +776,24 @@ selective deepening. Over this range it favours a third ply with narrow
 beams, or a third ply bought only where it is expected to pay.</p>
 <figure id="fig:grid-cost-plane">
 <a class="figure-full-size-link" href="../figures/grid_cost_plane.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 30, The horizon-and-beam grid on the Elo-cost plane"><img src="../figures/grid_cost_plane.png"
-alt="A scatter plot of internal Elo against positions evaluated per move on a log axis. Horizon one sits near 620 and horizon two near 930 in light indigo. Horizon-three circles labelled one, two, four and eight sit near 980, 1050, 1000 and 860, joined by a line that rises then falls; darker horizon-four squares labelled one, two and four sit near 970, 970 and 1010. Dotted lines join equal beams; rings mark the frontier at horizons one and two and horizon three with beams of one and two; a dashed quadratic rises steeply and flattens." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+alt="A scatter plot of internal Elo against positions evaluated per move on a log axis. Horizon one sits near 620 and horizon two near 930 in light grey. Horizon-three circles labelled one, two, four and eight sit near 980, 1050, 1000 and 860, joined by a line that rises then falls; darker horizon-four squares labelled one, two and four sit near 970, 970 and 1010. Dotted lines join equal beams; rings mark the frontier at horizons one and two and horizon three with beams of one and two; a dashed quadratic rises steeply and flattens." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
 <figcaption>Figure 30: The horizon-and-beam grid on
 the Elo-cost plane (E14), with every rating refitted jointly with E12:
 internal Elo against positions evaluated per move (log scale). Horizons
-are a light-to-dark indigo ramp; horizon three (circles) and horizon
-four (squares) are each joined across widening beams, with beams
-labelled at each point; dotted lines join equal beams one ply apart;
-ringed points lie on the grid’s Elo-cost frontier; the dashed curve is
-the pooled quadratic in log cost. Strength rises steeply to the second
-ply and flattens after; at horizon three the widest beams rate
+are a light-to-charcoal ramp; horizon three (circles) and horizon four
+(squares) are each joined across widening beams, with beams labelled at
+each point; dotted lines join equal beams one ply apart; ringed points
+lie on the grid’s Elo-cost frontier; the dashed curve is the pooled
+quadratic in log cost. Strength rises steeply to the second ply and
+flattens after; at horizon three the widest beams rate
 lowest.</figcaption>
 </figure>
 <figure id="fig:grid-contrasts">
 <a class="figure-full-size-link" href="../figures/grid_contrasts.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 31, Elo gained by one more ply at equal beams"><img src="../figures/grid_contrasts.png"
-alt="A horizontal interval plot of eight contrasts with 95% bootstrap intervals, separated into two groups by a line. Three dark indigo rows (one more ply at equal beams) sit near zero or below. Five light blue rows (doubled beams) read about plus 70 and minus 47 at horizon three from beams one and two, minus 146 from four to eight beams with an interval entirely below zero, and about minus 5 and plus 38 at horizon four. Each row shows its cost ratio." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+alt="A horizontal interval plot of eight contrasts with 95% bootstrap intervals, separated into two groups by a line. Three charcoal rows (one more ply at equal beams) sit near zero or below. Five light grey rows (doubled beams) read about plus 70 and minus 47 at horizon three from beams one and two, minus 146 from four to eight beams with an interval entirely below zero, and about minus 5 and plus 38 at horizon four. Each row shows its cost ratio." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
 <figcaption>Figure 31: Elo gained by one more ply at
-equal beams (dark indigo) and by doubled beams at equal horizon (light
-blue), with 95% bootstrap intervals and the ratio of positions evaluated
+equal beams (charcoal) and by doubled beams at equal horizon (light
+grey), with 95% bootstrap intervals and the ratio of positions evaluated
 (E14). No added fourth ply separates from zero; widening the beams at
 horizon three from four to eight is the one contrast whose interval lies
 wholly below zero.</figcaption>
@@ -919,12 +919,12 @@ places its whole rise in that gap. Configurations in that range, and
 cheaper ones with learned evaluations, would tell the laws apart.</p>
 <figure id="fig:scaling-forms">
 <a class="figure-full-size-link" href="../figures/scaling_forms.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 33, Four laws of internal Elo against positions evaluated per move"><img src="../figures/scaling_forms.png"
-alt="Eight panels in two rows (depth-and-width configurations; all searching configurations) and four columns (linear, quadratic, saturating power law and logistic in log compute). Each plots internal Elo against positions evaluated per move on a log axis with the depth family in indigo and other configurations as grey squares, the panel&#x27;s law with a shaded bootstrap band and the other laws faint. The line rises straight; the quadratic rises and bends over near ten thousand positions; the power law rises and flattens towards about a thousand Elo; the logistic jumps between the horizon-one and horizon-two costs and stays flat." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+alt="Eight panels in two rows (depth-and-width configurations; all searching configurations) and four columns (linear, quadratic, saturating power law and logistic in log compute). Each plots internal Elo against positions evaluated per move on a log axis with the depth family in charcoal and other configurations as grey squares, the panel&#x27;s law with a shaded bootstrap band and the other laws faint. The line rises straight; the quadratic rises and bends over near ten thousand positions; the power law rises and flattens towards about a thousand Elo; the logistic jumps between the horizon-one and horizon-two costs and stays flat." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
 <figcaption>Figure 33: Four laws of internal Elo
 against positions evaluated per move (log scale), fitted to the
 depth-and-width configurations (top row) and to every searching
 configuration (bottom row) (E15). Points are ratings with 95% intervals
-(indigo: the depth family; grey squares: other configurations); each
+(charcoal: the depth family; grey squares: other configurations); each
 panel’s law is drawn with its 95% bootstrap band and the other laws in
 light grey; dotted lines mark ninety per cent of a saturating law’s
 fitted gain, and shaded margins lie beyond the observed costs. Each
@@ -933,7 +933,7 @@ selecting it.</figcaption>
 </figure>
 <figure id="fig:marginal-returns">
 <a class="figure-full-size-link" href="../figures/marginal_returns.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 34, Marginal value of compute: Elo per doubling of positions evaluated against positions…"><img src="../figures/marginal_returns.png"
-alt="Two panels of Elo per doubling of positions evaluated against positions evaluated per move on a log axis. The quadratic (teal) and power-law (maroon, dashed) curves fall from about a hundred Elo per doubling at the horizon-one cost to near zero at the horizon-three cost; the linear law is a flat dotted line. Diamonds mark the measured depth steps from one to two plies near fifty-seven and from two to three plies near thirty-two, with intervals. In the second panel the logistic is a narrow spike between the horizon-one and horizon-two costs." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+alt="Two panels of Elo per doubling of positions evaluated against positions evaluated per move on a log axis. The quadratic (grey) and power-law (maroon, dashed) curves fall from about a hundred Elo per doubling at the horizon-one cost to near zero at the horizon-three cost; the linear law is a flat dotted line. Diamonds mark the measured depth steps from one to two plies near fifty-seven and from two to three plies near thirty-two, with intervals. In the second panel the logistic is a narrow spike between the horizon-one and horizon-two costs." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
 <figcaption>Figure 34: Marginal value of compute: Elo
 per doubling of positions evaluated against positions evaluated per
 move, for each fitted law with its 95% bootstrap band, on the
