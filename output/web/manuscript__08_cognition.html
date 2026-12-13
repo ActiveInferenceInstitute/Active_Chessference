@@ -690,15 +690,15 @@ bit for bit. In the metareasoning experiment, the agent queried the deep
 search on 30% of positions. Its choice agreed with the deep choice on
 73% of positions, against 60% for always-shallow, at 0.59 s per move
 against 1.50 s for always-deep (fig. <a
-href="#fig:metareasoning">12</a>). The rule is myopic: it weighs one
+href="#fig:metareasoning">14</a>). The rule is myopic: it weighs one
 deeper search, not a sequence of them, and the likelihoods that drive it
 come from one recorded calibration run. Policies that plan over several
 computations <span class="citation" data-cites="hay2012selecting">(<a href="index.html#ref-hay2012selecting" role="doc-biblioref">Hay et al.
 2012</a>)</span> were not tested.</p>
 <figure id="fig:metareasoning">
-<a class="figure-full-size-link" href="../figures/e04_metareasoning.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 12, Selective look-ahead (M7, E4)."><img src="../figures/e04_metareasoning.png"
+<a class="figure-full-size-link" href="../figures/e04_metareasoning.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 14, Selective look-ahead (M7, E4)."><img src="../figures/e04_metareasoning.png"
 alt="Two bar charts comparing always-shallow, the EFE query policy (deep on 30% of positions) and always-deep. Agreement with the deep choice: 0.60, 0.73 and 1.00. Time per move: 0.27, 0.78 and 1.98 seconds." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 12: Selective look-ahead (M7, E4).
+<figcaption>Figure 14: Selective look-ahead (M7, E4).
 Panel (a) gives the share of tested positions where each policy agrees
 with the configured reference search. Panel (b) gives mean wall time in
 seconds per move on the recorded machine. The query rule compares
@@ -726,7 +726,7 @@ same level-1 horizon each played 2 games against each baseline. Both won
 greedy material player, at 0.113 and 0.098 s per move. Over 51 level-3
 updates the plan was attack in 49% and convert in 49%, with 7 switches.
 The trace of the first game shows the plan following the situation
-(fig. <a href="#fig:plan-trace">13</a>). The belief favours attack from
+(fig. <a href="#fig:plan-trace">15</a>). The belief favours attack from
 the first update (0.78) and sharpens to 0.99 through the opening, even
 after the agent goes ahead in material. At ply 24, with the game in the
 middlegame and the agent still ahead, it moves to convert (0.70). The
@@ -734,9 +734,9 @@ level-3 model therefore acts and costs almost nothing, but these
 opponents are too weak for it to change a result; the experiment is a
 working test of the hierarchy, not evidence that it helps.</p>
 <figure id="fig:plan-trace">
-<a class="figure-full-size-link" href="../figures/e07_plan_trace.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 13, The level-3 plan belief of the hierarchical agent"><img src="../figures/e07_plan_trace.png"
+<a class="figure-full-size-link" href="../figures/e07_plan_trace.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 15, The level-3 plan belief of the hierarchical agent"><img src="../figures/e07_plan_trace.png"
 alt="Stacked bars of the level-3 plan belief at plies 0, 4, 8, 16 and 24 of one game. The attack share (dark magenta) rises from about 0.78 to nearly 1 by ply 16, with small slices for consolidate, convert and defend; at ply 24 the bar is about 0.30 attack and 0.70 convert (olive)." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 13: The level-3 plan belief of the
+<figcaption>Figure 15: The level-3 plan belief of the
 hierarchical agent (M8) at each plan update of its first game in E7,
 stacked over the four declared plans. Attack dominates through the
 opening; once the observed phase reaches the middlegame with the agent
@@ -780,16 +780,16 @@ chosen move in 3.1% of them, at a mean pragmatic cost of 0.069 nats. The
 type-entropy drop per opponent move was 0.098 nats with the term and
 0.090 without it, and the median number of opponent moves needed to
 identify each type was the same in both conditions (fig. <a
-href="#fig:probing">14</a>). Within the preference scale of sec. <a href="index.html#sec:fullboard-objective">6.4</a>, probing is rare and cheap: the
+href="#fig:probing">16</a>). Within the preference scale of sec. <a href="index.html#sec:fullboard-objective">6.4</a>, probing is rare and cheap: the
 term acts as a tie-breaker among nearly equal moves. Against these
 synthetic opponents, whose moves are informative whatever the agent
 plays, it buys little extra identification speed. Whether probing pays
 off against opponents whose types are harder to distinguish is tested
 next (sec. <a href="#sec:probing-distinguishability">8.5</a>).</p>
 <figure id="fig:probing">
-<a class="figure-full-size-link" href="../figures/e06_probing.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 14, Probing (E6): the full-board agent with the opponent-type information gain in G"><img src="../figures/e06_probing.png"
+<a class="figure-full-size-link" href="../figures/e06_probing.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 16, Probing (E6): the full-board agent with the opponent-type information gain in G"><img src="../figures/e06_probing.png"
 alt="Two grouped bar charts comparing the agent with the epistemic term (green) and without it (rose). Panel a: type-entropy drop per opponent move, 0.098 against 0.090 nats. Panel b: median opponent moves to identify the type, equal in both conditions: 5 against the materialist and 2 against the positional, tactician and uniform opponents." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 14: Probing (E6): the full-board
+<figcaption>Figure 16: Probing (E6): the full-board
 agent with the opponent-type information gain in <span
 class="math inline">\(G\)</span> (green) and with it excluded (rose).
 (a) Mean drop in the entropy of the type posterior per opponent move, in
@@ -833,7 +833,7 @@ class="citation" data-cites="lin1991divergence">(<a href="index.html#ref-lin1991
 1991</a>)</span>). On the fixed positions, the information one reply
 carries under an equal prior over the three typed hypotheses falls from
 0.2272 to 0.0015 nats (fig. <a
-href="#fig:probing-distinguishability">15</a>). Identical
+href="#fig:probing-distinguishability">17</a>). Identical
 type-conditioned reply distributions would give zero information about
 which of those types replied. The independent uniform hypothesis can
 remain distinguishable from that group. The declared horizon-two agent,
@@ -868,7 +868,7 @@ class="math inline">\(\omega\)</span> = 4 posterior benefit is 0.015
 [0.002, 0.029]. This small gain is exploratory because the intervals are
 unadjusted across weight-by-shrinkage contrasts.</p>
 <p>The agent does not stop probing; what it can buy shrinks (fig. <a
-href="#fig:probing-cost">16</a>). At <span
+href="#fig:probing-cost">18</a>). At <span
 class="math inline">\(\omega\)</span> = 16 it changes 17.2%, 19.1%,
 18.4% and 8.7% of its decisions across the four values of <span
 class="math inline">\(s\)</span>. The expected information bought per
@@ -904,9 +904,9 @@ longer, such as poker <span class="citation"
 data-cites="southey2005bayes">(<a href="index.html#ref-southey2005bayes" role="doc-biblioref">Southey et al. 2005</a>)</span> or Kriegspiel
 (sec. <a href="index.html#sec:hidden">7</a>).</p>
 <figure id="fig:probing-distinguishability">
-<a class="figure-full-size-link" href="../figures/probing_distinguishability.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 15, Probing as synthetic opponent types converge (E17)."><img src="../figures/probing_distinguishability.png"
+<a class="figure-full-size-link" href="../figures/probing_distinguishability.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 17, Probing as synthetic opponent types converge (E17)."><img src="../figures/probing_distinguishability.png"
 alt="Four panels. Panel a shows divergence, information under a typed prior, and headroom falling on a log scale as shrinkage increases. The shrinkage ticks use a negative base-ten log transform of one minus shrinkage. Panel b shows posteriors of the true type over opponent replies for weight 16 in solid green and zero weight in dashed grey. Panel c shows paired posterior gains against zero weight at ten replies. Its largest gain is for weight 16 at the declared types. At the highest shrinkage, the interval for weight 4 also excludes zero. Panel d gives paired score changes, with every interval including zero." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 15: Probing as synthetic opponent
+<figcaption>Figure 17: Probing as synthetic opponent
 types converge (E17). Panel (a) shows mean pairwise Jensen–Shannon
 divergence, information under an equal prior over typed opponents, and
 probing headroom on fixed reference positions, in nats per reply on a
@@ -921,9 +921,9 @@ The highest-shrinkage posterior gain at the middle weight is
 exploratory, and all score intervals include zero.</figcaption>
 </figure>
 <figure id="fig:probing-cost">
-<a class="figure-full-size-link" href="../figures/probing_cost.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 16, What probing costs (E17), against the shrinkage s with ticks spaced by -\log_{10}(1-s) ."><img src="../figures/probing_cost.png"
+<a class="figure-full-size-link" href="../figures/probing_cost.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 18, What probing costs (E17), against the shrinkage s with ticks spaced by -\log_{10}(1-s) ."><img src="../figures/probing_cost.png"
 alt="Three panels against shrinkage s, with ticks spaced by the negative base-ten logarithm of one minus s. Panel a: the share of decisions changed by epistemic weight 16 stays between about 17 and 19 percent before falling to 9 percent at s = 0.95; weights 4 and 1 change fewer, falling from about 14 and 11 percent to about 4 and 3 percent. Panel b: the expected cost paid per decision at weight 16 is about 0.13 to 0.15 nats, falling to 0.05; weights 1 and 4 pay almost nothing. Panel c: the information bought per decision at weight 16 falls from about 0.018 to 0.008 nats; weights 4 and 1 buy less." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 16: What probing costs (E17),
+<figcaption>Figure 18: What probing costs (E17),
 against the shrinkage <span class="math inline">\(s\)</span> with ticks
 spaced by <span class="math inline">\(-\log_{10}(1-s)\)</span>. Panel
 (a) shows the share of decisions on which each epistemic weight chose
@@ -1012,14 +1012,14 @@ replies, which would use different subsets for the two weights. Across
 the reported shrinkage levels, the mean game-score contrasts for the
 strongest weight are zero. At the declared types the pairs with a
 changed score offset each other. The companion comparison in fig. <a
-href="#fig:probing-archived-scores">17</a> shows support for each
+href="#fig:probing-archived-scores">19</a> shows support for each
 checkpoint alongside the contrasts. The posterior, forecast scores, and
 game outcomes provide separate evidence about the consequence of
 weighting information.</p>
 <figure id="fig:probing-archived-scores">
-<a class="figure-full-size-link" href="../figures/probing_archived_scores.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 17, Archived paired forecast and score differences (E17)."><img src="../figures/probing_archived_scores.png"
+<a class="figure-full-size-link" href="../figures/probing_archived_scores.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 19, Archived paired forecast and score differences (E17)."><img src="../figures/probing_archived_scores.png"
 alt="Four panels compare weight 16 with zero weight in 96 matched game pairs per shrinkage. Shrinkage ticks use a negative base-ten log transform of one minus shrinkage. Mean paired Brier and log loss differences favour weight 16 at the declared types and favour weight zero at shrinkage 0.8. Mean game-score differences sit at zero. Paired bars give the number of games reaching ten opponent replies for each weight; games finishing earlier keep their final forecast." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 17: Archived paired forecast and
+<figcaption>Figure 19: Archived paired forecast and
 score differences (E17). The strongest weight is compared with the
 reference over 96 complete pairs per shrinkage. Shrinkage ticks are
 spaced by <span class="math inline">\(-\log_{10}(1-s)\)</span>. Panels

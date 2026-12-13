@@ -43,6 +43,48 @@
 </div>
 ```
 
+
+```{=html}
+<div id="paper-frontmatter-3" class="paper-frontmatter-page">
+```
+
+```{=latex}
+% template-paper-frontmatter-begin:3
+```
+
+# Graphical abstract III — Identifying a simulated opponent {.unnumbered .unlisted}
+
+![Identifiability and the value of probing (E17). (a) As the typed policies converge, mean pairwise Jensen–Shannon divergence between reply distributions falls on a fixed set of positions. (b) Dots compare the posterior mass on the true type with and without a strong information gain term. The paired games share opening, color, type and seed within each shrinkage level. Only the unshrunk case has an interval wholly above zero.](../figures/ga_probing.png){#fig:ga-probing}
+
+```{=latex}
+% template-paper-frontmatter-end:3
+```
+
+```{=html}
+</div>
+```
+
+
+```{=html}
+<div id="paper-frontmatter-4" class="paper-frontmatter-page">
+```
+
+```{=latex}
+% template-paper-frontmatter-begin:4
+```
+
+# Graphical abstract IV — Search effort and playing strength {.unnumbered .unlisted}
+
+![Rated play against search effort (E13 and E14). Panel (a) gives internal Elo against feature evaluations per move for the depth family and the depth-by-width grid, alongside measured search effort. Panel (b) compares the best-minus-worst internal Elo over the values tested for each dimension, with bootstrap intervals. Panel (c) shows the frontier of rated configurations by point estimate and feature-call cost. The random mover is the rating anchor. The frontier describes the sampled configurations and their fixed opponents.](../figures/ga_strength.png){#fig:ga-strength}
+
+```{=latex}
+% template-paper-frontmatter-end:4
+```
+
+```{=html}
+</div>
+```
+
 ```{=html}
 </div>
 <div id="paper-body" class="paper-body">
@@ -169,10 +211,11 @@ the strength of established chess engines provide context from other studies.
 
 ## Organisation of the study {#sec:intro-organisation}
 
-Two orientation figures show chess as a family of GNN documents
-(@fig:ga-models) and trace how the full-board agent chooses a move
-(@fig:ga-agent). The rating section places the summary of search effort
-and performance beside the experimental evidence (@fig:ga-strength).
+The opening figures connect chess as a family of GNN documents
+(@fig:ga-models) to the full-board agent's choice of move (@fig:ga-agent).
+The next pair separates the evidence for learning an opponent's type
+(@fig:ga-probing) from the comparison of search cost and playing strength
+(@fig:ga-strength).
 
 The paper moves from specification to behaviour to cost and strength. The
 background in @sec:background introduces active inference, opponent models
@@ -1433,7 +1476,8 @@ a round robin among the core players and three anchors for the rest.
 
 ![Internal Elo ladder of the rated pool (E12). Dots show point ratings and lines show 95% bootstrap intervals from games resampled within pairings, with the random mover fixed at zero. Markers identify baselines, typed opponents, depth configurations, cognition configurations, and ablations. The metareasoning agent has the highest point estimate. The ordering is conditional on this opponent pool and opening schedule.](../figures/elo_ladder.png){#fig:elo-ladder}
 
-![Rated play against search effort (E13 and E14). Panel (a) gives internal Elo against feature evaluations per move for the depth family and the depth-by-width grid, alongside measured search effort. Panel (b) compares the best-minus-worst internal Elo over the values tested for each dimension, with bootstrap intervals. Panel (c) shows the frontier of rated configurations by point estimate and feature-call cost. The random mover is the rating anchor. The frontier describes the sampled configurations and their fixed opponents.](../figures/ga_strength.png){#fig:ga-strength}
+The opening comparison (@fig:ga-strength) places these internal ratings
+alongside the cost of evaluating moves across the search grid.
 
 ## How adjudicated games affect internal ratings {#sec:ratings-adjudication}
 
