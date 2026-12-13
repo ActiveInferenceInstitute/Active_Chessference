@@ -1,0 +1,54 @@
+{
+  "schema": "aii-host-skill-bundle/v1",
+  "host_repository": "ActiveInferenceInstitute/Active_Chessference",
+  "host_baseline": "4e27c143d0113a26591c72f571804afc101af024",
+  "skills_source": {
+    "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
+    "commit": "a51b4323f4aab07011948cb223203b9410a256e5"
+  },
+  "selected_ids": [
+    "aii-audit-game-decisions",
+    "aii-discrete-perception",
+    "aii-reproduce-artifact",
+    "aii-trace-research-claim"
+  ],
+  "selection": {
+    "repository": "ActiveInferenceInstitute/Active_Chessference",
+    "revision": "3c19fe9d064980dacaff1fcbcc83cdec0c03f479",
+    "url": "https://github.com/ActiveInferenceInstitute/Active_Chessference/blob/3c19fe9d064980dacaff1fcbcc83cdec0c03f479/docs/reproduction.md",
+    "direct_skills": [
+      "aii-audit-game-decisions",
+      "aii-reproduce-artifact"
+    ],
+    "prerequisite_skills": [
+      "aii-discrete-perception",
+      "aii-trace-research-claim"
+    ],
+    "routes": [
+      {
+        "route_id": "chess-fixed-fen",
+        "revision": "3c19fe9d064980dacaff1fcbcc83cdec0c03f479",
+        "url": "https://github.com/ActiveInferenceInstitute/Active_Chessference/blob/3c19fe9d064980dacaff1fcbcc83cdec0c03f479/docs/theory.md",
+        "runtime": "local",
+        "skills": [
+          "aii-audit-game-decisions"
+        ],
+        "qualification": "pass",
+        "run_ids": [
+          "chess-decision"
+        ]
+      },
+      {
+        "route_id": "repo-1483820696",
+        "revision": "3c19fe9d064980dacaff1fcbcc83cdec0c03f479",
+        "url": "https://github.com/ActiveInferenceInstitute/Active_Chessference/blob/3c19fe9d064980dacaff1fcbcc83cdec0c03f479/docs/reproduction.md",
+        "runtime": null,
+        "skills": [
+          "aii-reproduce-artifact"
+        ],
+        "qualification": "reference",
+        "run_ids": []
+      }
+    ]
+  }
+}
