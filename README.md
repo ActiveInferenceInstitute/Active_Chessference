@@ -1,32 +1,37 @@
 # Active_Chessference
 
-Chess as Generalized Notation Notation (GNN) generative models for active
-inference agents. It contains exact micro-models, a full-board
-opponent-modeling agent, a perft-validated rules oracle, and moves that come
-with their expected-free-energy (EFE) decomposition.
-[Browse the documentation](docs/README.md).
+Active_Chessference uses Generalized Notation Notation (GNN) to describe
+active inference agents for games from Hexapawn to full-board chess.
+The rules oracle supplies legal moves. The full-board agent models the
+opponent, predicts replies and reports each candidate’s expected free
+energy (EFE). [Analyze a position](#install-and-run) or
+[browse the documentation](docs/README.md).
 
-**Preprint v1.** Read *Chess as Generative Models* as a [PDF](https://github.com/ActiveInferenceInstitute/Active_Chessference/releases/download/paper-v1/active_chessference_paper_v1.pdf)
-or with the [complete HTML reader](output/web/index.html). Cite the
-[version DOI](https://doi.org/10.5281/zenodo.24837996) and download the offline
-reader and checksums from the [paper-v1 release](https://github.com/ActiveInferenceInstitute/Active_Chessference/releases/tag/paper-v1).
+**Preprint v1.** Cite *Chess as Generative Models* by its
+[version DOI](https://doi.org/10.5281/zenodo.24837996). The [paper-v1 release](https://github.com/ActiveInferenceInstitute/Active_Chessference/releases/tag/paper-v1)
+provides the [archived PDF](https://github.com/ActiveInferenceInstitute/Active_Chessference/releases/download/paper-v1/active_chessference_paper_v1.pdf),
+offline reader and checksums.
 
-![Cover: one decision of the full-board agent, drawn as its generative model](output/figures/cover.png)
+**Working edition.** Open the [HTML reader](output/web/index.html) locally
+with the rest of the output tree in place. The [manuscript guide](docs/manuscript/README.md)
+connects each graphical abstract to its source and evidence.
 
-The graphical abstract, in three pages:
+![Cover showing one full-board decision and the generative model behind it](output/figures/cover.png)
 
-- [Models](output/figures/ga_models.png): chess as a family of GNN documents.
-- [Agent](output/figures/ga_agent.png): how the agent decides.
-- [Strength](output/figures/ga_strength.png): what planning costs and what it buys.
-
-- Repository: `Active_Chessference` · distribution `gnn-chess` · import `gnn_chess`
-- Specification: [`SPEC.md`](SPEC.md) (GNN_Chess v0.1.0-draft)
-- GNN: pinned consumer of `Generalized_Notation_Notation` v6.0.0 ([pin](.github/gnn-pin.json), [pointer](.github/GNN.md))
+| Graphical abstract | Question | How to check the result |
+|---|---|---|
+| [Models](output/figures/ga_models.png) | How do chess rules become GNN documents? | [Model declarations and validation](docs/models.md) |
+| [Agent](output/figures/ga_agent.png) | How do predicted replies affect move choice? | [Expected free energy](docs/theory.md) |
+| [Probing](output/figures/ga_probing.png) | Can the agent still identify simulated opponents as their policies converge? | [Paired comparisons](docs/probing.md) |
+| [Strength](output/figures/ga_strength.png) | What does more search buy in this pool? | [Internal ratings](docs/ratings.md) and [compute](docs/scaling.md) |
 
 ## What is here
 
-Fourteen packaged GNN documents, each parsed by the pinned upstream parser and
-checked against the code that runs it ([inventory](docs/results.md)):
+The `gnn-chess` distribution (import `gnn_chess`) implements the
+[GNN_Chess specification](SPEC.md). The [inventory](docs/results.md) lists
+fourteen packaged GNN documents. The [conformance checks](.github/GNN.md)
+parse each document with [GNN v6.0.0](.github/gnn-pin.json) and compare
+its declarations with the code that runs it.
 
 | Family | Model | Tier | Verified against |
 |---|---|---|---|
@@ -42,7 +47,7 @@ checked against the code that runs it ([inventory](docs/results.md)):
 | M12 | Learning precisions and habits from games | T-A | parameter recovery, calibration |
 | — | SPEC Appendix A strategic exemplar | T-A | canonical `B` orientation |
 
-The full-board agent picks each move by minimising
+The default full-board agent scores candidate moves using
 
 ```text
 G(u) = E_Q[-ln σ(C_outcome)] + E_Q[-ln σ(C_eval)] − I(opponent type ; reply | u) + E[continuation]
@@ -104,8 +109,22 @@ within the registered agent pool under the stated experiment protocols.
 ```bash
 uv sync --locked                                   # Python 3.12–3.14, uv 0.13.x (CI: 0.13.7)
 uv run --locked --no-sync gnn-chess perft --depth 4          # 197281
-uv run --locked --no-sync gnn-chess hexapawn --games 200     # exact M0 agents
 uv run --locked --no-sync gnn-chess analyze --fen "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1"
+```
+
+The first move in the JSON is `a1a8` (`Ra8#`). Checkmate ends the game,
+so there is no opponent reply to learn from and no continuation. Compare
+`a1a5` (`Ra5`), where predicted replies can reveal the opponent type.
+For this model, `G = expected_cost - epistemic + future` up to rounding.
+The [component calculation](src/gnn_chess/aif/efe.py) also supports
+experiments that change the weight on information gain.
+
+For more examples, run the following commands separately. The UCI engine
+and dashboard stay open until you stop them. The experiment runner
+regenerates the [results](docs/results.md).
+
+```bash
+uv run --locked --no-sync gnn-chess hexapawn --games 200     # exact M0 agents
 uv run --locked --no-sync gnn-chess play --white gnn --black typed:materialist --out runs/demo
 uv run --locked --no-sync gnn-chess uci            # offline UCI engine for GUIs
 uv run --locked --no-sync gnn-chess dashboard      # loopback web app on http://127.0.0.1:8765

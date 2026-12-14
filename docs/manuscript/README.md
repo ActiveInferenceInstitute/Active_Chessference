@@ -11,8 +11,14 @@ start at [the evidence map](13_results.md).
 |---|---|---|
 | 2 | [How do rules become model documents?](00_ga1_models.md) | Packaged models and the pinned parser |
 | 3 | [How does the agent select a move?](00_ga2_agent.md) | Seeded decision and separate planning trace |
-| 4 | [When are simulated types distinguishable?](00_ga3_probing.md) | [E17 paired comparisons](08_cognition.md#sec:probing-distinguishability) |
+| 4 | [When are simulated types distinguishable?](00_ga3_probing.md) | [Probing under Type Convergence (E17)](08_cognition.md#probing-under-type-convergence-e17-secprobing-distinguishability) |
 | 5 | [How does playing strength vary with search effort?](00_ga4_strength.md) | [Internal ratings and compute](11_ratings.md) |
+
+In the [probing figure](../../output/figures/ga_probing.png), read the
+separation between simulated reply distributions first. Then compare the
+posterior mass on the true type across matched games. The [experiment guide](../probing.md)
+explains the pairing. A change in identification accuracy alone cannot
+establish a change in game score.
 
 ## Read offline
 
