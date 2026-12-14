@@ -1,5 +1,5 @@
 {
-  "host_baseline": "87c769b5b74fbb4baab1e6d72661685396f67bf6",
+  "host_baseline": "daa12a88494f62e4b6e8f2c1ead70fde5678ce82",
   "host_repository": "ActiveInferenceInstitute/Active_Chessference",
   "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
@@ -48,7 +48,7 @@
     "url": "https://github.com/ActiveInferenceInstitute/Active_Chessference/blob/3c19fe9d064980dacaff1fcbcc83cdec0c03f479/docs/reproduction.md"
   },
   "skills_source": {
-    "commit": "bf2042e70430b9ec5787559c7fca26b87d3c15aa",
+    "commit": "26457f350f91af62582ba2a6b01b3f53054afe4b",
     "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
