@@ -104,9 +104,18 @@ uv sync --locked
 ./run.sh gnn         # importer reader, drift guard, conformance validator
 ./run.sh manuscript  # module footprints, token bindings, figure registry, hydration
 ./run.sh all         # lint, types, docs, test, gnn, manuscript
+./run.sh package     # offline source and wheel build, installed first use
 ```
 
 ## Documentation
+
+For reader-facing changes run `./run.sh docs manuscript` and follow
+[the local guide](docs/AGENTS.md). Match each graphical abstract in the
+[root README](README.md) to its image, source chapter and evidence in the
+[reader guide](docs/manuscript/README.md). Keep the archived release
+distinct from the checkout. A passing manuscript gate checks the inputs.
+To verify an edition against a particular revision, check the
+[render binding](docs/reproduction.md#verify-a-recorded-edition).
 
 Index: [`docs/README.md`](docs/README.md). Results: [`docs/results.md`](docs/results.md)
 (generated). Roadmap and family status: [`docs/roadmap.md`](docs/roadmap.md).

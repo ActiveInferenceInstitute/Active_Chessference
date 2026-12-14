@@ -1,12 +1,16 @@
 # Manuscript (`docs/manuscript/`) — editing rules
 
-Source tree for the Active_Chessference paper. Pipeline:
-[Reader and source guide](README.md).
+Start with the [reader and source guide](README.md).
 
-- Body order is filename order (`00_*` … `16_*`, generated supplements
-  `20_*`–`22_*`), `99_references.md` last. Sections may be renumbered with
-  `git mv` only while `config.yaml` says `release_status: unreleased`; after
-  a release, add new numbered files instead.
+- The body (`00_*`–`16_*`) precedes generated supplements (`20_*`–`22_*`),
+  the authored [formalism](23_supplement_formalism.md) and `99_references.md`.
+  Renumber sections with `git mv` only while `config.yaml` says
+  `release_status: unreleased`. After release, add new numbered files.
+- Check the [reader guide](README.md) against the front matter and the
+  [root figure links](../../README.md). For links to Markdown sections, copy
+  the heading link from GitHub. Keep Pandoc labels such as
+  `{#sec:probing-distinguishability}` for manuscript cross-references.
+  The documentation gate checks the file path and skips the fragment.
 - Every file is a module registered in `modules.json` with its kind and its
   evidence footprint (experiments read, figures and tables defined, model
   families covered). `scripts/manuscript/check_modules.py` re-derives the
