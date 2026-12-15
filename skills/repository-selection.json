@@ -1,8 +1,9 @@
 {
-  "host_baseline": "daa12a88494f62e4b6e8f2c1ead70fde5678ce82",
+  "host_baseline": "c8e56e1cfdac2ea9bd8971cb2977af6778eb5819",
   "host_repository": "ActiveInferenceInstitute/Active_Chessference",
   "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
+    "aii-audit-efe-terms",
     "aii-audit-game-decisions",
     "aii-discrete-perception",
     "aii-reproduce-artifact",
@@ -10,6 +11,7 @@
   ],
   "selection": {
     "direct_skills": [
+      "aii-audit-efe-terms",
       "aii-audit-game-decisions",
       "aii-reproduce-artifact"
     ],
@@ -20,6 +22,17 @@
     "repository": "ActiveInferenceInstitute/Active_Chessference",
     "revision": "3c19fe9d064980dacaff1fcbcc83cdec0c03f479",
     "routes": [
+      {
+        "qualification": "reference",
+        "revision": "3c19fe9d064980dacaff1fcbcc83cdec0c03f479",
+        "route_id": "audit-efe-terms-worked-procedure",
+        "run_ids": [],
+        "runtime": "local",
+        "skills": [
+          "aii-audit-efe-terms"
+        ],
+        "url": "https://github.com/ActiveInferenceInstitute/Active_Chessference/blob/3c19fe9d064980dacaff1fcbcc83cdec0c03f479/docs/theory.md"
+      },
       {
         "qualification": "pass",
         "revision": "3c19fe9d064980dacaff1fcbcc83cdec0c03f479",
@@ -48,7 +61,7 @@
     "url": "https://github.com/ActiveInferenceInstitute/Active_Chessference/blob/3c19fe9d064980dacaff1fcbcc83cdec0c03f479/docs/reproduction.md"
   },
   "skills_source": {
-    "commit": "26457f350f91af62582ba2a6b01b3f53054afe4b",
+    "commit": "472c77a40b751349e09583bae328e5879249ee55",
     "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
