@@ -99,6 +99,11 @@ def test_standalone_chapters_use_canonical_citations_and_numbering(tmp_path: Pat
     [
         ('id="ref-doe2026"', 'id="ref-unrelated"', "unresolved canonical citations"),
         ('href="#fig:next"', 'href="#fig:missing"', "unresolved canonical link"),
+        (
+            '<figure id="fig:next">',
+            '<span id="local"></span><figure id="fig:next">',
+            "ambiguous canonical link #local",
+        ),
         ('id="methods"', 'id="unexpected"', "no unique combined chapter"),
     ],
 )
@@ -113,3 +118,15 @@ def test_invalid_combined_reader_leaves_chapters_intact(
         finish_web_chapters(index, composition)
 
     assert all(path.read_bytes() == content for path, content in original.items())
+
+
+def test_shell_only_target_stays_local(tmp_path: Path) -> None:
+    index, composition, chapters = _edition(tmp_path)
+    index.write_text(COMBINED.replace('href="#main-content"', 'href="#footer"'), encoding="utf-8")
+    intro = chapters["intro"]
+    shell = intro.read_text(encoding="utf-8").replace("<footer>", '<footer id="footer">')
+    intro.write_text(shell, encoding="utf-8")
+
+    finish_web_chapters(index, composition)
+
+    assert '<a href="#footer">go to top</a>' in intro.read_text(encoding="utf-8")
