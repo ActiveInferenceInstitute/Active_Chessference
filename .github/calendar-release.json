@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "repository": "ActiveInferenceInstitute/Active_Chessference",
+  "tag": "v2026.12.16",
+  "mode": "snapshot",
+  "anchors": [
+    "pyproject.toml",
+    "CHANGELOG.md",
+    "scripts/check_installed_package.py"
+  ],
+  "rationale": "The calendar label identifies the chess-model repository alongside the package semantic version and the published paper and output archives."
+}
