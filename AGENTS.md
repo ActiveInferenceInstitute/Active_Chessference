@@ -1,5 +1,7 @@
 # Active_Chessference — agent guidance
 
+Start with this guide and the nearest directory guide for the files you plan to change. Resolve rule questions in [SPEC.md](SPEC.md). Run `./run.sh all` on the exact PR commit and attach its results. [scripts/gate.py](scripts/gate.py) defines the checks.
+
 Repository-level operating contract for the `gnn_chess` package. The
 authoritative design is [`SPEC.md`](SPEC.md) (GNN_Chess technical
 specification); this file is the short, normative summary for agents working
