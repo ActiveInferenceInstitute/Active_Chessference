@@ -49,9 +49,6 @@
 \makeatletter
 \patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
 \makeatother
-% Allow footnotes in longtable head/foot
-\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
-\makesavenoteenv{longtable}
 \usepackage{graphicx}
 \makeatletter
 \newsavebox\pandoc@box
@@ -129,14 +126,14 @@
   pdfcreator={LaTeX via pandoc}}
 
 \ifXeTeX
-\special{pdf:trailerid [ <3ce4d7ee61dee9a50eb5f80f69f36587> <3ce4d7ee61dee9a50eb5f80f69f36587> ]}
+\special{pdf:trailerid [ <70889b4440737c70dc3ecd0e36d7aacb> <70889b4440737c70dc3ecd0e36d7aacb> ]}
 \fi
 \ifPDFTeX
 \pdftrailerid{}
-\pdftrailer{/ID [ <3ce4d7ee61dee9a50eb5f80f69f36587> <3ce4d7ee61dee9a50eb5f80f69f36587> ]}
+\pdftrailer{/ID [ <70889b4440737c70dc3ecd0e36d7aacb> <70889b4440737c70dc3ecd0e36d7aacb> ]}
 \fi
 \ifLuaTeX
-\pdfvariable trailerid {[ <3ce4d7ee61dee9a50eb5f80f69f36587> <3ce4d7ee61dee9a50eb5f80f69f36587> ]}
+\pdfvariable trailerid {[ <70889b4440737c70dc3ecd0e36d7aacb> <70889b4440737c70dc3ecd0e36d7aacb> ]}
 \fi
 
 \title{Chess as Generative Models}
@@ -210,7 +207,15 @@ models}\label{graphical-abstract-i-from-chess-rules-to-executable-generative-mod
 
 \begin{figure}[H]
 \centering
-\pandocbounded{\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,alt={How chess rules become executable generative models. (a) Deterministic generation, pinned parsing, and family-specific conformance checks link each GNN document to its agent. (b) Model cards identify what each family hides and compare the sizes of their joint hidden-state spaces on a shared logarithmic scale. (c) Hexapawn stores its transitions inline, the digest-pinned KRK sidecar supplies moves-to-mate values, and a digest-pinned oracle computes full-board transitions on demand.}]{../figures/ga_models.png}}
+\pandocbounded{\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,alt={How chess rules
+become executable generative models. (a) Deterministic generation,
+pinned parsing, and family-specific conformance checks link each GNN
+document to its agent. (b) Model cards identify what each family hides
+and compare the sizes of their joint hidden-state spaces on a shared
+logarithmic scale. (c) Hexapawn stores its transitions inline, the
+digest-pinned KRK sidecar supplies moves-to-mate values, and a
+digest-pinned oracle computes full-board transitions on
+demand.}]{../figures/ga_models.png}}
 \caption{How chess rules become executable generative models. (a)
 Deterministic generation, pinned parsing, and family-specific
 conformance checks link each GNN document to its agent. (b) Model cards
@@ -241,7 +246,19 @@ inference}\label{graphical-abstract-ii-from-legal-moves-to-planning-and-opponent
 
 \begin{figure}[H]
 \centering
-\pandocbounded{\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,alt={How the full-board agent scores moves and updates beliefs. (a) Predicted replies weight outcome and evaluation costs. Information about the opponent lowers the score G. The policy is proportional to \textbackslash exp(-\textbackslash gamma G) under the uniform move prior. (b) The three-ply trace follows Qe5 through two retained replies, updates the type belief within each branch, and scores the continuations. At this depth Qg5 ranks first. (c) The declared two-ply agent selects Qe5. The cover gives the score difference between the runner-up and Qe5, in nats. The bars decompose the leading scores relative to Qe5 and show its forecast under the current type belief. (d) One seeded game's type posterior sits above the separate E5 identification counts.}]{../figures/ga_agent.png}}
+\pandocbounded{\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,alt={How the full-board
+agent scores moves and updates beliefs. (a) Predicted replies weight
+outcome and evaluation costs. Information about the opponent lowers the
+score G. The policy is proportional to \textbackslash
+exp(-\textbackslash gamma G) under the uniform move prior. (b) The
+three-ply trace follows Qe5 through two retained replies, updates the
+type belief within each branch, and scores the continuations. At this
+depth Qg5 ranks first. (c) The declared two-ply agent selects Qe5. The
+cover gives the score difference between the runner-up and Qe5, in nats.
+The bars decompose the leading scores relative to Qe5 and show its
+forecast under the current type belief. (d) One seeded game's type
+posterior sits above the separate E5 identification
+counts.}]{../figures/ga_agent.png}}
 \caption{How the full-board agent scores moves and updates beliefs. (a)
 Predicted replies weight outcome and evaluation costs. Information about
 the opponent lowers the score \(G\). The policy is proportional to
@@ -274,7 +291,14 @@ opponent}\label{graphical-abstract-iii-identifying-a-simulated-opponent}
 
 \begin{figure}[H]
 \centering
-\pandocbounded{\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,alt={Identifiability and the value of probing (E17). (a) As the typed policies converge, mean pairwise Jensen--Shannon divergence between reply distributions falls on a fixed set of positions. (b) Dots compare the posterior mass on the true type with and without a strong information gain term. The paired games share opening, color, type and seed within each shrinkage level. Only the unshrunk case has an interval wholly above zero.}]{../figures/ga_probing.png}}
+\pandocbounded{\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,alt={Identifiability and
+the value of probing (E17). (a) As the typed policies converge, mean
+pairwise Jensen--Shannon divergence between reply distributions falls on
+a fixed set of positions. (b) Dots compare the posterior mass on the
+true type with and without a strong information gain term. The paired
+games share opening, color, type and seed within each shrinkage level.
+Only the unshrunk case has an interval wholly above
+zero.}]{../figures/ga_probing.png}}
 \caption{Identifiability and the value of probing (E17). (a) As the
 typed policies converge, mean pairwise Jensen--Shannon divergence
 between reply distributions falls on a fixed set of positions. (b) Dots
@@ -303,7 +327,15 @@ strength}\label{graphical-abstract-iv-search-effort-and-playing-strength}
 
 \begin{figure}[H]
 \centering
-\pandocbounded{\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,alt={Rated play against search effort (E13 and E14). Panel (a) gives internal Elo against feature evaluations per move for the depth family and the depth-by-width grid, alongside measured search effort. Panel (b) compares the best-minus-worst internal Elo over the values tested for each dimension, with bootstrap intervals. Panel (c) shows the frontier of rated configurations by point estimate and feature-call cost. The random mover is the rating anchor. The frontier describes the sampled configurations and their fixed opponents.}]{../figures/ga_strength.png}}
+\pandocbounded{\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,alt={Rated play against
+search effort (E13 and E14). Panel (a) gives internal Elo against
+feature evaluations per move for the depth family and the depth-by-width
+grid, alongside measured search effort. Panel (b) compares the
+best-minus-worst internal Elo over the values tested for each dimension,
+with bootstrap intervals. Panel (c) shows the frontier of rated
+configurations by point estimate and feature-call cost. The random mover
+is the rating anchor. The frontier describes the sampled configurations
+and their fixed opponents.}]{../figures/ga_strength.png}}
 \caption{Rated play against search effort (E13 and E14). Panel (a) gives
 internal Elo against feature evaluations per move for the depth family
 and the depth-by-width grid, alongside measured search effort. Panel (b)
@@ -876,7 +908,15 @@ matrix whose off-diagonal mass is the noise
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={The full-board GNN document as a factor graph, drawn from the parsed declarations rather than by hand. Columns run from parameters and priors through likelihoods and transitions to hidden factors, observations and the policy. The sixty-four tied square factors are grouped into one node; the rules-oracle handle stands in for a dense transition tensor; the opponent-type factor feeds the reply likelihood, and the outcome factor carries the preferences that score plans.}]{../figures/factor_graph.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={The full-board GNN
+document as a factor graph, drawn from the parsed declarations rather
+than by hand. Columns run from parameters and priors through likelihoods
+and transitions to hidden factors, observations and the policy. The
+sixty-four tied square factors are grouped into one node; the
+rules-oracle handle stands in for a dense transition tensor; the
+opponent-type factor feeds the reply likelihood, and the outcome factor
+carries the preferences that score
+plans.}]{../figures/factor_graph.png}}
 \caption{The full-board GNN document as a factor graph, drawn from the
 parsed declarations rather than by hand. Columns run from parameters and
 priors through likelihoods and transitions to hidden factors,
@@ -967,7 +1007,14 @@ agent takes the first.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Exact Hexapawn policy for Black (M0): the expected free energy G (nats, shading) of each legal-move slot in each Black decision state at the first planning step, from exact backward induction; the chosen minimum-G slot is marked in bright red and slots beyond the legal list are hatched. Rows are positions in compact board notation, split over two columns. The values are those of the declared model, not estimates.}]{../figures/hexapawn_policy.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Exact Hexapawn
+policy for Black (M0): the expected free energy G (nats, shading) of
+each legal-move slot in each Black decision state at the first planning
+step, from exact backward induction; the chosen minimum-G slot is marked
+in bright red and slots beyond the legal list are hatched. Rows are
+positions in compact board notation, split over two columns. The values
+are those of the declared model, not
+estimates.}]{../figures/hexapawn_policy.png}}
 \caption{Exact Hexapawn policy for Black (M0): the expected free energy
 \(G\) (nats, shading) of each legal-move slot in each Black decision
 state at the first planning step, from exact backward induction; the
@@ -979,7 +1026,12 @@ estimates.}\label{fig:hexapawn-policy}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Exact Hexapawn agents (M0) against a uniform and a perfect opponent, 500 games per bar; grey bars are against the uniform opponent and black bars against the perfect one. Because Hexapawn is a second-player win, the black agent wins every game and the white agent's empty bar against perfect play is the solved value, not a failure.}]{../figures/hexapawn_results.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Exact Hexapawn
+agents (M0) against a uniform and a perfect opponent, 500 games per bar;
+grey bars are against the uniform opponent and black bars against the
+perfect one. Because Hexapawn is a second-player win, the black agent
+wins every game and the white agent's empty bar against perfect play is
+the solved value, not a failure.}]{../figures/hexapawn_results.png}}
 \caption{Exact Hexapawn agents (M0) against a uniform and a perfect
 opponent, 500 games per bar; grey bars are against the uniform opponent
 and black bars against the perfect one. Because Hexapawn is a
@@ -1005,7 +1057,12 @@ longest tail.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Distance to mate in the solved tablebases (M2--M4): the number of canonical won White-to-move positions at each mate-in-n, for KQK, KRK and KPK, with each panel's title giving its counts of wins and, for KPK, draws. Exact counts from retrograde analysis.}]{../figures/endgame_dtm_histograms.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Distance to mate in
+the solved tablebases (M2--M4): the number of canonical won
+White-to-move positions at each mate-in-n, for KQK, KRK and KPK, with
+each panel's title giving its counts of wins and, for KPK, draws. Exact
+counts from retrograde
+analysis.}]{../figures/endgame_dtm_histograms.png}}
 \caption{Distance to mate in the solved tablebases (M2--M4): the number
 of canonical won White-to-move positions at each mate-in-\(n\), for KQK,
 KRK and KPK, with each panel's title giving its counts of wins and, for
@@ -1033,7 +1090,14 @@ horizon in fig.~\ref{fig:endgame-failures}.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Share of sampled KQK and KRK starts without a mate against the tablebase-optimal defender (E3). Each group compares the agent's assumed defender, own-choice precision, and full or half planning horizon. With the correct defender model and full tested horizon, the observed failure share is zero. Some half-horizon configurations fail even with that defender model, particularly in KRK. The zero labels represent observed results.}]{../figures/endgame_mate_failures.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Share of sampled
+KQK and KRK starts without a mate against the tablebase-optimal defender
+(E3). Each group compares the agent's assumed defender, own-choice
+precision, and full or half planning horizon. With the correct defender
+model and full tested horizon, the observed failure share is zero. Some
+half-horizon configurations fail even with that defender model,
+particularly in KRK. The zero labels represent observed
+results.}]{../figures/endgame_mate_failures.png}}
 \caption{Share of sampled KQK and KRK starts without a mate against the
 tablebase-optimal defender (E3). Each group compares the agent's assumed
 defender, own-choice precision, and full or half planning horizon. With
@@ -1244,7 +1308,14 @@ ratings; ratings are in sec.~\ref{sec:ratings}.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Why the agent chose its move, in three positions: the expected free energy of the eight lowest-G candidates, as differences from the chosen move (bright red label). Dark grey bars are differences in expected cost, dark red bars the negated difference in information gain about the opponent's type, and the black tick the total difference in G. Pragmatic cost decides all three positions; the epistemic term is visible but small, and largest in the queen-en-prise position.}]{../figures/efe_decomposition.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Why the agent chose
+its move, in three positions: the expected free energy of the eight
+lowest-G candidates, as differences from the chosen move (bright red
+label). Dark grey bars are differences in expected cost, dark red bars
+the negated difference in information gain about the opponent's type,
+and the black tick the total difference in G. Pragmatic cost decides all
+three positions; the epistemic term is visible but small, and largest in
+the queen-en-prise position.}]{../figures/efe_decomposition.png}}
 \caption{Why the agent chose its move, in three positions: the expected
 free energy of the eight lowest-G candidates, as differences from the
 chosen move (bright red label). Dark grey bars are differences in
@@ -1257,7 +1328,15 @@ position.}\label{fig:decomposition}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={The opponent-type posterior after each observed opponent move, in one seeded game against each synthetic type (panel titles), updated by Bayes' rule with the reply likelihood of eq.~. The true type's line is drawn thicker and the dotted line marks the uniform prior. The uniform, positional and tactical types are identified within a few moves; the materialist game ends in mate before that type separates from the positional one, because the two differ only when material is at stake.}]{../figures/opponent_posteriors.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={The opponent-type
+posterior after each observed opponent move, in one seeded game against
+each synthetic type (panel titles), updated by Bayes' rule with the
+reply likelihood of eq.~. The true type's line is drawn thicker and the
+dotted line marks the uniform prior. The uniform, positional and
+tactical types are identified within a few moves; the materialist game
+ends in mate before that type separates from the positional one, because
+the two differ only when material is at
+stake.}]{../figures/opponent_posteriors.png}}
 \caption{The opponent-type posterior after each observed opponent move,
 in one seeded game against each synthetic type (panel titles), updated
 by Bayes' rule with the reply likelihood of eq.~\ref{eq:reply}. The true
@@ -1345,7 +1424,14 @@ information gain for this deterministic observation channel.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={The exact belief over the hidden Black king's square at successive White turns of one seeded blind KR vs K game (M9), on one shared logarithmic colour scale; each panel title gives the number of squares still possible, and the cross marks the true square. The belief never loses the king and contracts from dozens of squares to the first rank as refused attempts and the referee's announcements prune it; this game does not reach mate within the move cap.}]{../figures/kriegspiel_belief.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={The exact belief
+over the hidden Black king's square at successive White turns of one
+seeded blind KR vs K game (M9), on one shared logarithmic colour scale;
+each panel title gives the number of squares still possible, and the
+cross marks the true square. The belief never loses the king and
+contracts from dozens of squares to the first rank as refused attempts
+and the referee's announcements prune it; this game does not reach mate
+within the move cap.}]{../figures/kriegspiel_belief.png}}
 \caption{The exact belief over the hidden Black king's square at
 successive White turns of one seeded blind KR vs K game (M9), on one
 shared logarithmic colour scale; each panel title gives the number of
@@ -1387,7 +1473,14 @@ is swept in fig.~\ref{fig:perception}.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Decoding the opponent's reply from a noisy camera (E9, M10): reply identification accuracy (a) and posterior on the opponent's true type (b) against the per-square misread probability. Naive per-square decoding (grey, dashed) degrades quickly; the model's exact posterior over legal replies (charcoal) stays accurate, because the rules of chess act as a structural prior on what the camera can have seen. The confusion matrix is synthetic.}]{../figures/perception_e9.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Decoding the
+opponent's reply from a noisy camera (E9, M10): reply identification
+accuracy (a) and posterior on the opponent's true type (b) against the
+per-square misread probability. Naive per-square decoding (grey, dashed)
+degrades quickly; the model's exact posterior over legal replies
+(charcoal) stays accurate, because the rules of chess act as a
+structural prior on what the camera can have seen. The confusion matrix
+is synthetic.}]{../figures/perception_e9.png}}
 \caption{Decoding the opponent's reply from a noisy camera (E9, M10):
 reply identification accuracy (a) and posterior on the opponent's true
 type (b) against the per-square misread probability. Naive per-square
@@ -1443,7 +1536,13 @@ computations \citep{hay2012selecting} were not tested.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Selective look-ahead (M7, E4). Panel (a) gives the share of tested positions where each policy agrees with the configured reference search. Panel (b) gives mean wall time in seconds per move on the recorded machine. The query rule compares expected correctness cost and information against the additional computation cost. Agreement measures reproduction of this reference's choice.}]{../figures/e04_metareasoning.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Selective
+look-ahead (M7, E4). Panel (a) gives the share of tested positions where
+each policy agrees with the configured reference search. Panel (b) gives
+mean wall time in seconds per move on the recorded machine. The query
+rule compares expected correctness cost and information against the
+additional computation cost. Agreement measures reproduction of this
+reference's choice.}]{../figures/e04_metareasoning.png}}
 \caption{Selective look-ahead (M7, E4). Panel (a) gives the share of
 tested positions where each policy agrees with the configured reference
 search. Panel (b) gives mean wall time in seconds per move on the
@@ -1482,7 +1581,13 @@ hierarchy, not evidence that it helps.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={The level-3 plan belief of the hierarchical agent (M8) at each plan update of its first game in E7, stacked over the four declared plans. Attack dominates through the opening; once the observed phase reaches the middlegame with the agent ahead in material, the belief moves to convert. One game, against a weak opponent: an illustration of the mechanism, not a measure of its value.}]{../figures/e07_plan_trace.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={The level-3 plan
+belief of the hierarchical agent (M8) at each plan update of its first
+game in E7, stacked over the four declared plans. Attack dominates
+through the opening; once the observed phase reaches the middlegame with
+the agent ahead in material, the belief moves to convert. One game,
+against a weak opponent: an illustration of the mechanism, not a measure
+of its value.}]{../figures/e07_plan_trace.png}}
 \caption{The level-3 plan belief of the hierarchical agent (M8) at each
 plan update of its first game in E7, stacked over the four declared
 plans. Attack dominates through the opening; once the observed phase
@@ -1536,7 +1641,14 @@ opponents whose types are harder to distinguish is tested next
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Probing (E6): the full-board agent with the opponent-type information gain in G (dark red) and with it excluded (dark grey). (a) Mean drop in the entropy of the type posterior per opponent move, in nats; (b) the median number of opponent moves before the posterior's mode is the true type, against each synthetic type. Synthetic opponents only; the effect of probing against harder-to-distinguish types is not measured.}]{../figures/e06_probing.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Probing (E6): the
+full-board agent with the opponent-type information gain in G (dark red)
+and with it excluded (dark grey). (a) Mean drop in the entropy of the
+type posterior per opponent move, in nats; (b) the median number of
+opponent moves before the posterior's mode is the true type, against
+each synthetic type. Synthetic opponents only; the effect of probing
+against harder-to-distinguish types is not
+measured.}]{../figures/e06_probing.png}}
 \caption{Probing (E6): the full-board agent with the opponent-type
 information gain in \(G\) (dark red) and with it excluded (dark grey).
 (a) Mean drop in the entropy of the type posterior per opponent move, in
@@ -1644,7 +1756,20 @@ type for longer, such as poker \citep{southey2005bayes} or Kriegspiel
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Probing as synthetic opponent types converge (E17). Panel (a) shows mean pairwise Jensen--Shannon divergence, information under an equal prior over typed opponents, and probing headroom on fixed reference positions, in nats per reply on a log scale. Shrinkage ticks in panels (a), (c), and (d) are spaced by -\textbackslash log\_\{10\}(1-s). Panel (b) shows the mean posterior of the true type by observed replies, with 95\% bands for the reference and strongest weight. Panel (c) shows the change at ten replies relative to the reference. Panel (d) gives the change in game points. Each contrast uses matched opening, colour, true type, and seed within shrinkage. Intervals are unadjusted 95\% bootstrap intervals. The highest-shrinkage posterior gain at the middle weight is exploratory, and all score intervals include zero.}]{../figures/probing_distinguishability.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Probing as
+synthetic opponent types converge (E17). Panel (a) shows mean pairwise
+Jensen--Shannon divergence, information under an equal prior over typed
+opponents, and probing headroom on fixed reference positions, in nats
+per reply on a log scale. Shrinkage ticks in panels (a), (c), and (d)
+are spaced by -\textbackslash log\_\{10\}(1-s). Panel (b) shows the mean
+posterior of the true type by observed replies, with 95\% bands for the
+reference and strongest weight. Panel (c) shows the change at ten
+replies relative to the reference. Panel (d) gives the change in game
+points. Each contrast uses matched opening, colour, true type, and seed
+within shrinkage. Intervals are unadjusted 95\% bootstrap intervals. The
+highest-shrinkage posterior gain at the middle weight is exploratory,
+and all score intervals include
+zero.}]{../figures/probing_distinguishability.png}}
 \caption{Probing as synthetic opponent types converge (E17). Panel (a)
 shows mean pairwise Jensen--Shannon divergence, information under an
 equal prior over typed opponents, and probing headroom on fixed
@@ -1662,7 +1787,14 @@ zero.}\label{fig:probing-distinguishability}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={What probing costs (E17), against the shrinkage s with ticks spaced by -\textbackslash log\_\{10\}(1-s). Panel (a) shows the share of decisions on which each epistemic weight chose differently from \textbackslash omega = 0 on the same evaluations. Panels (b) and (c) show the expected cost paid (dark grey) and the expected information about the type bought (dark red), in nats per decision, with 95\% bootstrap intervals. Synthetic opponents under a matched model.}]{../figures/probing_cost.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={What probing costs
+(E17), against the shrinkage s with ticks spaced by -\textbackslash
+log\_\{10\}(1-s). Panel (a) shows the share of decisions on which each
+epistemic weight chose differently from \textbackslash omega = 0 on the
+same evaluations. Panels (b) and (c) show the expected cost paid (dark
+grey) and the expected information about the type bought (dark red), in
+nats per decision, with 95\% bootstrap intervals. Synthetic opponents
+under a matched model.}]{../figures/probing_cost.png}}
 \caption{What probing costs (E17), against the shrinkage \(s\) with
 ticks spaced by \(-\log_{10}(1-s)\). Panel (a) shows the share of
 decisions on which each epistemic weight chose differently from
@@ -1769,7 +1901,16 @@ weighting information.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Archived paired forecast and score differences (E17). The strongest weight is compared with the reference over 96 complete pairs per shrinkage. Shrinkage ticks are spaced by -\textbackslash log\_\{10\}(1-s). Panels (a) and (b) plot the mean multiclass Brier and log-loss differences at reply ten, with lower values favouring the strongest weight. Panel (c) shows the paired game-score contrast in points. Panel (d) counts games reaching the checkpoint in each condition. Earlier finishes retain their last forecast. All displayed score differences are exploratory point estimates.}]{../figures/probing_archived_scores.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Archived paired
+forecast and score differences (E17). The strongest weight is compared
+with the reference over 96 complete pairs per shrinkage. Shrinkage ticks
+are spaced by -\textbackslash log\_\{10\}(1-s). Panels (a) and (b) plot
+the mean multiclass Brier and log-loss differences at reply ten, with
+lower values favouring the strongest weight. Panel (c) shows the paired
+game-score contrast in points. Panel (d) counts games reaching the
+checkpoint in each condition. Earlier finishes retain their last
+forecast. All displayed score differences are exploratory point
+estimates.}]{../figures/probing_archived_scores.png}}
 \caption{Archived paired forecast and score differences (E17). The
 strongest weight is compared with the reference over 96 complete pairs
 per shrinkage. Shrinkage ticks are spaced by \(-\log_{10}(1-s)\). Panels
@@ -1829,7 +1970,14 @@ are 0.38 and 0.164 (fig.~\ref{fig:reliability}).
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Recovery of the opponent precision \textbackslash beta (M12, E10): the maximum-likelihood estimate (dot) and 95\% game-level bootstrap interval (line) for each replicate corpus of synthetic games, for materialist and positional opponents at two true precisions (dashed). Estimates centre on the truth; the intervals are too narrow to cover it at the nominal rate. Synthetic opponents of known type, not human games.}]{../figures/e10_beta_recovery.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Recovery of the
+opponent precision \textbackslash beta (M12, E10): the
+maximum-likelihood estimate (dot) and 95\% game-level bootstrap interval
+(line) for each replicate corpus of synthetic games, for materialist and
+positional opponents at two true precisions (dashed). Estimates centre
+on the truth; the intervals are too narrow to cover it at the nominal
+rate. Synthetic opponents of known type, not human
+games.}]{../figures/e10_beta_recovery.png}}
 \caption{Recovery of the opponent precision \(\beta\) (M12, E10): the
 maximum-likelihood estimate (dot) and 95\% game-level bootstrap interval
 (line) for each replicate corpus of synthetic games, for materialist and
@@ -1841,7 +1989,14 @@ games.}\label{fig:beta-recovery}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Calibration of the opponent-type posterior on synthetic games (E10), after one, three, five, ten and fifteen observed opponent moves (panels): the observed frequency of the predicted type against the predicted probability, marker area proportional to the games in each bin, expected calibration error in each panel title. The dashed diagonal is perfect calibration; sparse bins account for most of the scatter early in the game.}]{../figures/e10_reliability.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Calibration of the
+opponent-type posterior on synthetic games (E10), after one, three,
+five, ten and fifteen observed opponent moves (panels): the observed
+frequency of the predicted type against the predicted probability,
+marker area proportional to the games in each bin, expected calibration
+error in each panel title. The dashed diagonal is perfect calibration;
+sparse bins account for most of the scatter early in the
+game.}]{../figures/e10_reliability.png}}
 \caption{Calibration of the opponent-type posterior on synthetic games
 (E10), after one, three, five, ten and fifteen observed opponent moves
 (panels): the observed frequency of the predicted type against the
@@ -1987,7 +2142,16 @@ side.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={What each packaged model costs to hold, on a log scale of bytes: the pinned GNN resource estimator's memory figure (charcoal dots), the exact dense size of every declared tensor (hollow squares) and the bytes the document and its sidecars actually store (black bars). Where the three agree the model is held densely; for oracle-tier models the estimator now reads the declared dimension bounds and lands on the dense size of the declaration, while the document stores only the oracle handle; the endgame sidecars store a solved table far smaller than the dense transition they replace.}]{../figures/complexity_estimator.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={What each packaged
+model costs to hold, on a log scale of bytes: the pinned GNN resource
+estimator's memory figure (charcoal dots), the exact dense size of every
+declared tensor (hollow squares) and the bytes the document and its
+sidecars actually store (black bars). Where the three agree the model is
+held densely; for oracle-tier models the estimator now reads the
+declared dimension bounds and lands on the dense size of the
+declaration, while the document stores only the oracle handle; the
+endgame sidecars store a solved table far smaller than the dense
+transition they replace.}]{../figures/complexity_estimator.png}}
 \caption{What each packaged model costs to hold, on a log scale of
 bytes: the pinned GNN resource estimator's memory figure (charcoal
 dots), the exact dense size of every declared tensor (hollow squares)
@@ -2022,7 +2186,14 @@ section is collected on one axis in fig.~\ref{fig:complexity-ladder}.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Branching and game length (C1). Panel (a) compares the share of sampled positions by number of legal moves in seeded random play and full-board self-play. The independent python-chess replay of the random games coincides with their plotted distribution. In this sample the self-play distribution is shifted toward more legal moves. Panel (b) shows the distribution of random game length in plies under the recorded termination cap.}]{../figures/complexity_branching.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Branching and game
+length (C1). Panel (a) compares the share of sampled positions by number
+of legal moves in seeded random play and full-board self-play. The
+independent python-chess replay of the random games coincides with their
+plotted distribution. In this sample the self-play distribution is
+shifted toward more legal moves. Panel (b) shows the distribution of
+random game length in plies under the recorded termination
+cap.}]{../figures/complexity_branching.png}}
 \caption{Branching and game length (C1). Panel (a) compares the share of
 sampled positions by number of legal moves in seeded random play and
 full-board self-play. The independent python-chess replay of the random
@@ -2034,7 +2205,14 @@ termination cap.}\label{fig:complexity-branching}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Orders of magnitude on one logarithmic axis: what is enumerated or solved here (Hexapawn, the three endgames, the Kriegspiel joint state), what the full-board and minichess documents declare, the self-play game tree, and the cited estimates of legal positions and game-tree size. Charcoal bars are measured or computed here, grey bars are cited, and hatched hollow bars are dense tensors the representation never builds; the oracle replaces the largest of them.}]{../figures/complexity_ladder.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Orders of magnitude
+on one logarithmic axis: what is enumerated or solved here (Hexapawn,
+the three endgames, the Kriegspiel joint state), what the full-board and
+minichess documents declare, the self-play game tree, and the cited
+estimates of legal positions and game-tree size. Charcoal bars are
+measured or computed here, grey bars are cited, and hatched hollow bars
+are dense tensors the representation never builds; the oracle replaces
+the largest of them.}]{../figures/complexity_ladder.png}}
 \caption{Orders of magnitude on one logarithmic axis: what is enumerated
 or solved here (Hexapawn, the three endgames, the Kriegspiel joint
 state), what the full-board and minichess documents declare, the
@@ -2110,7 +2288,14 @@ sec.~\ref{sec:dimensions} does.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Positions evaluated per decision against planning horizon (C1), on a log scale, for beams of four (filled circles) and of two (open squares): points are means over the fixed positions and bars their range; the dashed line is the analytic beam model at the mean root branching. The first two plies are exhaustive and cost roughly the branching factor and its square; beyond them each ply multiplies cost by roughly the beam width.}]{../figures/complexity_planner.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Positions evaluated
+per decision against planning horizon (C1), on a log scale, for beams of
+four (filled circles) and of two (open squares): points are means over
+the fixed positions and bars their range; the dashed line is the
+analytic beam model at the mean root branching. The first two plies are
+exhaustive and cost roughly the branching factor and its square; beyond
+them each ply multiplies cost by roughly the beam
+width.}]{../figures/complexity_planner.png}}
 \caption{Positions evaluated per decision against planning horizon (C1),
 on a log scale, for beams of four (filled circles) and of two (open
 squares): points are means over the fixed positions and bars their
@@ -2210,7 +2395,13 @@ the core players and three anchors for the rest.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Observed scores behind the ladder (E12). Each played cell gives the mean score of the row player against the column player over the fixed openings and both colours. A win is one point and a draw is half a point. The scale is centred at an even score of 0.50, which is printed as a value for played cells. Hatched cells show pairings without games. Players follow the recorded rating order.}]{../figures/score_matrix.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Observed scores
+behind the ladder (E12). Each played cell gives the mean score of the
+row player against the column player over the fixed openings and both
+colours. A win is one point and a draw is half a point. The scale is
+centred at an even score of 0.50, which is printed as a value for played
+cells. Hatched cells show pairings without games. Players follow the
+recorded rating order.}]{../figures/score_matrix.png}}
 \caption{Observed scores behind the ladder (E12). Each played cell gives
 the mean score of the row player against the column player over the
 fixed openings and both colours. A win is one point and a draw is half a
@@ -2221,7 +2412,14 @@ Players follow the recorded rating order.}\label{fig:score-matrix}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Internal Elo ladder of the rated pool (E12). Dots show point ratings and lines show 95\% bootstrap intervals from games resampled within pairings, with the random mover fixed at zero. Markers identify baselines, typed opponents, depth configurations, cognition configurations, and ablations. The metareasoning agent has the highest point estimate. The ordering is conditional on this opponent pool and opening schedule.}]{../figures/elo_ladder.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Internal Elo ladder
+of the rated pool (E12). Dots show point ratings and lines show 95\%
+bootstrap intervals from games resampled within pairings, with the
+random mover fixed at zero. Markers identify baselines, typed opponents,
+depth configurations, cognition configurations, and ablations. The
+metareasoning agent has the highest point estimate. The ordering is
+conditional on this opponent pool and opening
+schedule.}]{../figures/elo_ladder.png}}
 \caption{Internal Elo ladder of the rated pool (E12). Dots show point
 ratings and lines show 95\% bootstrap intervals from games resampled
 within pairings, with the random mover fixed at zero. Markers identify
@@ -2252,7 +2450,14 @@ comparison.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Rating sensitivity to material adjudication (E12). Each row gives the internal Elo point rating for one player under the recorded material rule, with every capped game scored as a draw, and with capped games omitted. Rows follow the recorded rating order and every fit anchors the random mover at zero. Connecting lines span the three point estimates. The comparison shows sensitivity to the scoring rule for this schedule.}]{../figures/elo_adjudication_sensitivity.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Rating sensitivity
+to material adjudication (E12). Each row gives the internal Elo point
+rating for one player under the recorded material rule, with every
+capped game scored as a draw, and with capped games omitted. Rows follow
+the recorded rating order and every fit anchors the random mover at
+zero. Connecting lines span the three point estimates. The comparison
+shows sensitivity to the scoring rule for this
+schedule.}]{../figures/elo_adjudication_sensitivity.png}}
 \caption{Rating sensitivity to material adjudication (E12). Each row
 gives the internal Elo point rating for one player under the recorded
 material rule, with every capped game scored as a draw, and with capped
@@ -2289,7 +2494,13 @@ measured, and for horizon four 7680 against 7334.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Internal Elo against positions evaluated per agent move (log scale) for every GNN player (E13). The depth family (charcoal) carries a weighted linear fit with its 95\% bootstrap band and a step line through its horizons; other players are drawn in their group colour and marker. The step line shows the concavity the linear fit averages over: the second ply buys most of the gain and later plies little.}]{../figures/elo_scaling.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Internal Elo
+against positions evaluated per agent move (log scale) for every GNN
+player (E13). The depth family (charcoal) carries a weighted linear fit
+with its 95\% bootstrap band and a step line through its horizons; other
+players are drawn in their group colour and marker. The step line shows
+the concavity the linear fit averages over: the second ply buys most of
+the gain and later plies little.}]{../figures/elo_scaling.png}}
 \caption{Internal Elo against positions evaluated per agent move (log
 scale) for every GNN player (E13). The depth family (charcoal) carries a
 weighted linear fit with its 95\% bootstrap band and a step line through
@@ -2405,7 +2616,16 @@ to pay.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={The horizon-and-beam grid on the Elo-cost plane (E14), with every rating refitted jointly with E12: internal Elo against positions evaluated per move (log scale). Horizons are a light-to-charcoal ramp; horizon three (circles) and horizon four (squares) are each joined across widening beams, with beams labelled at each point; dotted lines join equal beams one ply apart; ringed points lie on the grid's Elo-cost frontier; the dashed curve is the pooled quadratic in log cost. Strength rises steeply to the second ply and flattens after; at horizon three the widest beams rate lowest.}]{../figures/grid_cost_plane.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={The
+horizon-and-beam grid on the Elo-cost plane (E14), with every rating
+refitted jointly with E12: internal Elo against positions evaluated per
+move (log scale). Horizons are a light-to-charcoal ramp; horizon three
+(circles) and horizon four (squares) are each joined across widening
+beams, with beams labelled at each point; dotted lines join equal beams
+one ply apart; ringed points lie on the grid's Elo-cost frontier; the
+dashed curve is the pooled quadratic in log cost. Strength rises steeply
+to the second ply and flattens after; at horizon three the widest beams
+rate lowest.}]{../figures/grid_cost_plane.png}}
 \caption{The horizon-and-beam grid on the Elo-cost plane (E14), with
 every rating refitted jointly with E12: internal Elo against positions
 evaluated per move (log scale). Horizons are a light-to-charcoal ramp;
@@ -2419,7 +2639,12 @@ widest beams rate lowest.}\label{fig:grid-cost-plane}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Elo gained by one more ply at equal beams (charcoal) and by doubled beams at equal horizon (light grey), with 95\% bootstrap intervals and the ratio of positions evaluated (E14). No added fourth ply separates from zero; widening the beams at horizon three from four to eight is the one contrast whose interval lies wholly below zero.}]{../figures/grid_contrasts.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Elo gained by one
+more ply at equal beams (charcoal) and by doubled beams at equal horizon
+(light grey), with 95\% bootstrap intervals and the ratio of positions
+evaluated (E14). No added fourth ply separates from zero; widening the
+beams at horizon three from four to eight is the one contrast whose
+interval lies wholly below zero.}]{../figures/grid_contrasts.png}}
 \caption{Elo gained by one more ply at equal beams (charcoal) and by
 doubled beams at equal horizon (light grey), with 95\% bootstrap
 intervals and the ratio of positions evaluated (E14). No added fourth
@@ -2430,7 +2655,14 @@ zero.}\label{fig:grid-contrasts}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Every searching configuration of the full-board model on the Elo-cost plane (E14), coloured by group with 95\% bootstrap intervals; configurations off the frontier are small and faded. The step line is the frontier of configurations that no other beats at equal or lower cost; the metareasoning agent and horizon three with narrow beams lie on it, while deeper or wider configurations to the right buy no more strength.}]{../figures/efficiency_frontier.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Every searching
+configuration of the full-board model on the Elo-cost plane (E14),
+coloured by group with 95\% bootstrap intervals; configurations off the
+frontier are small and faded. The step line is the frontier of
+configurations that no other beats at equal or lower cost; the
+metareasoning agent and horizon three with narrow beams lie on it, while
+deeper or wider configurations to the right buy no more
+strength.}]{../figures/efficiency_frontier.png}}
 \caption{Every searching configuration of the full-board model on the
 Elo-cost plane (E14), coloured by group with 95\% bootstrap intervals;
 configurations off the frontier are small and faded. The step line is
@@ -2561,7 +2793,16 @@ cheaper ones with learned evaluations, would tell the laws apart.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Four laws of internal Elo against positions evaluated per move (log scale), fitted to the depth-and-width configurations (top row) and to every searching configuration (bottom row) (E15). Points are ratings with 95\% intervals (charcoal: the depth family; grey squares: other configurations); each panel's law is drawn with its 95\% bootstrap band and the other laws in light grey; dotted lines mark ninety per cent of a saturating law's fitted gain, and shaded margins lie beyond the observed costs. Each panel reports the law's Akaike weight and the share of replicates selecting it.}]{../figures/scaling_forms.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Four laws of
+internal Elo against positions evaluated per move (log scale), fitted to
+the depth-and-width configurations (top row) and to every searching
+configuration (bottom row) (E15). Points are ratings with 95\% intervals
+(charcoal: the depth family; grey squares: other configurations); each
+panel's law is drawn with its 95\% bootstrap band and the other laws in
+light grey; dotted lines mark ninety per cent of a saturating law's
+fitted gain, and shaded margins lie beyond the observed costs. Each
+panel reports the law's Akaike weight and the share of replicates
+selecting it.}]{../figures/scaling_forms.png}}
 \caption{Four laws of internal Elo against positions evaluated per move
 (log scale), fitted to the depth-and-width configurations (top row) and
 to every searching configuration (bottom row) (E15). Points are ratings
@@ -2575,7 +2816,15 @@ replicates selecting it.}\label{fig:scaling-forms}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Marginal value of compute: Elo per doubling of positions evaluated against positions evaluated per move, for each fitted law with its 95\% bootstrap band, on the depth-and-width configurations (a) and every searching configuration (b) (E15). Diamonds are the measured depth steps from E14 with their intervals. The quadratic and power laws agree that a doubling is worth tens of Elo at the cost of one ply and close to nothing at the cost of three; the logistic concentrates all of its gain in the cost gap between one and two plies.}]{../figures/marginal_returns.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Marginal value of
+compute: Elo per doubling of positions evaluated against positions
+evaluated per move, for each fitted law with its 95\% bootstrap band, on
+the depth-and-width configurations (a) and every searching configuration
+(b) (E15). Diamonds are the measured depth steps from E14 with their
+intervals. The quadratic and power laws agree that a doubling is worth
+tens of Elo at the cost of one ply and close to nothing at the cost of
+three; the logistic concentrates all of its gain in the cost gap between
+one and two plies.}]{../figures/marginal_returns.png}}
 \caption{Marginal value of compute: Elo per doubling of positions
 evaluated against positions evaluated per move, for each fitted law with
 its 95\% bootstrap band, on the depth-and-width configurations (a) and
@@ -2588,7 +2837,14 @@ in the cost gap between one and two plies.}\label{fig:marginal-returns}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Model selection among the four laws on the depth-and-width configurations (a) and every searching configuration (b) (E15): Akaike weights with independent and full-covariance noise models, and the share of bootstrap replicates in which each law has the lowest small-sample Akaike information. The quadratic leads on every measure; the straight line loses all support once every configuration is included.}]{../figures/scaling_selection.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Model selection
+among the four laws on the depth-and-width configurations (a) and every
+searching configuration (b) (E15): Akaike weights with independent and
+full-covariance noise models, and the share of bootstrap replicates in
+which each law has the lowest small-sample Akaike information. The
+quadratic leads on every measure; the straight line loses all support
+once every configuration is
+included.}]{../figures/scaling_selection.png}}
 \caption{Model selection among the four laws on the depth-and-width
 configurations (a) and every searching configuration (b) (E15): Akaike
 weights with independent and full-covariance noise models, and the share
@@ -2736,7 +2992,16 @@ its pragmatic value is composed, barely matters against this pool.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Internal Elo along each swept dimension of the generative model (E14), on one shared Elo axis so that effect sizes compare directly: (a) planning depth, (b) the weight of the opponent-type information gain, (c) the slope of the evaluation preference, (d) the precision over the agent's own future choices and (e) whether the plan anticipates its belief updates. Geometric sweeps use log-spaced axes with zero placed one step to the left; open markers are the declared values and lines 95\% bootstrap intervals. Only depth moves strength by more than the intervals.}]{../figures/dimension_sweeps.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Internal Elo along
+each swept dimension of the generative model (E14), on one shared Elo
+axis so that effect sizes compare directly: (a) planning depth, (b) the
+weight of the opponent-type information gain, (c) the slope of the
+evaluation preference, (d) the precision over the agent's own future
+choices and (e) whether the plan anticipates its belief updates.
+Geometric sweeps use log-spaced axes with zero placed one step to the
+left; open markers are the declared values and lines 95\% bootstrap
+intervals. Only depth moves strength by more than the
+intervals.}]{../figures/dimension_sweeps.png}}
 \caption{Internal Elo along each swept dimension of the generative model
 (E14), on one shared Elo axis so that effect sizes compare directly: (a)
 planning depth, (b) the weight of the opponent-type information gain,
@@ -2750,7 +3015,12 @@ intervals.}\label{fig:dimension-sweeps}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Sensitivity of internal Elo to each model dimension (E14): the difference between the best and worst swept value (light bar and dot) with the 95\% bootstrap interval of that one contrast (line), in each dimension's colour. Only planning depth's interval excludes zero; the others are consistent with no effect against this pool.}]{../figures/dimension_sensitivity.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Sensitivity of
+internal Elo to each model dimension (E14): the difference between the
+best and worst swept value (light bar and dot) with the 95\% bootstrap
+interval of that one contrast (line), in each dimension's colour. Only
+planning depth's interval excludes zero; the others are consistent with
+no effect against this pool.}]{../figures/dimension_sensitivity.png}}
 \caption{Sensitivity of internal Elo to each model dimension (E14): the
 difference between the best and worst swept value (light bar and dot)
 with the 95\% bootstrap interval of that one contrast (line), in each
@@ -2855,7 +3125,16 @@ schedule and rating fit of the original bootstrap.
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Internal Elo (random mover = 0) of every planning-horizon by setting cell (E16) for (a) the epistemic weight \textbackslash omega and (b) the evaluation-preference slope \textbackslash lambda at beams of four, and (c) the precision \textbackslash gamma over the agent's own future choices at beams of two, with 95\% bootstrap intervals on one colour scale. Declared settings are in bold. Hatched cells inherit the declared player's rating under the sampled decision checks and numerical tie rule. Ratings come from a joint fit of E12, E14 and E16 and are internal to the pool.}]{../figures/interaction_grid.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Internal Elo
+(random mover = 0) of every planning-horizon by setting cell (E16) for
+(a) the epistemic weight \textbackslash omega and (b) the
+evaluation-preference slope \textbackslash lambda at beams of four, and
+(c) the precision \textbackslash gamma over the agent's own future
+choices at beams of two, with 95\% bootstrap intervals on one colour
+scale. Declared settings are in bold. Hatched cells inherit the declared
+player's rating under the sampled decision checks and numerical tie
+rule. Ratings come from a joint fit of E12, E14 and E16 and are internal
+to the pool.}]{../figures/interaction_grid.png}}
 \caption{Internal Elo (random mover = 0) of every planning-horizon by
 setting cell (E16) for (a) the epistemic weight \(\omega\) and (b) the
 evaluation-preference slope \(\lambda\) at beams of four, and (c) the
@@ -2869,7 +3148,14 @@ pool.}\label{fig:interaction-grid}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Interaction plots (E16). Internal Elo against planning horizon, one line per setting of each dimension, with 95\% bootstrap intervals. Hollow markers denote cells that inherit the declared player's rating. Parallel lines represent additivity, and the contrasts in fig.~ quantify the uncertainty about departures from this pattern. Depth explains 99\% (\textbackslash omega) and 100\% (\textbackslash lambda) of the between-cell variance.}]{../figures/interaction_lines.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Interaction plots
+(E16). Internal Elo against planning horizon, one line per setting of
+each dimension, with 95\% bootstrap intervals. Hollow markers denote
+cells that inherit the declared player's rating. Parallel lines
+represent additivity, and the contrasts in fig.~ quantify the
+uncertainty about departures from this pattern. Depth explains 99\%
+(\textbackslash omega) and 100\% (\textbackslash lambda) of the
+between-cell variance.}]{../figures/interaction_lines.png}}
 \caption{Interaction plots (E16). Internal Elo against planning horizon,
 one line per setting of each dimension, with 95\% bootstrap intervals.
 Hollow markers denote cells that inherit the declared player's rating.
@@ -2882,7 +3168,15 @@ variance.}\label{fig:interaction-lines}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Planning-depth interactions (E16). Each point gives the change in the high-minus-low setting contrast between two horizons, in internal Elo. Shorter lines show the archived pointwise 95\% bootstrap intervals. Wider lines show exploratory simultaneous 95\% intervals across the displayed family from aligned rating draws. Filled markers compare adjacent horizons and hollow markers compare horizons one and three. Inherited cells enter the contrasts under the decision-check rule. Every interval includes zero.}]{../figures/interaction_contrasts.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Planning-depth
+interactions (E16). Each point gives the change in the high-minus-low
+setting contrast between two horizons, in internal Elo. Shorter lines
+show the archived pointwise 95\% bootstrap intervals. Wider lines show
+exploratory simultaneous 95\% intervals across the displayed family from
+aligned rating draws. Filled markers compare adjacent horizons and
+hollow markers compare horizons one and three. Inherited cells enter the
+contrasts under the decision-check rule. Every interval includes
+zero.}]{../figures/interaction_contrasts.png}}
 \caption{Planning-depth interactions (E16). Each point gives the change
 in the high-minus-low setting contrast between two horizons, in internal
 Elo. Shorter lines show the archived pointwise 95\% bootstrap intervals.
@@ -3588,7 +3882,16 @@ fig.~\ref{fig:matrices-strategic-regime} \\
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Hexapawn exact active inference agent (black) (hexapawn\_m0\_black; family M0, tier T-A): every declared tensor, one heatmap panel per tensor or slice, titled with its GNN name and declared shape. Panels: A\_m0 (a), A\_m1 (b), C\_m0 (c), D\_f0 (d), B\_f0 (e--h, by slice), E (i), C\_m1 (j). Probabilities share one sequential scale fixed at zero to one; preferences and weights use a diverging scale centred at zero. Every value is read from the parsed document or its digest-pinned sidecar: these are declared parameters, not fitted estimates.}]{../figures/matrices_hexapawn_m0_black.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Hexapawn exact
+active inference agent (black) (hexapawn\_m0\_black; family M0, tier
+T-A): every declared tensor, one heatmap panel per tensor or slice,
+titled with its GNN name and declared shape. Panels: A\_m0 (a), A\_m1
+(b), C\_m0 (c), D\_f0 (d), B\_f0 (e--h, by slice), E (i), C\_m1 (j).
+Probabilities share one sequential scale fixed at zero to one;
+preferences and weights use a diverging scale centred at zero. Every
+value is read from the parsed document or its digest-pinned sidecar:
+these are declared parameters, not fitted
+estimates.}]{../figures/matrices_hexapawn_m0_black.png}}
 \caption{Hexapawn exact active inference agent (black)
 (\protect\breaktt{hexapawn\_m0\_black}; family M0, tier T-A): every
 declared tensor, one heatmap panel per tensor or slice, titled with its
@@ -3604,7 +3907,16 @@ not fitted estimates.}\label{fig:matrices-hexapawn-m0-black}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Hexapawn exact active inference agent (white) (hexapawn\_m0\_white; family M0, tier T-A): every declared tensor, one heatmap panel per tensor or slice, titled with its GNN name and declared shape. Panels: A\_m0 (a), A\_m1 (b), C\_m0 (c), D\_f0 (d), B\_f0 (e--h, by slice), E (i), C\_m1 (j). Probabilities share one sequential scale fixed at zero to one; preferences and weights use a diverging scale centred at zero. Every value is read from the parsed document or its digest-pinned sidecar: these are declared parameters, not fitted estimates.}]{../figures/matrices_hexapawn_m0_white.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Hexapawn exact
+active inference agent (white) (hexapawn\_m0\_white; family M0, tier
+T-A): every declared tensor, one heatmap panel per tensor or slice,
+titled with its GNN name and declared shape. Panels: A\_m0 (a), A\_m1
+(b), C\_m0 (c), D\_f0 (d), B\_f0 (e--h, by slice), E (i), C\_m1 (j).
+Probabilities share one sequential scale fixed at zero to one;
+preferences and weights use a diverging scale centred at zero. Every
+value is read from the parsed document or its digest-pinned sidecar:
+these are declared parameters, not fitted
+estimates.}]{../figures/matrices_hexapawn_m0_white.png}}
 \caption{Hexapawn exact active inference agent (white)
 (\protect\breaktt{hexapawn\_m0\_white}; family M0, tier T-A): every
 declared tensor, one heatmap panel per tensor or slice, titled with its
@@ -3620,7 +3932,19 @@ not fitted estimates.}\label{fig:matrices-hexapawn-m0-white}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Gardner 5x5 minichess active inference agent (minichess\_gardner\_m1; family M1, tier T-C): every declared tensor, one heatmap panel per tensor or slice, titled with its GNN name and declared shape. Panels: A\_sq (a), A\_m25 (b), A\_m26 (c), C\_m28 (d), A\_m28 (e), B\_f27 (f), B\_f28 (g), D\_f27 (h), W\_opp (i), C\_m29 (j), eval\_bins (k), beta\_opp (l), W\_eval (m). Scalars printed in the box: k\_eval, draw\_band, gamma. Declared without inline values and listed, not drawn: A\_m27, A\_m29, B\_board, E. Probabilities share one sequential scale fixed at zero to one; preferences and weights use a diverging scale centred at zero. Every value is read from the parsed document or its digest-pinned sidecar: these are declared parameters, not fitted estimates.}]{../figures/matrices_minichess_gardner_m1.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Gardner 5x5
+minichess active inference agent (minichess\_gardner\_m1; family M1,
+tier T-C): every declared tensor, one heatmap panel per tensor or slice,
+titled with its GNN name and declared shape. Panels: A\_sq (a), A\_m25
+(b), A\_m26 (c), C\_m28 (d), A\_m28 (e), B\_f27 (f), B\_f28 (g), D\_f27
+(h), W\_opp (i), C\_m29 (j), eval\_bins (k), beta\_opp (l), W\_eval (m).
+Scalars printed in the box: k\_eval, draw\_band, gamma. Declared without
+inline values and listed, not drawn: A\_m27, A\_m29, B\_board, E.
+Probabilities share one sequential scale fixed at zero to one;
+preferences and weights use a diverging scale centred at zero. Every
+value is read from the parsed document or its digest-pinned sidecar:
+these are declared parameters, not fitted
+estimates.}]{../figures/matrices_minichess_gardner_m1.png}}
 \caption{Gardner 5x5 minichess active inference agent
 (\protect\breaktt{minichess\_gardner\_m1}; family M1, tier T-C): every
 declared tensor, one heatmap panel per tensor or slice, titled with its
@@ -3644,7 +3968,17 @@ estimates.}\label{fig:matrices-minichess-gardner-m1}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={KPvK exact endgame active inference agent (endgame\_kpk\_m2; family M2, tier T-B+T-C): every declared tensor, one heatmap panel per tensor or slice, titled with its GNN name and declared shape. Panels: B\_f0 (a--d, summarised from the tablebase sidecar), C\_m1 (e), E (f). Scalars printed in the box: gamma. Declared without inline values and listed, not drawn: A\_m0, A\_m1, D\_f0. Probabilities share one sequential scale fixed at zero to one; preferences and weights use a diverging scale centred at zero. Every value is read from the parsed document or its digest-pinned sidecar: these are declared parameters, not fitted estimates.}]{../figures/matrices_endgame_kpk_m2.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={KPvK exact endgame
+active inference agent (endgame\_kpk\_m2; family M2, tier T-B+T-C):
+every declared tensor, one heatmap panel per tensor or slice, titled
+with its GNN name and declared shape. Panels: B\_f0 (a--d, summarised
+from the tablebase sidecar), C\_m1 (e), E (f). Scalars printed in the
+box: gamma. Declared without inline values and listed, not drawn: A\_m0,
+A\_m1, D\_f0. Probabilities share one sequential scale fixed at zero to
+one; preferences and weights use a diverging scale centred at zero.
+Every value is read from the parsed document or its digest-pinned
+sidecar: these are declared parameters, not fitted
+estimates.}]{../figures/matrices_endgame_kpk_m2.png}}
 \caption{KPvK exact endgame active inference agent
 (\protect\texttt{endgame\_kpk\_m2}; family M2, tier T-B+T-C): every
 declared tensor, one heatmap panel per tensor or slice, titled with its
@@ -3662,7 +3996,17 @@ estimates.}\label{fig:matrices-endgame-kpk-m2}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={KRvK exact endgame active inference agent (endgame\_krk\_m3; family M3, tier T-B+T-C): every declared tensor, one heatmap panel per tensor or slice, titled with its GNN name and declared shape. Panels: B\_f0 (a, b, d, summarised from the tablebase sidecar), C\_m1 (c), E (e). Scalars printed in the box: gamma. Declared without inline values and listed, not drawn: A\_m0, A\_m1, D\_f0. Probabilities share one sequential scale fixed at zero to one; preferences and weights use a diverging scale centred at zero. Every value is read from the parsed document or its digest-pinned sidecar: these are declared parameters, not fitted estimates.}]{../figures/matrices_endgame_krk_m3.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={KRvK exact endgame
+active inference agent (endgame\_krk\_m3; family M3, tier T-B+T-C):
+every declared tensor, one heatmap panel per tensor or slice, titled
+with its GNN name and declared shape. Panels: B\_f0 (a, b, d, summarised
+from the tablebase sidecar), C\_m1 (c), E (e). Scalars printed in the
+box: gamma. Declared without inline values and listed, not drawn: A\_m0,
+A\_m1, D\_f0. Probabilities share one sequential scale fixed at zero to
+one; preferences and weights use a diverging scale centred at zero.
+Every value is read from the parsed document or its digest-pinned
+sidecar: these are declared parameters, not fitted
+estimates.}]{../figures/matrices_endgame_krk_m3.png}}
 \caption{KRvK exact endgame active inference agent
 (\protect\texttt{endgame\_krk\_m3}; family M3, tier T-B+T-C): every
 declared tensor, one heatmap panel per tensor or slice, titled with its
@@ -3680,7 +4024,17 @@ estimates.}\label{fig:matrices-endgame-krk-m3}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={KQvK exact endgame active inference agent (endgame\_kqk\_m4; family M4, tier T-B+T-C): every declared tensor, one heatmap panel per tensor or slice, titled with its GNN name and declared shape. Panels: B\_f0 (a, b, d, summarised from the tablebase sidecar), C\_m1 (c), E (e). Scalars printed in the box: gamma. Declared without inline values and listed, not drawn: A\_m0, A\_m1, D\_f0. Probabilities share one sequential scale fixed at zero to one; preferences and weights use a diverging scale centred at zero. Every value is read from the parsed document or its digest-pinned sidecar: these are declared parameters, not fitted estimates.}]{../figures/matrices_endgame_kqk_m4.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={KQvK exact endgame
+active inference agent (endgame\_kqk\_m4; family M4, tier T-B+T-C):
+every declared tensor, one heatmap panel per tensor or slice, titled
+with its GNN name and declared shape. Panels: B\_f0 (a, b, d, summarised
+from the tablebase sidecar), C\_m1 (c), E (e). Scalars printed in the
+box: gamma. Declared without inline values and listed, not drawn: A\_m0,
+A\_m1, D\_f0. Probabilities share one sequential scale fixed at zero to
+one; preferences and weights use a diverging scale centred at zero.
+Every value is read from the parsed document or its digest-pinned
+sidecar: these are declared parameters, not fitted
+estimates.}]{../figures/matrices_endgame_kqk_m4.png}}
 \caption{KQvK exact endgame active inference agent
 (\protect\texttt{endgame\_kqk\_m4}; family M4, tier T-B+T-C): every
 declared tensor, one heatmap panel per tensor or slice, titled with its
@@ -3698,7 +4052,16 @@ estimates.}\label{fig:matrices-endgame-kqk-m4}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Full-board chess active inference agent with opponent-type inference (full\_board\_m5; family M5+M6, tier T-C), part 1 of 2: every declared tensor, one heatmap panel per tensor or slice, titled with its GNN name and declared shape. Panels: A\_sq (a), A\_m64 (b), A\_m65 (c), A\_m66 (d), A\_m67 (e), A\_m69 (f), D\_f68 (g). Probabilities share one sequential scale fixed at zero to one; preferences and weights use a diverging scale centred at zero. Every value is read from the parsed document or its digest-pinned sidecar: these are declared parameters, not fitted estimates.}]{../figures/matrices_full_board_m5_part1.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Full-board chess
+active inference agent with opponent-type inference (full\_board\_m5;
+family M5+M6, tier T-C), part 1 of 2: every declared tensor, one heatmap
+panel per tensor or slice, titled with its GNN name and declared shape.
+Panels: A\_sq (a), A\_m64 (b), A\_m65 (c), A\_m66 (d), A\_m67 (e),
+A\_m69 (f), D\_f68 (g). Probabilities share one sequential scale fixed
+at zero to one; preferences and weights use a diverging scale centred at
+zero. Every value is read from the parsed document or its digest-pinned
+sidecar: these are declared parameters, not fitted
+estimates.}]{../figures/matrices_full_board_m5_part1.png}}
 \caption{Full-board chess active inference agent with opponent-type
 inference (\protect\texttt{full\_board\_m5}; family M5+M6, tier T-C),
 part 1 of 2: every declared tensor, one heatmap panel per tensor or
@@ -3715,7 +4078,18 @@ estimates.}\label{fig:matrices-full-board-m5-part1}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Full-board chess active inference agent with opponent-type inference (full\_board\_m5; family M5+M6, tier T-C), part 2 of 2: every declared tensor, one heatmap panel per tensor or slice, titled with its GNN name and declared shape. Panels: B\_f68 (h), B\_f69 (i), W\_opp (j), C\_m70 (k), C\_m69 (l), beta\_opp (m), eval\_bins (n), W\_eval (o). Scalars printed in the box: k\_eval, draw\_band, gamma. Declared without inline values and listed, not drawn: A\_m68, A\_m70, B\_board, E. Probabilities share one sequential scale fixed at zero to one; preferences and weights use a diverging scale centred at zero. Every value is read from the parsed document or its digest-pinned sidecar: these are declared parameters, not fitted estimates.}]{../figures/matrices_full_board_m5_part2.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Full-board chess
+active inference agent with opponent-type inference (full\_board\_m5;
+family M5+M6, tier T-C), part 2 of 2: every declared tensor, one heatmap
+panel per tensor or slice, titled with its GNN name and declared shape.
+Panels: B\_f68 (h), B\_f69 (i), W\_opp (j), C\_m70 (k), C\_m69 (l),
+beta\_opp (m), eval\_bins (n), W\_eval (o). Scalars printed in the box:
+k\_eval, draw\_band, gamma. Declared without inline values and listed,
+not drawn: A\_m68, A\_m70, B\_board, E. Probabilities share one
+sequential scale fixed at zero to one; preferences and weights use a
+diverging scale centred at zero. Every value is read from the parsed
+document or its digest-pinned sidecar: these are declared parameters,
+not fitted estimates.}]{../figures/matrices_full_board_m5_part2.png}}
 \caption{Full-board chess active inference agent with opponent-type
 inference (\protect\texttt{full\_board\_m5}; family M5+M6, tier T-C),
 part 2 of 2: every declared tensor, one heatmap panel per tensor or
@@ -3737,7 +4111,16 @@ estimates.}\label{fig:matrices-full-board-m5-part2}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Chess metareasoning: when to search deeper (evaluation uncertainty) (eval\_uncertainty\_m7; family M7, tier T-A): every declared tensor, one heatmap panel per tensor or slice, titled with its GNN name and declared shape. Panels: A\_m0 (a), A\_m1 (b), B\_f0 (c--d, by slice), C\_m2 (e), C\_m3 (f), D\_f0 (g), gap\_thresholds (h). Probabilities share one sequential scale fixed at zero to one; preferences and weights use a diverging scale centred at zero. Every value is read from the parsed document or its digest-pinned sidecar: these are declared parameters, not fitted estimates.}]{../figures/matrices_eval_uncertainty_m7.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Chess
+metareasoning: when to search deeper (evaluation uncertainty)
+(eval\_uncertainty\_m7; family M7, tier T-A): every declared tensor, one
+heatmap panel per tensor or slice, titled with its GNN name and declared
+shape. Panels: A\_m0 (a), A\_m1 (b), B\_f0 (c--d, by slice), C\_m2 (e),
+C\_m3 (f), D\_f0 (g), gap\_thresholds (h). Probabilities share one
+sequential scale fixed at zero to one; preferences and weights use a
+diverging scale centred at zero. Every value is read from the parsed
+document or its digest-pinned sidecar: these are declared parameters,
+not fitted estimates.}]{../figures/matrices_eval_uncertainty_m7.png}}
 \caption{Chess metareasoning: when to search deeper (evaluation
 uncertainty) (\protect\breaktt{eval\_uncertainty\_m7}; family M7, tier
 T-A): every declared tensor, one heatmap panel per tensor or slice,
@@ -3754,7 +4137,18 @@ estimates.}\label{fig:matrices-eval-uncertainty-m7}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Hierarchical chess model: strategic plans over the full-board planner (hierarchical\_m8; family M8, tier T-A): every declared tensor, one heatmap panel per tensor or slice, titled with its GNN name and declared shape. Panels: A\_m0 (a), A\_m1 (b), A\_m2 (c), D\_f0 (d), B\_f0 (e--h, by slice), C\_m0 (i), B\_f1 (j--m, by slice), D\_f1 (n), W\_plan (o), C\_m1 (p), C\_m2 (q), E (r). Scalars printed in the box: plan\_commitment, gamma\_plan. Probabilities share one sequential scale fixed at zero to one; preferences and weights use a diverging scale centred at zero. Every value is read from the parsed document or its digest-pinned sidecar: these are declared parameters, not fitted estimates.}]{../figures/matrices_hierarchical_m8.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Hierarchical chess
+model: strategic plans over the full-board planner (hierarchical\_m8;
+family M8, tier T-A): every declared tensor, one heatmap panel per
+tensor or slice, titled with its GNN name and declared shape. Panels:
+A\_m0 (a), A\_m1 (b), A\_m2 (c), D\_f0 (d), B\_f0 (e--h, by slice),
+C\_m0 (i), B\_f1 (j--m, by slice), D\_f1 (n), W\_plan (o), C\_m1 (p),
+C\_m2 (q), E (r). Scalars printed in the box: plan\_commitment,
+gamma\_plan. Probabilities share one sequential scale fixed at zero to
+one; preferences and weights use a diverging scale centred at zero.
+Every value is read from the parsed document or its digest-pinned
+sidecar: these are declared parameters, not fitted
+estimates.}]{../figures/matrices_hierarchical_m8.png}}
 \caption{Hierarchical chess model: strategic plans over the full-board
 planner (\protect\texttt{hierarchical\_m8}; family M8, tier T-A): every
 declared tensor, one heatmap panel per tensor or slice, titled with its
@@ -3775,7 +4169,17 @@ estimates.}\label{fig:matrices-hierarchical-m8}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Blind KRK Kriegspiel agent with an exact belief over the hidden king (kriegspiel\_krk\_m9; family M9, tier T-C), part 1 of 3: every declared tensor, one heatmap panel per tensor or slice, titled with its GNN name and declared shape. Panels: A\_m2 (a), A\_m3 (b), A\_m4 (c, at position Kb8 Rg1), B\_f0 (d, at position Kb8 Rg1). Probabilities share one sequential scale fixed at zero to one; preferences and weights use a diverging scale centred at zero. Every value is read from the parsed document or its digest-pinned sidecar: these are declared parameters, not fitted estimates.}]{../figures/matrices_kriegspiel_krk_m9_part1.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Blind KRK
+Kriegspiel agent with an exact belief over the hidden king
+(kriegspiel\_krk\_m9; family M9, tier T-C), part 1 of 3: every declared
+tensor, one heatmap panel per tensor or slice, titled with its GNN name
+and declared shape. Panels: A\_m2 (a), A\_m3 (b), A\_m4 (c, at position
+Kb8 Rg1), B\_f0 (d, at position Kb8 Rg1). Probabilities share one
+sequential scale fixed at zero to one; preferences and weights use a
+diverging scale centred at zero. Every value is read from the parsed
+document or its digest-pinned sidecar: these are declared parameters,
+not fitted
+estimates.}]{../figures/matrices_kriegspiel_krk_m9_part1.png}}
 \caption{Blind KRK Kriegspiel agent with an exact belief over the hidden
 king (\protect\breaktt{kriegspiel\_krk\_m9}; family M9, tier T-C), part 1
 of 3: every declared tensor, one heatmap panel per tensor or slice,
@@ -3791,7 +4195,16 @@ estimates.}\label{fig:matrices-kriegspiel-krk-m9-part1}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Blind KRK Kriegspiel agent with an exact belief over the hidden king (kriegspiel\_krk\_m9; family M9, tier T-C), part 2 of 3: every declared tensor, one heatmap panel per tensor or slice, titled with its GNN name and declared shape. Panels: B\_white (e--f, at position Kb8 Rg1), A\_m0 (g--k, at position Kb8 Rg1). Probabilities share one sequential scale fixed at zero to one; preferences and weights use a diverging scale centred at zero. Every value is read from the parsed document or its digest-pinned sidecar: these are declared parameters, not fitted estimates.}]{../figures/matrices_kriegspiel_krk_m9_part2.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Blind KRK
+Kriegspiel agent with an exact belief over the hidden king
+(kriegspiel\_krk\_m9; family M9, tier T-C), part 2 of 3: every declared
+tensor, one heatmap panel per tensor or slice, titled with its GNN name
+and declared shape. Panels: B\_white (e--f, at position Kb8 Rg1), A\_m0
+(g--k, at position Kb8 Rg1). Probabilities share one sequential scale
+fixed at zero to one; preferences and weights use a diverging scale
+centred at zero. Every value is read from the parsed document or its
+digest-pinned sidecar: these are declared parameters, not fitted
+estimates.}]{../figures/matrices_kriegspiel_krk_m9_part2.png}}
 \caption{Blind KRK Kriegspiel agent with an exact belief over the hidden
 king (\protect\breaktt{kriegspiel\_krk\_m9}; family M9, tier T-C), part 2
 of 3: every declared tensor, one heatmap panel per tensor or slice,
@@ -3806,7 +4219,18 @@ not fitted estimates.}\label{fig:matrices-kriegspiel-krk-m9-part2}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Blind KRK Kriegspiel agent with an exact belief over the hidden king (kriegspiel\_krk\_m9; family M9, tier T-C), part 3 of 3: every declared tensor, one heatmap panel per tensor or slice, titled with its GNN name and declared shape. Panels: C\_m0 (l), A\_m1 (m, at position Kb8 Rg1), C\_m1 (n), A\_m5 (o, at position Kb8 Rg1), D\_f0 (p, at position Kb8 Rg1), C\_m4 (q), C\_m5 (r). Scalars printed in the box: p\_capture. Probabilities share one sequential scale fixed at zero to one; preferences and weights use a diverging scale centred at zero. Every value is read from the parsed document or its digest-pinned sidecar: these are declared parameters, not fitted estimates.}]{../figures/matrices_kriegspiel_krk_m9_part3.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Blind KRK
+Kriegspiel agent with an exact belief over the hidden king
+(kriegspiel\_krk\_m9; family M9, tier T-C), part 3 of 3: every declared
+tensor, one heatmap panel per tensor or slice, titled with its GNN name
+and declared shape. Panels: C\_m0 (l), A\_m1 (m, at position Kb8 Rg1),
+C\_m1 (n), A\_m5 (o, at position Kb8 Rg1), D\_f0 (p, at position Kb8
+Rg1), C\_m4 (q), C\_m5 (r). Scalars printed in the box: p\_capture.
+Probabilities share one sequential scale fixed at zero to one;
+preferences and weights use a diverging scale centred at zero. Every
+value is read from the parsed document or its digest-pinned sidecar:
+these are declared parameters, not fitted
+estimates.}]{../figures/matrices_kriegspiel_krk_m9_part3.png}}
 \caption{Blind KRK Kriegspiel agent with an exact belief over the hidden
 king (\protect\breaktt{kriegspiel\_krk\_m9}; family M9, tier T-C), part 3
 of 3: every declared tensor, one heatmap panel per tensor or slice,
@@ -3824,7 +4248,16 @@ not fitted estimates.}\label{fig:matrices-kriegspiel-krk-m9-part3}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Perceptual full-board chess agent with noisy square observations (perception\_m10; family M10, tier T-C), part 1 of 2: every declared tensor, one heatmap panel per tensor or slice, titled with its GNN name and declared shape. Panels: A\_sq (a), A\_m64 (b), A\_m65 (c), A\_m66 (d), A\_m67 (e). Probabilities share one sequential scale fixed at zero to one; preferences and weights use a diverging scale centred at zero. Every value is read from the parsed document or its digest-pinned sidecar: these are declared parameters, not fitted estimates.}]{../figures/matrices_perception_m10_part1.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Perceptual
+full-board chess agent with noisy square observations (perception\_m10;
+family M10, tier T-C), part 1 of 2: every declared tensor, one heatmap
+panel per tensor or slice, titled with its GNN name and declared shape.
+Panels: A\_sq (a), A\_m64 (b), A\_m65 (c), A\_m66 (d), A\_m67 (e).
+Probabilities share one sequential scale fixed at zero to one;
+preferences and weights use a diverging scale centred at zero. Every
+value is read from the parsed document or its digest-pinned sidecar:
+these are declared parameters, not fitted
+estimates.}]{../figures/matrices_perception_m10_part1.png}}
 \caption{Perceptual full-board chess agent with noisy square
 observations (\protect\texttt{perception\_m10}; family M10, tier T-C),
 part 1 of 2: every declared tensor, one heatmap panel per tensor or
@@ -3840,7 +4273,19 @@ estimates.}\label{fig:matrices-perception-m10-part1}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Perceptual full-board chess agent with noisy square observations (perception\_m10; family M10, tier T-C), part 2 of 2: every declared tensor, one heatmap panel per tensor or slice, titled with its GNN name and declared shape. Panels: A\_m69 (f), B\_f68 (g), B\_f69 (h), C\_m69 (i), W\_opp (j), D\_f68 (k), beta\_opp (l), W\_eval (m), C\_m70 (n), eval\_bins (o). Scalars printed in the box: k\_eval, draw\_band, gamma. Declared without inline values and listed, not drawn: A\_m68, A\_m70, B\_board, E. Probabilities share one sequential scale fixed at zero to one; preferences and weights use a diverging scale centred at zero. Every value is read from the parsed document or its digest-pinned sidecar: these are declared parameters, not fitted estimates.}]{../figures/matrices_perception_m10_part2.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Perceptual
+full-board chess agent with noisy square observations (perception\_m10;
+family M10, tier T-C), part 2 of 2: every declared tensor, one heatmap
+panel per tensor or slice, titled with its GNN name and declared shape.
+Panels: A\_m69 (f), B\_f68 (g), B\_f69 (h), C\_m69 (i), W\_opp (j),
+D\_f68 (k), beta\_opp (l), W\_eval (m), C\_m70 (n), eval\_bins (o).
+Scalars printed in the box: k\_eval, draw\_band, gamma. Declared without
+inline values and listed, not drawn: A\_m68, A\_m70, B\_board, E.
+Probabilities share one sequential scale fixed at zero to one;
+preferences and weights use a diverging scale centred at zero. Every
+value is read from the parsed document or its digest-pinned sidecar:
+these are declared parameters, not fitted
+estimates.}]{../figures/matrices_perception_m10_part2.png}}
 \caption{Perceptual full-board chess agent with noisy square
 observations (\protect\texttt{perception\_m10}; family M10, tier T-C),
 part 2 of 2: every declared tensor, one heatmap panel per tensor or
@@ -3863,7 +4308,16 @@ estimates.}\label{fig:matrices-perception-m10-part2}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Full-board chess agent with a theory-of-mind opponent type (depth 1) (multiagent\_m11; family M11, tier T-C), part 1 of 2: every declared tensor, one heatmap panel per tensor or slice, titled with its GNN name and declared shape. Panels: A\_sq (a), A\_m64 (b), A\_m65 (c), A\_m66 (d), A\_m67 (e), A\_m69 (f). Probabilities share one sequential scale fixed at zero to one; preferences and weights use a diverging scale centred at zero. Every value is read from the parsed document or its digest-pinned sidecar: these are declared parameters, not fitted estimates.}]{../figures/matrices_multiagent_m11_part1.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Full-board chess
+agent with a theory-of-mind opponent type (depth 1) (multiagent\_m11;
+family M11, tier T-C), part 1 of 2: every declared tensor, one heatmap
+panel per tensor or slice, titled with its GNN name and declared shape.
+Panels: A\_sq (a), A\_m64 (b), A\_m65 (c), A\_m66 (d), A\_m67 (e),
+A\_m69 (f). Probabilities share one sequential scale fixed at zero to
+one; preferences and weights use a diverging scale centred at zero.
+Every value is read from the parsed document or its digest-pinned
+sidecar: these are declared parameters, not fitted
+estimates.}]{../figures/matrices_multiagent_m11_part1.png}}
 \caption{Full-board chess agent with a theory-of-mind opponent type
 (depth 1) (\protect\texttt{multiagent\_m11}; family M11, tier T-C), part
 1 of 2: every declared tensor, one heatmap panel per tensor or slice,
@@ -3880,7 +4334,18 @@ estimates.}\label{fig:matrices-multiagent-m11-part1}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Full-board chess agent with a theory-of-mind opponent type (depth 1) (multiagent\_m11; family M11, tier T-C), part 2 of 2: every declared tensor, one heatmap panel per tensor or slice, titled with its GNN name and declared shape. Panels: B\_f68 (g), B\_f69 (h), W\_opp (i), C\_m69 (j), D\_f68 (k), beta\_opp (l), W\_eval (m), C\_m70 (n), eval\_bins (o). Scalars printed in the box: k\_eval, draw\_band, gamma. Declared without inline values and listed, not drawn: A\_m68, A\_m70, B\_board, E. Probabilities share one sequential scale fixed at zero to one; preferences and weights use a diverging scale centred at zero. Every value is read from the parsed document or its digest-pinned sidecar: these are declared parameters, not fitted estimates.}]{../figures/matrices_multiagent_m11_part2.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Full-board chess
+agent with a theory-of-mind opponent type (depth 1) (multiagent\_m11;
+family M11, tier T-C), part 2 of 2: every declared tensor, one heatmap
+panel per tensor or slice, titled with its GNN name and declared shape.
+Panels: B\_f68 (g), B\_f69 (h), W\_opp (i), C\_m69 (j), D\_f68 (k),
+beta\_opp (l), W\_eval (m), C\_m70 (n), eval\_bins (o). Scalars printed
+in the box: k\_eval, draw\_band, gamma. Declared without inline values
+and listed, not drawn: A\_m68, A\_m70, B\_board, E. Probabilities share
+one sequential scale fixed at zero to one; preferences and weights use a
+diverging scale centred at zero. Every value is read from the parsed
+document or its digest-pinned sidecar: these are declared parameters,
+not fitted estimates.}]{../figures/matrices_multiagent_m11_part2.png}}
 \caption{Full-board chess agent with a theory-of-mind opponent type
 (depth 1) (\protect\texttt{multiagent\_m11}; family M11, tier T-C), part
 2 of 2: every declared tensor, one heatmap panel per tensor or slice,
@@ -3902,7 +4367,17 @@ not fitted estimates.}\label{fig:matrices-multiagent-m11-part2}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Learning opponent precisions and opening habits from games (learning\_m12; family M12, tier T-A): every declared tensor, one heatmap panel per tensor or slice, titled with its GNN name and declared shape. Panels: W\_opp (a), D\_f0 (b), beta\_prior (c), beta\_bounds (d). Scalars printed in the box: e\_alpha. Declared without inline values and listed, not drawn: A\_m0, E. Probabilities share one sequential scale fixed at zero to one; preferences and weights use a diverging scale centred at zero. Every value is read from the parsed document or its digest-pinned sidecar: these are declared parameters, not fitted estimates.}]{../figures/matrices_learning_m12.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Learning opponent
+precisions and opening habits from games (learning\_m12; family M12,
+tier T-A): every declared tensor, one heatmap panel per tensor or slice,
+titled with its GNN name and declared shape. Panels: W\_opp (a), D\_f0
+(b), beta\_prior (c), beta\_bounds (d). Scalars printed in the box:
+e\_alpha. Declared without inline values and listed, not drawn: A\_m0,
+E. Probabilities share one sequential scale fixed at zero to one;
+preferences and weights use a diverging scale centred at zero. Every
+value is read from the parsed document or its digest-pinned sidecar:
+these are declared parameters, not fitted
+estimates.}]{../figures/matrices_learning_m12.png}}
 \caption{Learning opponent precisions and opening habits from games
 (\protect\texttt{learning\_m12}; family M12, tier T-A): every declared
 tensor, one heatmap panel per tensor or slice, titled with its GNN name
@@ -3919,7 +4394,15 @@ parameters, not fitted estimates.}\label{fig:matrices-learning-m12}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Chess Strategic Regime POMDP (strategic\_regime; family strategic\_exemplar, tier T-A): every declared tensor, one heatmap panel per tensor or slice, titled with its GNN name and declared shape. Panels: A (a), B (b--d, by slice), C (e), D (f), E (g). Probabilities share one sequential scale fixed at zero to one; preferences and weights use a diverging scale centred at zero. Every value is read from the parsed document or its digest-pinned sidecar: these are declared parameters, not fitted estimates.}]{../figures/matrices_strategic_regime.png}}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Chess Strategic
+Regime POMDP (strategic\_regime; family strategic\_exemplar, tier T-A):
+every declared tensor, one heatmap panel per tensor or slice, titled
+with its GNN name and declared shape. Panels: A (a), B (b--d, by slice),
+C (e), D (f), E (g). Probabilities share one sequential scale fixed at
+zero to one; preferences and weights use a diverging scale centred at
+zero. Every value is read from the parsed document or its digest-pinned
+sidecar: these are declared parameters, not fitted
+estimates.}]{../figures/matrices_strategic_regime.png}}
 \caption{Chess Strategic Regime POMDP
 (\protect\breaktt{strategic\_regime}; family strategic\_exemplar, tier
 T-A): every declared tensor, one heatmap panel per tensor or slice,
