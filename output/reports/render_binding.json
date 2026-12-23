@@ -6,38 +6,59 @@
     },
     "output/pdf/active_chessference_combined.pdf": {
       "bytes": 13427804,
-      "sha256": "78b278466eb51faa0799fa6123d15c587b748df82d6dcf51c413fa4e06539394"
+      "sha256": "b58110ef1e0363cb57416cfe0bf40e07080ac0c5a047530e2fbbe518f74bc29a"
     },
     "output/reports/hydration_receipt.json": {
       "bytes": 1403985,
-      "sha256": "87d44a2fb592fec3a72f4d3d091907ceaa693f43a3e7151544541b8dbc0d4296"
+      "sha256": "546418d47787c0727d65dfed5944587164a12745f8dc3c66c87804a207ff9b3e"
     },
     "output/reports/rendered_provenance.json": {
       "bytes": 9767,
-      "sha256": "a8be450982258064386647d18ad9e513e35b93b8d5a382cc406c9af37702bead"
+      "sha256": "f383b58ff1ff6f25c7eddd293add3951127286aa03ac7d983fdc19152c141da4"
     },
     "output/web/index.html": {
-      "bytes": 325802,
-      "sha256": "f9244d9d32953183f827759a0d9ccba604f6cca439bb4ceaef19d62d79435484"
+      "bytes": 326273,
+      "sha256": "6809ec8d588fd38e4c2f350c730e46c37be31f13fb8eb8a58c019c402bb97c27"
     }
   },
   "manuscript_date": "2026-12-03",
   "movement_since_previous": {
-    "commits": [],
-    "commits_since": 0,
-    "commits_truncated": false,
+    "commits": [
+      "87c6754 Merge pull request #28 from ActiveInferenceInstitute/fix/uv-version-range",
+      "4456cbd fix(tooling): accept uv 0.14 in the required-version range",
+      "6890ba6 Merge pull request #24 from ActiveInferenceInstitute/dependabot/uv/chess-2.0.0",
+      "a4ab2c8 Merge pull request #25 from ActiveInferenceInstitute/dependabot/uv/hypothesis-6.173.1",
+      "890ec98 Merge pull request #26 from ActiveInferenceInstitute/dependabot/uv/ruff-0.17.7",
+      "6612156 Merge pull request #27 from ActiveInferenceInstitute/docs/unify-agent-guidance-20261217",
+      "9b93700 Bump ruff from 0.17.6 to 0.17.7",
+      "9ccc180 Bump hypothesis from 6.170.28 to 6.173.1",
+      "dcb72c1 Bump chess from 1.11.2 to 2.0.0",
+      "14151fc docs: consolidate repository guidance in AGENTS.md",
+      "0f1cdfd Merge pull request #23 from ActiveInferenceInstitute/codex/calendar-records-20261216",
+      "f353130 Record the calendar release snapshot",
+      "674250b Merge pull request #22 from ActiveInferenceInstitute/codex/reject-ambiguous-chapter-anchors",
+      "54c4046 Reject ambiguous canonical links before keeping chapter-local anchors",
+      "815b07a Merge pull request #20 from ActiveInferenceInstitute/codex/skills-v040-refresh",
+      "61fcc6a Refresh the Active Inference Skills v0.4.0 bundle",
+      "c8e56e1 Merge pull request #19 from ActiveInferenceInstitute/codex/refresh-game-audits",
+      "90afe66 Refresh the pinned game audit and expose zero-gain sign errors",
+      "daa12a8 Merge pull request #18 from ActiveInferenceInstitute/codex/skills-managed-refresh-20261213",
+      "10dd0e4 Refresh the managed Active Inference Skills bundle"
+    ],
+    "commits_since": 26,
+    "commits_truncated": true,
     "previous_reachable": true,
-    "previous_receipt_sha256": "dd286f9ecaa6a4885fb8558e65e1b1caf3e23c6c0c65636293c21ce4035b09f6",
+    "previous_receipt_sha256": "a8be450982258064386647d18ad9e513e35b93b8d5a382cc406c9af37702bead",
     "previous_source_commit": "3fcab8c32d40ef53c976aafdceb16174cfa09b01"
   },
   "project": "working/active_chessference",
-  "receipt_sha256": "a8be450982258064386647d18ad9e513e35b93b8d5a382cc406c9af37702bead",
+  "receipt_sha256": "f383b58ff1ff6f25c7eddd293add3951127286aa03ac7d983fdc19152c141da4",
   "schema_version": "manuscript-render-binding-v1",
-  "source_commit": "3fcab8c32d40ef53c976aafdceb16174cfa09b01",
-  "source_commit_subject": "Connect chess policy odds to the worked example and align the print plates and alternative text with archived measurements",
-  "source_commit_time_utc": "2026-12-13T06:42:06Z",
-  "source_date_epoch": "1797144126",
-  "source_tree": "ddc0b1dba7dcb81b1d6421f373f069815346a8a0",
+  "source_commit": "87c67540383726272deccc1e5fb922e139cff46a",
+  "source_commit_subject": "Merge pull request #28 from ActiveInferenceInstitute/fix/uv-version-range",
+  "source_commit_time_utc": "2026-12-23T16:41:30Z",
+  "source_date_epoch": "1798044090",
+  "source_tree": "62a576325cfb35abab8001ea0270732e87fe677b",
   "stages": [
     "render",
     "validate",
