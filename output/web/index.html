@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.11" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Daniel Ari Friedman" />
   <meta name="description" content="Active Inference Agents Specified in Generalized Notation Notation, from Hexapawn to Full Chess" />
@@ -13,7 +13,10 @@
     */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -36,30 +39,11 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
       max-width: 100%;
@@ -88,8 +72,11 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
       white-space: pre-wrap;
@@ -113,7 +100,7 @@
     }
     hr {
       border: none;
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -130,11 +117,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -156,7 +143,34 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -1270,15 +1284,15 @@ class="math inline">\(Q(\pi) = \sigma(\ln \mathbf{E} - \gamma
 G)\)</span>. Here <span class="math inline">\(\sigma\)</span> is the
 softmax. Sophisticated inference <span class="citation"
 data-cites="friston2021sophisticated">(<a
-href="#ref-friston2021sophisticated" role="doc-biblioref">Friston et al.
-2021</a>)</span> evaluates this recursively over future beliefs, so each
-future action is conditioned on the observations that precede it. The
-risk term equals the expected negative log preference minus the entropy
-of the predicted observations. With the same observation modality in
-both the risk and ambiguity terms, their sum is expected preference cost
-minus the mutual information between that observation and its hidden
-state. The parameter term instead measures how the observation informs
-an unknown model quantity <span class="citation"
+href="#ref-friston2021sophisticated" role="doc-biblioref">K. Friston et
+al. 2021</a>)</span> evaluates this recursively over future beliefs, so
+each future action is conditioned on the observations that precede it.
+The risk term equals the expected negative log preference minus the
+entropy of the predicted observations. With the same observation
+modality in both the risk and ambiguity terms, their sum is expected
+preference cost minus the mutual information between that observation
+and its hidden state. The parameter term instead measures how the
+observation informs an unknown model quantity <span class="citation"
 data-cites="schwartenbeck2019curiosity">(<a
 href="#ref-schwartenbeck2019curiosity"
 role="doc-biblioref">Schwartenbeck et al. 2019</a>)</span>. A planner
@@ -3557,18 +3571,18 @@ how far it looks (tbl. <a href="#tbl:dimensions">8</a>; tbl. <a
 href="#tbl:sweeps">9</a>; fig. <a href="#fig:dimension-sweeps">36</a>).
 Sophisticated planning <span class="citation"
 data-cites="friston2021sophisticated">(<a
-href="#ref-friston2021sophisticated" role="doc-biblioref">Friston et al.
-2021</a>)</span> evaluates the agent’s own future choices as choices: at
-each of them the plan expects the agent to pick moves in proportion to
-the softmax of their negative expected free energy, with a declared
-precision. Setting that precision to zero, so that the agent expects to
-choose uniformly among its candidate moves, changes the rating by -104
-Elo [-232, 21], and the non-sophisticated variant rates higher in a
-fraction 0.04 of replicates. Raising the precision above its declared
-value changes nothing measurable. Holding the opponent-type belief fixed
-inside the plan, rather than carrying the updates that hypothetical
-replies would cause, changes the rating by -28 [-120, 66], which this
-pool cannot distinguish from zero.</p>
+href="#ref-friston2021sophisticated" role="doc-biblioref">K. Friston et
+al. 2021</a>)</span> evaluates the agent’s own future choices as
+choices: at each of them the plan expects the agent to pick moves in
+proportion to the softmax of their negative expected free energy, with a
+declared precision. Setting that precision to zero, so that the agent
+expects to choose uniformly among its candidate moves, changes the
+rating by -104 Elo [-232, 21], and the non-sophisticated variant rates
+higher in a fraction 0.04 of replicates. Raising the precision above its
+declared value changes nothing measurable. Holding the opponent-type
+belief fixed inside the plan, rather than carrying the updates that
+hypothetical replies would cause, changes the rating by -28 [-120, 66],
+which this pool cannot distinguish from zero.</p>
 <p>The epistemic term has no reliable effect on strength at any weight.
 With the information gain about the opponent’s type weighted from zero
 to 64 times its declared value, the best weight (16) rates 57 [-27, 145]
@@ -5617,7 +5631,7 @@ href="https://doi.org/10.1016/j.jmp.2020.102447">https://doi.org/10.1016/j.jmp.2
 </div>
 <div id="ref-dacosta2023reward" class="csl-entry" role="listitem">
 Da Costa, Lancelot, Noor Sajid, Thomas Parr, Karl Friston, and Ryan
-Smith. 2023. <span>“Reward Maximization Through Discrete Active
+Smith. 2023. <span>“Reward Maximization through Discrete Active
 Inference.”</span> <em>Neural Computation</em> 35 (5): 807–52. <a
 href="https://doi.org/10.1162/neco_a_01574">https://doi.org/10.1162/neco_a_01574</a>.
 </div>
@@ -5837,7 +5851,7 @@ href="https://doi.org/10.1162/neco_a_01354">https://doi.org/10.1162/neco_a_01354
 <div id="ref-millidge2020relationship" class="csl-entry"
 role="listitem">
 Millidge, Beren, Alexander Tschantz, Anil K. Seth, and Christopher L.
-Buckley. 2020. <span>“On the Relationship Between Active Inference and
+Buckley. 2020. <span>“On the Relationship between Active Inference and
 Control as Inference.”</span> In <em>Active Inference: First
 International Workshop, IWAI 2020, Co-Located with ECML/PKDD 2020,
 Ghent, Belgium, September 14, 2020, Proceedings</em>, edited by Tim
@@ -5901,7 +5915,7 @@ href="https://doi.org/10.1073/pnas.39.10.1095">https://doi.org/10.1073/pnas.39.1
 <div id="ref-silver2018alphazero" class="csl-entry" role="listitem">
 Silver, David, Thomas Hubert, Julian Schrittwieser, et al. 2018.
 <span>“A General Reinforcement Learning Algorithm That Masters Chess,
-Shogi, and Go Through Self-Play.”</span> <em>Science</em> 362 (6419):
+Shogi, and Go through Self-Play.”</span> <em>Science</em> 362 (6419):
 1140–44. <a
 href="https://doi.org/10.1126/science.aar6404">https://doi.org/10.1126/science.aar6404</a>.
 </div>
