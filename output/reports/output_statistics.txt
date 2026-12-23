@@ -8,11 +8,11 @@ Inventory Scope: stage5-delivery-mirror
 Inventory Root: output/working/active_chessference
 
 Total Files: 370
-Total Size: 69.55 MB
+Total Size: 69.56 MB
 
 Files by Category:
   • pdf: 1 files (12.81 MB)
-  • web: 286 files (24.69 MB)
+  • web: 286 files (24.70 MB)
   • figures: 67 files (12.51 MB)
   • data: 1 files (0.13 MB)
   • reports: 3 files (1.35 MB)

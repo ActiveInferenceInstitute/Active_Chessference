@@ -20,8 +20,8 @@
     "web": {
       "exists": true,
       "file_count": 286,
-      "size_mb": "24.69",
-      "total_size_bytes": 25889977,
+      "size_mb": "24.70",
+      "total_size_bytes": 25902544,
       "largest_files": [
         {
           "name": "source-web-fonts.js",
@@ -125,7 +125,7 @@
       "exists": true,
       "file_count": 3,
       "size_mb": "1.35",
-      "total_size_bytes": 1411775,
+      "total_size_bytes": 1411577,
       "largest_files": [
         {
           "name": "hydration_receipt.json",
@@ -142,7 +142,7 @@
         {
           "name": "render_binding.json",
           "size_mb": "0.00",
-          "size_bytes": 2137,
+          "size_bytes": 1939,
           "path": "reports/render_binding.json"
         }
       ],
@@ -230,7 +230,7 @@
     }
   },
   "total_files": 370,
-  "total_size_mb": 69.54580307006836,
+  "total_size_mb": 69.55759906768799,
   "largest_files": [
     {
       "name": "active_chessference_combined.pdf",
@@ -306,10 +306,10 @@
   "missing_expected_files": [],
   "sizes_by_category": {
     "pdf": 12.80575180053711,
-    "web": 24.690606117248535,
+    "web": 24.702590942382812,
     "figures": 12.509306907653809,
     "data": 0.12764739990234375,
-    "reports": 1.3463735580444336,
+    "reports": 1.3461847305297852,
     "root": 13.229336738586426,
     "tournament": 4.836780548095703
   },
