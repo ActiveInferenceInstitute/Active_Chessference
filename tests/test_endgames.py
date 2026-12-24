@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from numpy.typing import NDArray
 
 from gnn_chess.endgames.binding import _packaged_table, bind_endgame, endgame_agent
 from gnn_chess.endgames.convert import from_position, to_position
@@ -17,8 +18,10 @@ from gnn_chess.endgames.geometry import (
     INVERSE,
     RAW_SIZE,
     TRANSFORMS,
+    decompose,
     key_squares,
     key_to_uci,
+    raw_index,
     uci_key,
 )
 from gnn_chess.endgames.movegen import (
@@ -31,6 +34,7 @@ from gnn_chess.endgames.movegen import (
     white_edges,
 )
 from gnn_chess.endgames.play import Arena, play
+from gnn_chess.endgames.solve import SYMMETRY, Table, solve, symmetry_to_canonical
 from gnn_chess.endgames.tablebase import (
     GOLDEN_MAX_DTM_WHITE_PLIES,
     MODELS,
@@ -39,8 +43,14 @@ from gnn_chess.endgames.tablebase import (
 )
 from gnn_chess.gnn import sidecar
 from gnn_chess.models import load
-from gnn_chess.oracle.board import Move, legal_moves, push
-from gnn_chess.oracle.game import CHECKMATE, STALEMATE, position_outcome
+from gnn_chess.oracle.board import WHITE, Move, Position, from_fen, legal_moves, push
+from gnn_chess.oracle.game import (
+    CHECKMATE,
+    INSUFFICIENT_MATERIAL,
+    STALEMATE,
+    Outcome,
+    position_outcome,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 MATERIALS = ("KQK", "KRK", "KPK")
@@ -50,6 +60,147 @@ def test_symmetries_are_permutations_with_inverses() -> None:
     for t in range(8):
         assert sorted(TRANSFORMS[t]) == list(range(64))
         assert np.array_equal(INVERSE[t][TRANSFORMS[t]], np.arange(64))
+
+
+def _map_raw(raw: int, squares: NDArray[np.int64]) -> int:
+    turn, wk, bk, piece = decompose(np.asarray(raw))
+    return int(raw_index(turn, squares[wk], squares[bk], squares[piece]))
+
+
+def _map_move(move: Move, squares: NDArray[np.int64]) -> Move:
+    return Move(int(squares[move.from_square]), int(squares[move.to_square]), move.promotion)
+
+
+def _oracle_successors(material: str, position: Position) -> dict[Move, tuple[int, int]]:
+    successors = {}
+    for move in legal_moves(position):
+        after = push(position, move)
+        if position_outcome(after) == Outcome(INSUFFICIENT_MATERIAL, None):
+            successors[move] = (DRAW_TERMINAL, -1)
+        else:
+            target_material, target = from_position(after)
+            kind = INTERNAL
+            if target_material != material:
+                kind = {"KQK": EXT_KQK, "KRK": EXT_KRK}[target_material]
+            successors[move] = (kind, target)
+    return successors
+
+
+def _oracle_mate_within(position: Position, plies: int) -> bool:
+    if outcome := position_outcome(position):
+        return outcome == Outcome(CHECKMATE, WHITE)
+    if plies == 0:
+        return False
+    moves = legal_moves(position)
+    replies = (_oracle_mate_within(push(position, move), plies - 1) for move in moves)
+    return any(replies) if position.turn == WHITE else all(replies)
+
+
+def _assert_endgame_symmetry(
+    material: str,
+    fen: str,
+    wdl: int,
+    dtm: int,
+    termination: str | None,
+    raw_table: Table | None = None,
+) -> None:
+    position = from_fen(fen)
+    _, raw = from_position(position)
+    successors = _oracle_successors(material, position)
+    outcome = position_outcome(position)
+    assert (None if outcome is None else outcome.termination) == termination
+
+    allowed = tuple(range(8)) if material == "KRK" else (0, 1)
+    assert SYMMETRY[material] == allowed
+    orbit = [_map_raw(raw, TRANSFORMS[t]) for t in allowed]
+    assert len(set(orbit)) == len(allowed)  # no nonidentity symmetry fixes a fixture
+    canonical = min(orbit)
+
+    table = _packaged_table(material)
+    # Generate edges only for the sampled orbit; reuse the solved sidecar.
+    sampled = np.zeros(RAW_SIZE, dtype=bool)
+    sampled[orbit] = True
+    edges = (white_edges if raw < HALF else black_edges)(material, sampled)
+    for t, transformed in zip(allowed, orbit, strict=True):
+        transformed_position = to_position(material, transformed)
+        assert position_outcome(transformed_position) == outcome
+        if wdl == 1:
+            assert _oracle_mate_within(transformed_position, dtm)
+            assert dtm == 0 or not _oracle_mate_within(transformed_position, dtm - 1)
+        elif termination is None:
+            # Black can force a draw by capturing the undefended rook.
+            assert any(
+                position_outcome(push(transformed_position, move))
+                == Outcome(INSUFFICIENT_MATERIAL, None)
+                for move in legal_moves(transformed_position)
+            )
+        if raw_table is not None:
+            # Expansion copies the representative's WDL/DTM and can mask raw errors.
+            assert raw_table.legal[transformed]
+            raw_value = (raw_table.wdl[transformed], raw_table.dtm[transformed])
+            assert raw_value == (wdl, dtm), (t, transformed)
+
+        assert table.legal[transformed]
+        canonical_transform = symmetry_to_canonical(material, transformed)
+        assert _map_raw(transformed, TRANSFORMS[canonical_transform]) == canonical
+        assert (table.wdl[transformed], table.dtm[transformed]) == (wdl, dtm)
+
+        lo, hi = np.searchsorted(edges.src, (transformed, transformed + 1))
+        inverse = INVERSE[t]
+        mapped = {}
+        for j in range(lo, hi):
+            move = Move.from_uci(key_to_uci(edges.key[j]))
+            dst, kind = int(edges.dst[j]), int(edges.kind[j])
+            mapped[_map_move(move, inverse)] = (
+                kind,
+                dst if kind == DRAW_TERMINAL else _map_raw(dst, inverse),
+            )
+        assert hi - lo == len(successors)
+        assert mapped == successors, (t, transformed)
+
+
+@pytest.fixture(scope="module")
+def raw_rook_table() -> Table:
+    # Solve KRK once without rebuilding sidecars or solving the other materials.
+    return solve("KRK")
+
+
+@pytest.mark.parametrize(
+    ("fen", "wdl", "dtm", "termination"),
+    [
+        pytest.param("k7/8/1K6/8/8/8/8/7R w - - 0 1", 1, 1, None, id="rook-mate-in-one"),
+        pytest.param("k7/8/1K6/8/8/8/8/7R b - - 0 1", 1, 2, None, id="rook-forced-reply"),
+        pytest.param("k6R/8/1K6/8/8/8/8/8 b - - 0 1", 1, 0, CHECKMATE, id="rook-mate"),
+        pytest.param("k7/1R6/1K6/8/8/8/8/8 b - - 0 1", 0, -1, STALEMATE, id="rook-stalemate"),
+        pytest.param("kR6/8/1K6/8/8/8/8/8 b - - 0 1", 0, -1, None, id="rook-capture"),
+    ],
+)
+def test_endgame_symmetry_preserves_solved_successors(
+    raw_rook_table: Table, fen: str, wdl: int, dtm: int, termination: str | None
+) -> None:
+    _assert_endgame_symmetry("KRK", fen, wdl, dtm, termination, raw_rook_table)
+
+
+def test_endgame_symmetry_preserves_pawn_promotion() -> None:
+    _assert_endgame_symmetry("KPK", "k7/7P/1K6/8/8/8/8/8 w - - 0 1", 1, 1, None)
+
+
+def test_pawn_rank_mirror_reverses_legal_pawn_moves() -> None:
+    position = from_fen("7k/8/8/8/8/1P6/8/K7 w - - 0 1")
+    material, raw = from_position(position)
+    # A rank reflection keeps the placement legal but leaves White moving north.
+    mirror = 2
+    reflected = _map_raw(raw, TRANSFORMS[mirror])
+    table = _packaged_table(material)
+    assert table.legal[raw] and table.legal[reflected]
+    original_moves = set(legal_moves(position))
+    reflected_moves = legal_moves(to_position(material, reflected))
+    mapped_moves = {_map_move(move, INVERSE[mirror]) for move in reflected_moves}
+    assert Move.from_uci("b3b4") in original_moves - mapped_moves
+    assert Move.from_uci("b3b2") in mapped_moves - original_moves
+    original_canonical = _map_raw(raw, TRANSFORMS[symmetry_to_canonical(material, raw)])
+    reflected_canonical = _map_raw(reflected, TRANSFORMS[symmetry_to_canonical(material, reflected)])
+    assert original_canonical != reflected_canonical
 
 
 def test_uci_keys_sort_like_uci_strings() -> None:
