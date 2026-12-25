@@ -18,8 +18,8 @@ exceptions, including Apache-2.0 for runnable code alongside the documentation.
 See the upstream [`NOTICE`][gnn-notice] for third-party attributions and
 [SPEC §24](../SPEC.md#24-licensing-and-legal) for the project policy.
 
-[gnn-reuse]: https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/REUSE.toml
-[gnn-notice]: https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/NOTICE
+[gnn-reuse]: https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/fe5f9cc0d717e71e3855e0029843da4cc98ef3d4/REUSE.toml
+[gnn-notice]: https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/fe5f9cc0d717e71e3855e0029843da4cc98ef3d4/NOTICE
 
 The NewCM files in `output/web/assets/mathjax-4.0.0/newcm/` come from
 [`@mathjax/mathjax-newcm-font` 4.0.0](https://registry.npmjs.org/@mathjax/mathjax-newcm-font/-/mathjax-newcm-font-4.0.0.tgz).
