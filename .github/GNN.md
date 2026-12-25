@@ -9,7 +9,7 @@ the same code.
 The arm reads [`gnn-pin.json`](gnn-pin.json) (`.github/gnn-pin.json`, schema
 `gnn-importer-pin/v1`), which pins
 `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v6.0.0`
-(`574a43ed25670d52e1e6c0a8418ab25cb2f47041`), lists every committed
+(`fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`), lists every committed
 specification in `spec_files`, and records the SHA-256 of seven upstream
 parser files. The installed runtime is the upstream wheel pinned by URL and
 SHA-256 in [`../pyproject.toml`](../pyproject.toml); `gnn_chess.gnn.spec`

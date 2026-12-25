@@ -2,7 +2,7 @@
 
 # Supplement S1: Catalogue of packaged chess models {#sec:supp-models}
 
-Every packaged GNN document, parsed by generalized-notation-notation 6.0.0 @ `574a43ed2567`. Hidden factors are
+Every packaged GNN document, parsed by generalized-notation-notation 6.0.0 @ `fe5f9cc0d717`. Hidden factors are
 summarised as count×cardinality (a symbolic cardinality such as
 `num_legal_moves` is resolved at run time by the rules oracle). Digests are the
 first twelve hexadecimal digits of each document's SHA-256 in the package
