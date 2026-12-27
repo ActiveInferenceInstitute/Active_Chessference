@@ -135,8 +135,10 @@ def read_pin() -> dict[str, Any]:
     root = repository_root()
     if root is None:
         raise GNNSpecError("no GNN pin found (bundled or .github/gnn-pin.json)")
-    data = json.loads((root / ".github" / "gnn-pin.json").read_text(encoding="utf-8"))
-    return data
+    checkout_data: dict[str, Any] = json.loads(
+        (root / ".github" / "gnn-pin.json").read_text(encoding="utf-8")
+    )
+    return checkout_data
 
 
 @cache
