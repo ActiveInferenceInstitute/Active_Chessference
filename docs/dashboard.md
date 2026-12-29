@@ -15,9 +15,9 @@ The server binds to the loopback interface. `gnn-chess dashboard` refuses any
 other host unless `--allow-remote` is given, because the dashboard has no
 authentication. Binding alone does not stop a web page from reaching a
 loopback port (DNS rebinding, cross-site POSTs), so the server also answers
-403 to a `Host` that is not a loopback name or address and to a cross-origin
-`Origin`, and 415 to a POST body that is not `application/json`.
-`--allow-remote` turns the `Host` check off. It is an analysis tool and must not be used during rated play
+403 for a non-loopback `Host` or a foreign or opaque (`null`) `Origin`.
+`--allow-remote` permits other host names and keeps the same-origin check.
+The dashboard is an analysis tool and must not be used during rated play
 ([fair-play.md](fair-play.md)).
 
 ## Views
@@ -34,9 +34,13 @@ width.
 
 ## API
 
-All bodies are JSON objects (at most 64 KiB). Errors return
-`{"error": message}` with status 400 (bad input, illegal move, malformed FEN),
-404 (unknown session, model or route) or 500.
+Every POST requires a matching `Origin` (for example, `http://127.0.0.1:8765`
+for the default server), `Content-Type: application/json` and a JSON object
+with an explicit length of at most 64 KiB. Send `{}` for actions with no
+arguments. GET and HEAD may omit `Origin`. Errors return `{"error": message}`
+with status 400 (empty or invalid body, illegal move, malformed FEN),
+403 (rejected host or origin), 404 (unknown session, model or route),
+415 (missing or unsupported media type) or 500.
 
 | Method | Path | Body | Returns |
 |---|---|---|---|

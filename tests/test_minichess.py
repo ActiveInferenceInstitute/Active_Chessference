@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import random
+from dataclasses import replace
 
 import numpy as np
 import pytest
@@ -160,15 +161,56 @@ def test_features_are_antisymmetric() -> None:
         )
 
 
-def test_generic_planner_reproduces_full_board_planner() -> None:
-    params = bind_full_board(load("full_board_m5"))
+@pytest.mark.parametrize(
+    ("horizon", "overrides"),
+    [
+        (2, {}),
+        (2, {"include_parameter_information": False}),
+        (2, {"epistemic_weight": 8.0}),
+        (3, {}),
+        (4, {}),
+        (4, {"include_parameter_information": False}),
+        (4, {"epistemic_weight": 8.0}),
+        # Only a second opponent turn can expose the effect of a static belief.
+        (4, {"anticipate_beliefs": False}),
+    ],
+)
+def test_generic_planner_reproduces_full_board_planner(
+    horizon: int, overrides: dict[str, bool | float]
+) -> None:
+    params = replace(bind_full_board(load("full_board_m5")), horizon_plies=horizon, **overrides)
+    if horizon > 2:
+        params = replace(params, candidate_limit=4, beam_width=2, reply_beam=2)
     fen = "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 4 4"
     position = ob.from_fen(fen)
     reference = Planner(params).evaluate(position, params.D_type)
     generic = GenericPlanner(StandardRules(), params).evaluate(position, params.D_type)
-    assert [(r.move, r.G, r.probability) for r in reference] == [
-        (g.move, g.G, g.probability) for g in generic
-    ]
+    assert reference
+    for r, g in zip(reference, generic, strict=True):
+        assert (r.move, r.G, r.probability) == (g.move, g.G, g.probability)
+        assert (r.efe, r.evaluation, r.reply_entropy) == (g.efe, g.evaluation, g.reply_entropy)
+        np.testing.assert_array_equal(r.outcome, g.outcome)
+
+
+def test_minichess_agent_uses_replaced_planner_parameters() -> None:
+    agent = MinichessAgent.from_model()
+    game = mc.MiniGame()
+    game.push(agent.select_move(game))
+    reply = game.legal_moves()[0]
+    learned = agent.observe(game.position, reply).copy()
+    game.push(reply)
+    assert not np.array_equal(learned, agent.params.D_type)
+
+    agent.params = replace(
+        agent.params, horizon_plies=3, include_parameter_information=False, epistemic_weight=8.0
+    )
+    assert agent.select_move(game) in game.legal_moves()
+    assert len(agent.decisions) == 2
+    np.testing.assert_array_equal(agent.decisions[-1].belief, learned)
+    evaluations = agent.decisions[-1].evaluations
+    # The ablation keeps reporting the information gain but excludes it from G.
+    assert any(e.efe.epistemic > 0 for e in evaluations)
+    assert all(e.efe.future == e.G and e.efe.epistemic_weight == 8.0 for e in evaluations)
 
 
 def test_minichess_document_conforms() -> None:

@@ -150,6 +150,8 @@ class GenericPlanner[P, M]:
             ambiguity=amb,
             future=future,
             include_state_information=self.params.include_state_information,
+            include_parameter_information=self.params.include_parameter_information,
+            epistemic_weight=self.params.epistemic_weight,
         )
 
     # ---------------------------------------------------------------- recursion
@@ -239,8 +241,13 @@ class GenericPlanner[P, M]:
         future = e_mean = 0.0
         outcome = np.zeros(3)
         for w, i in zip(weights, order, strict=True):
-            posterior = bayes_update(belief, lik[:, i])
-            g_star, o_star, e_star = self._agent_node(children[i], posterior, plies, agent, history)
+            posterior = (
+                bayes_update(belief, lik[:, i]) if self.params.anticipate_beliefs else belief
+            )
+            # The opponent's reply consumes one ply of the remaining horizon.
+            g_star, o_star, e_star = self._agent_node(
+                children[i], posterior, plies - 1, agent, history
+            )
             future += w * g_star
             outcome += w * o_star
             e_mean += w * e_star
@@ -249,6 +256,8 @@ class GenericPlanner[P, M]:
             info_gain,
             future=future,
             include_state_information=self.params.include_state_information,
+            include_parameter_information=self.params.include_parameter_information,
+            epistemic_weight=self.params.epistemic_weight,
         )
         return GenericEvaluation(move, efe, outcome, e_mean, h_reply)
 

@@ -27,9 +27,9 @@ Errors are JSON ``{"error": message}`` with status 400 (bad input), 403
 (a POST body that is not ``application/json``) or 500.
 
 A loopback server is still reachable from web pages through DNS rebinding and
-cross-site requests, so every request must name the server in ``Host``, a
-cross-origin ``Origin`` is refused, and POST bodies must be declared JSON
-(which a cross-site page cannot send without a CORS preflight).
+cross-site requests, so every request must name the server in ``Host``. Any
+``Origin`` must match the HTTP origin of that host. POST requires both this
+header and a JSON object, including ``{}`` for undo and suggest.
 """
 
 from __future__ import annotations
@@ -70,12 +70,17 @@ def is_loopback(host: str) -> bool:
 
 
 def _split_host(value: str) -> str:
-    """The host name of a ``Host`` header value or an origin URL's netloc."""
+    """The host name of a ``Host`` header containing only an authority."""
     try:
-        host = urlsplit(f"//{value}").hostname
+        parts = urlsplit(f"//{value}")
+        if parts.netloc != value or parts.username is not None:
+            return ""
+        # Reading .port also rejects non-numeric and out-of-range ports.
+        if value.endswith(":") or parts.port == 0:
+            return ""
+        return parts.hostname or ""
     except ValueError:
         return ""
-    return host or ""
 
 
 def _asset(name: str) -> tuple[bytes, str]:
@@ -124,17 +129,28 @@ class DashboardHandler(BaseHTTPRequestHandler):
         self._json({"error": message}, status)
 
     def _body(self) -> dict[str, Any]:
-        declared = (self.headers.get("Content-Length") or "0").strip()
-        if not declared.isdigit():
-            raise InputError("invalid Content-Length")
-        length = int(declared)
-        if length and self.headers.get_content_type() != "application/json":
+        if (
+            len(self.headers.get_all("Content-Type") or []) != 1
+            or self.headers.get_content_type() != "application/json"
+        ):
             raise UnsupportedMedia("request body must be application/json")
-        if length > MAX_BODY:
+        lengths = self.headers.get_all("Content-Length") or []
+        declared = lengths[0].strip() if len(lengths) == 1 else ""
+        if not declared.isdecimal() or "Transfer-Encoding" in self.headers:
+            raise InputError("invalid Content-Length")
+        digits = declared.lstrip("0")
+        if not digits:
+            raise InputError("request body must be a JSON object")
+        if len(digits) > len(str(MAX_BODY)) or int(digits) > MAX_BODY:
             raise InputError("request body too large")
-        raw = self.rfile.read(length) if length else b"{}"
+        length = int(digits)
+        raw = self.rfile.read(length)
+        if len(raw) != length:
+            raise InputError("incomplete request body")
         try:
-            data = json.loads(raw or b"{}")
+            data = json.loads(raw)
+        except UnicodeDecodeError as exc:
+            raise InputError("invalid JSON encoding") from exc
         except json.JSONDecodeError as exc:
             raise InputError(f"invalid JSON: {exc.msg}") from exc
         if not isinstance(data, dict):
@@ -154,16 +170,14 @@ class DashboardHandler(BaseHTTPRequestHandler):
 
     def _foreign(self) -> str | None:
         """Why the request did not come from this server's own pages, or None."""
-        host = _split_host(self.headers.get("Host") or "")
-        if not self.server.accepts_host(host):
+        hosts = self.headers.get_all("Host") or []
+        authority = hosts[0] if len(hosts) == 1 else ""
+        host = _split_host(authority)
+        if not host or not self.server.accepts_host(host):
             return "unrecognised Host header"
-        origin = self.headers.get("Origin")
-        if origin is not None and origin != "null":
-            parts = urlsplit(origin)
-            if not self.server.accepts_host(parts.hostname or "") or parts.netloc != (
-                self.headers.get("Host") or ""
-            ):
-                return "cross-origin request refused"
+        origins = self.headers.get_all("Origin") or []
+        if (self.command == "POST" or origins) and origins != [f"http://{authority}"]:
+            return "cross-origin request refused"
         return None
 
     def _dispatch(self, method: str) -> None:
@@ -172,7 +186,9 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self._error(HTTPStatus.FORBIDDEN, reason)
             return
         try:
-            self._route(method, path)
+            # Validate every POST once, before looking up or locking a session.
+            body = self._body() if method == "POST" else {}
+            self._route(method, path, body)
         except UnsupportedMedia as exc:
             self._error(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, str(exc))
         except InputError as exc:
@@ -194,7 +210,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             raise NotFound(f"unknown hexapawn session {session_id}")
         return session
 
-    def _route(self, method: str, path: str) -> None:
+    def _route(self, method: str, path: str, body: dict[str, Any]) -> None:
         store = self.server.store
         if method == "GET" and path in ("/", "/index.html"):
             content, kind = _asset("index.html")
@@ -210,7 +226,6 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self._json({"ok": True, "version": __version__, "parser": verified_parser().to_json()})
             return
         if method == "POST" and path == "/api/session":
-            body = self._body()
             session = sessions.new_chess_session(
                 store, body.get("color", "white"), body.get("horizon", 2)
             )
@@ -224,7 +239,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 if method == "GET" and action is None:
                     self._json(session.state())
                 elif method == "POST" and action == "/move":
-                    session.human_move(self._body().get("uci"))
+                    session.human_move(body.get("uci"))
                     self._json(session.state())
                 elif method == "POST" and action == "/undo":
                     session.undo()
@@ -237,7 +252,6 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     raise NotFound(f"no route {method} {path}")
             return
         if method == "POST" and path == "/api/analyze":
-            body = self._body()
             self._json(
                 sessions.analyze(body.get("fen"), body.get("horizon", 2), body.get("top", 8))
             )
@@ -249,7 +263,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self._json(sessions.model_json(match.group(1)))
             return
         if method == "POST" and path == "/api/hexapawn":
-            hexa = sessions.new_hexapawn_session(store, self._body().get("color", "white"))
+            hexa = sessions.new_hexapawn_session(store, body.get("color", "white"))
             self._json(hexa.to_json(), HTTPStatus.CREATED)
             return
         if match := re.fullmatch(rf"/api/hexapawn/{_ID}(/move)?", path):
@@ -258,7 +272,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 if method == "GET" and match.group(2) is None:
                     self._json(hexa.to_json())
                 elif method == "POST" and match.group(2) == "/move":
-                    hexa.human_move(self._body().get("uci"))
+                    hexa.human_move(body.get("uci"))
                     self._json(hexa.to_json())
                 else:
                     raise NotFound(f"no route {method} {path}")
