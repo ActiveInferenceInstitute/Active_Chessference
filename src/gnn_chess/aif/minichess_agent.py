@@ -88,6 +88,10 @@ class MinichessAgent:
         self._rng = random.Random(self.seed)
 
     def select_move(self, game: mc.MiniGame) -> mc.MiniMove:
+        # A caller can replace the frozen parameters between decisions. Rebuild
+        # the cached planner without resetting the learned belief or the RNG.
+        if self._planner.params is not self.params:
+            self._planner = GenericPlanner(MinichessRules(self.variant), self.params)
         history: Counter[object] = Counter(mc.transposition_key(p) for p in game.positions)
         evaluations = self._planner.evaluate(game.position, self.belief, history=history)
         if not evaluations:

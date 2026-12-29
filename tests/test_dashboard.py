@@ -32,11 +32,14 @@ def call(
     server: DashboardServer, method: str, path: str, body: Any = None, *, timeout: float = 60
 ) -> tuple[int, Any]:
     data = json.dumps(body).encode() if body is not None else None
+    headers = {"Content-Type": "application/json"}
+    if method == "POST":
+        headers["Origin"] = server.url.rstrip("/")
     request = urllib.request.Request(
         server.url.rstrip("/") + path,
         data=data,
         method=method,
-        headers={"Content-Type": "application/json"},
+        headers=headers,
     )
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
@@ -87,6 +90,9 @@ def test_play_a_game_through_the_api(server: DashboardServer) -> None:
     assert status == 200 and pgn.startswith('[Event "Active_Chessference dashboard"]')
     assert "G=" in pgn and "1. e4" in pgn
 
+    # Reject an empty request before it can undo the move. The legitimate
+    # request below must still be able to take that move back.
+    assert call(server, "POST", f"/api/session/{sid}/undo")[0] == 400
     status, state = call(server, "POST", f"/api/session/{sid}/undo", {})
     assert status == 200 and state["history"] == [] and len(state["beliefs"]) == 1
     assert call(server, "POST", f"/api/session/{sid}/undo", {})[0] == 400
@@ -147,7 +153,7 @@ def test_bad_requests(server: DashboardServer) -> None:
         server.url + "api/analyze",
         data=b"[1,2",
         method="POST",
-        headers={"Content-Type": "application/json"},
+        headers={"Content-Type": "application/json", "Origin": server.url.rstrip("/")},
     )
     with pytest.raises(urllib.error.HTTPError) as error:
         urllib.request.urlopen(request, timeout=30)
@@ -195,19 +201,53 @@ def test_requests_must_address_the_loopback_server(server: DashboardServer) -> N
     # DNS rebinding: an attacker's name resolved to 127.0.0.1.
     assert raw(server, "GET", "/api/models", {"Host": f"evil.example:{port}"}) == 403
     assert raw(server, "GET", "/api/models", {}) == 403
+    for malformed in ("localhost:bad", "localhost:65536", "user@localhost", "localhost/path"):
+        assert raw(server, "GET", "/api/models", {"Host": malformed}) == 403
     own = f"127.0.0.1:{port}"
     assert raw(server, "GET", "/api/models", {"Host": own, "Origin": f"http://{own}"}) == 200
     assert raw(server, "GET", "/api/models", {"Host": own, "Origin": "https://evil.example"}) == 403
+    assert raw(server, "GET", "/api/models", {"Host": own, "Origin": "null"}) == 403
+
+
+def test_post_requires_one_matching_http_origin(server: DashboardServer) -> None:
+    host = f"127.0.0.1:{server.server_address[1]}"
+    headers = {"Host": host, "Content-Type": "application/json", "Content-Length": "2"}
+    count = len(server.store)
+    for origin in (None, "null", "http://127.0.0.1", f"https://{host}", f"http://{host}/"):
+        request = headers if origin is None else {**headers, "Origin": origin}
+        assert raw(server, "POST", "/api/session", request, b"{}") == 403
+    duplicate = {**headers, "Origin": f"http://{host}", "origin": "null"}
+    assert raw(server, "POST", "/api/hexapawn", duplicate, b"{}") == 403
+    assert len(server.store) == count
+
+
+def test_every_post_requires_a_json_object_even_without_arguments(server: DashboardServer) -> None:
+    # A malformed body must be rejected even before session lookup.
+    session = f"/api/session/{'0' * 32}"
+    host = f"127.0.0.1:{server.server_address[1]}"
+    own = {"Host": host, "Origin": f"http://{host}"}
+    form = {**own, "Content-Type": "application/x-www-form-urlencoded", "Content-Length": "0"}
+    declared = {**own, "Content-Type": "application/json"}
+    count = len(server.store)
+    for path in ("/api/session", "/api/hexapawn", f"{session}/undo", f"{session}/suggest"):
+        assert raw(server, "POST", path, {**form, "Origin": "null"}) == 403
+        assert raw(server, "POST", path, form) == 415
+        assert raw(server, "POST", path, {**own, "Content-Length": "0"}) == 415
+        assert raw(server, "POST", path, declared) == 400
+        assert raw(server, "POST", path, {**declared, "Content-Length": "0"}) == 400
+        assert raw(server, "POST", path, {**declared, "Content-Length": "2"}, b"[]") == 400
+    assert call(server, "POST", f"{session}/undo", {})[0] == 404
+    assert len(server.store) == count
 
 
 def test_post_bodies_must_be_json_with_a_valid_length(server: DashboardServer) -> None:
-    own = {"Host": f"127.0.0.1:{server.server_address[1]}"}
+    own = {"Host": f"127.0.0.1:{server.server_address[1]}", "Origin": server.url.rstrip("/")}
     body = b'{"color": "white"}'
     plain = {**own, "Content-Type": "text/plain", "Content-Length": str(len(body))}
     assert raw(server, "POST", "/api/hexapawn", plain, body) == 415
     json_ok = {**own, "Content-Type": "application/json", "Content-Length": str(len(body))}
     assert raw(server, "POST", "/api/hexapawn", json_ok, body) == 201
-    for length in ("abc", "-1"):
+    for length in ("abc", "-1", "65537"):
         bad = {**own, "Content-Type": "application/json", "Content-Length": length}
         assert raw(server, "POST", "/api/hexapawn", bad) == 400
 
